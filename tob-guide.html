@@ -3,13 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Theatre of Blood — Team Guide</title>
+<title>Resurgent</title>
+<link rel="icon" href="images/clan-mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#0b0d10;--bg2:#0e1015;--panel:#12151a;--panel2:#161920;
-  --border:#1c2230;--border-bright:#27334a;
-  --text:#c4cdd8;--text-dim:#58687a;--text-faint:#323e4e;
+  --bg:#0a0810;--bg2:#0d0a14;--panel:#141019;--panel2:#191324;
+  --border:#241c33;--border-bright:#3a2b55;
+  --text:#cbc6d6;--text-dim:#6b6080;--text-faint:#3f3553;
+  /* Clan brand - sampled from images/clan-logo.png (hue ~268) */
+  --brand:#8a35f0;--brand-dim:rgba(138,53,240,0.12);--brand-border:rgba(138,53,240,0.38);
+  --brand-bright:#a566ff;
   --range:#4db8ff;--range-dim:rgba(77,184,255,0.10);--range-border:rgba(77,184,255,0.28);
   --melee:#ff6b4a;--melee-dim:rgba(255,107,74,0.10);--melee-border:rgba(255,107,74,0.28);
   --mage:#b07fff;--mage-dim:rgba(176,127,255,0.10);--mage-border:rgba(176,127,255,0.28);
@@ -25,8 +29,12 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 
 /* TOP BAR */
 #top-bar{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:var(--panel);border-bottom:1px solid var(--border-bright);display:flex;align-items:center;gap:0;z-index:200;padding:0 14px;}
-.site-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#e0e8f0;white-space:nowrap;margin-right:18px;}
-.site-title span{color:var(--accent);}
+.site-title{display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#e0e8f0;white-space:nowrap;margin-right:18px;}
+/* clan-mark.png is the phoenix alone, background keyed out and cropped
+   from clan-logo.png - the full logo's baked wordmark is illegible at
+   header size, so the word is set in live text beside it instead. */
+.site-logo{height:24px;width:auto;flex-shrink:0;display:block;}
+.site-title .site-name{color:#f2f0f5;}
 .size-pills,.role-pills{display:flex;gap:4px;}
 .size-pills{margin-right:14px;}
 .bar-divider{width:1px;height:22px;background:var(--border-bright);margin:0 14px;}
@@ -44,7 +52,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 .sidebar-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-faint);padding:6px 14px 4px;}
 .room-btn,.gear-btn{display:flex;align-items:center;gap:9px;width:100%;padding:8px 14px;background:transparent;border:none;border-left:2px solid transparent;color:var(--text-dim);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:all 0.12s;text-align:left;}
 .room-btn:hover,.gear-btn:hover{color:var(--text);background:rgba(255,255,255,0.03);}
-.room-btn.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-dim);}
+.room-btn.active{color:var(--brand-bright);border-left-color:var(--brand);background:var(--brand-dim);}
 .gear-btn.active{color:var(--green);border-left-color:var(--green);background:var(--green-dim);}
 .room-icon{font-size:13px;flex-shrink:0;width:17px;text-align:center;}
 .sidebar-divider{height:1px;background:var(--border);margin:8px 14px;}
@@ -58,7 +66,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 /* ROOM HEADER */
 .room-header{padding:18px var(--pad) 12px;border-bottom:1px solid var(--border);}
 .room-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#e0e8f0;margin-bottom:3px;}
-.room-title span{color:var(--accent);}
+.room-title span{color:var(--brand-bright);}
 .room-subtitle{font-size:12px;color:var(--text-dim);}
 
 /* SPECS */
@@ -151,7 +159,12 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 
   /* Top bar: static + auto height so wrapped pills are not clipped */
   #top-bar{position:static;height:auto;flex-wrap:wrap;row-gap:6px;padding:7px 10px;}
-  .site-title{font-size:14px;margin-right:10px;}
+  /* The wordmark costs ~90px of a 320px bar, which pushes the pills onto
+     an extra row. The mark alone still identifies the guide, so drop the
+     word here and buy the vertical space back for content. */
+  .site-title{font-size:14px;margin-right:8px;gap:6px;}
+  .site-logo{height:20px;}
+  .site-title .site-name{display:none;}
   .bar-divider{display:none;}       /* reads wrong once pills wrap to rows */
 
   /* Sidebar becomes a compact wrapping row of room buttons.
@@ -163,7 +176,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
   .room-btn,.gear-btn{width:auto;padding:4px 8px;border-left:none;
                       border:1px solid var(--border-bright);border-radius:3px;
                       font-size:12px;gap:5px;}
-  .room-btn.active{border-color:var(--accent);}
+  .room-btn.active{border-color:var(--brand);}
   .gear-btn.active{border-color:var(--green);}
   .room-icon{width:auto;}
 
@@ -179,7 +192,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 <div id="chrome">
 
 <div id="top-bar">
-  <div class="site-title">ToB <span>Guide</span></div>
+  <div class="site-title"><img class="site-logo" src="images/clan-mark.png" alt=""><span class="site-name">Resurgent</span></div>
   <div class="size-pills">
     <button class="size-pill active" data-size="3s" onclick="setSize('3s')">3s</button>
     <button class="size-pill" data-size="4s" onclick="setSize('4s')">4s</button>

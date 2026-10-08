@@ -1,6 +1,26 @@
-# Gear & inventory screenshots
+# Images
 
-Dropped in here and referenced from `tob-guide.html` by relative path.
+Referenced from `tob-guide.html` by relative path.
+
+## Brand assets
+
+| File | What |
+|------|------|
+| `clan-logo.png` | Original Resurgent logo as supplied — phoenix over wordmark, 247×203, black background baked in. **Source of truth; don't edit.** |
+| `clan-mark.png` | Derived: black keyed out to transparency, cropped to the phoenix alone (191×139). Used in the header and as the favicon. |
+
+`clan-mark.png` exists because the full logo's baked "RESURGENT" wordmark is
+illegible at the ~24px header size, and its opaque black background rendered
+as a dark rectangle against the panel. The header pairs the mark with the
+word set in live text; narrow mode drops the word and keeps the mark.
+
+To regenerate the mark after a logo change, the keying rule is: alpha→0 for
+any pixel with R, G and B all below 26, then crop to the bounding box of
+content above row 145 (where the wordmark starts).
+
+---
+
+# Gear & inventory screenshots
 
 ## Naming
 
