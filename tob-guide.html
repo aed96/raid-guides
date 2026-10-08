@@ -45,7 +45,9 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 .role-pill.active[data-role="mage"]{background:var(--range-dim);border-color:var(--range-border);color:var(--range);}
 .role-pill.active[data-role="mfrz"]{background:var(--mage-dim);border-color:var(--mage-border);color:var(--mage);}
 .role-pill.active[data-role="rdps"]{background:var(--green-dim);border-color:var(--green-border);color:var(--green);}
-.role-pill.active[data-role="mdps"]{background:var(--melee-dim);border-color:var(--melee-border);color:var(--melee);}
+/* Both 5s melee seats share the melee colour — they are the same role */
+.role-pill.active[data-role="mdps"],
+.role-pill.active[data-role="mdps2"]{background:var(--melee-dim);border-color:var(--melee-border);color:var(--melee);}
 
 /* SIDEBAR */
 #sidebar{position:fixed;top:var(--header-h);left:0;bottom:0;width:var(--sidebar-w);background:var(--panel);border-right:1px solid var(--border);overflow-y:auto;z-index:100;padding:10px 0;}
@@ -62,6 +64,14 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 .room-panel{display:none;}
 .room-panel.active{display:block;}
 .role-content{display:none;}
+/* Shown when a room has no block for the active seat and is falling back
+   to another seat's write-up (set by render() via data-fallback-for). */
+.role-content[data-fallback-for]::before{
+  display:block;content:'Same as ' attr(data-fallback-for) ' — no separate write-up for this room yet';
+  padding:7px var(--pad);background:var(--panel2);border-bottom:1px solid var(--border);
+  font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--text-faint);line-height:1.5;
+}
 
 /* ROOM HEADER */
 .room-header{padding:18px var(--pad) 12px;border-bottom:1px solid var(--border);}
@@ -204,6 +214,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
     <button class="role-pill" data-role="mfrz" onclick="setRole('mfrz')">MFrz</button>
     <button class="role-pill" data-role="rdps" onclick="setRole('rdps')">RDPS</button>
     <button class="role-pill" data-role="mdps" onclick="setRole('mdps')">MDPS</button>
+    <button class="role-pill" data-role="mdps2" onclick="setRole('mdps2')">MDPS 2</button>
   </div>
 </div>
 
@@ -516,9 +527,9 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
     <div class="step"><div class="step-header"><span class="step-label">Support</span><span class="step-action">Veng freezers · heal as needed</span></div></div>
   </div>
 
-  <!-- 5s Melee 1 -->
+  <!-- 5s — this seat is MDPS 1; MDPS 2 is its own role-content below -->
   <div class="size-block" data-size="5s">
-    <div class="section-head first">5s — Melee 1</div>
+    <div class="section-head first">5s — Notes</div>
     <div class="tip highlight">SBS to avoid thrall/veng proc on 70s · step in to tank right before 50s proc — only you can cast SBS</div>
     <div class="tip highlight">Death Charge prior to 50s proc · hit high HP crabs that don't get cleaved enough (20+ HP post barrage)</div>
 
@@ -536,15 +547,34 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
     <div class="step"><div class="step-header"><span class="step-label">Crabs</span><span class="step-action">Swing healthy 50s N1/N2 — your job to hit those</span></div></div>
     <div class="step"><div class="step-header"><span class="step-label">DPS</span><span class="step-action"><span class="tag tag-m">Scythe</span> Maiden</span></div></div>
 
-    <div class="section-head">5s — Melee 2</div>
-    <div class="tip highlight">SBS to avoid thrall/veng proc on 70s · let Melee 1 handle high HP crabs</div>
-
-    <div class="step"><div class="step-header"><span class="step-label">Entry</span><span class="step-action"><span class="tag tag-g">Tbow</span> (accurate)</span></div></div>
-    <div class="step"><div class="step-header"><span class="step-label">70s</span><span class="step-action"><span class="tag tag-m">Scythe</span> Maiden until 50s proc</span></div></div>
-    <div class="step"><div class="step-header"><span class="step-label">50s</span><span class="step-action">Insta <span class="tag tag-y">Dinhs</span> N2 → Surge → <span class="tag tag-y">ZCB Spec</span></span></div></div>
-    <div class="step"><div class="step-header"><span class="step-label">30s</span><span class="step-action"><span class="tag tag-m">Scythe</span> Maiden</span></div></div>
   </div>
 </div><!-- /mdps -->
+
+<!-- ══ MDPS 2 ════════════════════════════════════════════ -->
+<!-- 5s only. Rooms without an mdps2 block fall back to MDPS 1's. -->
+<div class="role-content" data-role="mdps2">
+  <div class="room-header">
+    <div class="room-title">Maiden <span>of Sugadinti</span></div>
+    <div class="room-subtitle">MDPS 2 role</div>
+  </div>
+
+  <div class="size-block" data-size="5s">
+    <div class="section-head first">5s — Notes</div>
+    <div class="tip highlight">SBS to avoid thrall/veng proc on 70s · let MDPS 1 handle high HP crabs</div>
+
+    <div class="section-head">5s — Entry</div>
+    <div class="step"><div class="step-header"><span class="step-label">Entry</span><span class="step-action"><span class="tag tag-g">Tbow</span> (accurate)</span></div></div>
+
+    <div class="section-head">5s — 70s Proc</div>
+    <div class="step"><div class="step-header"><span class="step-label">70s</span><span class="step-action"><span class="tag tag-m">Scythe</span> Maiden until 50s proc</span></div></div>
+
+    <div class="section-head">5s — 50s Proc</div>
+    <div class="step"><div class="step-header"><span class="step-label">50s</span><span class="step-action">Insta <span class="tag tag-y">Dinhs</span> N2 → Surge → <span class="tag tag-y">ZCB Spec</span></span></div></div>
+
+    <div class="section-head">5s — 30s Proc</div>
+    <div class="step"><div class="step-header"><span class="step-label">30s</span><span class="step-action"><span class="tag tag-m">Scythe</span> Maiden</span></div></div>
+  </div>
+</div><!-- /mdps2 -->
 
 </div><!-- /maiden -->
 
@@ -1925,11 +1955,37 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 </div><!-- /main -->
 
 <script>
+/* ── Seat model ─────────────────────────────────────────────────────────
+   Seats per team size, in the clan's terms:
+     3s  mage (freezes N and S) · rdps · mdps
+     4s  sfrz · nfrz · rdps · mdps
+     5s  sfrz · nfrz · rdps · mdps1 · mdps2
+
+   The data-role KEYS are stable and deliberately unchanged ('mage' is the
+   south-freeze seat, 'mfrz' the north-freeze seat, 'mdps' the first
+   melee) so no existing content block has to be re-tagged. Only the
+   on-screen LABEL varies by size — see ROLE_LABELS. */
 const ROLE_MATRIX = {
   '3s': ['mage','rdps','mdps'],
   '4s': ['mage','mfrz','rdps','mdps'],
-  '5s': ['mage','mfrz','rdps','mdps'],
+  '5s': ['mage','mfrz','rdps','mdps','mdps2'],
 };
+
+/* The same seat is called different things depending on team size: one
+   person covers both freezes in 3s ("Mage"), two split them in 4s/5s
+   ("SFrz"/"NFrz"), and the single melee becomes "MDPS 1" once there are
+   two of them. */
+const ROLE_LABELS = {
+  '3s': { mage:'Mage', rdps:'RDPS', mdps:'MDPS' },
+  '4s': { mage:'SFrz', mfrz:'NFrz', rdps:'RDPS', mdps:'MDPS' },
+  '5s': { mage:'SFrz', mfrz:'NFrz', rdps:'RDPS', mdps:'MDPS 1', mdps2:'MDPS 2' },
+};
+
+/* Where a room gives both 5s melees the same job, it carries no mdps2
+   block and MDPS 2 falls back to MDPS 1's content rather than duplicating
+   it (duplicated strategy drifts apart). Adding a data-role="mdps2" block
+   to a room overrides the fallback for that room only. */
+const ROLE_FALLBACK = { mdps2: 'mdps' };
 
 let state = { size: '3s', role: 'mage', room: 'maiden' };
 
@@ -1965,7 +2021,12 @@ function restoreState() {
 
 function setSize(size) {
   state.size = size;
-  if (!ROLE_MATRIX[size].includes(state.role)) state.role = 'mage';
+  if (!ROLE_MATRIX[size].includes(state.role)) {
+    // Prefer the seat this one collapses into (5s MDPS 2 -> 4s MDPS)
+    // over dumping the user back on Mage.
+    const near = ROLE_FALLBACK[state.role];
+    state.role = (near && ROLE_MATRIX[size].includes(near)) ? near : 'mage';
+  }
   render();
 }
 
@@ -1988,12 +2049,14 @@ function render() {
   document.querySelectorAll('.size-pill').forEach(el =>
     el.classList.toggle('active', el.dataset.size === size));
 
-  // Role pills
+  // Role pills — label text depends on team size (Mage/SFrz, MDPS/MDPS 1)
+  const labels = ROLE_LABELS[size];
   document.querySelectorAll('.role-pill').forEach(el => {
     const r = el.dataset.role;
     const ok = allowed.includes(r);
     el.classList.toggle('hidden-role', !ok);
     el.classList.toggle('active', r === role && ok);
+    if (ok && labels[r]) el.textContent = labels[r];
   });
 
   // Sidebar buttons
@@ -2004,11 +2067,22 @@ function render() {
   document.querySelectorAll('.room-panel').forEach(el =>
     el.classList.toggle('active', el.dataset.room === room));
 
-  // Role content within active room
+  // Role content within active room. If this room has no block for the
+  // active role, show the fallback seat's block and say so, rather than
+  // rendering an empty panel.
   const activePanel = document.querySelector(`.room-panel[data-room="${room}"]`);
   if (activePanel) {
+    let shown = role;
+    if (!activePanel.querySelector(`.role-content[data-role="${role}"]`) && ROLE_FALLBACK[role]) {
+      shown = ROLE_FALLBACK[role];
+    }
     activePanel.querySelectorAll('.role-content').forEach(el => {
-      el.style.display = el.dataset.role === role ? 'block' : 'none';
+      el.style.display = el.dataset.role === shown ? 'block' : 'none';
+      if (el.dataset.role === shown && shown !== role) {
+        el.dataset.fallbackFor = labels[shown] || shown;
+      } else {
+        delete el.dataset.fallbackFor;
+      }
     });
   }
 
