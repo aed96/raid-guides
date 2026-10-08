@@ -1918,6 +1918,36 @@ const ROLE_MATRIX = {
 
 let state = { size: '3s', role: 'mage', room: 'maiden' };
 
+/* ── State persistence ──────────────────────────────────────────────────
+   Remembers the last size/role/room so reopening the guide mid-raid does
+   not drop you back on 3s / Mage / Maiden. Additive only — the render
+   model below is unchanged. Every stored value is re-validated on load,
+   so a stale key (e.g. a room that was renamed) falls back to defaults
+   instead of rendering a blank panel. localStorage is wrapped in
+   try/catch: it throws in some privacy configurations, and failing to
+   remember is never worth breaking the page over. */
+const STORAGE_KEY = 'tob-guide-state';
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { /* storage unavailable — run without persistence */ }
+}
+
+function restoreState() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); }
+  catch (e) { return; }
+  if (!saved) return;
+
+  if (ROLE_MATRIX[saved.size]) state.size = saved.size;
+  // role must be legal for the restored size (MFrz does not exist on 3s)
+  if (ROLE_MATRIX[state.size].includes(saved.role)) state.role = saved.role;
+  // room must still exist in the document
+  if (saved.room && document.querySelector(`.room-panel[data-room="${saved.room}"]`)) {
+    state.room = saved.room;
+  }
+}
+
 function setSize(size) {
   state.size = size;
   if (!ROLE_MATRIX[size].includes(state.role)) state.role = 'mage';
@@ -1976,8 +2006,12 @@ function render() {
   document.querySelectorAll('.size-block').forEach(el => {
     el.classList.toggle('active', el.dataset.size === size);
   });
+
+  // Single choke point — every setter routes through render()
+  saveState();
 }
 
+restoreState();
 render();
 </script>
 </body>
