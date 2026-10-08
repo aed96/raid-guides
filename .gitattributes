@@ -1,0 +1,4 @@
+# Normalize all text to LF in the repository and in the working tree.
+# Keeps diffs clean on Windows where core.autocrlf would otherwise rewrite
+# every line of tob-guide.html on checkout.
+* text=auto eol=lf
