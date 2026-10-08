@@ -17,6 +17,8 @@
   --accent:#ffd166;--accent-dim:rgba(255,209,102,0.10);--accent-border:rgba(255,209,102,0.28);
   --warn:#ff9f43;--warn-dim:rgba(255,159,67,0.10);
   --sidebar-w:190px;--header-h:44px;
+  /* Spacing — overridden in the narrow-mode media query at the end of this block */
+  --pad:22px;--tip-indent:58px;--notes-indent:36px;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:13px;line-height:1.5;}
@@ -54,35 +56,36 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 .role-content{display:none;}
 
 /* ROOM HEADER */
-.room-header{padding:18px 22px 12px;border-bottom:1px solid var(--border);}
+.room-header{padding:18px var(--pad) 12px;border-bottom:1px solid var(--border);}
 .room-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#e0e8f0;margin-bottom:3px;}
 .room-title span{color:var(--accent);}
 .room-subtitle{font-size:12px;color:var(--text-dim);}
 
 /* SPECS */
-.specs-block{margin:10px 22px;background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:8px 12px;}
+.specs-block{margin:10px var(--pad);background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:8px 12px;}
 .specs-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-faint);margin-bottom:4px;}
 .spec-line{color:var(--text-dim);font-size:12px;line-height:1.6;}
 .spec-line strong{color:var(--accent);font-weight:600;}
 
 /* SECTION HEAD */
-.section-head{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-faint);padding:12px 22px 4px;border-top:1px solid var(--border);margin-top:4px;}
+.section-head{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-faint);padding:12px var(--pad) 4px;border-top:1px solid var(--border);margin-top:4px;}
 .section-head.first{border-top:none;}
 
 /* STEPS */
-.step{padding:6px 22px;border-bottom:1px solid #13161c;}
+.step{padding:6px var(--pad);border-bottom:1px solid #13161c;}
 .step:last-child{border-bottom:none;}
 .step-header{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;}
 .step-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:var(--accent);min-width:28px;flex-shrink:0;white-space:nowrap;}
-.step-action{font-size:13px;font-weight:500;color:#d8e2ec;line-height:1.35;}
-.step-notes{padding-left:36px;color:var(--text-dim);font-size:12px;line-height:1.55;}
+.step-action{font-size:13px;font-weight:500;color:#d8e2ec;line-height:1.35;min-width:0;overflow-wrap:break-word;}
+.step-notes{padding-left:var(--notes-indent);color:var(--text-dim);font-size:12px;line-height:1.55;}
 .step-notes p{margin-top:2px;}
 
 /* TIPS */
-.tip{display:flex;gap:6px;align-items:flex-start;padding:2px 22px 2px 58px;color:var(--text-dim);font-size:12px;line-height:1.5;}
+.tip{display:flex;gap:6px;align-items:flex-start;padding:2px var(--pad) 2px var(--tip-indent);color:var(--text-dim);font-size:12px;line-height:1.5;}
 .tip::before{content:'›';color:var(--text-faint);flex-shrink:0;}
-.tip.highlight{color:var(--text);background:var(--accent-dim);border-left:2px solid var(--accent-border);padding-left:56px;margin:2px 0;}
-.tip.warn{color:var(--text);background:var(--warn-dim);border-left:2px solid rgba(255,159,67,0.35);padding-left:56px;margin:2px 0;}
+/* highlight/warn subtract their 2px left border so the text stays aligned with plain tips */
+.tip.highlight{color:var(--text);background:var(--accent-dim);border-left:2px solid var(--accent-border);padding-left:calc(var(--tip-indent) - 2px);margin:2px 0;}
+.tip.warn{color:var(--text);background:var(--warn-dim);border-left:2px solid rgba(255,159,67,0.35);padding-left:calc(var(--tip-indent) - 2px);margin:2px 0;}
 
 /* TAGS */
 .tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:1px 5px;border-radius:2px;vertical-align:middle;line-height:16px;margin:0 1px;}
@@ -94,19 +97,20 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 .tag-y{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border);}
 
 /* GEAR */
-.gear-header{padding:18px 22px 12px;border-bottom:1px solid var(--border);}
+.gear-header{padding:18px var(--pad) 12px;border-bottom:1px solid var(--border);}
 .gear-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#e0e8f0;}
 .gear-title span{color:var(--green);}
-.gear-size-section{margin:14px 22px 0;transition:opacity 0.2s;}
+.gear-size-section{margin:14px var(--pad) 0;transition:opacity 0.2s;}
 .gear-size-label{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);padding:8px 0 5px;border-bottom:1px solid var(--border);margin-bottom:10px;}
 .gear-image-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
 .gear-image-slot{flex:1;min-width:140px;}
 .gear-slot-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;}
-.gear-img{width:100%;border-radius:4px;border:1px solid var(--border-bright);background:var(--panel);display:block;}
+/* Screenshots render at natural size, capped — never upscaled (keeps them crisp) */
+.gear-img{max-width:100%;max-height:420px;width:auto;height:auto;border-radius:4px;border:1px solid var(--border-bright);background:var(--panel);display:block;}
 .gear-placeholder{width:100%;aspect-ratio:4/3;border-radius:4px;border:1px dashed var(--border-bright);background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.07em;text-align:center;padding:12px;}
 
 /* PLACEHOLDER */
-.placeholder{padding:60px 22px;text-align:center;color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.1em;line-height:2.2;}
+.placeholder{padding:60px var(--pad);text-align:center;color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.1em;line-height:2.2;}
 .placeholder strong{display:block;font-size:15px;color:var(--text-dim);margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.1em;text-transform:uppercase;}
 
 ::-webkit-scrollbar{width:4px;}
@@ -121,9 +125,58 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 .maul-phase{display:inline-flex;align-items:center;gap:6px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:3px;padding:4px 10px;margin:0 0 10px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
 .maul-phase-label{color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;}
 .maul-phase-num{font-size:14px;font-weight:800;color:var(--accent);}
+.maul-wrap{padding:14px var(--pad) 0;}
+
+/* ══ NARROW MODE ═══════════════════════════════════════════════════════
+   For running the guide in a ~320–400px window beside the game client.
+   The wide layout above is untouched; this block only engages below 560px
+   (anything narrower than ~530px already overflowed the top bar).
+
+   Key difference: narrow mode drops position:fixed. The chrome returns to
+   normal flow inside #chrome as one sticky unit, so the top bar is free to
+   grow as pills wrap — a fixed bar can't, because #main's margin-top and
+   #sidebar's top offset both hard-code --header-h.
+   ═══════════════════════════════════════════════════════════════════════ */
+@media (max-width:560px){
+  /* Zeroing these two drives #main's margins and min-height calc — so #main
+     itself needs no override. --pad/--tip-indent/--notes-indent retighten
+     every content block at once. */
+  :root{
+    --sidebar-w:0px;--header-h:0px;
+    --pad:12px;--tip-indent:30px;--notes-indent:18px;
+  }
+
+  /* Top bar + room row scroll as one sticky block */
+  #chrome{position:sticky;top:0;z-index:200;background:var(--panel);}
+
+  /* Top bar: static + auto height so wrapped pills are not clipped */
+  #top-bar{position:static;height:auto;flex-wrap:wrap;row-gap:6px;padding:7px 10px;}
+  .site-title{font-size:14px;margin-right:10px;}
+  .bar-divider{display:none;}       /* reads wrong once pills wrap to rows */
+
+  /* Sidebar becomes a compact wrapping row of room buttons.
+     Same elements and handlers — no duplicate markup, no script change. */
+  #sidebar{position:static;width:auto;overflow:visible;display:flex;flex-wrap:wrap;
+           gap:4px;padding:6px 8px;border-right:none;
+           border-bottom:1px solid var(--border);}
+  .sidebar-label,.sidebar-divider{display:none;}
+  .room-btn,.gear-btn{width:auto;padding:4px 8px;border-left:none;
+                      border:1px solid var(--border-bright);border-radius:3px;
+                      font-size:12px;gap:5px;}
+  .room-btn.active{border-color:var(--accent);}
+  .gear-btn.active{border-color:var(--green);}
+  .room-icon{width:auto;}
+
+  .room-title,.gear-title{font-size:18px;}
+}
 </style>
 </head>
 <body>
+
+<!-- #chrome groups the top bar + room nav so narrow mode can make them one
+     sticky unit. In wide mode both children are position:fixed, so this
+     wrapper is a zero-height box with no layout effect. -->
+<div id="chrome">
 
 <div id="top-bar">
   <div class="site-title">ToB <span>Guide</span></div>
@@ -153,6 +206,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
   <div class="sidebar-label">Setup</div>
   <button class="gear-btn" data-room="gear" onclick="setRoom('gear')"><span class="room-icon">🎒</span>Gear &amp; Inv</button>
 </div>
+
+</div><!-- /chrome -->
 
 <div id="main">
 
@@ -670,7 +725,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
     </div>
 
     <div class="size-block" data-size="3s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">3s · Elder Maul</span>
           <span class="maul-phase-num">13</span>
@@ -678,7 +733,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
       </div>
     </div>
     <div class="size-block" data-size="4s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">4s · Elder Maul</span>
           <span class="maul-phase-num">Backup</span>
@@ -690,7 +745,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
       <div class="step"><div class="step-header"><span class="step-label">P3</span><span class="step-action">If 100% spec and no need to backup → double <span class="tag tag-y">Claw</span> Sote</span></div></div>
     </div>
     <div class="size-block" data-size="5s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">5s · Elder Maul</span>
           <span class="maul-phase-num">Backup</span>
@@ -728,7 +783,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
     </div>
 
     <div class="size-block" data-size="4s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">4s · Elder Maul</span>
           <span class="maul-phase-num">13</span>
@@ -736,7 +791,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
       </div>
     </div>
     <div class="size-block" data-size="5s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">5s · Elder Maul</span>
           <span class="maul-phase-num">23</span>
@@ -770,7 +825,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
     </div>
 
     <div class="size-block" data-size="3s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">3s · Elder Maul</span>
           <span class="maul-phase-num">23</span>
@@ -778,7 +833,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
       </div>
     </div>
     <div class="size-block" data-size="4s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">4s · Elder Maul</span>
           <span class="maul-phase-num">23</span>
@@ -786,7 +841,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
       </div>
     </div>
     <div class="size-block" data-size="5s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">5s · Elder Maul</span>
           <span class="maul-phase-num">2nd Backup</span>
@@ -822,7 +877,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
     </div>
 
     <div class="size-block" data-size="3s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">3s · Elder Maul</span>
           <span class="maul-phase-num">12</span>
@@ -830,7 +885,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
       </div>
     </div>
     <div class="size-block" data-size="4s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">4s · Elder Maul</span>
           <span class="maul-phase-num">12</span>
@@ -838,7 +893,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
       </div>
     </div>
     <div class="size-block" data-size="5s">
-      <div style="padding:14px 22px 0;">
+      <div class="maul-wrap">
         <div class="maul-phase">
           <span class="maul-phase-label">5s · Elder Maul</span>
           <span class="maul-phase-num">M1: 12  ·  M2: 13</span>
