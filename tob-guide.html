@@ -35,6 +35,9 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
    header size, so the word is set in live text beside it instead. */
 .site-logo{height:24px;width:auto;flex-shrink:0;display:block;}
 .site-title .site-name{color:#f2f0f5;}
+/* The title links back to the hub (index.html). */
+a.site-title{text-decoration:none;}
+a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--brand-bright);}
 .size-pills,.role-pills{display:flex;gap:4px;}
 .size-pills{margin-right:14px;}
 .bar-divider{width:1px;height:22px;background:var(--border-bright);margin:0 14px;}
@@ -202,7 +205,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow
 <div id="chrome">
 
 <div id="top-bar">
-  <div class="site-title"><img class="site-logo" src="images/clan-mark.png" alt=""><span class="site-name">Resurgent</span></div>
+  <a class="site-title" href="index.html" title="All clan tools"><img class="site-logo" src="images/clan-mark.png" alt=""><span class="site-name">Resurgent</span></a>
   <div class="size-pills">
     <button class="size-pill active" data-size="3s" onclick="setSize('3s')">3s</button>
     <button class="size-pill" data-size="4s" onclick="setSize('4s')">4s</button>
