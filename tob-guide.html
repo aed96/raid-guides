@@ -2100,7 +2100,28 @@ function render() {
   saveState();
 }
 
+/* ── Deep links ─────────────────────────────────────────────────────────
+   #<size>-<role>-<room>, e.g. #4s-rdps-nylocas, opens that section; the
+   Raid Analysis dashboards link here from a "work on" item. Any part may
+   be missing or wrong: each is validated like restoreState() and the rest
+   of the state is left alone. Applied after restoreState() so a link wins
+   over what was remembered. Letters, digits and '-' only, so the link
+   survives hosts that strip anything fancier from the hash. */
+function applyHash() {
+  const parts = decodeURIComponent(location.hash.slice(1)).toLowerCase().split('-');
+  if (!parts[0]) return false;
+  const [size, role, room] = parts;
+  if (ROLE_MATRIX[size]) state.size = size;
+  if (role && ROLE_MATRIX[state.size].includes(role)) state.role = role;
+  else if (!ROLE_MATRIX[state.size].includes(state.role)) state.role = 'mage';
+  if (room && document.querySelector(`.room-panel[data-room="${room}"]`)) state.room = room;
+  return true;
+}
+
+window.addEventListener('hashchange', () => { if (applyHash()) { render(); window.scrollTo(0,0); } });
+
 restoreState();
+applyHash();
 render();
 </script>
 </body>
