@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resurgent</title>
+<link rel="icon" href="images/clan-mark.png">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Palette and content classes match tob-guide.html - keep them in step
+   until ToB is ported onto this page. */
+:root {
+  --bg:#0a0810;--bg2:#0d0a14;--panel:#141019;--panel2:#191324;
+  --border:#241c33;--border-bright:#3a2b55;
+  --text:#cbc6d6;--text-dim:#6b6080;--text-faint:#3f3553;
+  --brand:#8a35f0;--brand-dim:rgba(138,53,240,0.12);--brand-border:rgba(138,53,240,0.38);
+  --brand-bright:#a566ff;
+  --range:#4db8ff;--range-dim:rgba(77,184,255,0.10);--range-border:rgba(77,184,255,0.28);
+  --melee:#ff6b4a;--melee-dim:rgba(255,107,74,0.10);--melee-border:rgba(255,107,74,0.28);
+  --mage:#b07fff;--mage-dim:rgba(176,127,255,0.10);--mage-border:rgba(176,127,255,0.28);
+  --green:#4caf82;--green-dim:rgba(76,175,130,0.10);--green-border:rgba(76,175,130,0.28);
+  --accent:#ffd166;--accent-dim:rgba(255,209,102,0.10);--accent-border:rgba(255,209,102,0.28);
+  --warn:#ff9f43;--warn-dim:rgba(255,159,67,0.10);--warn-border:rgba(255,159,67,0.35);
+  --sidebar-w:190px;--header-h:44px;
+  --pad:22px;--tip-indent:58px;--notes-indent:36px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:13px;line-height:1.5;}
+
+/* TOP BAR */
+#top-bar{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:var(--panel);border-bottom:1px solid var(--border-bright);display:flex;align-items:center;gap:0;z-index:200;padding:0 14px;}
+.site-title{display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#e0e8f0;white-space:nowrap;margin-right:18px;text-decoration:none;}
+.site-logo{height:24px;width:auto;flex-shrink:0;display:block;}
+.site-title .site-name{color:#f2f0f5;}
+.site-title .raid-name{color:var(--text-dim);font-weight:700;}
+a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--brand-bright);}
+.pill-group{display:flex;gap:4px;}
+.bar-divider{width:1px;height:22px;background:var(--border-bright);margin:0 14px;}
+.pill{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:3px 11px;border-radius:3px;border:1px solid var(--border-bright);background:transparent;color:var(--text-dim);cursor:pointer;transition:all 0.14s;}
+.pill:hover{color:var(--text);border-color:#3a4a60;}
+.size-pill.active{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);}
+/* Mode is neutral on purpose: yellow is size/spec, colours are seats */
+.mode-pill.active{background:var(--panel2);border-color:#5a4a78;color:#e0e8f0;}
+/* Seat colours - the raid file picks one per seat */
+.seat-pill.active.c-range{background:var(--range-dim);border-color:var(--range-border);color:var(--range);}
+.seat-pill.active.c-mage {background:var(--mage-dim); border-color:var(--mage-border); color:var(--mage);}
+.seat-pill.active.c-green{background:var(--green-dim);border-color:var(--green-border);color:var(--green);}
+.seat-pill.active.c-melee{background:var(--melee-dim);border-color:var(--melee-border);color:var(--melee);}
+.seat-pill.active.c-warn {background:var(--warn-dim); border-color:var(--warn-border); color:var(--warn);}
+
+/* SIDEBAR */
+#sidebar{position:fixed;top:var(--header-h);left:0;bottom:0;width:var(--sidebar-w);background:var(--panel);border-right:1px solid var(--border);overflow-y:auto;z-index:100;padding:10px 0;}
+.sidebar-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-faint);padding:6px 14px 4px;}
+.room-btn{display:flex;align-items:center;gap:9px;width:100%;padding:8px 14px;background:transparent;border:none;border-left:2px solid transparent;color:var(--text-dim);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:all 0.12s;text-align:left;}
+.room-btn:hover{color:var(--text);background:rgba(255,255,255,0.03);}
+.room-btn.active{color:var(--brand-bright);border-left-color:var(--brand);background:var(--brand-dim);}
+.room-btn.setup.active{color:var(--green);border-left-color:var(--green);background:var(--green-dim);}
+.room-icon{font-size:13px;flex-shrink:0;width:17px;text-align:center;}
+.sidebar-divider{height:1px;background:var(--border);margin:8px 14px;}
+
+/* MAIN */
+#main{margin-left:var(--sidebar-w);margin-top:var(--header-h);min-height:calc(100vh - var(--header-h));max-width:800px;padding:0 0 60px;}
+
+.room-header{padding:18px var(--pad) 12px;border-bottom:1px solid var(--border);}
+.room-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#e0e8f0;margin-bottom:3px;}
+.room-title span{color:var(--brand-bright);}
+.room-subtitle{font-size:12px;color:var(--text-dim);}
+
+.specs-block{margin:10px var(--pad);background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:8px 12px;}
+.specs-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-faint);margin-bottom:4px;}
+.spec-line{color:var(--text-dim);font-size:12px;line-height:1.6;}
+.spec-line strong{color:var(--accent);font-weight:600;}
+.spec-line.main{color:#d8e2ec;font-size:13px;font-weight:500;}
+
+.section-head{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-faint);padding:12px var(--pad) 4px;border-top:1px solid var(--border);margin-top:4px;}
+.section-head.first{border-top:none;}
+
+.step{padding:6px var(--pad);border-bottom:1px solid #13161c;}
+.step:last-child{border-bottom:none;}
+.step-header{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;}
+.step-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:var(--accent);min-width:28px;flex-shrink:0;white-space:nowrap;}
+.step-action{font-size:13px;font-weight:500;color:#d8e2ec;line-height:1.35;min-width:0;overflow-wrap:break-word;}
+.step-notes{padding-left:var(--notes-indent);color:var(--text-dim);font-size:12px;line-height:1.55;}
+.step-notes p{margin-top:2px;}
+
+/* The renderer always wraps tip text in one <span> - .tip is flex */
+.tip{display:flex;gap:6px;align-items:flex-start;padding:2px var(--pad) 2px var(--tip-indent);color:var(--text-dim);font-size:12px;line-height:1.5;}
+.tip::before{content:'›';color:var(--text-faint);flex-shrink:0;}
+.tip.highlight{color:var(--text);background:var(--accent-dim);border-left:2px solid var(--accent-border);padding-left:calc(var(--tip-indent) - 2px);margin:2px 0;}
+.tip.warn{color:var(--text);background:var(--warn-dim);border-left:2px solid var(--warn-border);padding-left:calc(var(--tip-indent) - 2px);margin:2px 0;}
+.tip strong{color:var(--text);font-weight:600;}
+
+.tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:1px 5px;border-radius:2px;vertical-align:middle;line-height:16px;margin:0 1px;}
+.tag-r,.tag-g{background:var(--green-dim);color:var(--green);border:1px solid var(--green-border);}
+.tag-m{background:var(--melee-dim);color:var(--melee);border:1px solid var(--melee-border);}
+.tag-mg{background:var(--range-dim);color:var(--range);border:1px solid var(--range-border);}
+.tag-y{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border);}
+/* Item missing from data/items.js - deliberately loud so it gets fixed */
+.tag-unknown{color:#fff;border:1px dashed #fff;}
+
+.seat{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:0 4px;border-radius:2px;vertical-align:middle;line-height:15px;border:1px solid currentColor;}
+.seat.c-range{color:var(--range);} .seat.c-mage{color:var(--mage);} .seat.c-green{color:var(--green);}
+.seat.c-melee{color:var(--melee);} .seat.c-warn{color:var(--warn);}
+
+.placeholder{padding:60px var(--pad);text-align:center;color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.1em;line-height:2.2;}
+.placeholder strong{display:block;font-size:15px;color:var(--text-dim);margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.1em;text-transform:uppercase;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:2px;}
+
+/* ══ NARROW MODE ═══════════════════════════════════════════════════════
+   Below 560px the chrome drops position:fixed and becomes one sticky unit
+   so the pill bar can wrap (a fixed bar can't grow - #main's margin-top
+   and #sidebar's top both hard-code --header-h). */
+@media (max-width:560px){
+  :root{
+    --sidebar-w:0px;--header-h:0px;
+    --pad:12px;--tip-indent:30px;--notes-indent:18px;
+  }
+  #chrome{position:sticky;top:0;z-index:200;background:var(--panel);}
+  #top-bar{position:static;height:auto;flex-wrap:wrap;row-gap:6px;padding:7px 10px;}
+  .site-title{font-size:14px;margin-right:8px;gap:6px;}
+  .site-logo{height:20px;}
+  .site-title .site-name{display:none;}
+  .bar-divider{display:none;}
+  .pill-group{margin-right:6px;}
+  #sidebar{position:static;width:auto;overflow:visible;display:flex;flex-wrap:wrap;
+           gap:4px;padding:6px 8px;border-right:none;
+           border-bottom:1px solid var(--border);}
+  .sidebar-label,.sidebar-divider{display:none;}
+  .room-btn{width:auto;padding:4px 8px;border:1px solid var(--border-bright);border-radius:3px;
+            font-size:12px;gap:5px;}
+  .room-btn.active{border-color:var(--brand);}
+  .room-btn.setup.active{border-color:var(--green);}
+  .room-icon{width:auto;}
+  .room-title{font-size:18px;}
+}
+</style>
+<script src="data/items.js" defer></script>
+<script src="raids/index.js" defer></script>
+</head>
+<body>
+
+<div id="chrome">
+  <div id="top-bar">
+    <a class="site-title" href="index.html" title="All clan tools"><img class="site-logo" src="images/clan-mark.png" alt=""><span class="site-name">Resurgent</span><span class="raid-name" id="raid-name"></span></a>
+    <div class="pill-group" id="size-pills"></div>
+    <div class="bar-divider"></div>
+    <div class="pill-group" id="seat-pills"></div>
+    <div class="bar-divider" id="mode-divider"></div>
+    <div class="pill-group" id="mode-pills"></div>
+  </div>
+  <div id="sidebar"></div>
+</div>
+
+<div id="main"></div>
+
+<script>
+/* ═══ Guide renderer ═════════════════════════════════════════════════════
+   Raid content lives in raids/<id>.js as data; this page lays it out.
+   guide.html?raid=<id>#<size>-<seat>-<room>[-<mode>]
+
+   Loading uses plain <script> tags, not fetch() - browsers refuse fetch()
+   on file://, and the guide must open straight from disk. */
+
+const ITEMS = {};
+function registerItems(groups) {
+  for (const [type, names] of Object.entries(groups))
+    for (const n of names) ITEMS[n.toLowerCase()] = type;
+}
+const TYPE_CLASS = { range: 'tag-g', melee: 'tag-m', magic: 'tag-mg', spec: 'tag-y' };
+
+let raid = null;
+function registerRaid(r) { raid = r; }
+
+/* Problems found in the content (unknown items/seats/sizes). Logged to the
+   console and kept here so a headless check can read them. */
+const WARNINGS = [];
+function warn(msg) { if (!WARNINGS.includes(msg)) { WARNINGS.push(msg); console.warn('[guide] ' + msg); } }
+
+let state = { size: null, seat: null, room: null, mode: null };
+
+/* ── Inline shorthand → HTML ────────────────────────────────────────── */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function seatLabel(id, size) {
+  const over = raid.sizes[size] && raid.sizes[size].labels;
+  return (over && over[id]) || raid.seats[id].label;
+}
+
+function inline(src, where) {
+  let s = esc(src);
+  s = s.replace(/\[(?:(g|r|m|mg|y):)?([^\]]+)\]/g, (_, t, name) => {
+    let cls = t ? 'tag-' + t : TYPE_CLASS[ITEMS[name.toLowerCase()]];
+    if (!cls) { warn(`Unknown item [${name}] in ${where} — add it to data/items.js or give a colour like [y:${name}]`); cls = 'tag-unknown'; }
+    return `<span class="tag ${cls}">${name}</span>`;
+  });
+  s = s.replace(/\{(\w+)\}/g, (m, id) => {
+    if (!raid.seats[id]) { warn(`Unknown seat {${id}} in ${where}`); return m; }
+    return `<span class="seat c-${raid.seats[id].color}">${esc(seatLabel(id, state.size))}</span>`;
+  });
+  return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+/* ── Scoping ────────────────────────────────────────────────────────── */
+const list = v => v == null ? null : [].concat(v);
+function inScope(o) {
+  const sizes = list(o.sizes), seats = list(o.seats), mode = list(o.mode);
+  return (!sizes || sizes.includes(state.size))
+      && (!seats || seats.includes(state.seat))
+      && (!mode  || !raid.modes || mode.includes(state.mode));
+}
+
+/* ── Blocks ─────────────────────────────────────────────────────────── */
+function blockHTML(b, where) {
+  if (typeof b === 'string') return `<div class="tip"><span>${inline(b, where)}</span></div>`;
+  if (b.warn)      return `<div class="tip warn"><span>${inline(b.warn, where)}</span></div>`;
+  if (b.highlight) return `<div class="tip highlight"><span>${inline(b.highlight, where)}</span></div>`;
+  if (b.tip)       return `<div class="tip"><span>${inline(b.tip, where)}</span></div>`;
+  if (b.step != null) {
+    const notes = (b.notes || []).map(n => `<p>${inline(n, where)}</p>`).join('');
+    return `<div class="step"><div class="step-header"><span class="step-label">${inline(b.step || '—', where)}</span>`
+         + `<span class="step-action">${inline(b.do || '', where)}</span></div>`
+         + (notes ? `<div class="step-notes">${notes}</div>` : '') + `</div>`;
+  }
+  warn(`Unrecognised block in ${where}: ${JSON.stringify(b).slice(0, 80)}`);
+  return '';
+}
+
+function boxLineHTML(b, where) {
+  if (typeof b === 'string') return `<div class="spec-line">${inline(b, where)}</div>`;
+  let h = b.spec ? `<div class="spec-line main">${inline(b.spec, where)}</div>` : '';
+  for (const [k, v] of Object.entries(b.more || {}))
+    h += `<div class="spec-line"><strong>${inline(k, where)}</strong> ${inline(v, where)}</div>`;
+  return h;
+}
+
+function roomHTML(room) {
+  let h = `<div class="room-header"><div class="room-title">${room.title[0] ? esc(room.title[0]) + ' ' : ''}<span>${esc(room.title[1])}</span></div>`
+        + (room.subtitle ? `<div class="room-subtitle">${esc(room.subtitle)}</div>` : '') + `</div>`;
+  let body = '';
+  for (const sec of room.sections) {
+    if (!inScope(sec)) continue;
+    const where = `${room.id} / ${sec.title || 'untitled'}`;
+    const blocks = sec.blocks.filter(b => typeof b === 'string' || inScope(b));
+    if (!blocks.length) continue;
+    if (sec.box) {
+      body += `<div class="specs-block">${sec.title ? `<div class="specs-label">${esc(sec.title)}</div>` : ''}`
+            + blocks.map(b => boxLineHTML(b, where)).join('') + `</div>`;
+    } else {
+      if (sec.title) body += `<div class="section-head${body ? '' : ' first'}">${esc(sec.title)}</div>`;
+      body += blocks.map(b => blockHTML(b, where)).join('');
+    }
+  }
+  return h + (body || `<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(seatLabel(state.seat, state.size))}</div>`);
+}
+
+/* Render every string once, regardless of the current filters, so every
+   unknown item or seat is reported - not just the ones on screen. */
+function validate() {
+  const sizeIds = Object.keys(raid.sizes), seatIds = Object.keys(raid.seats);
+  const modeIds = (raid.modes || []).map(m => m.id);
+  const check = (o, where) => {
+    for (const s of list(o.sizes) || []) if (!sizeIds.includes(s)) warn(`Unknown size '${s}' in ${where}`);
+    for (const s of list(o.seats) || []) if (!seatIds.includes(s)) warn(`Unknown seat '${s}' in ${where}`);
+    for (const m of list(o.mode)  || []) if (!modeIds.includes(m)) warn(`Unknown mode '${m}' in ${where}`);
+  };
+  const seen = new Set();
+  for (const room of raid.rooms) {
+    if (seen.has(room.id)) warn(`Duplicate room id '${room.id}'`);
+    seen.add(room.id);
+    for (const sec of room.sections) {
+      const where = `${room.id} / ${sec.title || 'untitled'}`;
+      check(sec, where);
+      for (const b of sec.blocks) {
+        if (typeof b !== 'string') check(b, where);
+        sec.box ? boxLineHTML(b, where) : blockHTML(b, where);
+      }
+    }
+  }
+}
+
+/* ── Chrome ─────────────────────────────────────────────────────────── */
+function pills(el, items, cls, active, onclick) {
+  el.innerHTML = items.map(i =>
+    `<button class="pill ${cls}${i.color ? ' c-' + i.color : ''}${i.id === active ? ' active' : ''}" data-id="${esc(i.id)}">${esc(i.label)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => onclick(b.dataset.id));
+}
+
+function render() {
+  const { size, seat, room, mode } = state;
+
+  pills(document.getElementById('size-pills'),
+    Object.keys(raid.sizes).map(id => ({ id, label: id })), 'size-pill', size, setSize);
+  pills(document.getElementById('seat-pills'),
+    raid.sizes[size].seats.map(id => ({ id, label: seatLabel(id, size), color: raid.seats[id].color })), 'seat-pill', seat, setSeat);
+  const modeEl = document.getElementById('mode-pills');
+  document.getElementById('mode-divider').style.display = raid.modes ? '' : 'none';
+  if (raid.modes) pills(modeEl, raid.modes, 'mode-pill', mode, setMode); else modeEl.innerHTML = '';
+
+  let side = '', group = null;
+  raid.rooms.forEach(r => {
+    if (r.group !== group) {
+      if (group !== null && r.kind === 'setup') side += `<div class="sidebar-divider"></div>`;
+      if (r.group) side += `<div class="sidebar-label">${esc(r.group)}</div>`;
+      group = r.group;
+    }
+    side += `<button class="room-btn${r.kind === 'setup' ? ' setup' : ''}${r.id === room ? ' active' : ''}" data-id="${esc(r.id)}">`
+          + `<span class="room-icon">${r.icon || ''}</span>${esc(r.nav || r.title.join(' ').trim())}</button>`;
+  });
+  const sidebar = document.getElementById('sidebar');
+  sidebar.innerHTML = side;
+  sidebar.querySelectorAll('.room-btn').forEach(b => b.onclick = () => setRoom(b.dataset.id));
+
+  document.getElementById('main').innerHTML = roomHTML(raid.rooms.find(r => r.id === room));
+  saveState();
+}
+
+/* ── State ──────────────────────────────────────────────────────────── */
+const storageKey = () => 'guide-state-' + raid.id;
+function saveState() {
+  try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch (e) {}
+}
+
+/* Every value is re-checked against the raid, so a stale saved value or a
+   bad link falls back instead of rendering nothing. */
+function applyState(s) {
+  if (raid.sizes[s.size]) state.size = s.size;
+  const seats = raid.sizes[state.size].seats;
+  if (seats.includes(s.seat)) state.seat = s.seat;
+  else if (!seats.includes(state.seat)) state.seat = seats[0];
+  if (raid.rooms.some(r => r.id === s.room)) state.room = s.room;
+  if (raid.modes && raid.modes.some(m => m.id === s.mode)) state.mode = s.mode;
+}
+
+function applyHash() {
+  const [size, seat, room, mode] = decodeURIComponent(location.hash.slice(1)).toLowerCase().split('-');
+  if (!size) return false;
+  applyState({ size, seat, room, mode });
+  return true;
+}
+
+function setSize(size) { applyState({ size }); render(); }
+function setSeat(seat) { state.seat = seat; render(); }
+function setMode(mode) { state.mode = mode; render(); }
+function setRoom(room) { state.room = room; render(); window.scrollTo(0, 0); }
+
+function start() {
+  document.title = `${raid.short || raid.name} · Resurgent`;
+  document.getElementById('raid-name').textContent = '· ' + (raid.short || raid.name);
+  state.size = Object.keys(raid.sizes)[0];
+  state.seat = raid.sizes[state.size].seats[0];
+  state.room = raid.rooms[0].id;
+  state.mode = raid.modes ? (raid.defaultMode || raid.modes[0].id) : null;
+  validate();
+  try { applyState(JSON.parse(localStorage.getItem(storageKey()) || '{}')); } catch (e) {}
+  applyHash();
+  window.addEventListener('hashchange', () => { if (applyHash()) { render(); window.scrollTo(0, 0); } });
+  render();
+}
+
+function fail(msg) {
+  document.getElementById('main').innerHTML = `<div class="placeholder"><strong>Guide not found</strong>${esc(msg)}</div>`;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const id = new URLSearchParams(location.search).get('raid') || RAID_LIST[0].id;
+  const entry = RAID_LIST.find(r => r.id === id);
+  if (!entry) return fail(`No raid called "${id}"`);
+  const s = document.createElement('script');
+  s.src = entry.file;
+  s.onload = () => raid ? start() : fail(`${entry.file} did not register a raid`);
+  s.onerror = () => fail(`Could not load ${entry.file}`);
+  document.head.appendChild(s);
+});
+</script>
+</body>
+</html>

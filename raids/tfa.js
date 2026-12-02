@@ -1,0 +1,351 @@
+/* ═══ The Fractured Archive ═══════════════════════════════════════════════
+
+   HOW CONTENT IS WRITTEN
+   Each room is a list of sections; each section a list of blocks. Any
+   section or block can be narrowed with:
+     sizes: '3s' or ['3s','4s']     seats: 'frz' or ['frz','dps']
+     mode:  'casual' | 'efficient'
+   Leave one out and it applies to all. A section whose blocks are all
+   filtered out disappears, heading included.
+
+   Blocks:
+     'plain text'                          tip
+     { warn: '...' }                       orange "do NOT" tip
+     { highlight: '...' }                  yellow key tip
+     { step: 'Label', do: '...', notes: ['...'] }
+     { spec: 'main line', more: { Label: '...' } }   (inside box: true sections)
+
+   Inline shorthand (any text):
+     [Obligator]     item tag, colour from data/items.js
+     [y:ZCB]         force a colour: g range · m melee · mg magic · y spec
+     {frz}           seat badge, labelled for the current team size
+     **bold**
+   Write < > & as-is; they are escaped for you.
+
+   Sources: Resurgent TFA sheets - Procedure Standards, Trio Spec
+   Procedure, 3s Efficient Procedure. */
+
+registerRaid({
+  id: 'tfa',
+  name: 'The Fractured Archive',
+  short: 'TFA',
+
+  seats: {
+    horn: { label: 'Horn', color: 'warn' },
+    frz:  { label: 'Frz',  color: 'range' },
+    dps:  { label: 'DPS',  color: 'melee' },
+  },
+  sizes: {
+    '3s': { seats: ['horn', 'frz', 'dps'] },
+  },
+  modes: [
+    { id: 'casual',    label: 'Casual' },
+    { id: 'efficient', label: 'Efficient' },
+  ],
+  defaultMode: 'efficient',
+
+  rooms: [
+
+    /* ── Archive Guardian ───────────────────────────────────────────── */
+    {
+      id: 'guardian', title: ['Archive', 'Guardian'], subtitle: 'Room 1', icon: '💀', group: 'Rooms',
+      sections: [
+        { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
+          { seats: 'horn', spec: '[Ralos] → Surge → [DC] from NW inert → 2× [Kisten] on down' },
+          { seats: 'frz',  spec: '[Ralos] → Surge → [DC] from SW inert → 2× [Kisten] on down' },
+          { seats: 'dps',  spec: 'Backup [Ralos] if <3 splats', more: {
+              'Ralos hit': '2× [Kisten] on web run',
+              'Missed':    '1× [Kisten] + 3-tick [Obligator] fix' } },
+        ]},
+        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+          'Use [Asc. crossbows] on the Inert Guardians.',
+          "Each Inert Guardian does 40% of the Archive Guardian's shield. Venge off prayer at the start so the two Inert Guardians finish the shield.",
+          { step: '1-Down', do: '5× [Obligator] → 2× [Kisten]', notes: ['With Ralos + Surge + Death Charge (100% spec).'] },
+          { step: 'Enrage', do: 'At 33% (triggered while downed): [Asc. crossbows] + Venge', notes: [
+            'Already venged: Venge your freezer. Aim the fire beam at the SE Inert Guardian.',
+            'To finish faster, stay alone and tick-eat the fire beam off prayer for max Venge damage.' ] },
+          'Losing ticks while walking? [Tbow] beats [Asc. crossbows].',
+        ]},
+        { title: 'Spec — All Sizes', blocks: [
+          'Surge potion immediately after the start',
+          '4× [Ralos] hitsplats',
+        ]},
+        { title: 'Casual', mode: 'casual', blocks: [
+          '[Asc. crossbows] on the Inert Guardians: party leader kills NW, others kill SW, then help finish NW. Aim to kill both at the same time.',
+          'Prioritise [Asc. crossbows] while the Guardian is in the air; [Tbow] when needed to reposition and minimise tick loss.',
+        ]},
+        { title: 'Efficient', mode: 'efficient', blocks: [
+          'Solo Venge the fire beam onto the SE pillar with a tick-eat.',
+          { step: '1-Down', do: '5× [Obligator] → 2× [Kisten]', notes: ['Ralos + Surge + Death Charge (100% spec).'] },
+          { step: '1-Down', do: '1× [ZCB Spec] → 4× [Obligator] (5t thrust) → 1× (3t smash) → 1× (5t thrust)', notes: ['Ralos + Surge (75–90% spec).'] },
+        ]},
+      ],
+    },
+
+    /* ── Bork & the Smorks ──────────────────────────────────────────── */
+    {
+      id: 'bork', title: ['Bork', '& the Smorks'], nav: 'Bork & Smorks', subtitle: 'Room 2', icon: '💣', group: 'Rooms',
+      sections: [
+        { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
+          { seats: 'horn', spec: '[Horn] (both in range, radius 3) → 1× [Elder Maul] Bork' },
+          { seats: 'frz',  spec: '1× [Elder Maul] Smorks → full range → [Ralos] Smorks' },
+          { seats: 'dps',  spec: '1× [Elder Maul] Smorks → Surge → full range → [ZCB Spec] Smorks' },
+        ]},
+        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+          { seats: 'horn', step: 'Start', do: 'Horn once with both teammates in range → [Elder Maul] Bork once', notes: ['Horn settings: players 2, radius 3.'] },
+          { seats: 'horn', step: 'Bork', do: 'Stay on Bork while {frz} + {dps} flinch-hit the Smorks' },
+          { seats: 'frz', step: 'Start', do: 'Take the horn buff → [Elder Maul] Smorks once → full range → [Ralos] Smorks' },
+          { seats: 'frz', step: 'Smorks', do: 'Flinch-hit the Smorks with {dps} — usually time for 3 hits' },
+          { seats: 'dps', step: 'Start', do: 'Take the horn buff → [Elder Maul] Smorks once → Surge → full range → [ZCB Spec] Smorks' },
+          { seats: 'dps', step: 'Smorks', do: 'Flinch-hit the Smorks with {frz} — usually time for 3 hits' },
+          "Save Venge until Bork is stunned by the Smorks' big bomb.",
+          { warn: 'Do not be standing next to the Smorks when they throw their Flamebomb.' },
+          { step: 'Bomb', do: 'After the Flamebomb: move to tank, [Obligator]-flinch until Bork is stunned', notes: [
+            'Melee prayer off to max Venge damage — moth if under 60 HP; the stomp can hit 50s.',
+            'Not healthy? Venge your freezer and let him tank a stomp.' ] },
+          { step: 'Down', do: 'Bork still alive after the 1st down: finish with [Obligator] flinching', notes: ['Bait the Firebomb away from the Smorks and the tank.'] },
+          { step: 'Smorks', do: 'Kill the Smorks with [Obligator]', notes: ['Beats [Asc. crossbows] even if 0/4 Ralos hitsplats land. Save Venge until the Smorks die so you enter Moia pre-venged.'] },
+        ]},
+        { title: 'Spec — All Sizes', blocks: [
+          '**Bork** 1× [Elder Maul] — with the Soulflame horn spec',
+          '**Smorks** 2× [Elder Maul] (1× in smaller scales) · 4× [Ralos] hitsplats',
+        ]},
+        { title: 'Casual', mode: 'casual', blocks: [
+          "Position so the Smorks' fire attack damages Bork.",
+          '[Asc. crossbows] on the Smorks. Get the Smorks under 50% HP before the first bomb is thrown.',
+          "Don't stand next to the Smorks when the bomb is about to be thrown.",
+          { warn: "No scything Bork while he's up: [g:ZCB] mainhand Bork or [Asc. crossbows] on the Smorks." },
+          "Snowy knights / sunlight moths after the 1st down and after the Smorks' fire attack, once grouped up.",
+        ]},
+        { title: 'Efficient', mode: 'efficient', blocks: [
+          'Flinch the Smorks with [Obligator] to speed up the bomb throw.',
+          '{horn} horns once with both teammates in range (players 2, radius 3), then [Elder Maul] Bork once.',
+        ]},
+      ],
+    },
+
+    /* ── Moia ───────────────────────────────────────────────────────── */
+    {
+      id: 'moia', title: ['', 'Moia'], subtitle: 'Room 3', icon: '🦴', group: 'Rooms',
+      sections: [
+        { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
+          { seats: 'horn', spec: '[Ralos] → [DCs] on your binders → 2× [Kisten] on enrage', more: {
+              'Backup':     'Ralos again if <2 splats',
+              '<100 spec':  '[ZCB Spec] on enrage instead of Kistens' } },
+          { seats: ['frz', 'dps'], spec: '[ZCB Spec] (insta) → [DCs] on your binders → [ZCB Spec] at enrage', more: {
+              '100 spec': '2× [Kisten] at enrage instead' } },
+        ]},
+        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+          "Nuke Moia while cycling Death Charge procs on teammates. Send [ZCB Spec] off cooldown — don't hold it for enrage. Faster enrage means faster [Obligator].",
+          'Get [Death Charges] on your assigned undead binders.',
+          "Venge your freezer so they aren't full HP when using moths. Use all moths here and take every possible mage attack on Venge. Supply trader is after this room; moths aren't needed after Moia.",
+          { warn: 'Leftover spec going into enrage: [Crimson Kisten]. Do not use your Surge potion here.' },
+          { step: 'Cough', do: 'Go east and kill the undead if one is there; return after 4 coughs', notes: [
+            'Run through the rotating undead like the CoX Vanguards room.',
+            'Damage ramps 2 → 5 → 13 → 20: Cure Me on the 5. Freezer has it: Cure Other on him.' ] },
+          { step: 'Enrage', do: 'Kill the middle undead and the front gap to reach melee, then follow the gap around', notes: [
+            'Moia heals all undead. When she teleports to the middle she consumes the middle undead and heals its HP + 80.',
+            'Use any moths left and Venge to tank a magic attack.' ] },
+          { highlight: '**Max efficiency — "Moia-walking":** skip Dinh\'s and walk the room with the skeletons, [Asc. crossbow] your assigned ones for [Death Charge] procs, then kill the middle skeleton and nearby skeletons on enrage.' },
+        ]},
+        { title: 'Spec — All Sizes', blocks: [
+          '2× [Ralos] hitsplats',
+          'Surge potion at the end of Moia (or save it for Xarth)',
+        ]},
+        { title: 'Casual', mode: 'casual', blocks: [
+          'Start one tile east of the most north-western tile — stops a skeleton damaging you if it spawns under you for enrage.',
+          "Kill the middle skeleton any time it's there.",
+          'Clear the middle skeleton promptly when enrage starts and Moia disappears temporarily.',
+          "Step out for Cough so you don't cough your teammates.",
+        ]},
+        { title: 'Efficient', mode: 'efficient', blocks: [
+          "All {dps} roles [Dinh's] spec the middle skeleton once.",
+          "{dps} roles save spec to [Dinh's] Moia twice on the north or south side of her.",
+          { warn: "Never [Dinh's] a skeleton in the enrage phase." },
+          { highlight: '**Max efficiency:** clear 1–3 skeletons on one side, leave the rest alive, and use 2× [Kisten] to skip the enrage skeleton explosion.' },
+        ]},
+      ],
+    },
+
+    /* ── Xarth ──────────────────────────────────────────────────────── */
+    {
+      id: 'xarth', title: ['', 'Xarth'], subtitle: 'Room 4', icon: '🔥', group: 'Rooms',
+      sections: [
+        { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
+          { seats: 'horn', spec: '[Ralos] (insta) → Surge → [ZCB Spec]', more: {
+              'Skip': 'get 2× [DC] for a [Kisten] to ensure the skip — else [Horn] spec once' } },
+          { seats: 'frz', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
+              'Ralos missed': '(<2 splats) Surge + [Ralos], then DCs',
+              'DCs':          'not needed unless you Ralos specced' } },
+          { seats: 'dps', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
+              'DCs': 'not needed here' } },
+        ]},
+        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+          { seats: 'frz', step: '<500', do: '[Freeze] the outskirt corpses, help clean up leftovers', notes: ['Depends on timing and spawns — otherwise go straight on Xarth with everyone.'] },
+          "Cycle tanks so burn damage doesn't ramp too high. Healthy: Venge and tank the pillar explosion.",
+          'Save [Death Charge] until the 2nd pillar is going down, so you get a 2nd Death Charge in the melee phase instead of it decaying before melee starts.',
+          "Camp Blood fury in the melee phase to keep enough HP to take Xarth's melees on Venge.",
+          'Xarth under ~500 (timing and spawns): freezer freezes the outskirt corpses and helps clean up leftovers; otherwise go straight on Xarth and [Obligator]-nuke him.',
+          { warn: '[Obligator] through corpses drops max hit from 61 (Rancour) / 60 (Blood fury) to 51. Hit Xarth directly and take Venge melee hits instead of dropping range prayer to proc Venge.' },
+        ]},
+        { title: 'Spec — All Sizes', blocks: [
+          'Surge potion at the start of Xarth (if not used at Moia)',
+          '2× [Ralos] hitsplats',
+        ]},
+        { title: 'Casual', mode: 'casual', blocks: [
+          'Swap tanks frequently to reduce overall burn damage.',
+          'Prioritise corpses with [Obligator] or [Venator bow].',
+        ]},
+        { title: 'Efficient', mode: 'efficient', blocks: [
+          'Once Xarth is under 10% HP, kill the remaining corpses, then focus the boss ({frz} freezes the final corpses, then also attacks Xarth).',
+        ]},
+      ],
+    },
+
+    /* ── Ocellus P1 ─────────────────────────────────────────────────── */
+    {
+      id: 'p1', title: ['Ocellus', 'P1'], subtitle: 'Final boss · Phase 1', icon: '①', group: 'Ocellus',
+      sections: [
+        { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
+          { seats: 'horn', spec: '[Ralos] → Ancient (Zaros) censer → 1 [Asc. crossbow] auto → [ZCB Spec]', more: {
+              'Censer': 'grab it immediately after the Ralos' } },
+          { seats: 'frz', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge', more: {
+              'Ralos missed': '(<2 splats) [Ralos] instead of the 2nd ZCB, then no spec until P3' } },
+          { seats: 'dps', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge' },
+        ]},
+        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'DPS', do: '[Asc. crossbows] (or [Tbow]) while following him → [Obligator] when he drops melee prayer', notes: ['Swap to Obligator for the 7 scars and tank the stomp with Venge.'] },
+          'Camp Blood fury: more HP means more Venge bombing.',
+          'Weapon DPS, best › worst: [Obligator] › [Asc. crossbows] › [Tbow] / [BP] › [Scythe] / [Inq mace] › [Soulreaper axe] › [Emberlight] › [Bludgeon] / [Hasta]',
+        ]},
+        { title: 'Spec — All Sizes', blocks: [
+          '2× [Ralos] hitsplats',
+          'Surge potion in P1 / at the start of P2 as soon as available',
+        ]},
+        { title: 'Casual', mode: 'casual', blocks: [
+          'Step on all cracks in the floor to stop Ocellus healing.',
+          'Missing ticks or missing cracks? Then [Asc. crossbows] are better DPS than [Obligator].',
+        ]},
+        { title: 'Efficient', mode: 'efficient', blocks: [
+          'Double [ZCB Spec] start with the Ancient censer, then hit the Armadylean censer and do one accurate [Tbow] shot.',
+        ]},
+      ],
+    },
+
+    /* ── Ocellus P2 ─────────────────────────────────────────────────── */
+    {
+      id: 'p2', title: ['Ocellus', 'P2'], subtitle: 'Final boss · Phase 2 — portal waves', icon: '②', group: 'Ocellus',
+      sections: [
+        { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
+          { seats: 'horn', spec: '[Elder Maul] 1st hit → [Tbow] while dodging portal waves', more: {
+              'Fast P1': '(<1:30) maul the 2nd portals, or save spec for [Kisten] in P3' } },
+          { seats: ['frz', 'dps'], spec: 'No spec — hold until P3 · [Tbow] while dodging portal waves' },
+        ]},
+        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+          { warn: "Wave skipping costs 0 ticks, but messing it up means less HP for Venge bombing in P3. Don't ego it if you can't do it perfectly." },
+        ]},
+        { title: 'Spec — All Sizes', blocks: [
+          '1× [Elder Maul] (optional in duos)',
+        ]},
+        { title: 'Casual', mode: 'casual', blocks: [
+          { warn: 'Do not [Ralos] spec.' },
+          'Losing ticks? Learn wave skipping, or use the Orange / Red / Green tiles to know where to go.',
+        ]},
+        { title: 'Efficient', mode: 'efficient', blocks: [
+          'Minimal tick loss or wave skip.',
+        ]},
+      ],
+    },
+
+    /* ── Ocellus P3 ─────────────────────────────────────────────────── */
+    {
+      id: 'p3', title: ['Ocellus', 'P3'], subtitle: 'Final boss · Phase 3 — platforms', icon: '③', group: 'Ocellus',
+      sections: [
+        { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
+          { seats: 'horn', spec: '[Kisten] at 90+ spec or before an untether', more: {
+              'Otherwise': 'bank 90+ spec for P4' } },
+          { seats: ['frz', 'dps'], spec: '[Elder Maul] 1st hit → [Kisten] at 90+ or before an untether', more: {
+              'Otherwise': 'go into P4 with 90+ spec' } },
+        ]},
+        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+          'Preposition the tank so the others get the 10% damage buff immediately.',
+          'Always tank/DPS north/south and bait Insolence from his middle tile. He throws it east; step out south-west to hit from the back and keep the 10% buff.',
+          { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
+            '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
+            "These shots do a lot of damage — don't skip them." ] },
+          'Venge on cooldown. Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).',
+        ]},
+        { title: 'Spec — All Sizes', blocks: [
+          '1–2× [Elder Maul]',
+        ]},
+        { title: 'Casual', mode: 'casual', blocks: [
+          'Always stand opposite the tank for the 10% damage bonus.',
+          'Drop void pools along the edges of the quadrant.',
+          'Insolence: rotate counterclockwise with the team on each attack, whether or not it targets you. On a corner, step 1 tile diagonal, then continue to the other corner.',
+          '[Death Charge] void augmenters, void rifts and void siphons.',
+          '{frz} [Shadow] the blue void augmenters.',
+        ]},
+        { title: 'Efficient', mode: 'efficient', blocks: [
+          '2 [Tbow] hits before rotating to the next quadrant.',
+          'Coordinate Death Charges.',
+          'Coordinate void siphon heals.',
+          { highlight: '**Max efficiency:** rotate quadrants clockwise; the tank forces Ocellus to face away from where you jump, keeping the 10% damage bonus for the 2 [Tbow] hits.' },
+        ]},
+      ],
+    },
+
+    /* ── Ocellus P4 ─────────────────────────────────────────────────── */
+    {
+      id: 'p4', title: ['Ocellus', 'P4'], subtitle: 'Final boss · Phase 4', icon: '④', group: 'Ocellus',
+      sections: [
+        { title: 'Spec — Trio · All Seats', sizes: '3s', box: true, blocks: [
+          { spec: '[ZCB Spec] first ranged hit → Surge → [Kisten]', more: {
+              'Dump all spec': '— but not during the 2-tick part' } },
+        ]},
+        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+          { highlight: 'Before your HP is halved: be healthy, with an active Venge, a **thrall** summoned and Death Charge active.' },
+          '[Tbow] him the instant he spawns and 2-tick as usual. Save Venge until after his AOE prayer attack.',
+          'Leaving the melee phase: your first [Tbow] hit on Ocellus does full damage — take it, then clear the void rifts.',
+        ]},
+        { title: 'Spec — All Sizes', blocks: [
+          '[ZCB Spec] / [Kisten] on full-damage windows',
+          'Surge potion during P4 (if available)',
+        ]},
+        { title: 'Casual', mode: 'casual', blocks: [
+          "Wait to hit voids until you've hit Ocellus with [Tbow] twice — these first 2 shots are full damage.",
+          'Only hit voids once per cycle with the 2-tick [Tbow] walk.',
+          '{dps} Venge the Soul Siphon attacks Ocellus sends out that halve your HP.',
+        ]},
+        { title: 'Efficient', mode: 'efficient', blocks: [
+          '[Obligator] first hit.',
+          '[Obligator] after the 2-tick [Tbow] walk on the first available hit.',
+        ]},
+      ],
+    },
+
+    /* ── Standards ──────────────────────────────────────────────────── */
+    {
+      id: 'standards', title: ['Procedure', 'Standards'], nav: 'Standards', subtitle: 'Expected throughout the raid', icon: '📋', group: 'Setup', kind: 'setup',
+      sections: [
+        { title: '3s — Seats', sizes: '3s', box: true, blocks: [
+          { spec: '{dps} · {horn} · {frz}', more: { 'Orb order': 'DPS → Horn → Frz' } },
+        ]},
+        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+          "{frz} always freezes in **Inquisitor's**. Requires the 3-way (Purging staff, Ancestral robe top, Confliction gauntlets) plus **Mark of Darkness**. Augury is not needed for a guaranteed freeze.",
+          "{frz} brings a [Tumeken's shadow].",
+        ]},
+        { title: 'Everyone', blocks: [
+          '{dps} Lunar spellbook with runes for Spellbook Swap, Vengeance, Thralls and Death Charge.',
+          "{frz} Purging staff, Ancestral robe top, Confliction gauntlets and Tumeken's shadow. Freeze with [Undead Grasp].",
+          'Rancour — and primarily use it (especially Scythe users).',
+          'Surge potion.',
+          'Scale-specific and room-specific spec procedure.',
+          'Stay potted with Divine super combat and Divine ranging potions.',
+          'Full 8-way swap including Venator ring (bank the Lightbearer).',
+          'Bring 1–2 snowy knight or sunlight moth mixes (2-dose).',
+          { highlight: 'Install the **Better Party Def** plugin (Plugin Hub).' },
+        ]},
+      ],
+    },
+  ],
+});
