@@ -12,8 +12,14 @@
      'plain text'                          tip
      { warn: '...' }                       orange "do NOT" tip
      { highlight: '...' }                  yellow key tip
-     { step: 'Label', do: '...', notes: ['...'] }
+     { step: 'Label', do: '...', notes: ['...'], tips: ['...', { highlight: '...' }] }
      { spec: 'main line', more: { Label: '...' } }   (inside box: true sections)
+     { placeholder: 'Coming Soon', text: '5s Bloat · Mage write-up' }
+     { maul: '13', label: '3s · Elder Maul' }        maul-phase badge
+     { gear: '4s', label: '4-Man', slots: { 'Gear Setup': 'images/mage-4s-gear.png', Inventory: null } }
+                                           (null = empty slot; rows for other sizes are dimmed, not hidden)
+   Section-level box: true renders the section as a spec box titled by its title.
+   A room with no content for the current view shows "Coming Soon" on its own.
 
    Inline shorthand (any text):
      [Obligator]     item tag, colour from data/items.js

@@ -1,6 +1,6 @@
 # Images
 
-Referenced from `tob-guide.html` by relative path.
+Referenced from `guide.html`, `index.html` and the raid data files by relative path.
 
 ## Brand assets
 
@@ -36,16 +36,20 @@ Examples: `mage-4s-gear.png`, `rdps-3s-inv.png`
 
 ## Using one
 
-In the Gear room, replace the placeholder inside the matching
-`gear-image-slot`:
+In `raids/tob.js`, find the Gear room's section for that seat and set the
+slot's path in place of `null`:
 
-```html
-<!-- before -->
-<div class="gear-placeholder">Add image URL</div>
+```js
+// before
+{ gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
 
-<!-- after -->
-<img class="gear-img" src="images/mage-4s-gear.png" alt="Mage 4s gear setup">
+// after
+{ gear: "4s", label: "4-Man", slots: { "Gear Setup": "images/mage-4s-gear.png", Inventory: null } },
 ```
+
+Mage and MDPS share one Gear section while both are empty. Giving one of
+them an image means splitting it into a section per seat
+(`seats: "mage"` / `seats: "mdps"`), or both seats get the picture.
 
 ## The 22 slots
 

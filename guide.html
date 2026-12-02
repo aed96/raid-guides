@@ -7,8 +7,7 @@
 <link rel="icon" href="images/clan-mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Palette and content classes match tob-guide.html - keep them in step
-   until ToB is ported onto this page. */
+/* Palette is copied into index.html - keep the two in step. */
 :root {
   --bg:#0a0810;--bg2:#0d0a14;--panel:#141019;--panel2:#191324;
   --border:#241c33;--border-bright:#3a2b55;
@@ -102,6 +101,27 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .seat.c-range{color:var(--range);} .seat.c-mage{color:var(--mage);} .seat.c-green{color:var(--green);}
 .seat.c-melee{color:var(--melee);} .seat.c-warn{color:var(--warn);}
 
+/* Room has no write-up for this seat and is showing another seat's (seatFallback) */
+.fallback-note{padding:7px var(--pad);background:var(--panel2);border-bottom:1px solid var(--border);
+  font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint);line-height:1.5;}
+
+/* Maul-phase badge (ToB Sotetseg) */
+.maul-wrap{padding:14px var(--pad) 0;}
+.maul-phase{display:inline-flex;align-items:center;gap:6px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:3px;padding:4px 10px;margin:0 0 10px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+.maul-phase-label{color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;}
+.maul-phase-num{font-size:14px;font-weight:800;color:var(--accent);}
+
+/* Gear rows - every size stays visible, inactive sizes dimmed */
+.gear-size-section{margin:14px var(--pad) 0;transition:opacity 0.2s;}
+.gear-size-section.dim{opacity:0.3;}
+.gear-size-label{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);padding:8px 0 5px;border-bottom:1px solid var(--border);margin-bottom:10px;}
+.gear-image-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+.gear-image-slot{flex:1;min-width:140px;}
+.gear-slot-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;}
+/* Screenshots render at natural size, capped - never upscaled */
+.gear-img{max-width:100%;max-height:420px;width:auto;height:auto;border-radius:4px;border:1px solid var(--border-bright);background:var(--panel);display:block;}
+.gear-placeholder{width:100%;aspect-ratio:4/3;border-radius:4px;border:1px dashed var(--border-bright);background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.07em;text-align:center;padding:12px;}
+
 .placeholder{padding:60px var(--pad);text-align:center;color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.1em;line-height:2.2;}
 .placeholder strong{display:block;font-size:15px;color:var(--text-dim);margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.1em;text-transform:uppercase;}
 
@@ -124,7 +144,8 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   .site-logo{height:20px;}
   .site-title .site-name{display:none;}
   .bar-divider{display:none;}
-  .pill-group{margin-right:6px;}
+  /* 5s ToB has five seat pills - more than fit beside the rest at 320px */
+  .pill-group{margin-right:6px;flex-wrap:wrap;row-gap:4px;}
   #sidebar{position:static;width:auto;overflow:visible;display:flex;flex-wrap:wrap;
            gap:4px;padding:6px 8px;border-right:none;
            border-bottom:1px solid var(--border);}
@@ -200,16 +221,26 @@ function inline(src, where) {
     if (!raid.seats[id]) { warn(`Unknown seat {${id}} in ${where}`); return m; }
     return `<span class="seat c-${raid.seats[id].color}">${esc(seatLabel(id, state.size))}</span>`;
   });
-  return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
 }
 
 /* ── Scoping ────────────────────────────────────────────────────────── */
 const list = v => v == null ? null : [].concat(v);
-function inScope(o) {
+function inScope(o, seat) {
   const sizes = list(o.sizes), seats = list(o.seats), mode = list(o.mode);
   return (!sizes || sizes.includes(state.size))
-      && (!seats || seats.includes(state.seat))
+      && (!seats || seats.includes(seat))
       && (!mode  || !raid.modes || mode.includes(state.mode));
+}
+
+/* raid.seatFallback { mdps2: 'mdps' }: a room that never names the seat in
+   a seats: list shows the fallback seat's content instead, under a banner.
+   Naming the seat anywhere in a room gives it its own write-up there. */
+function shownSeat(room) {
+  const fb = raid.seatFallback && raid.seatFallback[state.seat];
+  if (!fb) return state.seat;
+  const names = o => typeof o !== 'string' && (list(o.seats) || []).includes(state.seat);
+  return room.sections.some(sec => names(sec) || sec.blocks.some(names)) ? state.seat : fb;
 }
 
 /* ── Blocks ─────────────────────────────────────────────────────────── */
@@ -218,11 +249,23 @@ function blockHTML(b, where) {
   if (b.warn)      return `<div class="tip warn"><span>${inline(b.warn, where)}</span></div>`;
   if (b.highlight) return `<div class="tip highlight"><span>${inline(b.highlight, where)}</span></div>`;
   if (b.tip)       return `<div class="tip"><span>${inline(b.tip, where)}</span></div>`;
+  if (b.placeholder) return `<div class="placeholder"><strong>${esc(b.placeholder)}</strong>${inline(b.text || '', where)}</div>`;
+  if (b.maul) return `<div class="maul-wrap"><div class="maul-phase"><span class="maul-phase-label">${esc(b.label || '')}</span>`
+                   + `<span class="maul-phase-num">${esc(b.maul)}</span></div></div>`;
+  if (b.gear) {
+    // { gear: '4s', label: '4-Man', slots: { 'Gear Setup': 'images/x.png' | null, ... } }
+    const slots = Object.entries(b.slots || {}).map(([label, src]) =>
+      `<div class="gear-image-slot"><div class="gear-slot-label">${esc(label)}</div>`
+      + (src ? `<img class="gear-img" src="${esc(src)}" alt="${esc(b.label + ' ' + label)}">` : `<div class="gear-placeholder">Add image URL</div>`)
+      + `</div>`).join('');
+    return `<div class="gear-size-section${b.gear === state.size ? '' : ' dim'}"><div class="gear-size-label">${esc(b.label || b.gear)}</div><div class="gear-image-row">${slots}</div></div>`;
+  }
   if (b.step != null) {
     const notes = (b.notes || []).map(n => `<p>${inline(n, where)}</p>`).join('');
     return `<div class="step"><div class="step-header"><span class="step-label">${inline(b.step || '—', where)}</span>`
          + `<span class="step-action">${inline(b.do || '', where)}</span></div>`
-         + (notes ? `<div class="step-notes">${notes}</div>` : '') + `</div>`;
+         + (notes ? `<div class="step-notes">${notes}</div>` : '')
+         + (b.tips || []).map(t => blockHTML(t, where)).join('') + `</div>`;
   }
   warn(`Unrecognised block in ${where}: ${JSON.stringify(b).slice(0, 80)}`);
   return '';
@@ -239,21 +282,25 @@ function boxLineHTML(b, where) {
 function roomHTML(room) {
   let h = `<div class="room-header"><div class="room-title">${room.title[0] ? esc(room.title[0]) + ' ' : ''}<span>${esc(room.title[1])}</span></div>`
         + (room.subtitle ? `<div class="room-subtitle">${esc(room.subtitle)}</div>` : '') + `</div>`;
-  let body = '';
+  const seat = shownSeat(room);
+  if (seat !== state.seat)
+    h += `<div class="fallback-note">Same as ${esc(seatLabel(seat, state.size))} — no separate write-up for this room yet</div>`;
+  let body = '', heads = 0;
   for (const sec of room.sections) {
-    if (!inScope(sec)) continue;
+    if (!inScope(sec, seat)) continue;
     const where = `${room.id} / ${sec.title || 'untitled'}`;
-    const blocks = sec.blocks.filter(b => typeof b === 'string' || inScope(b));
+    const blocks = sec.blocks.filter(b => typeof b === 'string' || inScope(b, seat));
     if (!blocks.length) continue;
     if (sec.box) {
       body += `<div class="specs-block">${sec.title ? `<div class="specs-label">${esc(sec.title)}</div>` : ''}`
             + blocks.map(b => boxLineHTML(b, where)).join('') + `</div>`;
     } else {
-      if (sec.title) body += `<div class="section-head${body ? '' : ' first'}">${esc(sec.title)}</div>`;
+      // Only the first heading on the page drops its top rule
+      if (sec.title) body += `<div class="section-head${heads++ ? '' : ' first'}">${esc(sec.title)}</div>`;
       body += blocks.map(b => blockHTML(b, where)).join('');
     }
   }
-  return h + (body || `<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(seatLabel(state.seat, state.size))}</div>`);
+  return h + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(seatLabel(state.seat, state.size))}</div>`);
 }
 
 /* Render every string once, regardless of the current filters, so every
