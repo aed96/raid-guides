@@ -62,22 +62,42 @@ a.tool-card:hover .tool-name{color:var(--brand-bright);}
   </div>
 
   <div class="section-label">Raid Guides</div>
-  <div class="tool-grid">
-
-    <a class="tool-card" href="guide.html?raid=tob">
-      <div class="tool-name">Theatre of Blood</div>
-      <div class="tool-desc">Room-by-room strategy by seat and team size, plus gear and inventory setups.</div>
-      <div class="tool-meta">3s · 4s · 5s</div>
-    </a>
-
-    <a class="tool-card" href="guide.html?raid=tfa">
-      <div class="tool-name">The Fractured Archive</div>
-      <div class="tool-desc">Spec procedure by seat, plus casual and efficient standards for every room.</div>
-      <div class="tool-meta">3s</div>
-    </a>
-
-  </div>
+  <!-- Filled from RAID_LIST (raids/index.js) - add a raid there, not here. -->
+  <div class="tool-grid" id="raid-grid"></div>
 
 </div>
+
+<script src="raids/index.js"></script>
+<script>
+/* One card per RAID_LIST entry. The size line comes from the raid file's own
+   `sizes`, so it can't drift from the guide: each file is loaded with a
+   registerRaid that only records what it's given. Loaded one at a time, so
+   each registration is matched to the entry that loaded it. */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+let registered = null;
+function registerRaid(r) { registered = r; }
+
+const grid = document.getElementById('raid-grid');
+grid.innerHTML = RAID_LIST.map(r => `
+  <a class="tool-card" href="guide.html?raid=${encodeURIComponent(r.id)}">
+    <div class="tool-name">${esc(r.name)}</div>
+    <div class="tool-desc">${esc(r.desc || '')}</div>
+    <div class="tool-meta" data-raid="${esc(r.id)}"></div>
+  </a>`).join('');
+
+(function next(i) {
+  if (i >= RAID_LIST.length) return;
+  const entry = RAID_LIST[i];
+  const s = document.createElement('script');
+  s.src = entry.file;
+  s.onload = s.onerror = () => {
+    const meta = grid.querySelector(`[data-raid="${CSS.escape(entry.id)}"]`);
+    if (registered && registered.sizes) meta.textContent = Object.keys(registered.sizes).join(' · ');
+    registered = null;
+    next(i + 1);
+  };
+  document.head.appendChild(s);
+})(0);
+</script>
 </body>
 </html>
