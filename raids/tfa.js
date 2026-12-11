@@ -23,7 +23,7 @@
      { step: 'Label', do: '...', notes: ['...'], tips: ['...', { highlight: '...' }] }
      { spec: 'main line', more: { Label: '...' } }   (inside box: true sections)
      { placeholder: 'Coming Soon', text: '5s Bloat · Mage write-up' }
-     { maul: '13', label: '3s · Elder Maul' }        maul-phase badge
+     { maul: '13', label: 'Elder Maul' }        maul-phase badge
      { gear: '4s', label: '4-Man', slots: { 'Gear Setup': 'images/mage-4s-gear.png', Inventory: null } }
                                            (null = empty slot; rows for other sizes are dimmed, not hidden)
    strip: false on a block keeps its items out of "Used in this room" (for
@@ -81,12 +81,12 @@ registerRaid({
       title: ['Archive', 'Guardian'], subtitle: 'Room 1', icon: '💀', group: 'Rooms',
       tiles: [{ label: 'Web run', url: 'https://pastebin.com/0DUBhFgB' }],
       sections: [
-        { title: 'Spec — 3s', sizes: '3s', box: true, blocks: [
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: ['horn', 'frz'], spec: '[Ralos] → Surge → [DC] off your inert → 2× [Kisten] on the down' },
           { roles: 'dps', spec: 'Hold → 2× [Kisten] on the down', more: {
               'Ralos under 3 splats': 'send a backup [Ralos], then 1× [Kisten] on the down' } },
         ]},
-        { title: '3s — Entry', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
           { roles: 'horn', step: 'Pre', do: 'Venge yourself + {frz} · [Death Charge] · Spellbook Swap again for your thrall' },
           { roles: 'frz',  step: 'Pre', do: '[Death Charge] · thrall ready' },
           { roles: 'dps',  step: 'Pre', do: 'Venge yourself · Spellbook Swap for your thrall' },
@@ -99,7 +99,7 @@ registerRaid({
           { step: 'Shield', do: '[Asc. crossbows] the boss until he goes down', notes: ['Each inert takes 40% off the shield when it dies, so he can drop early. Watch the bar.'] },
           { warn: "Don't hug the boss or stand by the west start tile before he's down: mushrooms spawn on you, poison you and turn run off." },
         ]},
-        { title: '3s — 1-Down', sizes: '3s', mode: 'efficient', blocks: [
+        { title: '1-Down', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Down', do: '5× [Obligator] → 2× [Kisten] → 1× [Obligator]', notes: [
             'Run clockwise from the west start tile: 2 hits west, then 1 each north, east and south.',
             '2nd lap: [Kisten] west and north, then the last hit.' ] },
@@ -113,7 +113,7 @@ registerRaid({
           { step: 'End', do: 'Drift to the Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
           'Use [Tbow] while walking to avoid losing ticks',
         ]},
-        { title: 'Spec — All Sizes', blocks: [
+        { title: 'Team Specs', blocks: [
           { notSizes: '3s', tip: 'Surge potion immediately after the start' },
           '4× [Ralos] hitsplats',
         ]},
@@ -133,47 +133,50 @@ registerRaid({
     {
       id: 'bork', art: 'images/tfa/bork.webp', focus: '50% 8%', thumb: 'images/tfa/bork-thumb.webp',
       title: ['Bork', '& the Smorks'], nav: 'Bork & Smorks', subtitle: 'Room 2', icon: '💣', group: 'Rooms',
-      tiles: [{ label: 'Hot and bomb tiles', url: 'https://pastebin.com/mRPTF0vf' }],
+      tiles: [{ label: 'Fire and bomb tiles', url: 'https://pastebin.com/mRPTF0vf' }],
       sections: [
-        { title: 'Spec — 3s', sizes: '3s', box: true, blocks: [
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '[Horn] both teammates → [Elder Maul] Bork', more: { 'Horn settings': 'players 2, radius 3' } },
           { roles: 'frz', spec: 'Get horned → [Elder Maul] Smorks → ranged gear → [Ralos] Smorks' },
           { roles: 'dps', spec: 'Get horned → [Elder Maul] Smorks → ranged gear + Surge → [ZCB Spec] Smorks' },
         ]},
-        { title: '3s — Entry', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap before the door · thrall once inside' },
           { roles: 'horn', step: 'Start', do: 'Both teammates visible → 1× [Obligator] Smorks → [Horn] → [Elder Maul] Bork' },
           { roles: 'frz', step: 'Start', do: 'Thrall · specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
           { roles: 'dps', step: 'Start', do: 'Specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
           'Pray melee.',
         ]},
-        { title: '3s — 1st Bomb', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: 'horn', step: 'Fire', do: '[Obligator] Smorks while dragging Bork toward **hot 1**', notes: ['Faster Smorks means an earlier cannonball.'] },
-          { roles: ['frz', 'dps'], step: 'Fire', do: 'Flinch to **hot 1** and wait there for the fire attack' },
+        { title: '1st Bomb', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: 'horn', step: 'Fire', do: '[Obligator] Smorks while dragging Bork toward **fire 1**', notes: ['Faster Smorks means an earlier bomb.'] },
+          { roles: ['frz', 'dps'], step: 'Fire', do: 'Flinch to **fire 1** and wait there for the fire attack' },
           { warn: "Don't be next to the Smorks when they throw the fire." },
-          { roles: 'horn', step: 'Bomb', do: 'Fire is out: stop 1 tile before **bomb 1** → step back 2 tiles as the cannonball fires', notes: [
-            'A teammate right next to the Smorks? Step back 3, then run through Bork to flinch from his far side.' ] },
+          { roles: 'horn', step: 'Bomb', do: 'Fire is out: stop 1 tile before **bomb 1** → step back 2 tiles as the bomb is thrown', notes: [
+            'If the bomb is sent a tile further by mistake, move Bork an additional tile and flinch from the other side.' ] },
           { roles: ['frz', 'dps'], step: 'Bomb', do: 'Fire is out: go to **bomb 1**, hitting the Smorks on the way' },
           { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps → 1 more hit as they end', notes: [
             'Hit him on the 1st stunned tick to fit all 4. Hold your attack for 2–3 ticks if you have to.' ] },
-          { step: 'Stomp', do: 'Take one on Venge, on a tick flinching would cost you', notes: [
+          { roles: ['horn', 'dps'], step: 'Stomp', do: 'Take one on Venge, on a tick flinching would cost you', notes: [
             'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
-            'Too low? Moth first, or Venge a teammate instead.' ] },
+            'Too low? Moth first, or Venge {frz} instead.' ] },
+          { roles: 'frz', step: 'Stomp', do: 'Venged by a teammate? Take one, on a tick flinching would cost you', notes: [
+            'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
+            'Too low? Moth first.' ] },
         ]},
-        { title: '3s — 2nd Bomb', sizes: '3s', mode: 'efficient', blocks: [
+        { title: '2nd Bomb', sizes: '3s', mode: 'efficient', blocks: [
           { highlight: 'Bork names his next target in chat after the stomps. That player tanks.' },
-          { step: 'Tank', do: 'Stay on Bork and drag him through the fire → stop 1 tile before **bomb 2** → 2 tiles back as the cannonball fires', notes: ['Under 90 HP: wear Blood fury.'] },
-          { step: 'Others', do: '[Obligator] Smorks from **hot 2** → **bomb 2** once the fire is thrown → 1 tile back as the cannonball fires', notes: [
+          { step: 'Tank', do: 'Stay on Bork and drag him through the fire → stop 1 tile before **bomb 2** → 2 tiles back as the bomb is thrown', notes: ['Under 90 HP: wear Blood fury.'] },
+          { step: 'Others', do: '[Obligator] Smorks from **fire 2** → **bomb 2** once the fire is thrown → 1 tile back as the bomb is thrown', notes: [
             'Smorks at ~100 HP: leave them and flinch Bork.' ] },
           { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps' },
           { strip: false, step: 'Smorks', do: '{frz} finishes the Smorks while Bork is stomping', notes: [
             'They take 11 ticks to die and still block stomps until then. Kill them last and you wait it out.',
             '[Obligator] beats [Asc. crossbows] on them, even with no Ralos splats.' ] },
-          { step: 'Venge', do: 'Bork about to die? Keep yours for Moia and Venge a teammate' },
+          { roles: ['horn', 'dps'], step: 'Venge', do: 'Bork about to die? Keep yours for Moia and Venge {frz}' },
           { roles: 'horn', tip: 'Optional: [Death Charge] on the last kill can win back a horn spec.' },
           { step: 'End', do: 'Sip Divine ranging before he dies' },
         ]},
-        { title: 'Spec — All Sizes', notSizes: '3s', blocks: [
+        { title: 'Team Specs', notSizes: '3s', blocks: [
           '**Bork** 1× [Elder Maul] — with the Soulflame horn spec',
           '**Smorks** 2× [Elder Maul] (1× in smaller scales) · 4× [Ralos] hitsplats',
         ]},
@@ -196,14 +199,14 @@ registerRaid({
       id: 'moia', art: 'images/tfa/moia.webp', focus: '50% 8%', thumb: 'images/tfa/moia-thumb.webp',
       title: ['', 'Moia'], subtitle: 'Room 3', icon: '🦴', group: 'Rooms',
       sections: [
-        { title: 'Spec — 3s', sizes: '3s', box: true, blocks: [
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '[Ralos] → [DCs] on your binders → 2× [Kisten] on enrage', more: {
               'Backup':     'Ralos again if <2 splats',
               '<100 spec':  '[ZCB Spec] on enrage instead of Kistens' } },
           { roles: ['frz', 'dps'], spec: '[ZCB Spec] (insta) → [DCs] on your binders → [ZCB Spec] at enrage', more: {
               '100 spec': '2× [Kisten] at enrage instead' } },
         ]},
-        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           "Nuke Moia while cycling Death Charge procs on teammates. Send [ZCB Spec] off cooldown — don't hold it for enrage. Faster enrage means faster [Obligator].",
           'Get [Death Charges] on your assigned undead binders.',
           "Venge your freezer so they aren't full HP when using moths. Use all moths here and take every possible mage attack on Venge. Supply trader is after this room; moths aren't needed after Moia.",
@@ -216,7 +219,7 @@ registerRaid({
             'Use any moths left and Venge to tank a magic attack.' ] },
           { highlight: '**Max efficiency — "Moia-walking":** skip Dinh\'s and walk the room with the skeletons, [Asc. crossbow] your assigned ones for [Death Charge] procs, then kill the middle skeleton and nearby skeletons on enrage.' },
         ]},
-        { title: 'Spec — All Sizes', blocks: [
+        { title: 'Team Specs', blocks: [
           '2× [Ralos] hitsplats',
           { notSizes: '3s', tip: 'Surge potion at the end of Moia (or save it for Xarth)' },
         ]},
@@ -240,7 +243,7 @@ registerRaid({
       id: 'xarth', art: 'images/tfa/xarth.webp', focus: '50% 18%', thumb: 'images/tfa/xarth-thumb.webp',
       title: ['', 'Xarth'], subtitle: 'Room 4', icon: '🔥', group: 'Rooms',
       sections: [
-        { title: 'Spec — 3s', sizes: '3s', box: true, blocks: [
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '[Ralos] (insta) → Surge → [ZCB Spec]', more: {
               'Skip': 'get 2× [DC] for a [Kisten] to ensure the skip — else [Horn] spec once' } },
           { roles: 'frz', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
@@ -249,7 +252,7 @@ registerRaid({
           { roles: 'dps', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
               'DCs': 'not needed here' } },
         ]},
-        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           { roles: 'frz', step: '<500', do: '[Freeze] the outskirt corpses, help clean up leftovers', notes: ['Depends on timing and spawns — otherwise go straight on Xarth with everyone.'] },
           "Cycle tanks so burn damage doesn't ramp too high. Healthy: Venge and tank the pillar explosion.",
           'Save [Death Charge] until the 2nd pillar is going down, so you get a 2nd Death Charge in the melee phase instead of it decaying before melee starts.',
@@ -257,7 +260,7 @@ registerRaid({
           'Xarth under ~500 (timing and spawns): freezer freezes the outskirt corpses and helps clean up leftovers; otherwise go straight on Xarth and [Obligator]-nuke him.',
           { warn: '[Obligator] through corpses drops max hit from 61 (Rancour) / 60 (Blood fury) to 51. Hit Xarth directly and take Venge melee hits instead of dropping range prayer to proc Venge.' },
         ]},
-        { title: 'Spec — All Sizes', blocks: [
+        { title: 'Team Specs', blocks: [
           { notSizes: '3s', tip: 'Surge potion at the start of Xarth (if not used at Moia)' },
           '2× [Ralos] hitsplats',
         ]},
@@ -276,19 +279,19 @@ registerRaid({
       id: 'p1', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P1'], subtitle: 'Final boss · Phase 1', icon: '①', group: 'Ocellus',
       sections: [
-        { title: 'Spec — 3s', sizes: '3s', box: true, blocks: [
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '[Ralos] → Ancient (Zaros) censer → 1 [Asc. crossbow] auto → [ZCB Spec]', more: {
               'Censer': 'grab it immediately after the Ralos' } },
           { roles: 'frz', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge', more: {
               'Ralos missed': '(<2 splats) [Ralos] instead of the 2nd ZCB, then no spec until P3' } },
           { roles: 'dps', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge' },
         ]},
-        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'DPS', do: '[Asc. crossbows] (or [Tbow]) while following him → [Obligator] when he drops melee prayer', notes: ['Swap to Obligator for the 7 scars and tank the stomp with Venge.'] },
           'Camp Blood fury: more HP means more Venge bombing.',
           { strip: false, tip: 'Weapon DPS, best › worst: [Obligator] › [Asc. crossbows] › [Tbow] / [BP] › [Scythe] / [Inq mace] › [Soulreaper axe] › [Emberlight] › [Bludgeon] / [Hasta]' },
         ]},
-        { title: 'Spec — All Sizes', blocks: [
+        { title: 'Team Specs', blocks: [
           '2× [Ralos] hitsplats',
           { notSizes: '3s', tip: 'Surge potion in P1 / at the start of P2 as soon as available' },
         ]},
@@ -307,15 +310,15 @@ registerRaid({
       id: 'p2', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P2'], subtitle: 'Final boss · Phase 2 — portal waves', icon: '②', group: 'Ocellus',
       sections: [
-        { title: 'Spec — 3s', sizes: '3s', box: true, blocks: [
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '[Elder Maul] 1st hit → [Tbow] while dodging portal waves', more: {
               'Fast P1': '(<1:30) maul the 2nd portals, or save spec for [Kisten] in P3' } },
           { roles: ['frz', 'dps'], spec: 'No spec — hold until P3 · [Tbow] while dodging portal waves' },
         ]},
-        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           { warn: "Wave skipping costs 0 ticks, but messing it up means less HP for Venge bombing in P3. Don't ego it if you can't do it perfectly." },
         ]},
-        { title: 'Spec — All Sizes', blocks: [
+        { title: 'Team Specs', blocks: [
           { notSizes: '3s', tip: '1× [Elder Maul] (optional in duos)' },
         ]},
         { title: 'Casual', mode: 'casual', blocks: [
@@ -333,13 +336,13 @@ registerRaid({
       id: 'p3', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P3'], subtitle: 'Final boss · Phase 3 — platforms', icon: '③', group: 'Ocellus',
       sections: [
-        { title: 'Spec — 3s', sizes: '3s', box: true, blocks: [
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '[Kisten] at 90+ spec or before an untether', more: {
               'Otherwise': 'bank 90+ spec for P4' } },
           { roles: ['frz', 'dps'], spec: '[Elder Maul] 1st hit → [Kisten] at 90+ or before an untether', more: {
               'Otherwise': 'go into P4 with 90+ spec' } },
         ]},
-        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           'Preposition the tank so the others get the 10% damage buff immediately.',
           'Always tank/DPS north/south and bait Insolence from his middle tile. He throws it east; step out south-west to hit from the back and keep the 10% buff.',
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
@@ -347,7 +350,7 @@ registerRaid({
             "These shots do a lot of damage — don't skip them." ] },
           'Venge on cooldown. Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).',
         ]},
-        { title: 'Spec — All Sizes', blocks: [
+        { title: 'Team Specs', blocks: [
           { notSizes: '3s', tip: '1–2× [Elder Maul]' },
         ]},
         { title: 'Casual', mode: 'casual', blocks: [
@@ -371,16 +374,16 @@ registerRaid({
       id: 'p4', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P4'], subtitle: 'Final boss · Phase 4', icon: '④', group: 'Ocellus',
       sections: [
-        { title: 'Spec — 3s · All Roles', sizes: '3s', box: true, blocks: [
+        { title: 'Spec — All Roles', sizes: '3s', box: true, blocks: [
           { spec: '[ZCB Spec] first ranged hit → Surge → [Kisten]', more: {
               'Dump all spec': '— but not during the 2-tick part' } },
         ]},
-        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           { highlight: 'Before your HP is halved: be healthy, with an active Venge, a **thrall** summoned and Death Charge active.' },
           '[Tbow] him the instant he spawns and 2-tick as usual. Save Venge until after his AOE prayer attack.',
           'Leaving the melee phase: your first [Tbow] hit on Ocellus does full damage — take it, then clear the void rifts.',
         ]},
-        { title: 'Spec — All Sizes', blocks: [
+        { title: 'Team Specs', blocks: [
           '[ZCB Spec] / [Kisten] on full-damage windows',
           'Surge potion during P4 (if available)',
         ]},
@@ -400,10 +403,10 @@ registerRaid({
     {
       id: 'standards', title: ['Procedure', 'Standards'], nav: 'Standards', subtitle: 'Expected throughout the raid', icon: '📋', group: 'Setup', kind: 'setup',
       sections: [
-        { title: '3s — Roles', sizes: '3s', box: true, blocks: [
+        { title: 'Roles', sizes: '3s', box: true, blocks: [
           { spec: '{horn} · {frz} · {dps}', more: { 'Orb order': 'Horn → Frz → DPS' } },
         ]},
-        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           "{frz} always freezes in **Inquisitor's**. Requires the 3-way (Purging staff, Ancestral robe top, Confliction gauntlets) plus **Mark of Darkness**. Augury is not needed for a guaranteed freeze.",
           "{frz} brings a [Tumeken's shadow].",
         ]},
@@ -411,6 +414,7 @@ registerRaid({
           '{dps} Lunar spellbook with runes for Spellbook Swap, Vengeance, Thralls and Death Charge.',
           "{frz} Purging staff, Ancestral robe top, Confliction gauntlets and Tumeken's shadow. Freeze with [Undead Grasp].",
           'Rancour — and primarily use it (especially Scythe users).',
+          'Venging a teammate? {frz} first, since they have no Vengeance of their own.',
           'Surge potion.',
           'Scale-specific and room-specific spec procedure.',
           'Stay potted with Divine super combat and Divine ranging potions.',
