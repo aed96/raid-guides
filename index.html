@@ -11,42 +11,55 @@
 :root {
   --bg:#0a0810;--panel:#141019;--panel2:#191324;
   --border:#241c33;--border-bright:#3a2b55;
-  --text:#cbc6d6;--text-dim:#6b6080;--text-faint:#3f3553;
+  --text:#cbc6d6;--text-dim:#9a90b0;--text-faint:#3f3553;--label:#8a80a0;
   --brand:#8a35f0;--brand-dim:rgba(138,53,240,0.12);--brand-border:rgba(138,53,240,0.38);
   --brand-bright:#a566ff;
   --accent:#ffd166;
   --pad:22px;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:13px;line-height:1.5;}
+html{font-size:15px;}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:1rem;line-height:1.5;}
 
-.hub{max-width:760px;margin:0 auto;padding:40px var(--pad) 48px;}
+.hub{max-width:80rem;margin:0 auto;padding:40px var(--pad) 48px;}
 
 .hub-header{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:26px;}
 .hub-header img{width:72px;height:auto;flex-shrink:0;}
-.hub-title{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#e0e8f0;line-height:1.1;}
-.hub-sub{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-top:4px;}
+.hub-title{font-family:'Barlow Condensed',sans-serif;font-size:2.308rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#e0e8f0;line-height:1.1;}
+.hub-sub{font-family:'Share Tech Mono',monospace;font-size:0.769rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-top:4px;}
 
-.section-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-faint);margin-bottom:10px;}
+.section-label{font-family:'Share Tech Mono',monospace;font-size:.8rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--label);margin-bottom:10px;}
 
-.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
-.tool-card{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:4px;border:1px solid var(--border-bright);border-left:2px solid var(--brand);background:var(--panel);color:inherit;text-decoration:none;transition:all 0.14s;}
-a.tool-card:hover,a.tool-card:focus-visible{background:var(--panel2);border-color:var(--brand-border);border-left-color:var(--brand-bright);outline:none;}
-.tool-name{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#e0e8f0;}
-a.tool-card:hover .tool-name{color:var(--brand-bright);}
-.tool-desc{color:var(--text-dim);flex:1;}
-.tool-meta{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--brand-bright);}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:1.2rem;}
+/* The whole card opens the raid (the title link is stretched over it);
+   the room links sit above that and open the raid at that room. */
+.tool-card{position:relative;display:flex;flex-direction:column;gap:.6rem;min-height:22rem;padding:1.8rem;border-radius:6px;border:1px solid var(--border-bright);border-left:3px solid var(--brand);background:var(--panel);transition:background 0.14s,border-color 0.14s;}
+.tool-card:hover{background:var(--panel2);border-color:var(--brand-border);border-left-color:var(--brand-bright);}
+.tool-name{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;line-height:1.1;}
+.tool-name a{color:#e0e8f0;text-decoration:none;}
+.tool-name a::after{content:'';position:absolute;inset:0;border-radius:6px;}
+.tool-card:hover .tool-name a{color:var(--brand-bright);}
+.tool-name a:focus-visible{outline:none;}
+.tool-name a:focus-visible::after{outline:2px solid var(--brand-bright);outline-offset:2px;}
+.tool-desc{color:var(--text-dim);font-size:1.05rem;max-width:34em;}
+.tool-meta{min-height:1.5em;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+.room-links{position:relative;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;}
+.room-links a{padding:.35rem .75rem;border-radius:3px;border:1px solid var(--border-bright);background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;transition:all 0.12s;}
+.room-links a:hover{color:var(--brand-bright);border-color:var(--brand-bright);}
+.room-links a:focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px;}
 
-.tool-card.soon{border-style:dashed;border-left:2px dashed var(--border-bright);cursor:default;}
-.tool-card.soon .tool-name{color:var(--text-dim);}
-.tool-card.soon .tool-meta{color:var(--text-faint);}
-
+@media (min-width:1800px){ html{font-size:17px;} }
+@media (min-width:2200px){ html{font-size:20px;} }
 @media (max-width:560px){
+  html{font-size:15px;}
   :root{--pad:12px;}
   .hub{padding-top:20px;}
   .hub-header img{width:52px;}
-  .hub-title{font-size:24px;}
-  .tool-grid{grid-template-columns:1fr;}
+  .hub-title{font-size:1.846rem;}
+  .tool-card{min-height:0;padding:1.1rem;}
+  .tool-name{font-size:1.7rem;}
+  .room-links{margin-top:.5rem;}
+  .room-links a{min-height:36px;display:flex;align-items:center;}
 }
 </style>
 </head>
@@ -69,8 +82,8 @@ a.tool-card:hover .tool-name{color:var(--brand-bright);}
 
 <script src="raids/index.js"></script>
 <script>
-/* One card per RAID_LIST entry. The size line comes from the raid file's own
-   `sizes`, so it can't drift from the guide: each file is loaded with a
+/* One card per RAID_LIST entry. The size line and room links come from the
+   raid file itself, so they can't drift from the guide: each file is loaded with a
    registerRaid that only records what it's given. Loaded one at a time, so
    each registration is matched to the entry that loaded it. */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -79,11 +92,12 @@ function registerRaid(r) { registered = r; }
 
 const grid = document.getElementById('raid-grid');
 grid.innerHTML = RAID_LIST.map(r => `
-  <a class="tool-card" href="guide.html?raid=${encodeURIComponent(r.id)}">
-    <div class="tool-name">${esc(r.name)}</div>
+  <article class="tool-card" data-raid="${esc(r.id)}">
+    <h2 class="tool-name"><a href="guide.html?raid=${encodeURIComponent(r.id)}">${esc(r.name)}</a></h2>
+    <div class="tool-meta"></div>
     <div class="tool-desc">${esc(r.desc || '')}</div>
-    <div class="tool-meta" data-raid="${esc(r.id)}"></div>
-  </a>`).join('');
+    <div class="room-links"></div>
+  </article>`).join('');
 
 (function next(i) {
   if (i >= RAID_LIST.length) return;
@@ -91,8 +105,13 @@ grid.innerHTML = RAID_LIST.map(r => `
   const s = document.createElement('script');
   s.src = entry.file;
   s.onload = s.onerror = () => {
-    const meta = grid.querySelector(`[data-raid="${CSS.escape(entry.id)}"]`);
-    if (registered && registered.sizes) meta.textContent = Object.keys(registered.sizes).join(' · ');
+    const card = grid.querySelector(`[data-raid="${CSS.escape(entry.id)}"]`);
+    if (registered) {
+      card.querySelector('.tool-meta').textContent = Object.keys(registered.sizes).join(' · ');
+      // #--<room>: size and seat left empty, so the guide keeps your last ones
+      card.querySelector('.room-links').innerHTML = registered.rooms.map(room =>
+        `<a href="guide.html?raid=${encodeURIComponent(entry.id)}#--${encodeURIComponent(room.id)}">${esc(room.nav || room.title.join(' ').trim())}</a>`).join('');
+    }
     registered = null;
     next(i + 1);
   };

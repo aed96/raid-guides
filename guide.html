@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resurgent</title>
 <link rel="icon" href="images/clan-mark.png">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Palette is copied into index.html - keep the two in step. */
 :root {
   --bg:#0a0810;--bg2:#0d0a14;--panel:#141019;--panel2:#191324;
   --border:#241c33;--border-bright:#3a2b55;
-  --text:#cbc6d6;--text-dim:#6b6080;--text-faint:#3f3553;
+  --text:#cbc6d6;--text-dim:#9a90b0;--text-faint:#3f3553;
   --brand:#8a35f0;--brand-dim:rgba(138,53,240,0.12);--brand-border:rgba(138,53,240,0.38);
   --brand-bright:#a566ff;
   --range:#4db8ff;--range-dim:rgba(77,184,255,0.10);--range-border:rgba(77,184,255,0.28);
@@ -20,23 +20,40 @@
   --green:#4caf82;--green-dim:rgba(76,175,130,0.10);--green-border:rgba(76,175,130,0.28);
   --accent:#ffd166;--accent-dim:rgba(255,209,102,0.10);--accent-border:rgba(255,209,102,0.28);
   --warn:#ff9f43;--warn-dim:rgba(255,159,67,0.10);--warn-border:rgba(255,159,67,0.35);
-  --sidebar-w:190px;--header-h:44px;
-  --pad:22px;--tip-indent:58px;--notes-indent:36px;
+  --label:#8a80a0;
+  --sidebar-w:17rem;
+  --pad:1.7rem;--tip-indent:5.3rem;--notes-indent:3.6rem;
 }
+/* TYPE SCALE: every size is rem, so one number scales the whole page.
+   1rem = body text. 15px on a desktop, 17px from 1800px wide, 20px from
+   2200px, 15px on a phone (see the media queries at the end). */
+html{font-size:15px;}
 *{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:13px;line-height:1.5;}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;line-height:1.5;}
+body{font-size:1rem;}
 
-/* TOP BAR */
-#top-bar{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:var(--panel);border-bottom:1px solid var(--border-bright);display:flex;align-items:center;gap:0;z-index:200;padding:0 14px;}
-.site-title{display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#e0e8f0;white-space:nowrap;margin-right:18px;text-decoration:none;}
-.site-logo{height:24px;width:auto;flex-shrink:0;display:block;}
-.site-title .site-name{color:#f2f0f5;}
-.site-title .raid-name{color:var(--text-dim);font-weight:700;}
+/* ══ CHROME: one fixed left column - brand, raid switcher, controls, rooms ══ */
+#chrome{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--panel);border-right:1px solid var(--border);
+        overflow-y:auto;z-index:100;display:flex;flex-direction:column;}
+#brand{padding:1.2rem 1.25rem 1rem;}
+.site-title{display:flex;align-items:center;gap:.6rem;font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#f2f0f5;white-space:nowrap;text-decoration:none;}
+.site-logo{height:1.9rem;width:auto;flex-shrink:0;display:block;}
+.site-title .raid-name{display:none;color:var(--text-dim);font-weight:700;}
 a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--brand-bright);}
-.pill-group{display:flex;gap:4px;}
-.bar-divider{width:1px;height:22px;background:var(--border-bright);margin:0 14px;}
-.pill{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:3px 11px;border-radius:3px;border:1px solid var(--border-bright);background:transparent;color:var(--text-dim);cursor:pointer;transition:all 0.14s;}
-.pill:hover{color:var(--text);border-color:#3a4a60;}
+
+/* Raid switcher - one row per RAID_LIST entry */
+#raid-list{display:flex;flex-direction:column;gap:2px;padding:0 .75rem 1rem;border-bottom:1px solid var(--border);}
+.raid-link{display:block;padding:.4rem .55rem;border-radius:4px;border-left:2px solid transparent;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:all 0.12s;}
+.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
+.raid-link.active{color:#e0e8f0;background:var(--panel2);border-left-color:var(--border-bright);}
+
+#controls{display:flex;flex-direction:column;gap:.9rem;padding:1rem 1.25rem 1.1rem;border-bottom:1px solid var(--border);}
+.ctl-label,.sidebar-label{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--label);}
+.ctl-label{margin-bottom:.4rem;}
+/* --cols is set by the script: 4 seats -> 2x2, 5 -> 3+2 */
+.pill-group{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:4px;}
+.pill{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:.3rem .4rem;border-radius:3px;border:1px solid var(--border-bright);background:transparent;color:var(--text-dim);cursor:pointer;transition:all 0.14s;white-space:nowrap;}
+.pill:hover{color:var(--text);border-color:#5a4a78;}
 .size-pill.active{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);}
 /* Mode is neutral on purpose: yellow is size/spec, colours are seats */
 .mode-pill.active{background:var(--panel2);border-color:#5a4a78;color:#e0e8f0;}
@@ -47,49 +64,73 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .seat-pill.active.c-melee{background:var(--melee-dim);border-color:var(--melee-border);color:var(--melee);}
 .seat-pill.active.c-warn {background:var(--warn-dim); border-color:var(--warn-border); color:var(--warn);}
 
-/* SIDEBAR */
-#sidebar{position:fixed;top:var(--header-h);left:0;bottom:0;width:var(--sidebar-w);background:var(--panel);border-right:1px solid var(--border);overflow-y:auto;z-index:100;padding:10px 0;}
-.sidebar-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-faint);padding:6px 14px 4px;}
-.room-btn{display:flex;align-items:center;gap:9px;width:100%;padding:8px 14px;background:transparent;border:none;border-left:2px solid transparent;color:var(--text-dim);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:all 0.12s;text-align:left;}
+/* Rooms */
+#sidebar{padding:.7rem 0 1.5rem;}
+.sidebar-label{padding:.6rem 1.25rem .35rem;}
+.room-btn{display:flex;align-items:center;gap:.7rem;width:100%;padding:.55rem 1.25rem;background:transparent;border:none;border-left:2px solid transparent;color:var(--text-dim);font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:all 0.12s;text-align:left;}
 .room-btn:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 .room-btn.active{color:var(--brand-bright);border-left-color:var(--brand);background:var(--brand-dim);}
 .room-btn.setup.active{color:var(--green);border-left-color:var(--green);background:var(--green-dim);}
-.room-icon{font-size:13px;flex-shrink:0;width:17px;text-align:center;}
-.sidebar-divider{height:1px;background:var(--border);margin:8px 14px;}
+.room-icon{font-size:1rem;flex-shrink:0;width:1.3rem;text-align:center;}
+.sidebar-divider{height:1px;background:var(--border);margin:.6rem 1.25rem;}
 
-/* MAIN */
-#main{margin-left:var(--sidebar-w);margin-top:var(--header-h);min-height:calc(100vh - var(--header-h));max-width:800px;padding:0 0 60px;}
-
-.room-header{padding:18px var(--pad) 12px;border-bottom:1px solid var(--border);}
-.room-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#e0e8f0;margin-bottom:3px;}
+/* ══ MAIN ═══════════════════════════════════════════════════════════════ */
+#main{margin-left:var(--sidebar-w);min-height:100vh;padding:0 0 4rem;}
+.room-header{padding:1.6rem var(--pad) 1.1rem;border-bottom:1px solid var(--border);}
+.room-title{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#e0e8f0;line-height:1.1;}
 .room-title span{color:var(--brand-bright);}
-.room-subtitle{font-size:12px;color:var(--text-dim);}
+/* "Room 1 · 4s · RDPS · Efficient" - the view you're looking at, since the controls are off to the side */
+.room-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.92rem;color:var(--text-dim);}
+.room-meta .sep{color:var(--text-faint);}
+.room-meta .size{color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
+.room-meta .seat{font-size:.85rem;line-height:1.35rem;padding:0 .4rem;}
 
-.specs-block{margin:10px var(--pad);background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:8px 12px;}
-.specs-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-faint);margin-bottom:4px;}
-.spec-line{color:var(--text-dim);font-size:12px;line-height:1.6;}
+/* Sections are cards that flow into columns - as many as fit (max 3),
+   top-to-bottom then the next column, so reading order is kept. */
+.room-body{columns:27rem 3;column-gap:1rem;max-width:112rem;padding:1.2rem var(--pad) 0;}
+.sec{break-inside:avoid;background:var(--panel);border:1px solid var(--border);border-radius:5px;
+     margin:0 0 1rem;padding:0 0 .5rem;overflow:hidden;--pad:1.1rem;--tip-indent:4.7rem;}
+/* Only tips, no steps: nothing to line up with, so no label gutter */
+.sec:not(:has(.step)){--tip-indent:var(--pad);}
+/* A section that is only a maul badge doesn't need a card around it */
+.sec:has(> .maul-wrap:only-child){background:none;border:none;padding:0;}
+.sec:has(> .maul-wrap:only-child) .maul-wrap{padding:0;}
+/* Gear: the section spans every column and its size rows sit side by side */
+.sec:has(> .gear-size-section){column-span:all;display:grid;grid-template-columns:repeat(auto-fill,minmax(26rem,1fr));}
+.sec:has(> .gear-size-section) > .section-head{grid-column:1/-1;}
+
+.specs-block{padding:.75rem 1rem;border-left:2px solid var(--accent-border);}
+.specs-label{margin:-.75rem -1rem .6rem;padding:.45rem 1rem;}
+.spec-line{color:var(--text-dim);font-size:.92rem;line-height:1.6;}
 .spec-line strong{color:var(--accent);font-weight:600;}
-.spec-line.main{color:#d8e2ec;font-size:13px;font-weight:500;}
+.spec-line.main{color:#d8e2ec;font-size:1rem;font-weight:500;}
 
-.section-head{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-faint);padding:12px var(--pad) 4px;border-top:1px solid var(--border);margin-top:4px;}
-.section-head.first{border-top:none;}
+/* Section titles are how you find your place mid-raid - a strip across the card */
+.section-head,.specs-label{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text);line-height:1.3;background:var(--panel2);border-bottom:1px solid var(--border);}
+.section-head{padding:.45rem var(--pad);margin-bottom:.35rem;}
 
-.step{padding:6px var(--pad);border-bottom:1px solid #13161c;}
+.step{padding:.45rem var(--pad);border-bottom:1px solid #1a1522;}
 .step:last-child{border-bottom:none;}
-.step-header{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;}
-.step-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:var(--accent);min-width:28px;flex-shrink:0;white-space:nowrap;}
-.step-action{font-size:13px;font-weight:500;color:#d8e2ec;line-height:1.35;min-width:0;overflow-wrap:break-word;}
-.step-notes{padding-left:var(--notes-indent);color:var(--text-dim);font-size:12px;line-height:1.55;}
+.step-header{display:flex;align-items:baseline;gap:.6rem;margin-bottom:2px;}
+.step-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.08rem;color:var(--accent);min-width:3rem;flex-shrink:0;white-space:nowrap;}
+.step-action{font-size:1rem;font-weight:500;color:#d8e2ec;line-height:1.4;min-width:0;overflow-wrap:break-word;}
+.step-notes{padding-left:var(--notes-indent);color:var(--text-dim);font-size:.92rem;line-height:1.55;}
 .step-notes p{margin-top:2px;}
 
 /* The renderer always wraps tip text in one <span> - .tip is flex */
-.tip{display:flex;gap:6px;align-items:flex-start;padding:2px var(--pad) 2px var(--tip-indent);color:var(--text-dim);font-size:12px;line-height:1.5;}
+.tip{display:flex;gap:.45rem;align-items:flex-start;padding:.15rem var(--pad) .15rem var(--tip-indent);color:var(--text-dim);font-size:.92rem;line-height:1.5;}
 .tip::before{content:'›';color:var(--text-faint);flex-shrink:0;}
-.tip.highlight{color:var(--text);background:var(--accent-dim);border-left:2px solid var(--accent-border);padding-left:calc(var(--tip-indent) - 2px);margin:2px 0;}
-.tip.warn{color:var(--text);background:var(--warn-dim);border-left:2px solid var(--warn-border);padding-left:calc(var(--tip-indent) - 2px);margin:2px 0;}
+/* Tips inside a step line up with the ones outside it */
+.step .tip{margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));}
+/* Told apart by marker as well as colour: ! = don't, star = don't miss */
+.tip.highlight,.tip.warn{color:var(--text);font-size:1rem;font-weight:500;padding-top:.3rem;padding-bottom:.3rem;padding-left:calc(var(--tip-indent) - 3px);margin-top:3px;margin-bottom:3px;}
+.tip.highlight{background:var(--accent-dim);border-left:3px solid var(--accent);}
+.tip.warn{background:rgba(255,159,67,0.18);border-left:3px solid var(--warn);}
+.tip.highlight::before{content:'★';color:var(--accent);}
+.tip.warn::before{content:'!';color:var(--warn);font-weight:700;}
 .tip strong{color:var(--text);font-weight:600;}
 
-.tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:1px 5px;border-radius:2px;vertical-align:middle;line-height:16px;margin:0 1px;}
+.tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:.05rem .38rem;border-radius:2px;vertical-align:middle;line-height:1.23rem;margin:0 1px;}
 .tag-r,.tag-g{background:var(--green-dim);color:var(--green);border:1px solid var(--green-border);}
 .tag-m{background:var(--melee-dim);color:var(--melee);border:1px solid var(--melee-border);}
 .tag-mg{background:var(--range-dim);color:var(--range);border:1px solid var(--range-border);}
@@ -97,65 +138,83 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 /* Item missing from data/items.js - deliberately loud so it gets fixed */
 .tag-unknown{color:#fff;border:1px dashed #fff;}
 
-.seat{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:0 4px;border-radius:2px;vertical-align:middle;line-height:15px;border:1px solid currentColor;}
+.seat{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:0 .3rem;border-radius:2px;vertical-align:middle;line-height:1.15rem;border:1px solid currentColor;}
 .seat.c-range{color:var(--range);} .seat.c-mage{color:var(--mage);} .seat.c-green{color:var(--green);}
 .seat.c-melee{color:var(--melee);} .seat.c-warn{color:var(--warn);}
 
 /* Room has no write-up for this seat and is showing another seat's (seatFallback) */
-.fallback-note{padding:7px var(--pad);background:var(--panel2);border-bottom:1px solid var(--border);
-  font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint);line-height:1.5;}
+.fallback-note{padding:.55rem var(--pad);background:var(--panel2);border-bottom:1px solid var(--border);
+  font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--label);line-height:1.5;}
 
 /* Maul-phase badge (ToB Sotetseg) */
-.maul-wrap{padding:14px var(--pad) 0;}
-.maul-phase{display:inline-flex;align-items:center;gap:6px;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:3px;padding:4px 10px;margin:0 0 10px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
-.maul-phase-label{color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.15em;}
-.maul-phase-num{font-size:14px;font-weight:800;color:var(--accent);}
+.maul-wrap{padding:1.1rem var(--pad) 0;}
+.maul-phase{display:inline-flex;align-items:center;gap:.45rem;background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:3px;padding:.3rem .75rem;margin:0 0 .75rem;font-family:'Barlow Condensed',sans-serif;font-size:.92rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+.maul-phase-label{color:var(--label);font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:0.15em;}
+.maul-phase-num{font-size:1.08rem;font-weight:800;color:var(--accent);}
 
 /* Gear rows - every size stays visible, inactive sizes dimmed */
-.gear-size-section{margin:14px var(--pad) 0;transition:opacity 0.2s;}
+.gear-size-section{margin:1.1rem var(--pad) 0;transition:opacity 0.2s;}
 .gear-size-section.dim{opacity:0.3;}
-.gear-size-label{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);padding:8px 0 5px;border-bottom:1px solid var(--border);margin-bottom:10px;}
-.gear-image-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
-.gear-image-slot{flex:1;min-width:140px;}
-.gear-slot-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;}
+.gear-size-label{font-family:'Barlow Condensed',sans-serif;font-size:1.08rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);padding:.6rem 0 .4rem;border-bottom:1px solid var(--border);margin-bottom:.75rem;}
+.gear-image-row{display:flex;gap:1.1rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.gear-image-slot{flex:1;min-width:10.75rem;}
+.gear-slot-label{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--label);margin-bottom:.45rem;}
 /* Screenshots render at natural size, capped - never upscaled */
 .gear-img{max-width:100%;max-height:420px;width:auto;height:auto;border-radius:4px;border:1px solid var(--border-bright);background:var(--panel);display:block;}
-.gear-placeholder{width:100%;aspect-ratio:4/3;border-radius:4px;border:1px dashed var(--border-bright);background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.07em;text-align:center;padding:12px;}
+.gear-placeholder{width:100%;aspect-ratio:4/3;border-radius:4px;border:1px dashed var(--border-bright);background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--label);font-family:'Share Tech Mono',monospace;font-size:.77rem;letter-spacing:0.07em;text-align:center;padding:.9rem;}
 
-.placeholder{padding:60px var(--pad);text-align:center;color:var(--text-faint);font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.1em;line-height:2.2;}
-.placeholder strong{display:block;font-size:15px;color:var(--text-dim);margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.1em;text-transform:uppercase;}
+.placeholder{padding:4.5rem var(--pad);text-align:center;color:var(--label);font-family:'Share Tech Mono',monospace;font-size:.85rem;letter-spacing:0.1em;line-height:2.2;}
+.placeholder strong{display:block;font-size:1.15rem;color:var(--text-dim);margin-bottom:.6rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.1em;text-transform:uppercase;}
 
-::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar{width:6px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:2px;}
+::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:3px;}
 
-/* ══ NARROW MODE ═══════════════════════════════════════════════════════
-   Below 560px the chrome drops position:fixed and becomes one sticky unit
-   so the pill bar can wrap (a fixed bar can't grow - #main's margin-top
-   and #sidebar's top both hard-code --header-h). */
+/* ══ VERY LARGE SCREENS ══════════════════════════════════════════════════ */
+@media (min-width:1800px){ html{font-size:17px;} }
+@media (min-width:2200px){ html{font-size:20px;} }
+
+/* ══ NARROW MODE ═════════════════════════════════════════════════════════
+   Below 560px the left column becomes a sticky bar along the top: logo +
+   raid name + the pill groups, wrapping, then the same room buttons in one
+   row that scrolls sideways (wrapped, they ate a fifth of the screen). No raid switcher (the logo goes to the hub). */
 @media (max-width:560px){
-  :root{
-    --sidebar-w:0px;--header-h:0px;
-    --pad:12px;--tip-indent:30px;--notes-indent:18px;
-  }
-  #chrome{position:sticky;top:0;z-index:200;background:var(--panel);}
-  #top-bar{position:static;height:auto;flex-wrap:wrap;row-gap:6px;padding:7px 10px;}
-  .site-title{font-size:14px;margin-right:8px;gap:6px;}
+  html{font-size:15px;}
+  :root{--sidebar-w:0px;--pad:12px;--tip-indent:30px;--notes-indent:18px;}
+  #chrome{position:sticky;top:0;bottom:auto;width:auto;overflow:visible;z-index:200;
+          flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px 0;
+          border-right:none;border-bottom:1px solid var(--border-bright);}
+  #brand{padding:0;margin-right:2px;}
+  .site-title{font-size:14px;gap:6px;}
   .site-logo{height:20px;}
   .site-title .site-name{display:none;}
-  .bar-divider{display:none;}
+  .site-title .raid-name{display:inline;}
+  #raid-list{display:none;}
+  #controls,.ctl{display:contents;}
+  .ctl-label{display:none;}
+  .ctl#mode-ctl[hidden]{display:none;}
   /* 5s ToB has five seat pills - more than fit beside the rest at 320px */
-  .pill-group{margin-right:6px;flex-wrap:wrap;row-gap:4px;}
-  #sidebar{position:static;width:auto;overflow:visible;display:flex;flex-wrap:wrap;
-           gap:4px;padding:6px 8px;border-right:none;
-           border-bottom:1px solid var(--border);}
+  .pill-group{display:flex;flex-wrap:wrap;gap:4px;row-gap:4px;margin-right:6px;}
+  .pill{font-size:13px;min-height:32px;padding:3px 11px;}
+  #sidebar{position:relative;flex:0 0 calc(100% + 20px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:1px -10px 0;padding:6px 10px;border-top:1px solid var(--border);}
+  #sidebar::-webkit-scrollbar{display:none;}
   .sidebar-label,.sidebar-divider{display:none;}
-  .room-btn{width:auto;padding:4px 8px;border:1px solid var(--border-bright);border-radius:3px;
-            font-size:12px;gap:5px;}
+  .room-btn{width:auto;flex-shrink:0;min-height:36px;padding:4px 10px;border:1px solid var(--border-bright);border-radius:3px;font-size:14px;gap:6px;white-space:nowrap;}
   .room-btn.active{border-color:var(--brand);}
   .room-btn.setup.active{border-color:var(--green);}
   .room-icon{width:auto;}
-  .room-title{font-size:18px;}
+  #main{min-height:0;}
+  .room-header{padding:14px var(--pad) 10px;}
+  .room-title{font-size:24px;}
+  /* One column of plain sections, divided by a rule - no cards on a phone */
+  .room-body{columns:auto;padding:0;}
+  .sec{background:none;border:none;border-radius:0;margin:0;border-top:1px solid var(--border);
+       --pad:12px;--tip-indent:30px;}
+  .step-label{min-width:28px;}
+  .sec:first-child:not(.specs-block){border-top:none;}
+  .sec:has(> .maul-wrap:only-child) .maul-wrap{padding:14px var(--pad) 0;}
+  .sec:has(> .gear-size-section){display:block;}
+  .specs-block{background:var(--panel);border:1px solid var(--border);border-radius:4px;margin:10px var(--pad);}
 }
 </style>
 <script src="data/items.js" defer></script>
@@ -164,15 +223,16 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 <body>
 
 <div id="chrome">
-  <div id="top-bar">
+  <div id="brand">
     <a class="site-title" href="index.html" title="All clan tools"><img class="site-logo" src="images/clan-mark.png" alt=""><span class="site-name">Resurgent</span><span class="raid-name" id="raid-name"></span></a>
-    <div class="pill-group" id="size-pills"></div>
-    <div class="bar-divider"></div>
-    <div class="pill-group" id="seat-pills"></div>
-    <div class="bar-divider" id="mode-divider"></div>
-    <div class="pill-group" id="mode-pills"></div>
   </div>
-  <div id="sidebar"></div>
+  <nav id="raid-list" aria-label="Raids"></nav>
+  <div id="controls">
+    <div class="ctl"><div class="ctl-label">Team size</div><div class="pill-group" id="size-pills"></div></div>
+    <div class="ctl"><div class="ctl-label">Seat</div><div class="pill-group" id="seat-pills"></div></div>
+    <div class="ctl" id="mode-ctl"><div class="ctl-label">Mode</div><div class="pill-group" id="mode-pills"></div></div>
+  </div>
+  <nav id="sidebar" aria-label="Rooms"></nav>
 </div>
 
 <div id="main"></div>
@@ -279,27 +339,37 @@ function boxLineHTML(b, where) {
   return h;
 }
 
+/* "Room 1 · 4s · RDPS · Efficient" under the title */
+function roomMeta(room) {
+  const mode = raid.modes && raid.modes.find(m => m.id === state.mode);
+  const parts = [room.subtitle && esc(room.subtitle), `<span class="size">${esc(state.size)}</span>`,
+    `<span class="seat c-${raid.seats[state.seat].color}">${esc(seatLabel(state.seat, state.size))}</span>`,
+    mode && esc(mode.label)].filter(Boolean);
+  return `<div class="room-meta">${parts.join('<span class="sep">·</span>')}</div>`;
+}
+
 function roomHTML(room) {
   let h = `<div class="room-header"><div class="room-title">${room.title[0] ? esc(room.title[0]) + ' ' : ''}<span>${esc(room.title[1])}</span></div>`
-        + (room.subtitle ? `<div class="room-subtitle">${esc(room.subtitle)}</div>` : '') + `</div>`;
+        + roomMeta(room) + `</div>`;
   const seat = shownSeat(room);
   if (seat !== state.seat)
     h += `<div class="fallback-note">Same as ${esc(seatLabel(seat, state.size))} — no separate write-up for this room yet</div>`;
-  let body = '', heads = 0;
+  // Each section is one card; on wide screens the cards flow into columns
+  let body = '';
   for (const sec of room.sections) {
     if (!inScope(sec, seat)) continue;
     const where = `${room.id} / ${sec.title || 'untitled'}`;
     const blocks = sec.blocks.filter(b => typeof b === 'string' || inScope(b, seat));
     if (!blocks.length) continue;
     if (sec.box) {
-      body += `<div class="specs-block">${sec.title ? `<div class="specs-label">${esc(sec.title)}</div>` : ''}`
-            + blocks.map(b => boxLineHTML(b, where)).join('') + `</div>`;
+      body += `<section class="sec specs-block">${sec.title ? `<div class="specs-label">${esc(sec.title)}</div>` : ''}`
+            + blocks.map(b => boxLineHTML(b, where)).join('') + `</section>`;
     } else {
-      // Only the first heading on the page drops its top rule
-      if (sec.title) body += `<div class="section-head${heads++ ? '' : ' first'}">${esc(sec.title)}</div>`;
-      body += blocks.map(b => blockHTML(b, where)).join('');
+      body += `<section class="sec">${sec.title ? `<div class="section-head">${esc(sec.title)}</div>` : ''}`
+            + blocks.map(b => blockHTML(b, where)).join('') + `</section>`;
     }
   }
+  if (body) body = `<div class="room-body">${body}</div>`;
   return h + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(seatLabel(state.seat, state.size))}</div>`);
 }
 
@@ -330,20 +400,24 @@ function validate() {
 
 /* ── Chrome ─────────────────────────────────────────────────────────── */
 function pills(el, items, cls, active, onclick) {
+  // Grid columns for the sidebar: up to 3 a row, 4 -> 2x2
+  el.style.setProperty('--cols', items.length <= 3 ? items.length : Math.ceil(items.length / 2));
   el.innerHTML = items.map(i =>
-    `<button class="pill ${cls}${i.color ? ' c-' + i.color : ''}${i.id === active ? ' active' : ''}" data-id="${esc(i.id)}">${esc(i.label)}</button>`).join('');
+    `<button class="pill ${cls}${i.color ? ' c-' + i.color : ''}${i.id === active ? ' active' : ''}" data-id="${esc(i.id)}" aria-pressed="${i.id === active}">${esc(i.label)}</button>`).join('');
   el.querySelectorAll('button').forEach(b => b.onclick = () => onclick(b.dataset.id));
 }
 
 function render() {
   const { size, seat, room, mode } = state;
+  const focused = document.activeElement && document.activeElement.dataset.id;
+  const focusedIn = focused && document.activeElement.parentElement.id;
 
   pills(document.getElementById('size-pills'),
     Object.keys(raid.sizes).map(id => ({ id, label: id })), 'size-pill', size, setSize);
   pills(document.getElementById('seat-pills'),
     raid.sizes[size].seats.map(id => ({ id, label: seatLabel(id, size), color: raid.seats[id].color })), 'seat-pill', seat, setSeat);
   const modeEl = document.getElementById('mode-pills');
-  document.getElementById('mode-divider').style.display = raid.modes ? '' : 'none';
+  document.getElementById('mode-ctl').hidden = !raid.modes;
   if (raid.modes) pills(modeEl, raid.modes, 'mode-pill', mode, setMode); else modeEl.innerHTML = '';
 
   let side = '', group = null;
@@ -353,14 +427,23 @@ function render() {
       if (r.group) side += `<div class="sidebar-label">${esc(r.group)}</div>`;
       group = r.group;
     }
-    side += `<button class="room-btn${r.kind === 'setup' ? ' setup' : ''}${r.id === room ? ' active' : ''}" data-id="${esc(r.id)}">`
+    side += `<button class="room-btn${r.kind === 'setup' ? ' setup' : ''}${r.id === room ? ' active' : ''}" data-id="${esc(r.id)}"${r.id === room ? ' aria-current="page"' : ''}>`
           + `<span class="room-icon">${r.icon || ''}</span>${esc(r.nav || r.title.join(' ').trim())}</button>`;
   });
   const sidebar = document.getElementById('sidebar');
   sidebar.innerHTML = side;
   sidebar.querySelectorAll('.room-btn').forEach(b => b.onclick = () => setRoom(b.dataset.id));
+  // On a phone the rooms are one scrolling row: keep the current one in the middle
+  const on = sidebar.querySelector('.room-btn.active');
+  if (on) sidebar.scrollLeft = on.offsetLeft - (sidebar.clientWidth - on.offsetWidth) / 2;
 
   document.getElementById('main').innerHTML = roomHTML(raid.rooms.find(r => r.id === room));
+  if (focused) {   // the buttons were just rebuilt - put keyboard focus back
+    const again = document.querySelector(`#${focusedIn} [data-id="${CSS.escape(focused)}"]`);
+    if (again) again.focus({ preventScroll: true });
+  }
+  // Keep the address on the view being shown, so a refresh or a copied link opens it
+  try { history.replaceState(null, '', '#' + [size, seat, room, mode].filter(Boolean).join('-')); } catch (e) {}
   saveState();
 }
 
@@ -382,8 +465,10 @@ function applyState(s) {
 }
 
 function applyHash() {
-  const [size, seat, room, mode] = decodeURIComponent(location.hash.slice(1)).toLowerCase().split('-');
-  if (!size) return false;
+  // Any part may be left empty: #--verzik opens a room in your last size and seat
+  const hash = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  if (!hash) return false;
+  const [size, seat, room, mode] = hash.split('-');
   applyState({ size, seat, room, mode });
   return true;
 }
@@ -396,6 +481,8 @@ function setRoom(room) { state.room = room; render(); window.scrollTo(0, 0); }
 function start() {
   document.title = `${raid.short || raid.name} · Resurgent`;
   document.getElementById('raid-name').textContent = '· ' + (raid.short || raid.name);
+  document.getElementById('raid-list').innerHTML = RAID_LIST.map(r =>
+    `<a class="raid-link${r.id === raid.id ? ' active' : ''}" href="guide.html?raid=${encodeURIComponent(r.id)}">${esc(r.name)}</a>`).join('');
   state.size = Object.keys(raid.sizes)[0];
   state.seat = raid.sizes[state.size].seats[0];
   state.room = raid.rooms[0].id;
