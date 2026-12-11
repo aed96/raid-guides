@@ -6,9 +6,8 @@ Referenced from `guide.html`, `index.html` and the raid data files by relative p
 
 | File | What |
 |------|------|
-| `site-mark.svg` | The site's own mark: a sword on a shield, in the brand purple. Header and favicon. Drawn for this site; edit freely. |
 | `clan-logo.png` | Original Resurgent logo as supplied — phoenix over wordmark, 247×203, black background baked in. **Source of truth; don't edit.** |
-| `clan-mark.png` | Derived: black keyed out to transparency, cropped to the phoenix alone (191×139). **Not used since the site became a general hub**; kept in case Resurgent is credited with its logo. |
+| `clan-mark.png` | Derived: black keyed out to transparency, cropped to the phoenix alone (191×139). Used in the header and as the favicon, beside the name "Raid Guides". |
 
 `clan-mark.png` exists because the full logo's baked "RESURGENT" wordmark is
 illegible at the ~24px header size, and its opaque black background rendered
