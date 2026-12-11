@@ -35,7 +35,7 @@
      [Obligator]     item tag, colour from data/items.js
      [y:ZCB]         force a colour: g range · m melee · mg magic · y spec
      {frz}           role badge, labelled for the current team size
-     **bold**
+     **bold**        `code` shown exactly as written, one click selects it
    Write < > & as-is; they are escaped for you.
 
    Credits: sources: names who each part comes from. The hub lists them
@@ -227,11 +227,11 @@ registerRaid({
           'A tick behind? 2× [Asc. crossbows] on Moia puts you back on cycle.',
         ]},
         { title: 'Cough', sizes: '3s', mode: 'efficient', blocks: [
-          { step: 'You', do: 'Go to the **cough** tile · cure every cough', notes: [
-            'It comes every 8 ticks, up to 4 times. Uncured it ramps: 2 → 5 → 13 → 20.',
+          { step: 'You', do: 'Go to the **cough** tile', notes: [
+            'It comes every 8 ticks, 4 at most. Uncured it ramps: 2 → 5 → 13 → 20.',
             'Undead rotate before it ends? Use **cough 2** instead of G.' ] },
-          { roles: ['horn', 'dps'], step: 'Cure', do: 'Cure Me on yourself · Cure Other on {frz}' },
-          { roles: 'frz', step: 'Cure', do: 'Sanfew, or {horn} / {dps} cast Cure Other on you' },
+          { roles: ['horn', 'dps'], step: 'Cure', do: 'Every cough: Cure Me on yourself' },
+          { roles: 'frz', step: 'Cure', do: 'Sip Sanfew on the 5, not on every cough', notes: ['Your doses are limited. {horn} and {dps} can also cast Cure Other on you.'] },
         ]},
         { title: 'Enrage', sizes: '3s', mode: 'efficient', blocks: [
           { step: '37%', do: 'A tick or two behind? Stop hitting Moia and get ready for the undead', notes: ['Hits that land after she drops under 34% are wasted.'] },
@@ -251,8 +251,7 @@ registerRaid({
           'Slower, but far less likely to wipe.',
         ]},
         { title: 'RuneLite', sizes: '3s', mode: 'efficient', blocks: [
-          'Custom Menu Swaps: makes left-click attack Moia first. Add this line under custom swaps:',
-          '**attack,moia*,quick-use,archive transporter**',
+          'Custom Menu Swaps: left-click attacks Moia first. Add under custom swaps: `attack,moia*,quick-use,archive transporter`',
         ]},
         { title: 'Team Specs', notSizes: '3s', blocks: [
           '2× [Ralos] hitsplats',
@@ -279,23 +278,57 @@ registerRaid({
       title: ['', 'Xarth'], subtitle: 'Room 4', icon: '🔥', group: 'Rooms',
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
-          { roles: 'horn', spec: '[Ralos] (insta) → Surge → [ZCB Spec]', more: {
-              'Skip': 'get 2× [DC] for a [Kisten] to ensure the skip — else [Horn] spec once' } },
-          { roles: 'frz', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
-              'Ralos missed': '(<2 splats) Surge + [Ralos], then DCs',
-              'DCs':          'not needed unless you Ralos specced' } },
-          { roles: 'dps', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
-              'DCs': 'not needed here' } },
+          { roles: 'horn', spec: '[Ralos] on entry → Surge → [ZCB Spec]', more: {
+              'Skip': '[Kisten] if Death Charge gave you the spec, otherwise [Horn]' } },
+          { roles: 'frz', spec: '[ZCB Spec] on entry → [Kisten] for the skip', more: {
+              'Ralos under 2 splats': 'Surge → backup [Ralos]. You then need a Death Charge for the [Kisten]' } },
+          { roles: 'dps', spec: '[ZCB Spec] on entry → [Kisten] for the skip' },
         ]},
-        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: 'frz', step: '<500', do: '[Freeze] the outskirt corpses, help clean up leftovers', notes: ['Depends on timing and spawns — otherwise go straight on Xarth with everyone.'] },
-          "Cycle tanks so burn damage doesn't ramp too high. Healthy: Venge and tank the pillar explosion.",
-          'Save [Death Charge] until the 2nd pillar is going down, so you get a 2nd Death Charge in the melee phase instead of it decaying before melee starts.',
-          "Camp Blood fury in the melee phase to keep enough HP to take Xarth's melees on Venge.",
-          'Xarth under ~500 (timing and spawns): freezer freezes the outskirt corpses and helps clean up leftovers; otherwise go straight on Xarth and [Obligator]-nuke him.',
-          { warn: '[Obligator] through corpses drops max hit from 61 (Rancour) / 60 (Blood fury) to 51. Hit Xarth directly and take Venge melee hits instead of dropping range prayer to proc Venge.' },
+        { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap for your thrall' },
+          { roles: 'frz', step: 'Pre', do: 'Mark of Darkness · set autocast to [Undead Grasp]' },
+          { roles: 'horn', step: 'Start', do: '[Ralos] → Surge → [ZCB Spec] · thrall once it is up', notes: ['Tell {frz} how many splats you got.'] },
+          { roles: 'frz', step: 'Start', do: '[ZCB Spec] · thrall once it is up', notes: ['Wait for {horn} to call the splats.'] },
+          { roles: 'dps', step: 'Start', do: '[ZCB Spec] · thrall once it is up' },
         ]},
-        { title: 'Team Specs', blocks: [
+        { title: 'Pillars', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Boss', do: '[Tbow] Xarth · pray mage' },
+          { step: 'Tank', do: 'One pillar each: {horn} → {frz} → {dps}', notes: [
+            'He targets whoever is closest, so the tank stands in front.',
+            'Swap early if the tank reaches 3/4 burn.' ] },
+          { roles: ['horn', 'dps'], step: 'Bind 1', do: 'Venge as he binds you → dodge the fireballs → take the explosion', notes: [
+            'Only when healthy. Low? Use the pillar and take a mage hit on Venge later.',
+            'Armadyl brew back up afterwards.' ] },
+          { roles: 'frz', step: 'Bind 1', do: 'Get behind the pillar' },
+          { step: 'Bind 2 · 3', do: 'Get behind the pillar' },
+          { roles: ['horn', 'dps'], step: 'Pillar 2', do: 'As it goes down: Spellbook Swap → [Death Charge]', notes: ['Any earlier and it runs out before melee.'] },
+          { roles: 'frz', step: 'Pillar 2', do: 'As it goes down: [Death Charge]', notes: ['Any earlier and it runs out before melee.'] },
+          { step: 'Repot', do: 'Super restore + Divine super combat while the 3rd pillar still stands' },
+          'Burn: 20 ticks, restarted by every new one. It never clears next to fire or a corpse.',
+          'Optional: wear the Lightbearer until you are back to 10% spec, then the Venator ring.',
+        ]},
+        { title: 'Melee', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Start', do: 'Melee gear as the 3rd pillar falls · pray range · [Obligator]-flinch Xarth' },
+          { roles: 'frz', step: 'Freeze', do: '[Undead Grasp] the 1st corpse as it gets into his melee range, the 2nd when it is 1 tile from him', notes: [
+            'Between sets: 3× [Obligator], then 1× 3-tick [Obligator].' ] },
+          { step: 'Corpses', do: '[Obligator] through the corpse so Xarth takes the hit too' },
+          { roles: ['horn', 'dps'], step: 'Melee hit', do: 'Above 50 HP: take it on Venge. Otherwise flick melee when his attack lines up with yours' },
+          { roles: 'frz', step: 'Melee hit', do: 'Flick melee when his attack lines up with yours', notes: ['Venged by a teammate and above 50 HP? Take it.'] },
+          { warn: 'A melee hit makes you bleed as you move. Back off a single tile at most.' },
+          'Rancour while healthy, Blood fury when low.',
+          'Optional: 2 corpses leaked? Stand behind a teammate to block most of the damage. Everyone still burns.',
+        ]},
+        { title: 'Skip', sizes: '3s', mode: 'efficient', blocks: [
+          { step: '<500', do: 'Ignore the corpses: [Obligator] Xarth directly · every spec and Venge you have', notes: [
+            'Hitting through a corpse drops your max from about 61 to 51.' ] },
+          { roles: 'frz', step: 'Freeze', do: 'Freeze corpses wherever they stand, straight after an [Obligator] hit' },
+          { step: 'Safe', do: 'Not sure? Keep clearing every set until he is under 300' },
+          { step: 'End', do: 'Above 10 HP with no burn: sip Divine ranging' },
+        ]},
+        { title: 'RuneLite', sizes: '3s', mode: 'efficient', blocks: [
+          'Custom Menu Swaps: left-click attacks corpses before Xarth. Add under custom swaps: `attack,corpse*,attack,xarth*`',
+        ]},
+        { title: 'Team Specs', notSizes: '3s', blocks: [
           { notSizes: '3s', tip: 'Surge potion at the start of Xarth (if not used at Moia)' },
           '2× [Ralos] hitsplats',
         ]},

@@ -164,6 +164,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .tip.warn{background:rgba(255,159,67,0.18);border-left:3px solid var(--warn);}
 .tip.highlight::before{content:'★';color:var(--accent);}
 .tip.warn::before{content:'!';color:var(--warn);font-weight:700;}
+.tip code{display:block;font-family:ui-monospace,monospace;font-size:.85rem;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:.3rem .5rem;margin-top:.2rem;overflow-wrap:anywhere;user-select:all;}
 .tip strong{color:var(--text);font-weight:600;}
 
 .tag{display:inline-block;font-family:var(--font-ui);font-size:.78rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;padding:.05rem .38rem;border-radius:2px;vertical-align:middle;line-height:1.23rem;margin:0 1px;}
@@ -345,7 +346,9 @@ function roleLabel(id, size) {
 /* icons: show item icons in the tags (action lines only - notes stay text) */
 let used = new Map();   // icon id -> icon, for every item in the view being built
 function inline(src, where, icons) {
-  let s = esc(src);
+  // `code` is kept exactly as written, e.g. a RuneLite setting to copy
+  const code = [];
+  let s = esc(src).replace(/`([^`]+)`/g, (_, c) => `\u0000${code.push(c) - 1}\u0000`);
   s = s.replace(/\[(?:(g|r|m|mg|y):)?([^\]]+)\]/g, (_, t, name) => {
     let cls = t ? 'tag-' + t : TYPE_CLASS[ITEMS[name.toLowerCase()]];
     if (!cls) { warn(`Unknown item [${name}] in ${where} — add it to data/items.js or give a colour like [y:${name}]`); cls = 'tag-unknown'; }
@@ -357,7 +360,8 @@ function inline(src, where, icons) {
     if (!raid.roles[id]) { warn(`Unknown role {${id}} in ${where}`); return m; }
     return `<span class="role c-${raid.roles[id].color}">${esc(roleLabel(id, state.size))}</span>`;
   });
-  return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${code[i]}</code>`);
 }
 
 /* ── Scoping ────────────────────────────────────────────────────────── */
