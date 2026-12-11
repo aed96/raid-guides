@@ -356,11 +356,11 @@ registerRaid({
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap · thrall as you start' },
           { roles: 'frz', step: 'Pre', do: 'Thrall as you start' },
-          { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadyl censer → 1× accurate [Tbow]' },
-          { roles: 'frz', step: 'Start', do: '[ZCB Spec] → Ancient censer is up → [ZCB Spec] → Armadyl censer is up → 1× accurate [Tbow]' },
-          { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadyl censer → 1× accurate [Tbow]' },
-          { roles: ['horn', 'dps'], tip: 'Each censer only needs one click: whichever of you is closer takes it.' },
-          { highlight: 'Never hold the Armadyl censer for a later phase: P1 is where it saves the most time.' },
+          { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
+          { roles: 'frz', step: 'Start', do: '[ZCB Spec] → Ancient censer is up → [ZCB Spec] → Armadylean censer is up → 1× accurate [Tbow]' },
+          { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
+          { roles: ['horn', 'dps'], tip: 'Each censer needs one click: agree before the fight which of you takes each one.' },
+          { highlight: 'Never hold the Armadylean censer for a later phase: P1 is where it saves the most time.' },
         ]},
         { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 5× [Obligator]', notes: ['Step on every crack, or he heals.'] },
@@ -373,14 +373,14 @@ registerRaid({
           { warn: 'Stay above 30 HP for the green special that ends this part.' },
           { step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special', notes: [
             'Good damage sends him straight into the 25% special. Otherwise he walks to a corner: range him until he gets there, then repeat.' ] },
-          { step: 'End', do: 'Stand opposite the Bandos censer · fresh thrall for P2' },
+          { step: 'End', do: 'Stand opposite the Bandosian censer · fresh thrall for P2' },
         ]},
         { title: '545 Opening (optional)', sizes: '3s', mode: 'efficient', blocks: [
           'Slightly faster and harder to pull off. Both censers go off at the very start, so the whole team has to do it together.',
           { roles: ['frz', 'dps'], step: 'Specs', do: '[ZCB Spec] → 1× [Tbow] → [ZCB Spec]' },
-          { step: 'Censers', do: 'One player: 1st attack → Armadyl censer → run to the Ancient censer, [Tbow] → Ancient censer → [ZCB Spec]', notes: [
+          { step: 'Censers', do: 'One player: 1st attack → Armadylean censer → run to the Ancient censer, [Tbow] → Ancient censer → [ZCB Spec]', notes: [
             'That player starts the fight last. Easiest for {dps}.',
-            'The Armadyl censer makes ranged weapons attack every 4 ticks, so click sooner than usual.' ] },
+            'The Armadylean censer makes ranged weapons attack every 4 ticks, so click sooner than usual.' ] },
           { step: 'Corner', do: 'Melee gear after the 3rd shot → 5× [Obligator]' },
         ]},
         { title: 'Team Specs', notSizes: '3s', blocks: [
@@ -402,14 +402,25 @@ registerRaid({
     {
       id: 'p2', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P2'], subtitle: 'Final boss · Phase 2 — portal waves', icon: '②', group: 'Ocellus',
+      tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/sTYVH53u' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
-          { roles: 'horn', spec: '[Elder Maul] 1st hit → [Tbow] while dodging portal waves', more: {
-              'Fast P1': '(<1:30) maul the 2nd portals, or save spec for [Kisten] in P3' } },
-          { roles: ['frz', 'dps'], spec: 'No spec — hold until P3 · [Tbow] while dodging portal waves' },
+          { roles: 'horn', spec: '[Elder Maul Spec] 1st hit → [Tbow]', more: {
+              'No spec yet': 'maul as the 1st portals finish or the 2nd begin',
+              'Or': 'keep it for [Kisten] in P3' } },
+          { roles: ['frz', 'dps'], spec: 'No spec: hold it for P3' },
         ]},
-        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: 'horn', step: 'Start', do: '[Elder Maul Spec] → heal up as needed → rapid [Tbow]' },
+          { roles: ['frz', 'dps'], step: 'Start', do: 'Heal up as needed → 1× accurate [Tbow] → rapid [Tbow]' },
+          { roles: ['horn', 'dps'], tip: '**Optional:** Venge {frz} during this phase.' },
+        ]},
+        { title: 'Portals', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Skip', do: 'Accurate [Tbow] → rapid [Tbow] → move in as the 2nd hit lands → back out and keep shooting', notes: [
+            'Repeat for every set. Start on the skip tiles.' ] },
+          { step: 'New set', do: '1× [Asc. crossbows] to stay in cycle → back to [Tbow]' },
           { warn: "Wave skipping costs 0 ticks, but messing it up means less HP for Venge bombing in P3. Don't ego it if you can't do it perfectly." },
+          "Can't skip yet? Any route works if it loses no ticks.",
         ]},
         { title: 'Team Specs', blocks: [
           { notSizes: '3s', tip: '1× [Elder Maul] (optional in duos)' },
@@ -428,20 +439,44 @@ registerRaid({
     {
       id: 'p3', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P3'], subtitle: 'Final boss · Phase 3 — platforms', icon: '③', group: 'Ocellus',
+      tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/sTYVH53u' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
-          { roles: 'horn', spec: '[Kisten] at 90+ spec or before an untether', more: {
+          { roles: 'horn', spec: '1st hit: [Kisten], or a normal hit with the maul if you have no spec', more: {
+              'Why the maul': 'the Bandosian censer makes your next hit a max hit, and the maul maxes higher than [Obligator]',
+              'Later': '[Kisten] at 90+ spec, before an untether, or in Q3 to skip the Void Spin',
               'Otherwise': 'bank 90+ spec for P4' } },
-          { roles: ['frz', 'dps'], spec: '[Elder Maul] 1st hit → [Kisten] at 90+ or before an untether', more: {
+          { roles: ['frz', 'dps'], spec: '[Elder Maul Spec] on the 1st hit → [Kisten] at 90+ spec, before an untether, or in Q3 to skip the Void Spin', more: {
               'Otherwise': 'go into P4 with 90+ spec' } },
         ]},
-        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
+        { title: 'Quadrants', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Tank', do: 'Q1 {horn} → Q2 {frz} → Q3 {dps}', notes: [
+            'The tank starts on the tank tile. Everyone else stands opposite on the numbered tile (1, 2, 3) for the 10% backstab bonus.' ] },
           'Preposition the tank so the others get the 10% damage buff immediately.',
+          { step: 'Start', do: 'Bandosian censer → 1st hit (see Spec) · thrall · [Death Charge]', notes: [
+            'Thrall and Death Charge again at the start of every quadrant.',
+            'Drop void pools on the edge of the quadrant, never next to him.' ] },
           'Always tank/DPS north/south and bait Insolence from his middle tile. He throws it east; step out south-west to hit from the back and keep the 10% buff.',
+          { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank, so you stay behind him' },
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
             '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
             "These shots do a lot of damage — don't skip them." ] },
-          'Venge on cooldown. Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).',
+        ]},
+        { title: 'Venge', sizes: '3s', mode: 'efficient', roles: ['horn', 'dps'], blocks: [
+          { step: 'Prio', do: 'Insolence › Void Spin sawblade › pulse › auto' },
+          'Cast it once the special starts. On cooldown it goes to an auto and is wasted.',
+          { warn: "Don't Venge a sawblade that would phase him. It costs you several [Obligator] hits and makes everyone late to [Tbow]." },
+          { step: 'Low HP', do: 'Under 60 with a Venge coming: Blood fury on · Saradomin censer for healing around a Venge' },
+          { tip: 'Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).' },
+        ]},
+        { title: 'Voids', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Blue', do: 'Void Augmenter: {frz} 3-way [Shadow], even while tanking' },
+          { step: 'Green', do: 'Void Siphon: {horn}, or {dps} when Horn tanks → stand between it and him → 1× [Tbow]', notes: [
+            'Blocking it heals you. At full HP, Heal Other a teammate.',
+            'The kill heals 22: leave it to whoever is lowest.' ] },
+          { step: 'Purple', do: 'Void Rift: {dps}, or {horn} when DPS tanks → 2× [Asc. crossbows] → [Obligator] straight away for a 1-tick hit', notes: [
+            'Shoot from 5 tiles or closer, or the 1-tick hit fails. Leaving the backstab spot for it is still worth it.',
+            'Back behind him right after.' ] },
         ]},
         { title: 'Team Specs', blocks: [
           { notSizes: '3s', tip: '1–2× [Elder Maul]' },
@@ -449,14 +484,14 @@ registerRaid({
         { title: 'Casual', mode: 'casual', blocks: [
           'Always stand opposite the tank for the 10% damage bonus.',
           'Drop void pools along the edges of the quadrant.',
-          'Insolence: rotate counterclockwise with the team on each attack, whether or not it targets you. On a corner, step 1 tile diagonal, then continue to the other corner.',
+          'Insolence: rotate clockwise with the team on each attack, whether or not it targets you. On a corner, step 1 tile diagonal, then continue to the other corner.',
           '[Death Charge] void augmenters, void rifts and void siphons.',
           '{frz} [Shadow] the blue void augmenters.',
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: '2 [Tbow] hits before rotating to the next quadrant.' },
-          'Coordinate Death Charges.',
-          'Coordinate void siphon heals.',
+          { notSizes: '3s', tip: 'Coordinate Death Charges.' },
+          { notSizes: '3s', tip: 'Coordinate void siphon heals.' },
           { notSizes: '3s', highlight: '**Max efficiency:** rotate quadrants clockwise; the tank forces Ocellus to face away from where you jump, keeping the 10% damage bonus for the 2 [Tbow] hits.' },
         ]},
       ],
@@ -467,16 +502,27 @@ registerRaid({
       id: 'p4', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P4'], subtitle: 'Final boss · Phase 4', icon: '④', group: 'Ocellus',
       sections: [
-        { title: 'Spec — All Roles', sizes: '3s', box: true, blocks: [
-          { spec: '[ZCB Spec] first ranged hit → Surge → [Kisten]', more: {
-              'Dump all spec': '— but not during the 2-tick part' } },
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
+          { spec: '[ZCB Spec] as ranged hit 2 or 7 → Surge → [Kisten] in melee', more: {
+              'ZCB': 'with 75+ spec, or 100 and a Surge',
+              'Kisten': 'with 50+ spec, or 100 and no Surge',
+              'Never': 'during the 2-tick part',
+              'Option': 'ZCB as your 2nd shot leaving Q3: it lands in P4 for full damage' } },
         ]},
         { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           { highlight: 'Before your HP is halved: be healthy, with an active Venge, a **thrall** summoned and Death Charge active.' },
-          '[Tbow] him the instant he spawns and 2-tick as usual. Save Venge until after his AOE prayer attack.',
-          'Leaving the melee phase: your first [Tbow] hit on Ocellus does full damage — take it, then clear the void rifts.',
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge {frz}, or yourself when your HP is high' },
+          { step: 'Melee', do: '1× [Obligator]' },
+          { step: 'Range', do: 'Ranged gear → 7× [Tbow]: 2, then the 2-tick walk to your Soul Fragment', notes: [
+            'Thrall after your 1st ranged hit.',
+            'Soul Siphon halves your HP: Venge it.' ] },
+          { step: 'Melee', do: 'Collect your fragment → melee gear → Surge → [Kisten] → [Obligator]', notes: [
+            'Pray against the Void Blast. A fragment left behind heals him.' ] },
+          { step: 'Again', do: 'Not dead by the next ranged phase? [Tbow] him and repeat' },
+          { roles: 'frz', tip: "He still won't die in time? Clear each Void Rift before it blows up." },
+          { roles: ['horn', 'dps'], tip: "Void Rifts are {frz}'s job, and only if he won't die in time." },
         ]},
-        { title: 'Team Specs', blocks: [
+        { title: 'Team Specs', notSizes: '3s', blocks: [
           '[ZCB Spec] / [Kisten] on full-damage windows',
           'Surge potion during P4 (if available)',
         ]},
@@ -487,7 +533,7 @@ registerRaid({
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: '[Obligator] first hit.' },
-          '[Obligator] after the 2-tick [Tbow] walk on the first available hit.',
+          { notSizes: '3s', tip: '[Obligator] after the 2-tick [Tbow] walk on the first available hit.' },
         ]},
       ],
     },
