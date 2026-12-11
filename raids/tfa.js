@@ -345,25 +345,51 @@ registerRaid({
     {
       id: 'p1', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P1'], subtitle: 'Final boss · Phase 1', icon: '①', group: 'Ocellus',
+      tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/sTYVH53u' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
-          { roles: 'horn', spec: '[Ralos] → Ancient (Zaros) censer → 1 [Asc. crossbow] auto → [ZCB Spec]', more: {
-              'Censer': 'grab it immediately after the Ralos' } },
-          { roles: 'frz', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge', more: {
-              'Ralos missed': '(<2 splats) [Ralos] instead of the 2nd ZCB, then no spec until P3' } },
-          { roles: 'dps', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge' },
+          { roles: 'horn', spec: '[Ralos] → [ZCB Spec]', more: { 'Censers': 'Ancient before the ZCB, Armadyl after it' } },
+          { roles: 'frz', spec: '[ZCB Spec] → [ZCB Spec] → Surge', more: {
+              'Ralos under 2 splats': 'backup [Ralos] in place of the 2nd ZCB, then no spec until P3' } },
+          { roles: 'dps', spec: '[ZCB Spec] → [ZCB Spec] → Surge', more: { 'Censers': 'Ancient between the ZCBs, Armadyl after the 2nd' } },
         ]},
-        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
-          { step: 'DPS', do: '[Asc. crossbows] (or [Tbow]) while following him → [Obligator] when he drops melee prayer', notes: ['Swap to Obligator for the 7 scars and tank the stomp with Venge.'] },
-          'Camp Blood fury: more HP means more Venge bombing.',
-          { strip: false, tip: 'Weapon DPS, best › worst: [Obligator] › [Asc. crossbows] › [Tbow] / [BP] › [Scythe] / [Inq mace] › [Soulreaper axe] › [Emberlight] › [Bludgeon] / [Hasta]' },
+        { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap · thrall as you start' },
+          { roles: 'frz', step: 'Pre', do: 'Thrall as you start' },
+          { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadyl censer → 1× accurate [Tbow]' },
+          { roles: 'frz', step: 'Start', do: '[ZCB Spec] → Ancient censer is up → [ZCB Spec] → Armadyl censer is up → 1× accurate [Tbow]' },
+          { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadyl censer → 1× accurate [Tbow]' },
+          { roles: ['horn', 'dps'], tip: 'Each censer only needs one click: whichever of you is closer takes it.' },
+          { highlight: 'Never hold the Armadyl censer for a later phase: P1 is where it saves the most time.' },
         ]},
-        { title: 'Team Specs', blocks: [
+        { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 5× [Obligator]', notes: ['Step on every crack, or he heals.'] },
+          { roles: 'horn', tip: 'Your Ralos opening costs you the 5th hit, unless he is already under 67%.' },
+          { roles: ['horn', 'dps'], step: 'Slam', do: 'Take it on Venge if that puts him under 67%' },
+        ]},
+        { title: 'Middle — 67% and 25%', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Melee', do: '8× [Obligator], stepping on every crack' },
+          { roles: ['horn', 'dps'], step: 'Slam', do: 'Take it on Venge when dodging would cost you a tick', notes: ['Around 60 HP or lower? Wear Blood fury first.'] },
+          { warn: 'Stay above 30 HP for the green special that ends this part.' },
+          { step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special', notes: [
+            'Good damage sends him straight into the 25% special. Otherwise he walks to a corner: range him until he gets there, then repeat.' ] },
+          { step: 'End', do: 'Stand opposite the Bandos censer · fresh thrall for P2' },
+        ]},
+        { title: '545 Opening (optional)', sizes: '3s', mode: 'efficient', blocks: [
+          'Slightly faster and harder to pull off. Both censers go off at the very start, so the whole team has to do it together.',
+          { roles: ['frz', 'dps'], step: 'Specs', do: '[ZCB Spec] → 1× [Tbow] → [ZCB Spec]' },
+          { step: 'Censers', do: 'One player: 1st attack → Armadyl censer → run to the Ancient censer, [Tbow] → Ancient censer → [ZCB Spec]', notes: [
+            'That player starts the fight last. Easiest for {dps}.',
+            'The Armadyl censer makes ranged weapons attack every 4 ticks, so click sooner than usual.' ] },
+          { step: 'Corner', do: 'Melee gear after the 3rd shot → 5× [Obligator]' },
+        ]},
+        { title: 'Team Specs', notSizes: '3s', blocks: [
           '2× [Ralos] hitsplats',
           { notSizes: '3s', tip: 'Surge potion in P1 / at the start of P2 as soon as available' },
         ]},
         { title: 'Casual', mode: 'casual', blocks: [
           'Step on all cracks in the floor to stop Ocellus healing.',
+          { strip: false, tip: 'Weapon DPS, best › worst: [Obligator] › [Asc. crossbows] › [Tbow] / [BP] › [Scythe] / [Inq mace] › [Soulreaper axe] › [Emberlight] › [Bludgeon] / [Hasta]' },
           'Missing ticks or missing cracks? Then [Asc. crossbows] are better DPS than [Obligator].',
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
