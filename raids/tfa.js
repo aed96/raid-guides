@@ -299,13 +299,12 @@ registerRaid({
           { roles: ['horn', 'dps'], step: 'Bind 1', do: 'Venge as he binds you → dodge the fireballs → take the explosion', notes: [
             'Only when healthy. Low? Use the pillar and take a mage hit on Venge later.',
             'Armadyl brew back up afterwards.' ] },
-          { roles: 'frz', step: 'Bind 1', do: 'Get behind the pillar' },
-          { step: 'Bind 2 · 3', do: 'Get behind the pillar' },
+          { roles: 'frz', step: 'Binds', do: 'Get behind the pillar every time' },
+          { roles: ['horn', 'dps'], step: 'Bind 2 · 3', do: 'Get behind the pillar' },
           { roles: ['horn', 'dps'], step: 'Pillar 2', do: 'As it goes down: Spellbook Swap → [Death Charge]', notes: ['Any earlier and it runs out before melee.'] },
           { roles: 'frz', step: 'Pillar 2', do: 'As it goes down: [Death Charge]', notes: ['Any earlier and it runs out before melee.'] },
           { step: 'Repot', do: 'Super restore + Divine super combat while the 3rd pillar still stands' },
           'Burn: 20 ticks, restarted by every new one. It never clears next to fire or a corpse.',
-          'Optional: wear the Lightbearer until you are back to 10% spec, then the Venator ring.',
         ]},
         { title: 'Melee', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Start', do: 'Melee gear as the 3rd pillar falls · pray range · [Obligator]-flinch Xarth' },
