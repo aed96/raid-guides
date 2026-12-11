@@ -148,7 +148,7 @@ grid.innerHTML = RAID_LIST.map(r => `
       document.getElementById('credits').insertAdjacentHTML('beforeend', `<div><dt>${esc(entry.name)}</dt>${(sources.length ? sources : [{}]).map(s =>
         `<dd>${s.for ? esc(s.for) + ': ' : ''}${!s.name ? '<span class="todo">source to be added</span>'
           : s.url ? `<a class="who" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : `<span class="who">${esc(s.name)}</span>`}</dd>`).join('')}</div>`);
-      // #--<room>: size and seat left empty, so the guide keeps your last ones
+      // #--<room>: size and role left empty, so the guide keeps your last ones
       card.querySelector('.room-links').innerHTML = registered.rooms.map(room =>
         `<a href="guide.html?raid=${encodeURIComponent(entry.id)}#--${encodeURIComponent(room.id)}">${esc(room.nav || room.title.join(' ').trim())}</a>`).join('');
     }

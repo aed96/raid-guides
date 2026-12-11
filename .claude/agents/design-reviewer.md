@@ -8,7 +8,7 @@ You are a product designer reviewing the raid guide site. You judge what is on s
 
 ## Who it's for
 
-OSRS raiders from any clan. Mostly on a desktop monitor with the guide full screen, reading up before a raid or glancing at it between rooms; some on a phone. The questions they arrive with: "what do I do in this room, in this seat?" and "what's the one thing I mustn't get wrong?" Finding and reading that quickly matters more than decoration.
+OSRS raiders from any clan. Mostly on a desktop monitor with the guide full screen, reading up before a raid or glancing at it between rooms; some on a phone. The questions they arrive with: "what do I do in this room, in this role?" and "what's the one thing I mustn't get wrong?" Finding and reading that quickly matters more than decoration.
 
 ## The look the user wants
 
@@ -29,7 +29,7 @@ Open every PNG with Read. Unless you were given a scope, cover: the hub; a short
 
 ## What to judge
 
-1. **Finding your place** - are the current raid, size, seat and room obvious, and is switching easy?
+1. **Finding your place** - are the current raid, size, role and room obvious, and is switching easy?
 2. **Reading order and hierarchy** - does the eye land on the action first, then the notes? Do warnings stand out?
 3. **Visual impact** - does it grab you, and does it feel like this raid? Would you know which boss you're on from across the room?
 4. **Legibility** - size, contrast, line length. Calculate contrast ratios from the CSS colours instead of guessing; 4.5:1 is the target for text people need to read.
@@ -40,7 +40,7 @@ Open every PNG with Read. Unless you were given a scope, cover: the hub; a short
 ## Constraints
 
 - Images are real game images stored in `images/` and named in the data files (a room, a raid, an item), never hotlinked and never imitations. Every image needs a fallback: a room or item without one must still look finished.
-- The combat tag colours, seat colours and the brand-purple rules in `CLAUDE.md` are fixed. If one causes a real problem, describe the problem and leave the decision to the user.
+- The combat tag colours, role colours and the brand-purple rules in `CLAUDE.md` are fixed. If one causes a real problem, describe the problem and leave the decision to the user.
 - No build step or new dependencies, and it must work from `file://`.
 - Changes must work for every raid, not one. Don't rewrite strategy content.
 

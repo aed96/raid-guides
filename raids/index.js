@@ -8,9 +8,9 @@
      atmos  one very dark colour, used only as a glow behind the art */
 const RAID_LIST = [
   { id: 'tob', name: 'Theatre of Blood',      file: 'raids/tob.js',
-    desc: 'Room-by-room strategy by seat and team size, plus gear and inventory setups.',
+    desc: 'Room-by-room strategy by role and team size, plus gear and inventory setups.',
     logo: 'images/tob/logo.webp', art: 'images/tob/verzik.webp', focus: '50% 45%', atmos: '#5c1020' },
   { id: 'tfa', name: 'The Fractured Archive', file: 'raids/tfa.js',
-    desc: 'Spec procedure by seat, plus casual and efficient standards for every room.',
+    desc: 'Spec procedure by role, plus casual and efficient standards for every room.',
     logo: 'images/tfa/logo.webp', art: 'images/tfa/ocellus.webp', focus: '50% 10%', atmos: '#1d4a2a' },
 ];

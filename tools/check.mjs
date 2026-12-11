@@ -1,7 +1,7 @@
 /* Checks the guide in headless Chrome. No dependencies - needs Node 22+ and Chrome.
 
    node tools/check.mjs
-     Opens every raid x size x seat x room (x mode) at every width, plus the
+     Opens every raid x size x role x room (x mode) at every width, plus the
      hub. Fails (exit 1) on content WARNINGS, script errors, sideways scroll
      or an image that is named in the data but missing from disk. Sources
      still without a name are listed, but don't fail it.
@@ -105,11 +105,11 @@ async function openBrowser() {
    view. Anything not actually shown is reported. */
 const SWEEP = `(() => {
   const bad = [], notShown = []; let count = 0;
-  for (const [size, s] of Object.entries(raid.sizes)) for (const seat of s.seats)
+  for (const [size, s] of Object.entries(raid.sizes)) for (const role of s.roles)
     for (const room of raid.rooms) for (const mode of (raid.modes || [{}])) {
-      const view = [size, seat, room.id, mode.id].filter(Boolean).join('-');
-      applyState({ size, seat, room: room.id, mode: mode.id }); render(); count++;
-      const shown = [state.size, state.seat, state.room, state.mode].filter(Boolean).join('-');
+      const view = [size, role, room.id, mode.id].filter(Boolean).join('-');
+      applyState({ size, role, room: room.id, mode: mode.id }); render(); count++;
+      const shown = [state.size, state.role, state.room, state.mode].filter(Boolean).join('-');
       if (shown !== view) notShown.push(view);
       const d = document.documentElement;
       if (d.scrollWidth > d.clientWidth) bad.push(view + ' (' + d.scrollWidth + ' > ' + d.clientWidth + ')');

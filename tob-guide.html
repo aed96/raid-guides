@@ -11,13 +11,13 @@
   is unchanged, so it is passed straight through.
 -->
 <script>
-  // Carry over the remembered size/seat/room once, so nobody lands back on
+  // Carry over the remembered size/role/room once, so nobody lands back on
   // 3s / Mage / Maiden after the move. Storage can throw - never block on it.
   try {
     var old = localStorage.getItem('tob-guide-state');
     if (old && !localStorage.getItem('guide-state-tob')) {
       var s = JSON.parse(old);
-      localStorage.setItem('guide-state-tob', JSON.stringify({ size: s.size, seat: s.role, room: s.room }));
+      localStorage.setItem('guide-state-tob', JSON.stringify({ size: s.size, role: s.role, room: s.room }));
     }
   } catch (e) {}
   location.replace('guide.html?raid=tob' + location.hash);

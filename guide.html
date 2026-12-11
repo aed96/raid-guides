@@ -55,19 +55,19 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 #controls{display:flex;flex-direction:column;gap:.9rem;padding:1rem 1.25rem 1.1rem;border-bottom:1px solid var(--border);}
 .ctl-label,.sidebar-label{font-family:var(--font-label);font-size:.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--label);}
 .ctl-label{margin-bottom:.4rem;}
-/* --cols is set by the script: 4 seats -> 2x2, 5 -> 3+2 */
+/* --cols is set by the script: 4 roles -> 2x2, 5 -> 3+2 */
 .pill-group{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:4px;}
 .pill{font-family:var(--font-ui);font-size:.95rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;padding:.3rem .4rem;border-radius:3px;border:1px solid var(--border-bright);background:transparent;color:var(--text-dim);cursor:pointer;transition:all 0.14s;white-space:nowrap;}
 .pill:hover{color:var(--text);border-color:#5a4a78;}
 .size-pill.active{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);}
-/* Mode is neutral on purpose: yellow is size/spec, colours are seats */
+/* Mode is neutral on purpose: yellow is size/spec, colours are roles */
 .mode-pill.active{background:var(--panel2);border-color:#5a4a78;color:#e0e8f0;}
-/* Seat colours - the raid file picks one per seat */
-.seat-pill.active.c-range{background:var(--range-dim);border-color:var(--range-border);color:var(--range);}
-.seat-pill.active.c-mage {background:var(--mage-dim); border-color:var(--mage-border); color:var(--mage);}
-.seat-pill.active.c-green{background:var(--green-dim);border-color:var(--green-border);color:var(--green);}
-.seat-pill.active.c-melee{background:var(--melee-dim);border-color:var(--melee-border);color:var(--melee);}
-.seat-pill.active.c-warn {background:var(--warn-dim); border-color:var(--warn-border); color:var(--warn);}
+/* Role colours - the raid file picks one per role */
+.role-pill.active.c-range{background:var(--range-dim);border-color:var(--range-border);color:var(--range);}
+.role-pill.active.c-mage {background:var(--mage-dim); border-color:var(--mage-border); color:var(--mage);}
+.role-pill.active.c-green{background:var(--green-dim);border-color:var(--green-border);color:var(--green);}
+.role-pill.active.c-melee{background:var(--melee-dim);border-color:var(--melee-border);color:var(--melee);}
+.role-pill.active.c-warn {background:var(--warn-dim); border-color:var(--warn-border); color:var(--warn);}
 
 /* Rooms */
 #sidebar{padding:.7rem 0 1.5rem;}
@@ -104,7 +104,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .room-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.92rem;color:var(--text-dim);}
 .room-meta .sep{color:var(--text-faint);}
 .room-meta .size{color:var(--accent);font-family:var(--font-ui);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
-.room-meta .seat{font-size:.85rem;line-height:1.35rem;padding:0 .4rem;}
+.room-meta .role{font-size:.85rem;line-height:1.35rem;padding:0 .4rem;}
 
 /* Who the procedure comes from - only shown once a source has a name */
 .sources{margin-top:.45rem;font-size:.92rem;color:var(--label);}
@@ -175,11 +175,11 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 /* Item missing from data/items.js - deliberately loud so it gets fixed */
 .tag-unknown{color:#fff;border:1px dashed #fff;}
 
-.seat{display:inline-block;font-family:var(--font-ui);font-size:.78rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;padding:0 .3rem;border-radius:2px;vertical-align:middle;line-height:1.15rem;border:1px solid currentColor;}
-.seat.c-range{color:var(--range);} .seat.c-mage{color:var(--mage);} .seat.c-green{color:var(--green);}
-.seat.c-melee{color:var(--melee);} .seat.c-warn{color:var(--warn);}
+.role{display:inline-block;font-family:var(--font-ui);font-size:.78rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;padding:0 .3rem;border-radius:2px;vertical-align:middle;line-height:1.15rem;border:1px solid currentColor;}
+.role.c-range{color:var(--range);} .role.c-mage{color:var(--mage);} .role.c-green{color:var(--green);}
+.role.c-melee{color:var(--melee);} .role.c-warn{color:var(--warn);}
 
-/* Room has no write-up for this seat and is showing another seat's (seatFallback) */
+/* Room has no write-up for this role and is showing another role's (roleFallback) */
 .fallback-note{padding:.55rem var(--pad);background:var(--panel2);border-bottom:1px solid var(--border);
   font-family:var(--font-label);font-size:.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--label);line-height:1.5;}
 
@@ -248,7 +248,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   #controls,.ctl{display:contents;}
   .ctl-label{display:none;}
   .ctl#mode-ctl[hidden]{display:none;}
-  /* 5s ToB has five seat pills - more than fit beside the rest at 320px */
+  /* 5s ToB has five role pills - more than fit beside the rest at 320px */
   .pill-group{display:flex;flex-wrap:wrap;gap:4px;row-gap:4px;margin-right:6px;}
   .pill{font-size:13px;min-height:32px;padding:3px 11px;}
   #sidebar{position:relative;flex:0 0 calc(100% + 20px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:1px -10px 0;padding:6px 10px;border-top:1px solid var(--border);}
@@ -289,7 +289,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   <nav id="raid-list" aria-label="Raids"></nav>
   <div id="controls">
     <div class="ctl"><div class="ctl-label">Team size</div><div class="pill-group" id="size-pills"></div></div>
-    <div class="ctl"><div class="ctl-label">Seat</div><div class="pill-group" id="seat-pills"></div></div>
+    <div class="ctl"><div class="ctl-label">Role</div><div class="pill-group" id="role-pills"></div></div>
     <div class="ctl" id="mode-ctl"><div class="ctl-label">Mode</div><div class="pill-group" id="mode-pills"></div></div>
   </div>
   <nav id="sidebar" aria-label="Rooms"></nav>
@@ -304,7 +304,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 <script>
 /* ═══ Guide renderer ═════════════════════════════════════════════════════
    Raid content lives in raids/<id>.js as data; this page lays it out.
-   guide.html?raid=<id>#<size>-<seat>-<room>[-<mode>]
+   guide.html?raid=<id>#<size>-<role>-<room>[-<mode>]
 
    Loading uses plain <script> tags, not fetch() - browsers refuse fetch()
    on file://, and the guide must open straight from disk. */
@@ -327,19 +327,19 @@ const TYPE_CLASS = { range: 'tag-g', melee: 'tag-m', magic: 'tag-mg', spec: 'tag
 let raid = null;
 function registerRaid(r) { raid = r; }
 
-/* Problems found in the content (unknown items/seats/sizes). Logged to the
+/* Problems found in the content (unknown items/roles/sizes). Logged to the
    console and kept here so a headless check can read them. */
 const WARNINGS = [];
 function warn(msg) { if (!WARNINGS.includes(msg)) { WARNINGS.push(msg); console.warn('[guide] ' + msg); } }
 
-let state = { size: null, seat: null, room: null, mode: null };
+let state = { size: null, role: null, room: null, mode: null };
 
 /* ── Inline shorthand → HTML ────────────────────────────────────────── */
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function seatLabel(id, size) {
+function roleLabel(id, size) {
   const over = raid.sizes[size] && raid.sizes[size].labels;
-  return (over && over[id]) || raid.seats[id].label;
+  return (over && over[id]) || raid.roles[id].label;
 }
 
 /* icons: show item icons in the tags (action lines only - notes stay text) */
@@ -354,30 +354,30 @@ function inline(src, where, icons) {
     return `<span class="tag ${cls}">${icon && icons ? `<img src="${iconSrc(icon)}" alt="">` : ''}${name}</span>`;
   });
   s = s.replace(/\{(\w+)\}/g, (m, id) => {
-    if (!raid.seats[id]) { warn(`Unknown seat {${id}} in ${where}`); return m; }
-    return `<span class="seat c-${raid.seats[id].color}">${esc(seatLabel(id, state.size))}</span>`;
+    if (!raid.roles[id]) { warn(`Unknown role {${id}} in ${where}`); return m; }
+    return `<span class="role c-${raid.roles[id].color}">${esc(roleLabel(id, state.size))}</span>`;
   });
   return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
 }
 
 /* ── Scoping ────────────────────────────────────────────────────────── */
 const list = v => v == null ? null : [].concat(v);
-function inScope(o, seat) {
-  const sizes = list(o.sizes), notSizes = list(o.notSizes), seats = list(o.seats), mode = list(o.mode);
+function inScope(o, role) {
+  const sizes = list(o.sizes), notSizes = list(o.notSizes), roles = list(o.roles), mode = list(o.mode);
   return (!sizes || sizes.includes(state.size))
       && (!notSizes || !notSizes.includes(state.size))
-      && (!seats || seats.includes(seat))
+      && (!roles || roles.includes(role))
       && (!mode  || !raid.modes || mode.includes(state.mode));
 }
 
-/* raid.seatFallback { mdps2: 'mdps' }: a room that never names the seat in
-   a seats: list shows the fallback seat's content instead, under a banner.
-   Naming the seat anywhere in a room gives it its own write-up there. */
-function shownSeat(room) {
-  const fb = raid.seatFallback && raid.seatFallback[state.seat];
-  if (!fb) return state.seat;
-  const names = o => typeof o !== 'string' && (list(o.seats) || []).includes(state.seat);
-  return room.sections.some(sec => names(sec) || sec.blocks.some(names)) ? state.seat : fb;
+/* raid.roleFallback { mdps2: 'mdps' }: a room that never names the role in
+   a roles: list shows the fallback role's content instead, under a banner.
+   Naming the role anywhere in a room gives it its own write-up there. */
+function shownRole(room) {
+  const fb = raid.roleFallback && raid.roleFallback[state.role];
+  if (!fb) return state.role;
+  const names = o => typeof o !== 'string' && (list(o.roles) || []).includes(state.role);
+  return room.sections.some(sec => names(sec) || sec.blocks.some(names)) ? state.role : fb;
 }
 
 /* ── Blocks ─────────────────────────────────────────────────────────── */
@@ -431,7 +431,7 @@ function boxLineHTML(b, where) {
 function roomMeta(room) {
   const mode = raid.modes && raid.modes.find(m => m.id === state.mode);
   const parts = [room.subtitle && esc(room.subtitle), `<span class="size">${esc(state.size)}</span>`,
-    `<span class="seat c-${raid.seats[state.seat].color}">${esc(seatLabel(state.seat, state.size))}</span>`,
+    `<span class="role c-${raid.roles[state.role].color}">${esc(roleLabel(state.role, state.size))}</span>`,
     mode && esc(mode.label)].filter(Boolean);
   return `<div class="room-meta">${parts.join('<span class="sep">·</span>')}</div>`;
 }
@@ -455,7 +455,7 @@ function loadout() {
     `<li><img src="${iconSrc(i, true)}" alt="">${esc(i.label)}</li>`).join('')}</ul></div>`;
 }
 
-/* Boss art. Only touched when the picture changes, so switching seat or
+/* Boss art. Only touched when the picture changes, so switching role or
    size doesn't replay it. A file that won't load falls back to no art. */
 function showArt(room) {
   const stage = document.getElementById('stage'), box = document.getElementById('art');
@@ -478,18 +478,18 @@ function showArt(room) {
 function roomHTML(room) {
   const head = `<div class="room-header"><div class="room-title">${room.title[0] ? esc(room.title[0]) + ' ' : ''}<span>${esc(room.title[1])}</span></div>`
         + roomMeta(room);
-  const seat = shownSeat(room);
+  const role = shownRole(room);
   let note = '';
-  if (seat !== state.seat)
-    note = `<div class="fallback-note">Same as ${esc(seatLabel(seat, state.size))} — no separate write-up for this room yet</div>`;
+  if (role !== state.role)
+    note = `<div class="fallback-note">Same as ${esc(roleLabel(role, state.size))} — no separate write-up for this room yet</div>`;
   // Each section is one card; on wide screens the cards flow into columns
   let body = '';
   const credits = [];
   used = new Map();
   for (const sec of room.sections) {
-    if (!inScope(sec, seat)) continue;
+    if (!inScope(sec, role)) continue;
     const where = `${room.id} / ${sec.title || 'untitled'}`;
-    const blocks = sec.blocks.filter(b => typeof b === 'string' || inScope(b, seat));
+    const blocks = sec.blocks.filter(b => typeof b === 'string' || inScope(b, role));
     if (!blocks.length) continue;
     credits.push(...creditKeys(sec, room));
     const own = sec.credit ? sourcesHTML(list(sec.credit)) : '';
@@ -502,17 +502,17 @@ function roomHTML(room) {
     }
   }
   if (body) body = `<div class="room-body">${body}</div>`;
-  return head + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(seatLabel(state.seat, state.size))}</div>`);
+  return head + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(roleLabel(state.role, state.size))}</div>`);
 }
 
 /* Render every string once, regardless of the current filters, so every
-   unknown item or seat is reported - not just the ones on screen. */
+   unknown item or role is reported - not just the ones on screen. */
 function validate() {
-  const sizeIds = Object.keys(raid.sizes), seatIds = Object.keys(raid.seats);
+  const sizeIds = Object.keys(raid.sizes), roleIds = Object.keys(raid.roles);
   const modeIds = (raid.modes || []).map(m => m.id);
   const check = (o, where) => {
     for (const s of [...(list(o.sizes) || []), ...(list(o.notSizes) || [])]) if (!sizeIds.includes(s)) warn(`Unknown size '${s}' in ${where}`);
-    for (const s of list(o.seats) || []) if (!seatIds.includes(s)) warn(`Unknown seat '${s}' in ${where}`);
+    for (const s of list(o.roles) || []) if (!roleIds.includes(s)) warn(`Unknown role '${s}' in ${where}`);
     for (const m of list(o.mode)  || []) if (!modeIds.includes(m)) warn(`Unknown mode '${m}' in ${where}`);
   };
   const checkCredit = (o, where) => {
@@ -547,14 +547,14 @@ function pills(el, items, cls, active, onclick) {
 }
 
 function render() {
-  const { size, seat, room, mode } = state;
+  const { size, role, room, mode } = state;
   const focused = document.activeElement && document.activeElement.dataset.id;
   const focusedIn = focused && document.activeElement.parentElement.id;
 
   pills(document.getElementById('size-pills'),
     Object.keys(raid.sizes).map(id => ({ id, label: id })), 'size-pill', size, setSize);
-  pills(document.getElementById('seat-pills'),
-    raid.sizes[size].seats.map(id => ({ id, label: seatLabel(id, size), color: raid.seats[id].color })), 'seat-pill', seat, setSeat);
+  pills(document.getElementById('role-pills'),
+    raid.sizes[size].roles.map(id => ({ id, label: roleLabel(id, size), color: raid.roles[id].color })), 'role-pill', role, setRole);
   const modeEl = document.getElementById('mode-pills');
   document.getElementById('mode-ctl').hidden = !raid.modes;
   if (raid.modes) pills(modeEl, raid.modes, 'mode-pill', mode, setMode); else modeEl.innerHTML = '';
@@ -584,7 +584,7 @@ function render() {
     if (again) again.focus({ preventScroll: true });
   }
   // Keep the address on the view being shown, so a refresh or a copied link opens it
-  try { history.replaceState(null, '', '#' + [size, seat, room, mode].filter(Boolean).join('-')); } catch (e) {}
+  try { history.replaceState(null, '', '#' + [size, role, room, mode].filter(Boolean).join('-')); } catch (e) {}
   saveState();
 }
 
@@ -598,24 +598,24 @@ function saveState() {
    bad link falls back instead of rendering nothing. */
 function applyState(s) {
   if (raid.sizes[s.size]) state.size = s.size;
-  const seats = raid.sizes[state.size].seats;
-  if (seats.includes(s.seat)) state.seat = s.seat;
-  else if (!seats.includes(state.seat)) state.seat = seats[0];
+  const roles = raid.sizes[state.size].roles;
+  if (roles.includes(s.role)) state.role = s.role;
+  else if (!roles.includes(state.role)) state.role = roles[0];
   if (raid.rooms.some(r => r.id === s.room)) state.room = s.room;
   if (raid.modes && raid.modes.some(m => m.id === s.mode)) state.mode = s.mode;
 }
 
 function applyHash() {
-  // Any part may be left empty: #--verzik opens a room in your last size and seat
+  // Any part may be left empty: #--verzik opens a room in your last size and role
   const hash = decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if (!hash) return false;
-  const [size, seat, room, mode] = hash.split('-');
-  applyState({ size, seat, room, mode });
+  const [size, role, room, mode] = hash.split('-');
+  applyState({ size, role, room, mode });
   return true;
 }
 
 function setSize(size) { applyState({ size }); render(); }
-function setSeat(seat) { state.seat = seat; render(); }
+function setRole(role) { state.role = role; render(); }
 function setMode(mode) { state.mode = mode; render(); }
 function setRoom(room) { state.room = room; render(); window.scrollTo(0, 0); }
 
@@ -627,11 +627,14 @@ function start() {
   document.getElementById('raid-list').innerHTML = RAID_LIST.map(r =>
     `<a class="raid-link${r.id === raid.id ? ' active' : ''}" href="guide.html?raid=${encodeURIComponent(r.id)}">${esc(r.name)}</a>`).join('');
   state.size = Object.keys(raid.sizes)[0];
-  state.seat = raid.sizes[state.size].seats[0];
+  state.role = raid.sizes[state.size].roles[0];
   state.room = raid.rooms[0].id;
   state.mode = raid.modes ? (raid.defaultMode || raid.modes[0].id) : null;
   validate();
-  try { applyState(JSON.parse(localStorage.getItem(storageKey()) || '{}')); } catch (e) {}
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey()) || '{}');
+    applyState({ ...saved, role: saved.role || saved.seat });   // saved as seat before the rename
+  } catch (e) {}
   applyHash();
   window.addEventListener('hashchange', () => { if (applyHash()) { render(); window.scrollTo(0, 0); } });
   render();

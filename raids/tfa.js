@@ -3,7 +3,7 @@
    HOW CONTENT IS WRITTEN
    Each room is a list of sections; each section a list of blocks. Any
    section or block can be narrowed with:
-     sizes: '3s' or ['3s','4s']     seats: 'frz' or ['frz','dps']
+     sizes: '3s' or ['3s','4s']     roles: 'frz' or ['frz','dps']
      mode:  'casual' | 'efficient'
      notSizes: '3s'                 everyone except that size
    Leave one out and it applies to all. A section whose blocks are all
@@ -31,7 +31,7 @@
    Inline shorthand (any text):
      [Obligator]     item tag, colour from data/items.js
      [y:ZCB]         force a colour: g range · m melee · mg magic · y spec
-     {frz}           seat badge, labelled for the current team size
+     {frz}           role badge, labelled for the current team size
      **bold**
    Write < > & as-is; they are escaped for you.
 
@@ -56,13 +56,13 @@ registerRaid({
     efficient: { name: null, for: '3s Efficient Procedure', url: null },
   },
 
-  seats: {
+  roles: {
     horn: { label: 'Horn', color: 'warn' },
     frz:  { label: 'Frz',  color: 'range' },
     dps:  { label: 'DPS',  color: 'melee' },
   },
   sizes: {
-    '3s': { seats: ['horn', 'frz', 'dps'] },
+    '3s': { roles: ['horn', 'frz', 'dps'] },
   },
   modes: [
     { id: 'casual',    label: 'Casual' },
@@ -78,9 +78,9 @@ registerRaid({
       title: ['Archive', 'Guardian'], subtitle: 'Room 1', icon: '💀', group: 'Rooms',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
-          { seats: 'horn', spec: '[Ralos] → Surge → [DC] from NW inert → 2× [Kisten] on down' },
-          { seats: 'frz',  spec: '[Ralos] → Surge → [DC] from SW inert → 2× [Kisten] on down' },
-          { seats: 'dps',  spec: 'Backup [Ralos] if <3 splats', more: {
+          { roles: 'horn', spec: '[Ralos] → Surge → [DC] from NW inert → 2× [Kisten] on down' },
+          { roles: 'frz',  spec: '[Ralos] → Surge → [DC] from SW inert → 2× [Kisten] on down' },
+          { roles: 'dps',  spec: 'Backup [Ralos] if <3 splats', more: {
               'Ralos hit': '2× [Kisten] on web run',
               'Missed':    '1× [Kisten] + 3-tick [Obligator] fix' } },
         ]},
@@ -115,17 +115,17 @@ registerRaid({
       title: ['Bork', '& the Smorks'], nav: 'Bork & Smorks', subtitle: 'Room 2', icon: '💣', group: 'Rooms',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
-          { seats: 'horn', spec: '[Horn] (both in range, radius 3) → 1× [Elder Maul] Bork' },
-          { seats: 'frz',  spec: '1× [Elder Maul] Smorks → full range → [Ralos] Smorks' },
-          { seats: 'dps',  spec: '1× [Elder Maul] Smorks → Surge → full range → [ZCB Spec] Smorks' },
+          { roles: 'horn', spec: '[Horn] (both in range, radius 3) → 1× [Elder Maul] Bork' },
+          { roles: 'frz',  spec: '1× [Elder Maul] Smorks → full range → [Ralos] Smorks' },
+          { roles: 'dps',  spec: '1× [Elder Maul] Smorks → Surge → full range → [ZCB Spec] Smorks' },
         ]},
         { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
-          { seats: 'horn', step: 'Start', do: 'Horn once with both teammates in range → [Elder Maul] Bork once', notes: ['Horn settings: players 2, radius 3.'] },
-          { seats: 'horn', step: 'Bork', do: 'Stay on Bork while {frz} + {dps} flinch-hit the Smorks' },
-          { seats: 'frz', step: 'Start', do: 'Take the horn buff → [Elder Maul] Smorks once → full range → [Ralos] Smorks' },
-          { seats: 'frz', step: 'Smorks', do: 'Flinch-hit the Smorks with {dps} — usually time for 3 hits' },
-          { seats: 'dps', step: 'Start', do: 'Take the horn buff → [Elder Maul] Smorks once → Surge → full range → [ZCB Spec] Smorks' },
-          { seats: 'dps', step: 'Smorks', do: 'Flinch-hit the Smorks with {frz} — usually time for 3 hits' },
+          { roles: 'horn', step: 'Start', do: 'Horn once with both teammates in range → [Elder Maul] Bork once', notes: ['Horn settings: players 2, radius 3.'] },
+          { roles: 'horn', step: 'Bork', do: 'Stay on Bork while {frz} + {dps} flinch-hit the Smorks' },
+          { roles: 'frz', step: 'Start', do: 'Take the horn buff → [Elder Maul] Smorks once → full range → [Ralos] Smorks' },
+          { roles: 'frz', step: 'Smorks', do: 'Flinch-hit the Smorks with {dps} — usually time for 3 hits' },
+          { roles: 'dps', step: 'Start', do: 'Take the horn buff → [Elder Maul] Smorks once → Surge → full range → [ZCB Spec] Smorks' },
+          { roles: 'dps', step: 'Smorks', do: 'Flinch-hit the Smorks with {frz} — usually time for 3 hits' },
           "Save Venge until Bork is stunned by the Smorks' big bomb.",
           { warn: 'Do not be standing next to the Smorks when they throw their Flamebomb.' },
           { step: 'Bomb', do: 'After the Flamebomb: move to tank, [Obligator]-flinch until Bork is stunned', notes: [
@@ -158,10 +158,10 @@ registerRaid({
       title: ['', 'Moia'], subtitle: 'Room 3', icon: '🦴', group: 'Rooms',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
-          { seats: 'horn', spec: '[Ralos] → [DCs] on your binders → 2× [Kisten] on enrage', more: {
+          { roles: 'horn', spec: '[Ralos] → [DCs] on your binders → 2× [Kisten] on enrage', more: {
               'Backup':     'Ralos again if <2 splats',
               '<100 spec':  '[ZCB Spec] on enrage instead of Kistens' } },
-          { seats: ['frz', 'dps'], spec: '[ZCB Spec] (insta) → [DCs] on your binders → [ZCB Spec] at enrage', more: {
+          { roles: ['frz', 'dps'], spec: '[ZCB Spec] (insta) → [DCs] on your binders → [ZCB Spec] at enrage', more: {
               '100 spec': '2× [Kisten] at enrage instead' } },
         ]},
         { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
@@ -202,16 +202,16 @@ registerRaid({
       title: ['', 'Xarth'], subtitle: 'Room 4', icon: '🔥', group: 'Rooms',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
-          { seats: 'horn', spec: '[Ralos] (insta) → Surge → [ZCB Spec]', more: {
+          { roles: 'horn', spec: '[Ralos] (insta) → Surge → [ZCB Spec]', more: {
               'Skip': 'get 2× [DC] for a [Kisten] to ensure the skip — else [Horn] spec once' } },
-          { seats: 'frz', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
+          { roles: 'frz', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
               'Ralos missed': '(<2 splats) Surge + [Ralos], then DCs',
               'DCs':          'not needed unless you Ralos specced' } },
-          { seats: 'dps', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
+          { roles: 'dps', spec: '[ZCB Spec] (insta) → [Kisten] for the skip', more: {
               'DCs': 'not needed here' } },
         ]},
         { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
-          { seats: 'frz', step: '<500', do: '[Freeze] the outskirt corpses, help clean up leftovers', notes: ['Depends on timing and spawns — otherwise go straight on Xarth with everyone.'] },
+          { roles: 'frz', step: '<500', do: '[Freeze] the outskirt corpses, help clean up leftovers', notes: ['Depends on timing and spawns — otherwise go straight on Xarth with everyone.'] },
           "Cycle tanks so burn damage doesn't ramp too high. Healthy: Venge and tank the pillar explosion.",
           'Save [Death Charge] until the 2nd pillar is going down, so you get a 2nd Death Charge in the melee phase instead of it decaying before melee starts.',
           "Camp Blood fury in the melee phase to keep enough HP to take Xarth's melees on Venge.",
@@ -238,11 +238,11 @@ registerRaid({
       title: ['Ocellus', 'P1'], subtitle: 'Final boss · Phase 1', icon: '①', group: 'Ocellus',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
-          { seats: 'horn', spec: '[Ralos] → Ancient (Zaros) censer → 1 [Asc. crossbow] auto → [ZCB Spec]', more: {
+          { roles: 'horn', spec: '[Ralos] → Ancient (Zaros) censer → 1 [Asc. crossbow] auto → [ZCB Spec]', more: {
               'Censer': 'grab it immediately after the Ralos' } },
-          { seats: 'frz', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge', more: {
+          { roles: 'frz', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge', more: {
               'Ralos missed': '(<2 splats) [Ralos] instead of the 2nd ZCB, then no spec until P3' } },
-          { seats: 'dps', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge' },
+          { roles: 'dps', spec: '[ZCB Spec] (insta) → 1 [Asc. crossbow] auto → [ZCB Spec] → Surge' },
         ]},
         { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'DPS', do: '[Asc. crossbows] (or [Tbow]) while following him → [Obligator] when he drops melee prayer', notes: ['Swap to Obligator for the 7 scars and tank the stomp with Venge.'] },
@@ -269,9 +269,9 @@ registerRaid({
       title: ['Ocellus', 'P2'], subtitle: 'Final boss · Phase 2 — portal waves', icon: '②', group: 'Ocellus',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
-          { seats: 'horn', spec: '[Elder Maul] 1st hit → [Tbow] while dodging portal waves', more: {
+          { roles: 'horn', spec: '[Elder Maul] 1st hit → [Tbow] while dodging portal waves', more: {
               'Fast P1': '(<1:30) maul the 2nd portals, or save spec for [Kisten] in P3' } },
-          { seats: ['frz', 'dps'], spec: 'No spec — hold until P3 · [Tbow] while dodging portal waves' },
+          { roles: ['frz', 'dps'], spec: 'No spec — hold until P3 · [Tbow] while dodging portal waves' },
         ]},
         { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
           { warn: "Wave skipping costs 0 ticks, but messing it up means less HP for Venge bombing in P3. Don't ego it if you can't do it perfectly." },
@@ -295,9 +295,9 @@ registerRaid({
       title: ['Ocellus', 'P3'], subtitle: 'Final boss · Phase 3 — platforms', icon: '③', group: 'Ocellus',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
-          { seats: 'horn', spec: '[Kisten] at 90+ spec or before an untether', more: {
+          { roles: 'horn', spec: '[Kisten] at 90+ spec or before an untether', more: {
               'Otherwise': 'bank 90+ spec for P4' } },
-          { seats: ['frz', 'dps'], spec: '[Elder Maul] 1st hit → [Kisten] at 90+ or before an untether', more: {
+          { roles: ['frz', 'dps'], spec: '[Elder Maul] 1st hit → [Kisten] at 90+ or before an untether', more: {
               'Otherwise': 'go into P4 with 90+ spec' } },
         ]},
         { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
@@ -332,7 +332,7 @@ registerRaid({
       id: 'p4', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P4'], subtitle: 'Final boss · Phase 4', icon: '④', group: 'Ocellus',
       sections: [
-        { title: 'Spec — Trio · All Seats', sizes: '3s', box: true, blocks: [
+        { title: 'Spec — Trio · All Roles', sizes: '3s', box: true, blocks: [
           { spec: '[ZCB Spec] first ranged hit → Surge → [Kisten]', more: {
               'Dump all spec': '— but not during the 2-tick part' } },
         ]},
@@ -361,7 +361,7 @@ registerRaid({
     {
       id: 'standards', title: ['Procedure', 'Standards'], nav: 'Standards', subtitle: 'Expected throughout the raid', icon: '📋', group: 'Setup', kind: 'setup',
       sections: [
-        { title: '3s — Seats', sizes: '3s', box: true, blocks: [
+        { title: '3s — Roles', sizes: '3s', box: true, blocks: [
           { spec: '{dps} · {horn} · {frz}', more: { 'Orb order': 'DPS → Horn → Frz' } },
         ]},
         { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [

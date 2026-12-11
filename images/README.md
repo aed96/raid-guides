@@ -56,7 +56,7 @@ Examples: `mage-4s-gear.png`, `rdps-3s-inv.png`
 
 ## Using one
 
-In `raids/tob.js`, find the Gear room's section for that seat and set the
+In `raids/tob.js`, find the Gear room's section for that role and set the
 slot's path in place of `null`:
 
 ```js
@@ -68,8 +68,8 @@ slot's path in place of `null`:
 ```
 
 Mage and MDPS share one Gear section while both are empty. Giving one of
-them an image means splitting it into a section per seat
-(`seats: "mage"` / `seats: "mdps"`), or both seats get the picture.
+them an image means splitting it into a section per role
+(`roles: "mage"` / `roles: "mdps"`), or both roles get the picture.
 
 ## The 22 slots
 
