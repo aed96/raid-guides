@@ -28,7 +28,7 @@ registerRaid({
     mdps2: { label: 'MDPS 2', color: 'melee' },
   },
   sizes: {
-    '3s': { label: 'Trio', roles: ['mage', 'rdps', 'mdps'] },
+    '3s': { roles: ['mage', 'rdps', 'mdps'] },
     '4s': { roles: ['mage', 'mfrz', 'rdps', 'mdps'],          labels: { mage: 'SFrz' } },
     '5s': { roles: ['mage', 'mfrz', 'rdps', 'mdps', 'mdps2'], labels: { mage: 'SFrz', mdps: 'MDPS 1' } },
   },
@@ -41,18 +41,18 @@ registerRaid({
       id: "maiden", art: 'images/tob/maiden.webp', focus: '50% 8%', thumb: 'images/tob/maiden-thumb.webp',
       title: ["Maiden", "of Sugadinti"], nav: "Maiden", icon: "⚔", group: "Rooms",
       sections: [
-        { sizes: "3s", roles: "mage", title: "Trio — Entry", blocks: [
+        { sizes: "3s", roles: "mage", title: "3s — Entry", blocks: [
           { step: "Entry", do: "[Tbow] (accurate) → [Ralos Spec] + Surge → [Tbow] (accurate)", notes: ["This puts you 2 ticks behind ranger/mdps — projectile travel time means your hit lands the same tick as the scythes, critical for consistent procs."] },
         ]},
-        { sizes: "3s", roles: "mage", title: "Trio — 70s Proc", blocks: [
+        { sizes: "3s", roles: "mage", title: "3s — 70s Proc", blocks: [
           { step: "Freeze", do: "Prio: S1 → S2 → N2", notes: ["If no S1 and S2 exists — first tick the S2. Ping teammates if late.", "If no S1 and no S2 — freeze N2 a tick late and eye fill."] },
           { step: "DPS", do: "[Tbow] until 50s proc", tips: ["If 50s looks doomed, ZCB early to ensure an 18-tick 50s proc"] },
         ]},
-        { sizes: "3s", roles: "mage", title: "Trio — 50s Proc", blocks: [
+        { sizes: "3s", roles: "mage", title: "3s — 50s Proc", blocks: [
           { step: "Freeze", do: "Same freeze priority · tick fill on clump" },
           { step: "Push", do: "After freezing 4s: [Barrage] clump once → [ZCB Spec]", notes: ["After ZCB: pre-click clump to barrage again if crabs don't spawn."] },
         ]},
-        { sizes: "3s", roles: "mage", title: "Trio — 30s Proc", blocks: [
+        { sizes: "3s", roles: "mage", title: "3s — 30s Proc", blocks: [
           { step: "Freeze", do: "Same freeze priority" },
           { step: "DPS", do: "[Scythe] until dead · if Bu-Ralos'd → [Claw] Maiden" },
           { warn: "Do NOT stand south of Maiden — you need to take venges off prayer" },
@@ -138,7 +138,7 @@ registerRaid({
         { sizes: "5s", roles: "mfrz", title: "5s — 30s Proc", blocks: [
           { step: "Freeze", do: "S1 → N2 → 3s → hit boss" },
         ]},
-        { sizes: "3s", roles: "rdps", title: "Trio — Notes", blocks: [
+        { sizes: "3s", roles: "rdps", title: "3s — Notes", blocks: [
           { highlight: "Cast SBS before entering. Do NOT cast Death Charge before entering" },
           { highlight: "Venge off cooldown · flinch so MDPS can proc veng" },
           "Look at crab spawn before deciding which crabs to hit",
@@ -146,21 +146,21 @@ registerRaid({
           "Swing on N1 if it spawns while deciding whether to hit N2",
           "On no-N1 + N2 spawn: can scythe N2 twice. Can also scythe N2 while standing next to boss on 2nd hit for 3rd scythe hitsplat on Maiden",
         ]},
-        { sizes: "3s", roles: "rdps", title: "Trio — Entry", blocks: [
+        { sizes: "3s", roles: "rdps", title: "3s — Entry", blocks: [
           { step: "Entry", do: "[Tbow] → [Elder Maul Spec] + Surge · summon thrall ASAP" },
           { step: "Setup", do: "On first scythe after Maiden attacks: SBS → Death Charge" },
           { step: "DPS", do: "[Scythe] Maiden until 70s" },
         ]},
-        { sizes: "3s", roles: "rdps", title: "Trio — 70s Proc", blocks: [
+        { sizes: "3s", roles: "rdps", title: "3s — 70s Proc", blocks: [
           { step: "Crabs", do: "General crab procedure" },
           { step: "Push", do: "[ZCB Spec] right after hitting crabs — push for 15s 50s proc ideally" },
           { step: "DPS", do: "[Scythe] Maiden until 50s" },
         ]},
-        { sizes: "3s", roles: "rdps", title: "Trio — 50s Proc", blocks: [
+        { sizes: "3s", roles: "rdps", title: "3s — 50s Proc", blocks: [
           { highlight: "Prioritize damaging Maiden to push 18s 30s proc — melee is Dinhs'ing for Death Charge" },
           { step: "General", do: "Handle leaking 50s crabs → N2 (70s/50s crab) → [Scythe] Maiden · let melee handle south crabs", notes: ["Example: 50s proc with no N1, N2 + 70s S1 — scythe N2 twice."] },
         ]},
-        { sizes: "3s", roles: "rdps", title: "Trio — 30s Proc", blocks: [
+        { sizes: "3s", roles: "rdps", title: "3s — 30s Proc", blocks: [
           { step: "With melee claw", do: "Stay on Maiden · ignore N1" },
           { step: "1122 spawn", do: "[Scythe] N2 once · rescythe if above 20 HP" },
           { step: "No melee claw", do: "General crab procedure with MDPS" },
@@ -174,27 +174,27 @@ registerRaid({
           { step: "Setup", do: "On first scythe after Maiden attacks: SBS → Death Charge" },
           { step: "DPS", do: "[Scythe] Maiden until 70s" },
         ]},
-        { sizes: "3s", roles: "mdps", title: "Trio — Notes", blocks: [
+        { sizes: "3s", roles: "mdps", title: "3s — Notes", blocks: [
           { highlight: "Cast SBS before entering. Do NOT cast Death Charge before entering · venge off cooldown" },
           "Look at crab spawn before deciding which crabs to hit",
           "Be ready to flinch back on scythe EXP drop to reach N2 without losing ticks",
           "Swing N1 if it spawns while deciding whether to hit N2",
           "On no-N1 + N2 spawn: can scythe N2 twice. Can also scythe N2 next to boss on 2nd hit for 3rd hitsplat",
         ]},
-        { sizes: "3s", roles: "mdps", title: "Trio — Entry", blocks: [
+        { sizes: "3s", roles: "mdps", title: "3s — Entry", blocks: [
           { step: "Entry", do: "[Tbow] → [Elder Maul Spec] + Surge · summon thrall ASAP" },
           { step: "Setup", do: "On first scythe after Maiden attacks: SBS → Death Charge" },
           { step: "DPS", do: "[Scythe] Maiden until 70s proc" },
         ]},
-        { sizes: "3s", roles: "mdps", title: "Trio — 70s Proc", blocks: [
+        { sizes: "3s", roles: "mdps", title: "3s — 70s Proc", blocks: [
           { step: "Crabs", do: "General crab procedure" },
           { step: "DPS", do: "[Scythe] Maiden until 50s" },
         ]},
-        { sizes: "3s", roles: "mdps", title: "Trio — 50s Proc", blocks: [
+        { sizes: "3s", roles: "mdps", title: "3s — 50s Proc", blocks: [
           { step: "Crabs", do: "General crab procedure · Dinhs tile changes based on crab spawns", notes: ["Ideally Dinhs the 70s S1 at 24 as it walks in.", "Example — 18s 50s proc: scythe N1 → Dinhs S1 as it walks in."] },
           { step: "Push", do: "Kill remaining crabs → [Scythe] Maiden until 30s proc", notes: ["Death Charge for ZCB skip is important here."] },
         ]},
-        { sizes: "3s", roles: "mdps", title: "Trio — 30s Proc", blocks: [
+        { sizes: "3s", roles: "mdps", title: "3s — 30s Proc", blocks: [
           { step: "Crabs", do: "General crab procedure" },
           { step: "ZCB regen", do: "[Claw] N1 · if no N1 and N2 leaking → [Claw] N2 instead" },
           { step: "1122 spawn", do: "[Claw] N1 → check N2 HP · if over 50 → [Scythe] with ranger" },
@@ -289,7 +289,7 @@ registerRaid({
           "**1D threshold** Stay if Bloat is below 10% when head starts moving — tickeat allows an extra swing",
           "**Plugin** Phoenix Necklace Jingle (RuneLite) — plays sound on neck proc",
         ]},
-        { sizes: "3s", roles: "mage", title: "Trio — All roles enter together", blocks: [
+        { sizes: "3s", roles: "mage", title: "3s — All roles enter together", blocks: [
           { step: "Entry", do: "[ZCB Auto] on corners" },
           { step: "Down", do: "4× [Scythe] → [Chally Spec]", notes: ["If late: 3× [Scythe] → [Chally] instead. Claw spec if further behind."] },
         ]},
@@ -303,7 +303,7 @@ registerRaid({
         { sizes: "5s", roles: "mage", blocks: [
           { placeholder: "Coming Soon", text: "5s Bloat · Mage write-up" },
         ]},
-        { sizes: "3s", roles: ["mfrz", "rdps", "mdps"], title: "Trio — All roles enter together", blocks: [
+        { sizes: "3s", roles: ["mfrz", "rdps", "mdps"], title: "3s — All roles enter together", blocks: [
           { step: "Entry", do: "[ZCB Auto] on corners" },
           { step: "Down", do: "4× [Scythe] → [Chally Spec]", notes: ["If late: 3× [Scythe] → [Chally]. Claw spec if further behind."] },
         ]},
@@ -479,7 +479,7 @@ registerRaid({
           "**Prefire** Ranger: accurate [Tbow] or [ZCB rag] · everyone else: rapid [Tbow]",
         ]},
         { sizes: "3s", roles: "mage", blocks: [
-          { maul: "13", label: "Trio · Elder Maul" },
+          { maul: "13", label: "3s · Elder Maul" },
         ]},
         { sizes: "4s", roles: "mage", blocks: [
           { maul: "Backup", label: "4s · Elder Maul" },
@@ -502,7 +502,7 @@ registerRaid({
           { maul: "23", label: "5s · Elder Maul" },
         ]},
         { sizes: "3s", roles: "rdps", blocks: [
-          { maul: "23", label: "Trio · Elder Maul" },
+          { maul: "23", label: "3s · Elder Maul" },
         ]},
         { sizes: "4s", roles: "rdps", blocks: [
           { maul: "23", label: "4s · Elder Maul" },
@@ -514,7 +514,7 @@ registerRaid({
           { highlight: "If both melees land P1 maul — [ZCB Spec] instead" },
         ]},
         { sizes: "3s", roles: "mdps", blocks: [
-          { maul: "12", label: "Trio · Elder Maul" },
+          { maul: "12", label: "3s · Elder Maul" },
         ]},
         { sizes: "4s", roles: "mdps", blocks: [
           { maul: "12", label: "4s · Elder Maul" },
@@ -543,16 +543,16 @@ registerRaid({
       id: "xarpus", art: 'images/tob/xarpus.webp', focus: '18% 20%', thumb: 'images/tob/xarpus-thumb.webp',
       title: ["", "Xarpus"], icon: "🦇", group: "Rooms",
       sections: [
-        { sizes: "3s", title: "Trio — P1 Exhumed", blocks: [
+        { sizes: "3s", title: "3s — P1 Exhumed", blocks: [
           { step: "Setup", do: "Form a triangle" },
         ]},
-        { sizes: "3s", roles: ["mage", "mdps"], title: "Trio — Spec Order", blocks: [
+        { sizes: "3s", roles: ["mage", "mdps"], title: "3s — Spec Order", blocks: [
           { step: "Spec", do: "1× [Elder Maul] · 1× [BGS] (1:1)" },
         ]},
         { sizes: "3s", roles: "mfrz", blocks: [
-          { placeholder: "MFrz role not in Trio", text: "Use Mage role instead" },
+          { placeholder: "MFrz role not in 3s", text: "Use Mage role instead" },
         ]},
-        { sizes: "3s", roles: "rdps", title: "Trio — Spec Order", blocks: [
+        { sizes: "3s", roles: "rdps", title: "3s — Spec Order", blocks: [
           { step: "Spec", do: "1× [Elder Maul] · [Scythe] (1:0)", notes: ["If 0 or 1 mauls hit after your first hit — 1 more [Scythe] before BGS. If 2 mauls hit — [BGS]. If 3 mauls hit — hold BGS, only re-BGS if def > 25."] },
         ]},
         { sizes: "4s", title: "4s — P1 Exhumed", blocks: [

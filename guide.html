@@ -342,9 +342,6 @@ function roleLabel(id, size) {
   return (over && over[id]) || raid.roles[id].label;
 }
 
-/* A size can be shown under another name: sizes: { '3s': { label: 'Trio' } } */
-const sizeLabel = size => raid.sizes[size].label || size;
-
 /* icons: show item icons in the tags (action lines only - notes stay text) */
 let used = new Map();   // icon id -> icon, for every item in the view being built
 function inline(src, where, icons) {
@@ -433,7 +430,7 @@ function boxLineHTML(b, where) {
 /* "Room 1 · 4s · RDPS · Efficient" under the title */
 function roomMeta(room) {
   const mode = raid.modes && raid.modes.find(m => m.id === state.mode);
-  const parts = [room.subtitle && esc(room.subtitle), `<span class="size">${esc(sizeLabel(state.size))}</span>`,
+  const parts = [room.subtitle && esc(room.subtitle), `<span class="size">${esc(state.size)}</span>`,
     `<span class="role c-${raid.roles[state.role].color}">${esc(roleLabel(state.role, state.size))}</span>`,
     mode && esc(mode.label)].filter(Boolean);
   return `<div class="room-meta">${parts.join('<span class="sep">·</span>')}</div>`;
@@ -511,7 +508,7 @@ function roomHTML(room) {
     }
   }
   if (body) body = `<div class="room-body">${body}</div>`;
-  return head + tilesHTML(room) + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(sizeLabel(state.size))} · ${esc(roleLabel(state.role, state.size))}</div>`);
+  return head + tilesHTML(room) + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(roleLabel(state.role, state.size))}</div>`);
 }
 
 /* Render every string once, regardless of the current filters, so every
@@ -562,7 +559,7 @@ function render() {
   const focusedIn = focused && document.activeElement.parentElement.id;
 
   pills(document.getElementById('size-pills'),
-    Object.keys(raid.sizes).map(id => ({ id, label: sizeLabel(id) })), 'size-pill', size, setSize);
+    Object.keys(raid.sizes).map(id => ({ id, label: id })), 'size-pill', size, setSize);
   pills(document.getElementById('role-pills'),
     raid.sizes[size].roles.map(id => ({ id, label: roleLabel(id, size), color: raid.roles[id].color })), 'role-pill', role, setRole);
   const modeEl = document.getElementById('mode-pills');

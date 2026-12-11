@@ -141,7 +141,7 @@ grid.innerHTML = RAID_LIST.map(r => `
   s.onload = s.onerror = () => {
     const card = grid.querySelector(`[data-raid="${CSS.escape(entry.id)}"]`);
     if (registered) {
-      card.querySelector('.tool-meta').textContent = Object.entries(registered.sizes).map(([id, s]) => s.label || id).join(' · ');
+      card.querySelector('.tool-meta').textContent = Object.keys(registered.sizes).join(' · ');
       // name: null = not filled in yet
       const sources = Object.values(registered.sources || {});
       document.getElementById('credits').insertAdjacentHTML('beforeend', `<div><dt>${esc(entry.name)}</dt>${(sources.length ? sources : [{}]).map(s =>
