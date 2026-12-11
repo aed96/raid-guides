@@ -360,7 +360,6 @@ registerRaid({
           { roles: 'frz', step: 'Start', do: '[ZCB Spec] → Ancient censer is up → [ZCB Spec] → Armadylean censer is up → 1× accurate [Tbow]' },
           { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
           { roles: ['horn', 'dps'], tip: 'Each censer needs one click: agree before the fight which of you takes each one.' },
-          { highlight: 'Never hold the Armadylean censer for a later phase: P1 is where it saves the most time.' },
         ]},
         { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 5× [Obligator]', notes: ['Step on every crack, or he heals.'] },
@@ -376,7 +375,6 @@ registerRaid({
           { step: 'End', do: 'Stand opposite the Bandosian censer · fresh thrall for P2' },
         ]},
         { title: '545 Opening (optional)', sizes: '3s', mode: 'efficient', blocks: [
-          'Slightly faster and harder to pull off. Both censers go off at the very start, so the whole team has to do it together.',
           { roles: ['frz', 'dps'], step: 'Specs', do: '[ZCB Spec] → 1× [Tbow] → [ZCB Spec]' },
           { step: 'Censers', do: 'One player: 1st attack → Armadylean censer → run to the Ancient censer, [Tbow] → Ancient censer → [ZCB Spec]', notes: [
             'That player starts the fight last. Easiest for {dps}.',
@@ -463,7 +461,7 @@ registerRaid({
             "These shots do a lot of damage — don't skip them." ] },
         ]},
         { title: 'Venge', sizes: '3s', mode: 'efficient', roles: ['horn', 'dps'], blocks: [
-          { step: 'Prio', do: 'Insolence › Void Spin sawblade › pulse › auto' },
+          { step: 'Prio', do: 'Insolence › Void Spin sawblade › sweep › auto' },
           'Cast it once the special starts. On cooldown it goes to an auto and is wasted.',
           { warn: "Don't Venge a sawblade that would phase him. It costs you several [Obligator] hits and makes everyone late to [Tbow]." },
           { step: 'Low HP', do: 'Under 60 with a Venge coming: Blood fury on · Saradomin censer for healing around a Venge' },
