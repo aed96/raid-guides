@@ -13,6 +13,9 @@
    (the point that stays in frame when the image is cropped), and a square
    thumb: for the room list, which otherwise shows icon:.
 
+   tiles: [{ label: 'Web run', url: 'https://...' }] on a room links ground
+   markers (RuneLite import text) under the title.
+
    Blocks:
      'plain text'                          tip
      { warn: '...' }                       orange "do NOT" tip
@@ -76,21 +79,38 @@ registerRaid({
     {
       id: 'guardian', art: 'images/tfa/guardian.webp', focus: '50% 18%', thumb: 'images/tfa/guardian-thumb.webp',
       title: ['Archive', 'Guardian'], subtitle: 'Room 1', icon: '💀', group: 'Rooms',
+      tiles: [{ label: 'Web run', url: 'https://pastebin.com/0DUBhFgB' }],
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
-          { roles: 'horn', spec: '[Ralos] → Surge → [DC] from NW inert → 2× [Kisten] on down' },
-          { roles: 'frz',  spec: '[Ralos] → Surge → [DC] from SW inert → 2× [Kisten] on down' },
-          { roles: 'dps',  spec: 'Backup [Ralos] if <3 splats', more: {
-              'Ralos hit': '2× [Kisten] on web run',
-              'Missed':    '1× [Kisten] + 3-tick [Obligator] fix' } },
+          { roles: ['horn', 'frz'], spec: '[Ralos] → Surge → [DC] off your inert → 2× [Kisten] on the down' },
+          { roles: 'dps', spec: 'Hold → 2× [Kisten] on the down', more: {
+              'Ralos under 3 splats': 'send a backup [Ralos], then 1× [Kisten] on the down' } },
         ]},
-        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
-          'Use [Asc. crossbows] on the Inert Guardians.',
-          "Each Inert Guardian does 40% of the Archive Guardian's shield. Venge off prayer at the start so the two Inert Guardians finish the shield.",
-          { step: '1-Down', do: '5× [Obligator] → 2× [Kisten]', notes: ['With Ralos + Surge + Death Charge (100% spec).'] },
-          { step: 'Enrage', do: 'At 33% (triggered while downed): [Asc. crossbows] + Venge', notes: [
-            'Already venged: Venge your freezer. Aim the fire beam at the SE Inert Guardian.',
-            'To finish faster, stay alone and tick-eat the fire beam off prayer for max Venge damage.' ] },
+        { title: '3s — Entry', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: 'horn', step: 'Pre', do: 'Venge yourself + {frz} · [Death Charge] · Spellbook Swap again for your thrall' },
+          { roles: 'frz',  step: 'Pre', do: '[Death Charge] · thrall ready' },
+          { roles: 'dps',  step: 'Pre', do: 'Venge yourself · Spellbook Swap for your thrall' },
+          'On the way in, drop a spare item on the tile by the Bork door. You pick it up on the way out.',
+          { roles: 'horn', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → thrall + Surge → [Asc. crossbows] NW inert until dead' },
+          { roles: 'frz',  step: 'Start', do: '[Ralos] → thrall + Surge → [Asc. crossbows] SW inert until dead' },
+          { roles: 'dps',  step: 'Start', do: 'Thrall → chip both west inerts with [Asc. crossbows] → boss', notes: [
+            'Take neither past half, and be off both before the last hit: {horn} and {frz} need the kills for Death Charge.' ] },
+          'First boss hit: take it on Venge with prayer off, then pray range.',
+          { step: 'Shield', do: '[Asc. crossbows] the boss until he goes down', notes: ['Each inert takes 40% off the shield when it dies, so he can drop early. Watch the bar.'] },
+          { warn: "Don't hug the boss or stand by the west start tile before he's down: mushrooms spawn on you, poison you and turn run off." },
+        ]},
+        { title: '3s — 1-Down', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Down', do: '5× [Obligator] → 2× [Kisten] → 1× [Obligator]', notes: [
+            'Run clockwise from the west start tile: 2 hits west, then 1 each north, east and south.',
+            '2nd lap: [Kisten] west and north, then the last hit.' ] },
+          { roles: 'dps', tip: 'Used your backup Ralos? Replace the 2nd Kisten with a 3-tick [Obligator] hit.' },
+          { roles: ['horn', 'frz'], step: '<34%', do: '[Asc. crossbows] NE inert until dead → boss' },
+          { roles: 'dps', step: '<34%', do: 'Range the boss from the SE inert · Venge up for the laser' },
+          { roles: 'dps', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires', notes: [
+            'Guthix rest at 103 HP or less, Armadyl brew at 109 or less. Any higher and the tick-eat fails.' ] },
+          { roles: ['horn', 'frz'], tip: '{dps} takes the first laser alone at the SE inert. Any later one is yours to split.' },
+          { step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again → repeat the run, starting north', notes: ['Expect at least 3 [Obligator] hits.'] },
+          { step: 'End', do: 'Drift to the Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your dropped item as he dies, then spam the door.'] },
           'Losing ticks while walking? [Tbow] beats [Asc. crossbows].',
         ]},
         { title: 'Spec — All Sizes', blocks: [
@@ -104,7 +124,7 @@ registerRaid({
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: 'Solo Venge the fire beam onto the SE pillar with a tick-eat.' },
           { notSizes: '3s', step: '1-Down', do: '5× [Obligator] → 2× [Kisten]', notes: ['Ralos + Surge + Death Charge (100% spec).'] },
-          { step: '1-Down', do: '1× [ZCB Spec] → 4× [Obligator] (5t thrust) → 1× (3t smash) → 1× (5t thrust)', notes: ['Ralos + Surge (75–90% spec).'] },
+          { notSizes: '3s', step: '1-Down', do: '1× [ZCB Spec] → 4× [Obligator] (5t thrust) → 1× (3t smash) → 1× (5t thrust)', notes: ['Ralos + Surge (75–90% spec).'] },
         ]},
       ],
     },
@@ -362,7 +382,7 @@ registerRaid({
       id: 'standards', title: ['Procedure', 'Standards'], nav: 'Standards', subtitle: 'Expected throughout the raid', icon: '📋', group: 'Setup', kind: 'setup',
       sections: [
         { title: '3s — Roles', sizes: '3s', box: true, blocks: [
-          { spec: '{dps} · {horn} · {frz}', more: { 'Orb order': 'DPS → Horn → Frz' } },
+          { spec: '{horn} · {frz} · {dps}', more: { 'Orb order': 'Horn → Frz → DPS' } },
         ]},
         { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
           "{frz} always freezes in **Inquisitor's**. Requires the 3-way (Purging staff, Ancestral robe top, Confliction gauntlets) plus **Mark of Darkness**. Augury is not needed for a guaranteed freeze.",

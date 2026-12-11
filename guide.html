@@ -106,7 +106,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .room-meta .size{color:var(--accent);font-family:var(--font-ui);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
 .room-meta .role{font-size:.85rem;line-height:1.35rem;padding:0 .4rem;}
 
-/* Who the procedure comes from - only shown once a source has a name */
+/* Tile links, and who the procedure comes from - only shown once a source has a name */
 .sources{margin-top:.45rem;font-size:.92rem;color:var(--label);}
 .sources a{color:var(--text);}
 .sec > .sources{padding:.3rem var(--pad) .1rem;}
@@ -448,6 +448,12 @@ function sourcesHTML(keys) {
     s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)).join(' · ')}</div>` : '';
 }
 
+/* room.tiles [{ label, url }]: ground markers to import into RuneLite */
+function tilesHTML(room) {
+  return room.tiles ? `<div class="sources">Tiles: ${room.tiles.map(t =>
+    `<a href="${esc(t.url)}" target="_blank" rel="noopener" title="Copy the text, then import it as ground markers in RuneLite">${esc(t.label)}</a>`).join(' · ')}</div>` : '';
+}
+
 /* Every item the current view mentions, in order of appearance */
 function loadout() {
   if (used.size < 2) return '';
@@ -502,7 +508,7 @@ function roomHTML(room) {
     }
   }
   if (body) body = `<div class="room-body">${body}</div>`;
-  return head + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(roleLabel(state.role, state.size))}</div>`);
+  return head + tilesHTML(room) + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(roleLabel(state.role, state.size))}</div>`);
 }
 
 /* Render every string once, regardless of the current filters, so every
@@ -523,6 +529,7 @@ function validate() {
   const seen = new Set();
   for (const room of raid.rooms) {
     checkCredit(room, room.id);
+    for (const t of room.tiles || []) if (!t.label || !/^https?:\/\//.test(t.url)) warn(`Tiles link in ${room.id} needs a label and an https:// url`);
     if (seen.has(room.id)) warn(`Duplicate room id '${room.id}'`);
     seen.add(room.id);
     for (const sec of room.sections) {
