@@ -442,9 +442,9 @@ registerRaid({
         { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '1st hit: [Kisten], or a normal hit with the maul if you have no spec', more: {
               'Why the maul': 'the Bandosian censer makes your next hit a max hit, and the maul maxes higher than [Obligator]',
-              'Later': '[Kisten] at 90+ spec, before an untether, or in Q3 to skip the Void Spin',
+              'Later': '[Kisten] at 90+ spec, before an untether, or in Q3 to skip the sawblade',
               'Otherwise': 'bank 90+ spec for P4' } },
-          { roles: ['frz', 'dps'], spec: '[Elder Maul Spec] on the 1st hit → [Kisten] at 90+ spec, before an untether, or in Q3 to skip the Void Spin', more: {
+          { roles: ['frz', 'dps'], spec: '[Elder Maul Spec] on the 1st hit → [Kisten] at 90+ spec, before an untether, or in Q3 to skip the sawblade', more: {
               'Otherwise': 'go into P4 with 90+ spec' } },
         ]},
         { title: 'Quadrants', sizes: '3s', mode: 'efficient', blocks: [
@@ -457,10 +457,11 @@ registerRaid({
           { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank, so you stay behind him' },
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
             '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
+            'Put the 2nd on accurate for +3 max hit, then back to rapid.',
             "These shots do a lot of damage — don't skip them." ] },
         ]},
         { title: 'Venge', sizes: '3s', mode: 'efficient', roles: ['horn', 'dps'], blocks: [
-          { step: 'Prio', do: 'Insolence › Void Spin sawblade › sweep › auto' },
+          { step: 'Prio', do: 'Insolence › sawblade › sweep › auto' },
           'Cast it once the special starts. On cooldown it goes to an auto and is wasted.',
           { warn: "Don't Venge a sawblade that would phase him. It costs you several [Obligator] hits and makes everyone late to [Tbow]." },
           { step: 'Low HP', do: 'Under 60 with a Venge coming: Blood fury on · Saradomin censer for healing around a Venge' },
