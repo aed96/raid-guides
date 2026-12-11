@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resurgent</title>
 <link rel="icon" href="images/clan-mark.png">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* Palette copied from guide.html :root - keep the two in step. */
 :root {
+  /* title: names and headings - ui: tags, buttons, step labels - label: tiny captions */
+  --font-title:'Cinzel',serif;--font-ui:'Alegreya Sans',sans-serif;
+  --font-body:'Alegreya Sans',sans-serif;--font-label:'Alegreya Sans',sans-serif;
   --bg:#0a0810;--panel:#141019;--panel2:#191324;
   --border:#241c33;--border-bright:#3a2b55;
   --text:#cbc6d6;--text-dim:#9a90b0;--text-faint:#3f3553;--label:#8a80a0;
@@ -17,18 +20,20 @@
   --accent:#ffd166;
   --pad:22px;
 }
-*{box-sizing:border-box;margin:0;padding:0;}
+/* lining-nums: Alegreya's default numerals dip below the line ("3S", "P4").
+   On * because buttons don't inherit it. */
+*{box-sizing:border-box;margin:0;padding:0;font-variant-numeric:lining-nums;}
 html{font-size:15px;}
-html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:1rem;line-height:1.5;}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:1rem;line-height:1.5;}
 
 .hub{max-width:80rem;margin:0 auto;padding:40px var(--pad) 48px;}
 
 .hub-header{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:26px;}
 .hub-header img{width:72px;height:auto;flex-shrink:0;}
-.hub-title{font-family:'Barlow Condensed',sans-serif;font-size:2.308rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#e0e8f0;line-height:1.1;}
-.hub-sub{font-family:'Share Tech Mono',monospace;font-size:0.769rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-top:4px;}
+.hub-title{font-family:var(--font-title);font-size:2.308rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#e0e8f0;line-height:1.1;}
+.hub-sub{font-family:var(--font-label);font-size:0.769rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-top:4px;}
 
-.section-label{font-family:'Share Tech Mono',monospace;font-size:.8rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--label);margin-bottom:10px;}
+.section-label{font-family:var(--font-label);font-size:.8rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--label);margin-bottom:10px;}
 
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:1.2rem;}
 /* The whole card opens the raid (the title link is stretched over it);
@@ -41,16 +46,16 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Ba
 .tool-card:hover .card-art img{transform:scale(1.03);}
 @media (prefers-reduced-motion:reduce){ .card-art img{transition:none;} .tool-card:hover .card-art img{transform:none;} }
 .tool-name img{display:block;height:9.5rem;max-width:100%;object-fit:contain;object-position:left;}
-.tool-name{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;line-height:1.1;}
+.tool-name{font-family:var(--font-title);font-size:2.4rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;line-height:1.1;}
 .tool-name a{color:#e0e8f0;text-decoration:none;}
 .tool-name a::after{content:'';position:absolute;inset:0;z-index:1;border-radius:6px;}
 .tool-card:hover .tool-name a{color:var(--brand-bright);}
 .tool-name a:focus-visible{outline:none;}
 .tool-name a:focus-visible::after{outline:2px solid var(--brand-bright);outline-offset:-4px;}
 .tool-desc{color:var(--text-dim);font-size:1.05rem;max-width:34em;}
-.tool-meta{min-height:1.5em;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+.tool-meta{min-height:1.5em;font-family:var(--font-ui);font-size:1.1rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
 .room-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;}
-.room-links a{padding:.35rem .75rem;border-radius:3px;border:1px solid var(--border-bright);background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;transition:all 0.12s;}
+.room-links a{padding:.35rem .75rem;border-radius:3px;border:1px solid var(--border-bright);background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:1.05rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;transition:all 0.12s;}
 .room-links a:hover{color:var(--brand-bright);border-color:var(--brand-bright);}
 .room-links a:focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px;}
 
