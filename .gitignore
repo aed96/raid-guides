@@ -2,3 +2,6 @@
 
 # Full-size downloads from tools/fetch-images.mjs; the resized copies are committed
 images/source/
+
+# Other clans' procedures and video transcripts, for comparing only. Never commit.
+/sources/
