@@ -9,6 +9,10 @@
    Leave one out and it applies to all. A section whose blocks are all
    filtered out disappears, heading included.
 
+   A room can have boss art: art: 'images/tfa/moia.webp', focus: '50% 8%'
+   (the point that stays in frame when the image is cropped), and a square
+   thumb: for the room list, which otherwise shows icon:.
+
    Blocks:
      'plain text'                          tip
      { warn: '...' }                       orange "do NOT" tip
@@ -19,6 +23,8 @@
      { maul: '13', label: '3s · Elder Maul' }        maul-phase badge
      { gear: '4s', label: '4-Man', slots: { 'Gear Setup': 'images/mage-4s-gear.png', Inventory: null } }
                                            (null = empty slot; rows for other sizes are dimmed, not hidden)
+   strip: false on a block keeps its items out of "Used in this room" (for
+   rankings and comparisons; warnings are left out already).
    Section-level box: true renders the section as a spec box titled by its title.
    A room with no content for the current view shows "Coming Soon" on its own.
 
@@ -56,7 +62,8 @@ registerRaid({
 
     /* ── Archive Guardian ───────────────────────────────────────────── */
     {
-      id: 'guardian', title: ['Archive', 'Guardian'], subtitle: 'Room 1', icon: '💀', group: 'Rooms',
+      id: 'guardian', art: 'images/tfa/guardian.webp', focus: '50% 18%', thumb: 'images/tfa/guardian-thumb.webp',
+      title: ['Archive', 'Guardian'], subtitle: 'Room 1', icon: '💀', group: 'Rooms',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
           { seats: 'horn', spec: '[Ralos] → Surge → [DC] from NW inert → 2× [Kisten] on down' },
@@ -92,7 +99,8 @@ registerRaid({
 
     /* ── Bork & the Smorks ──────────────────────────────────────────── */
     {
-      id: 'bork', title: ['Bork', '& the Smorks'], nav: 'Bork & Smorks', subtitle: 'Room 2', icon: '💣', group: 'Rooms',
+      id: 'bork', art: 'images/tfa/bork.webp', focus: '50% 8%', thumb: 'images/tfa/bork-thumb.webp',
+      title: ['Bork', '& the Smorks'], nav: 'Bork & Smorks', subtitle: 'Room 2', icon: '💣', group: 'Rooms',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
           { seats: 'horn', spec: '[Horn] (both in range, radius 3) → 1× [Elder Maul] Bork' },
@@ -134,7 +142,8 @@ registerRaid({
 
     /* ── Moia ───────────────────────────────────────────────────────── */
     {
-      id: 'moia', title: ['', 'Moia'], subtitle: 'Room 3', icon: '🦴', group: 'Rooms',
+      id: 'moia', art: 'images/tfa/moia.webp', focus: '50% 8%', thumb: 'images/tfa/moia-thumb.webp',
+      title: ['', 'Moia'], subtitle: 'Room 3', icon: '🦴', group: 'Rooms',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
           { seats: 'horn', spec: '[Ralos] → [DCs] on your binders → 2× [Kisten] on enrage', more: {
@@ -177,7 +186,8 @@ registerRaid({
 
     /* ── Xarth ──────────────────────────────────────────────────────── */
     {
-      id: 'xarth', title: ['', 'Xarth'], subtitle: 'Room 4', icon: '🔥', group: 'Rooms',
+      id: 'xarth', art: 'images/tfa/xarth.webp', focus: '50% 18%', thumb: 'images/tfa/xarth-thumb.webp',
+      title: ['', 'Xarth'], subtitle: 'Room 4', icon: '🔥', group: 'Rooms',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
           { seats: 'horn', spec: '[Ralos] (insta) → Surge → [ZCB Spec]', more: {
@@ -212,7 +222,8 @@ registerRaid({
 
     /* ── Ocellus P1 ─────────────────────────────────────────────────── */
     {
-      id: 'p1', title: ['Ocellus', 'P1'], subtitle: 'Final boss · Phase 1', icon: '①', group: 'Ocellus',
+      id: 'p1', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
+      title: ['Ocellus', 'P1'], subtitle: 'Final boss · Phase 1', icon: '①', group: 'Ocellus',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
           { seats: 'horn', spec: '[Ralos] → Ancient (Zaros) censer → 1 [Asc. crossbow] auto → [ZCB Spec]', more: {
@@ -224,7 +235,7 @@ registerRaid({
         { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'DPS', do: '[Asc. crossbows] (or [Tbow]) while following him → [Obligator] when he drops melee prayer', notes: ['Swap to Obligator for the 7 scars and tank the stomp with Venge.'] },
           'Camp Blood fury: more HP means more Venge bombing.',
-          'Weapon DPS, best › worst: [Obligator] › [Asc. crossbows] › [Tbow] / [BP] › [Scythe] / [Inq mace] › [Soulreaper axe] › [Emberlight] › [Bludgeon] / [Hasta]',
+          { strip: false, tip: 'Weapon DPS, best › worst: [Obligator] › [Asc. crossbows] › [Tbow] / [BP] › [Scythe] / [Inq mace] › [Soulreaper axe] › [Emberlight] › [Bludgeon] / [Hasta]' },
         ]},
         { title: 'Spec — All Sizes', blocks: [
           '2× [Ralos] hitsplats',
@@ -242,7 +253,8 @@ registerRaid({
 
     /* ── Ocellus P2 ─────────────────────────────────────────────────── */
     {
-      id: 'p2', title: ['Ocellus', 'P2'], subtitle: 'Final boss · Phase 2 — portal waves', icon: '②', group: 'Ocellus',
+      id: 'p2', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
+      title: ['Ocellus', 'P2'], subtitle: 'Final boss · Phase 2 — portal waves', icon: '②', group: 'Ocellus',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
           { seats: 'horn', spec: '[Elder Maul] 1st hit → [Tbow] while dodging portal waves', more: {
@@ -267,7 +279,8 @@ registerRaid({
 
     /* ── Ocellus P3 ─────────────────────────────────────────────────── */
     {
-      id: 'p3', title: ['Ocellus', 'P3'], subtitle: 'Final boss · Phase 3 — platforms', icon: '③', group: 'Ocellus',
+      id: 'p3', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
+      title: ['Ocellus', 'P3'], subtitle: 'Final boss · Phase 3 — platforms', icon: '③', group: 'Ocellus',
       sections: [
         { title: 'Spec — Trio', sizes: '3s', box: true, blocks: [
           { seats: 'horn', spec: '[Kisten] at 90+ spec or before an untether', more: {
@@ -304,7 +317,8 @@ registerRaid({
 
     /* ── Ocellus P4 ─────────────────────────────────────────────────── */
     {
-      id: 'p4', title: ['Ocellus', 'P4'], subtitle: 'Final boss · Phase 4', icon: '④', group: 'Ocellus',
+      id: 'p4', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
+      title: ['Ocellus', 'P4'], subtitle: 'Final boss · Phase 4', icon: '④', group: 'Ocellus',
       sections: [
         { title: 'Spec — Trio · All Seats', sizes: '3s', box: true, blocks: [
           { spec: '[ZCB Spec] first ranged hit → Surge → [Kisten]', more: {

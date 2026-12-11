@@ -20,6 +20,26 @@ content above row 145 (where the wordmark starts).
 
 ---
 
+# Boss art and item icons
+
+| Path | What |
+|------|------|
+| `<raid>/<room>.webp` | Boss, transparent background, up to 1200px high |
+| `<raid>/<room>-thumb.webp` | 72×72 head crop for the room list |
+| `<raid>/logo.webp` | Raid logo for the hub card |
+| `items/<item>.webp` | Large render, up to 144px, for the "Used in this room" strip |
+| `items/<item>-icon.webp` | Inventory icon, original pixels, for the coloured tags |
+
+All of it is © Jagex, taken from the [Old School RuneScape Wiki](https://oldschool.runescape.wiki),
+and credited on both pages. Full-size originals go in `source/` (git-ignored): run
+`node tools/fetch-images.mjs` yourself, then resize with ffmpeg, e.g.
+
+```
+ffmpeg -i source/tob-verzik.png -vf "format=rgba,scale=-2:1200:flags=lanczos" -c:v libwebp -quality 86 tob/verzik.webp
+```
+
+---
+
 # Gear & inventory screenshots
 
 ## Naming

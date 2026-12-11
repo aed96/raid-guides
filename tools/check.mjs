@@ -2,7 +2,8 @@
 
    node tools/check.mjs
      Opens every raid x size x seat x room (x mode) at every width, plus the
-     hub. Fails (exit 1) on content WARNINGS, script errors or sideways scroll.
+     hub. Fails (exit 1) on content WARNINGS, script errors, sideways scroll
+     or an image that is named in the data but missing from disk.
 
    node tools/check.mjs shot <outdir> <width>x<height> <view> [<view> ...]
      Saves a PNG per view. A view is a URL relative to the repo root, e.g.
@@ -16,7 +17,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const WIDTHS = [320, 360, 400, 560, 561, 800, 1280, 1600, 1920, 2560];
+const WIDTHS = [320, 360, 400, 560, 561, 800, 1280, 1599, 1600, 1800, 1920, 2560];
 const ROOT = new URL('../', import.meta.url).href;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -92,7 +93,7 @@ async function openBrowser() {
       if (await evaluate(`!document.getElementById('main') || document.getElementById('main').childElementCount > 0`)) break;
       await sleep(50);
     }
-    await evaluate('document.fonts.ready.then(() => true)');
+    await evaluate(`Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => new Promise(r => setTimeout(r, 500)))`);
   };
   return { send, evaluate, size, go, close, errors };
 }
@@ -135,12 +136,15 @@ async function sweep(b) {
       for (const v of r.notShown) problems.push(`${id} ${v} could not be shown at ${w}px`);
       for (const v of r.bad) layout.push(`${id} ${v} scrolls sideways at ${w}px`);
     }
+    const images = await b.evaluate(`[...RAID_LIST.flatMap(r => [r.art, r.logo]), ...raid.rooms.flatMap(r => [r.art, r.thumb,
+      ...r.sections.flatMap(s => s.blocks.flatMap(x => Object.values(x.slots || {})))]), ...Object.values(ICONS).flatMap(i => [iconSrc(i), iconSrc(i, true)])].filter(Boolean)`);
+    for (const src of new Set(images)) if (!existsSync(new URL(src, ROOT))) problems.push(`missing image ${src}`);
     for (const w of await b.evaluate('WARNINGS')) problems.push(`${id} warning: ${w}`);
   }
   for (const e of new Set(b.errors)) problems.push(`script error: ${e}`);
   problems.push(...layout);
   console.log(`${raids.length} raids, ${views} views checked across ${WIDTHS.length} widths`);
-  if (!problems.length) return console.log('OK - no warnings, script errors or sideways scroll');
+  if (!problems.length) return console.log('OK - no warnings, script errors, missing images or sideways scroll');
   console.log(`${problems.length} problem(s):`);
   for (const p of problems.slice(0, 50)) console.log('  ' + p);
   if (problems.length > 50) console.log(`  ... and ${problems.length - 50} more`);

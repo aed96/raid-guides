@@ -33,20 +33,28 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Ba
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:1.2rem;}
 /* The whole card opens the raid (the title link is stretched over it);
    the room links sit above that and open the raid at that room. */
-.tool-card{position:relative;display:flex;flex-direction:column;gap:.6rem;min-height:22rem;padding:1.8rem;border-radius:6px;border:1px solid var(--border-bright);border-left:3px solid var(--brand);background:var(--panel);transition:background 0.14s,border-color 0.14s;}
+.tool-card{--art-w:46%;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.6rem;min-height:30rem;padding:1.8rem;border-radius:6px;border:1px solid var(--border-bright);border-left:3px solid var(--brand);background:var(--panel);transition:background 0.14s,border-color 0.14s;}
 .tool-card:hover{background:var(--panel2);border-color:var(--brand-border);border-left-color:var(--brand-bright);}
+.tool-card.has-art > :not(.card-art){max-width:calc(100% - var(--art-w) + 1rem);}
+.card-art{position:absolute;top:0;right:0;bottom:0;width:var(--art-w);background:radial-gradient(ellipse at 60% 50%,var(--atmos,transparent),transparent 72%);}
+.card-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s ease-out;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%);}
+.tool-card:hover .card-art img{transform:scale(1.03);}
+@media (prefers-reduced-motion:reduce){ .card-art img{transition:none;} .tool-card:hover .card-art img{transform:none;} }
+.tool-name img{display:block;height:9.5rem;max-width:100%;object-fit:contain;object-position:left;}
 .tool-name{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;line-height:1.1;}
 .tool-name a{color:#e0e8f0;text-decoration:none;}
-.tool-name a::after{content:'';position:absolute;inset:0;border-radius:6px;}
+.tool-name a::after{content:'';position:absolute;inset:0;z-index:1;border-radius:6px;}
 .tool-card:hover .tool-name a{color:var(--brand-bright);}
 .tool-name a:focus-visible{outline:none;}
-.tool-name a:focus-visible::after{outline:2px solid var(--brand-bright);outline-offset:2px;}
+.tool-name a:focus-visible::after{outline:2px solid var(--brand-bright);outline-offset:-4px;}
 .tool-desc{color:var(--text-dim);font-size:1.05rem;max-width:34em;}
 .tool-meta{min-height:1.5em;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
-.room-links{position:relative;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;}
+.room-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;}
 .room-links a{padding:.35rem .75rem;border-radius:3px;border:1px solid var(--border-bright);background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;transition:all 0.12s;}
 .room-links a:hover{color:var(--brand-bright);border-color:var(--brand-bright);}
 .room-links a:focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px;}
+
+.credit{margin-top:2rem;font-size:.85rem;color:var(--label);}
 
 @media (min-width:1800px){ html{font-size:17px;} }
 @media (min-width:2200px){ html{font-size:20px;} }
@@ -58,7 +66,13 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Ba
   .hub-title{font-size:1.846rem;}
   .tool-card{min-height:0;padding:1.1rem;}
   .tool-name{font-size:1.7rem;}
-  .room-links{margin-top:.5rem;}
+  .tool-name img{height:6rem;}
+  /* Art beside the logo and text; room links get the full width below it */
+  .card-art{bottom:auto;height:15rem;}
+  .card-art img{-webkit-mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to top,transparent,#000 25%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to top,transparent,#000 25%);mask-composite:intersect;}
+  .tool-card.has-art > .room-links{max-width:none;}
+  .room-links{margin-top:auto;padding-top:.5rem;}
+  .tool-card.has-art{min-height:20rem;}
   .room-links a{min-height:36px;display:flex;align-items:center;}
 }
 </style>
@@ -78,6 +92,8 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Ba
   <!-- Filled from RAID_LIST (raids/index.js) - add a raid there, not here. -->
   <div class="tool-grid" id="raid-grid"></div>
 
+  <div class="credit">Boss and item art © Jagex, via the Old School RuneScape Wiki. Fan-made; not affiliated with Jagex.</div>
+
 </div>
 
 <script src="raids/index.js"></script>
@@ -92,8 +108,9 @@ function registerRaid(r) { registered = r; }
 
 const grid = document.getElementById('raid-grid');
 grid.innerHTML = RAID_LIST.map(r => `
-  <article class="tool-card" data-raid="${esc(r.id)}">
-    <h2 class="tool-name"><a href="guide.html?raid=${encodeURIComponent(r.id)}">${esc(r.name)}</a></h2>
+  <article class="tool-card${r.art ? ' has-art' : ''}" data-raid="${esc(r.id)}"${r.atmos ? ` style="--atmos:${esc(r.atmos)}"` : ''}>
+    ${r.art ? `<div class="card-art"><img src="${esc(r.art)}" alt="" style="object-position:${esc(r.focus || '50% 20%')}"></div>` : ''}
+    <h2 class="tool-name"><a href="guide.html?raid=${encodeURIComponent(r.id)}">${r.logo ? `<img src="${esc(r.logo)}" alt="${esc(r.name)}">` : esc(r.name)}</a></h2>
     <div class="tool-meta"></div>
     <div class="tool-desc">${esc(r.desc || '')}</div>
     <div class="room-links"></div>

@@ -33,7 +33,8 @@ registerRaid({
 
     /* ── Maiden ────────────────────────────────────────────────────── */
     {
-      id: "maiden", title: ["Maiden", "of Sugadinti"], nav: "Maiden", icon: "⚔", group: "Rooms",
+      id: "maiden", art: 'images/tob/maiden.webp', focus: '50% 8%', thumb: 'images/tob/maiden-thumb.webp',
+      title: ["Maiden", "of Sugadinti"], nav: "Maiden", icon: "⚔", group: "Rooms",
       sections: [
         { sizes: "3s", seats: "mage", title: "3s — Entry", blocks: [
           { step: "Entry", do: "[Tbow] (accurate) → [Ralos Spec] + Surge → [Tbow] (accurate)", notes: ["This puts you 2 ticks behind ranger/mdps — projectile travel time means your hit lands the same tick as the scythes, critical for consistent procs."] },
@@ -273,7 +274,8 @@ registerRaid({
 
     /* ── Bloat ─────────────────────────────────────────────────────── */
     {
-      id: "bloat", title: ["Pestilent", "Bloat"], nav: "Bloat", icon: "🪲", group: "Rooms",
+      id: "bloat", art: 'images/tob/bloat.webp', focus: '50% 22%', thumb: 'images/tob/bloat-thumb.webp',
+      title: ["Pestilent", "Bloat"], nav: "Bloat", icon: "🪲", group: "Rooms",
       sections: [
         { title: "General Notes — All Roles", box: true, blocks: [
           "**Travel** Eat anglers on the way to free inventory space",
@@ -336,7 +338,8 @@ registerRaid({
 
     /* ── Nylocas ───────────────────────────────────────────────────── */
     {
-      id: "nylocas", title: ["Nylocas", "Vasilias"], nav: "Nylocas", icon: "🕷", group: "Rooms",
+      id: "nylocas", art: 'images/tob/nylocas.webp', focus: '50% 40%', thumb: 'images/tob/nylocas-thumb.webp',
+      title: ["Nylocas", "Vasilias"], nav: "Nylocas", icon: "🕷", group: "Rooms",
       sections: [
         { seats: "mage", title: "Boss Specs", box: true, blocks: [
           "**Boss** BGS · re-BGS if hit <15",
@@ -463,7 +466,8 @@ registerRaid({
 
     /* ── Sotetseg ──────────────────────────────────────────────────── */
     {
-      id: "sotetseg", title: ["", "Sotetseg"], icon: "👁", group: "Rooms",
+      id: "sotetseg", art: 'images/tob/sotetseg.webp', focus: '22% 70%', thumb: 'images/tob/sotetseg-thumb.webp',
+      title: ["", "Sotetseg"], icon: "👁", group: "Rooms",
       sections: [
         { title: "General — All Roles", box: true, blocks: [
           "**Entry** SBS before entering the room",
@@ -531,7 +535,8 @@ registerRaid({
 
     /* ── Xarpus ────────────────────────────────────────────────────── */
     {
-      id: "xarpus", title: ["", "Xarpus"], icon: "🦇", group: "Rooms",
+      id: "xarpus", art: 'images/tob/xarpus.webp', focus: '18% 20%', thumb: 'images/tob/xarpus-thumb.webp',
+      title: ["", "Xarpus"], icon: "🦇", group: "Rooms",
       sections: [
         { sizes: "3s", title: "3s — P1 Exhumed", blocks: [
           { step: "Setup", do: "Form a triangle" },
@@ -593,7 +598,8 @@ registerRaid({
 
     /* ── Verzik ────────────────────────────────────────────────────── */
     {
-      id: "verzik", title: ["Verzik", "Vitur"], nav: "Verzik", icon: "👑", group: "Rooms",
+      id: "verzik", art: 'images/tob/verzik.webp', focus: '50% 42%', thumb: 'images/tob/verzik-thumb.webp',
+      title: ["Verzik", "Vitur"], nav: "Verzik", icon: "👑", group: "Rooms",
       sections: [
         { seats: "mage", blocks: [
           { placeholder: "Coming Soon", text: "Add Verzik Vitur · Mage write-up" },

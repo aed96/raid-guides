@@ -67,23 +67,48 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 /* Rooms */
 #sidebar{padding:.7rem 0 1.5rem;}
 .sidebar-label{padding:.6rem 1.25rem .35rem;}
-.room-btn{display:flex;align-items:center;gap:.7rem;width:100%;padding:.55rem 1.25rem;background:transparent;border:none;border-left:2px solid transparent;color:var(--text-dim);font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:all 0.12s;text-align:left;}
+.room-btn{display:flex;align-items:center;gap:.7rem;width:100%;min-height:2.7rem;padding:.35rem 1.25rem;background:transparent;border:none;border-left:2px solid transparent;color:var(--text-dim);font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;transition:all 0.12s;text-align:left;}
 .room-btn:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 .room-btn.active{color:var(--brand-bright);border-left-color:var(--brand);background:var(--brand-dim);}
 .room-btn.setup.active{color:var(--green);border-left-color:var(--green);background:var(--green-dim);}
-.room-icon{font-size:1rem;flex-shrink:0;width:1.3rem;text-align:center;}
+.room-icon{font-size:1rem;flex-shrink:0;width:1.9rem;text-align:center;}
+.room-icon img{display:block;width:1.9rem;height:1.9rem;border-radius:3px;background:var(--bg);filter:saturate(.55) brightness(.85);transition:filter .12s;}
+.room-btn:hover .room-icon img,.room-btn.active .room-icon img{filter:none;}
 .sidebar-divider{height:1px;background:var(--border);margin:.6rem 1.25rem;}
 
 /* ══ MAIN ═══════════════════════════════════════════════════════════════ */
-#main{margin-left:var(--sidebar-w);min-height:100vh;padding:0 0 4rem;}
+#stage{position:relative;margin-left:var(--sidebar-w);min-height:100vh;--art-w:min(24rem,42%);}
+#main{position:relative;padding:0 0 4rem;}
+
+/* Boss art. Text never sits on it: the header and cards stop short of it.
+   Here it is a banner in the header's right side; at >=1600px it becomes a
+   full-height figure (see BOSS STAGE). No art = the room uses the space. */
+#art{position:absolute;top:0;right:0;width:var(--art-w);height:12rem;overflow:hidden;pointer-events:none;display:none;
+     background:radial-gradient(ellipse at 60% 45%,var(--atmos,transparent),transparent 70%);}
+.has-art #art{display:block;}
+#art img{width:100%;height:100%;display:block;object-fit:cover;animation:art-in .45s ease-out;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to top,transparent,#000 25%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to top,transparent,#000 25%);mask-composite:intersect;}
+@keyframes art-in{from{opacity:0;transform:translateX(1.5rem);}}
+@media (prefers-reduced-motion:reduce){ #art img{animation:none;} }
+.has-art .room-header{min-height:12rem;padding-right:calc(var(--art-w) + 1rem);}
 .room-header{padding:1.6rem var(--pad) 1.1rem;border-bottom:1px solid var(--border);}
-.room-title{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#e0e8f0;line-height:1.1;}
+.room-title{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#e0e8f0;line-height:1.1;}
 .room-title span{color:var(--brand-bright);}
 /* "Room 1 · 4s · RDPS · Efficient" - the view you're looking at, since the controls are off to the side */
 .room-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.92rem;color:var(--text-dim);}
 .room-meta .sep{color:var(--text-faint);}
 .room-meta .size{color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
 .room-meta .seat{font-size:.85rem;line-height:1.35rem;padding:0 .4rem;}
+
+/* "Used in this room": built from the [Item] tags in the current view, so
+   nobody maintains it. Warnings and strip: false blocks don't count. */
+.loadout{margin-top:1.1rem;}
+.loadout-label{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--label);margin-bottom:.4rem;}
+.loadout ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;}
+.loadout li{display:flex;flex-direction:column;align-items:center;gap:.15rem;min-width:4.6rem;padding:.4rem .5rem .3rem;border:1px solid var(--border-bright);border-radius:4px;background:radial-gradient(circle at 50% 38%,#3a3048,var(--panel) 75%);font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:0.03em;color:var(--text);white-space:nowrap;}
+/* Many of these are near-black, so lift them off the dark tile */
+.loadout img{height:2.6rem;width:2.8rem;object-fit:contain;filter:brightness(1.45) drop-shadow(0 0 1px rgba(255,255,255,.35));}
 
 /* Sections are cards that flow into columns - as many as fit (max 3),
    top-to-bottom then the next column, so reading order is kept. */
@@ -131,6 +156,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .tip strong{color:var(--text);font-weight:600;}
 
 .tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:.05rem .38rem;border-radius:2px;vertical-align:middle;line-height:1.23rem;margin:0 1px;}
+.tag img{height:1.2rem;max-width:1.5rem;width:auto;object-fit:contain;vertical-align:middle;margin:-.15rem .3rem -.05rem -.1rem;filter:brightness(1.5) drop-shadow(0 0 1px rgba(255,255,255,.45));}
 .tag-r,.tag-g{background:var(--green-dim);color:var(--green);border:1px solid var(--green-border);}
 .tag-m{background:var(--melee-dim);color:var(--melee);border:1px solid var(--melee-border);}
 .tag-mg{background:var(--range-dim);color:var(--range);border:1px solid var(--range-border);}
@@ -170,6 +196,24 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:3px;}
 
+.credit{margin-top:auto;padding:1rem 1.25rem;font-size:.75rem;line-height:1.4;color:var(--label);}
+
+/* ══ BOSS STAGE ══════════════════════════════════════════════════════════
+   Wide enough for the boss to stand beside the cards, full height, staying
+   put while they scroll. Tall art is shown whole; wide art (the script adds
+   .wide) would be tiny that way, so it fills a shorter box around focus. */
+@media (min-width:1600px){
+  #stage{--art-w:26vw;}
+  .has-art #main{padding-right:var(--art-w);}
+  .has-art .room-header{min-height:0;padding-right:var(--pad);}
+  .has-art .room-body{columns:27rem 2;}
+  #art{position:fixed;top:0;bottom:0;height:auto;background:radial-gradient(ellipse at 55% 60%,var(--atmos,transparent),transparent 68%);}
+  #art img{position:absolute;bottom:0;left:0;height:100%;object-fit:contain;object-position:bottom!important;padding:3vh 1vw 0 0;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 12%);mask-image:linear-gradient(to right,transparent,#000 12%);filter:drop-shadow(0 0 2.5rem rgba(0,0,0,.65));}
+  .wide #art img{height:66vh;padding:0;object-fit:cover;object-position:var(--focus)!important;bottom:8vh;filter:none;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%);}
+}
+
 /* ══ VERY LARGE SCREENS ══════════════════════════════════════════════════ */
 @media (min-width:1800px){ html{font-size:17px;} }
 @media (min-width:2200px){ html{font-size:20px;} }
@@ -203,9 +247,14 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   .room-btn.active{border-color:var(--brand);}
   .room-btn.setup.active{border-color:var(--green);}
   .room-icon{width:auto;}
-  #main{min-height:0;}
+  .room-icon img{width:24px;height:24px;}
+  #stage{min-height:0;--art-w:45%;}
+  #art{height:132px;}
   .room-header{padding:14px var(--pad) 10px;}
-  .room-title{font-size:24px;}
+  .has-art .room-header{min-height:132px;padding-right:calc(var(--art-w) - 12px);}
+  .room-title{font-size:26px;}
+  .loadout{display:none;}   /* the tags carry the icons here */
+  .credit{display:none;}
   /* One column of plain sections, divided by a rule - no cards on a phone */
   .room-body{columns:auto;padding:0;}
   .sec{background:none;border:none;border-radius:0;margin:0;border-top:1px solid var(--border);
@@ -233,9 +282,13 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
     <div class="ctl" id="mode-ctl"><div class="ctl-label">Mode</div><div class="pill-group" id="mode-pills"></div></div>
   </div>
   <nav id="sidebar" aria-label="Rooms"></nav>
+  <div class="credit">Boss and item art © Jagex, via the Old School RuneScape Wiki. Fan-made; not affiliated with Jagex.</div>
 </div>
 
-<div id="main"></div>
+<div id="stage">
+  <div id="art"></div>
+  <div id="main"></div>
+</div>
 
 <script>
 /* ═══ Guide renderer ═════════════════════════════════════════════════════
@@ -250,6 +303,14 @@ function registerItems(groups) {
   for (const [type, names] of Object.entries(groups))
     for (const n of names) ITEMS[n.toLowerCase()] = type;
 }
+/* ICONS: item name -> { id, label, big }. Second group has no large render. */
+const ICONS = {};
+function registerIcons(items, small = {}) {
+  for (const [group, big] of [[items, true], [small, false]])
+    for (const [id, names] of Object.entries(group))
+      for (const n of names) ICONS[n.toLowerCase()] = { id, label: names[0], big };
+}
+const iconSrc = (icon, large) => `images/items/${icon.id}${large && icon.big ? '' : '-icon'}.webp`;
 const TYPE_CLASS = { range: 'tag-g', melee: 'tag-m', magic: 'tag-mg', spec: 'tag-y' };
 
 let raid = null;
@@ -270,12 +331,16 @@ function seatLabel(id, size) {
   return (over && over[id]) || raid.seats[id].label;
 }
 
-function inline(src, where) {
+/* icons: show item icons in the tags (action lines only - notes stay text) */
+let used = new Map();   // icon id -> icon, for every item in the view being built
+function inline(src, where, icons) {
   let s = esc(src);
   s = s.replace(/\[(?:(g|r|m|mg|y):)?([^\]]+)\]/g, (_, t, name) => {
     let cls = t ? 'tag-' + t : TYPE_CLASS[ITEMS[name.toLowerCase()]];
     if (!cls) { warn(`Unknown item [${name}] in ${where} — add it to data/items.js or give a colour like [y:${name}]`); cls = 'tag-unknown'; }
-    return `<span class="tag ${cls}">${name}</span>`;
+    const icon = ICONS[name.toLowerCase().replace(/&#39;/g, "'")];
+    if (icon) used.set(icon.id, icon);
+    return `<span class="tag ${cls}">${icon && icons ? `<img src="${iconSrc(icon)}" alt="">` : ''}${name}</span>`;
   });
   s = s.replace(/\{(\w+)\}/g, (m, id) => {
     if (!raid.seats[id]) { warn(`Unknown seat {${id}} in ${where}`); return m; }
@@ -305,7 +370,18 @@ function shownSeat(room) {
 }
 
 /* ── Blocks ─────────────────────────────────────────────────────────── */
+/* Items in a warning, or in a block marked strip: false, aren't things you
+   use here, so they stay out of the "Used in this room" strip. */
 function blockHTML(b, where) {
+  if (!b.warn && b.strip !== false) return blockBody(b, where);
+  const keep = used;
+  used = new Map();
+  const h = blockBody(b, where);
+  used = keep;
+  return h;
+}
+
+function blockBody(b, where) {
   if (typeof b === 'string') return `<div class="tip"><span>${inline(b, where)}</span></div>`;
   if (b.warn)      return `<div class="tip warn"><span>${inline(b.warn, where)}</span></div>`;
   if (b.highlight) return `<div class="tip highlight"><span>${inline(b.highlight, where)}</span></div>`;
@@ -324,7 +400,7 @@ function blockHTML(b, where) {
   if (b.step != null) {
     const notes = (b.notes || []).map(n => `<p>${inline(n, where)}</p>`).join('');
     return `<div class="step"><div class="step-header"><span class="step-label">${inline(b.step || '—', where)}</span>`
-         + `<span class="step-action">${inline(b.do || '', where)}</span></div>`
+         + `<span class="step-action">${inline(b.do || '', where, true)}</span></div>`
          + (notes ? `<div class="step-notes">${notes}</div>` : '')
          + (b.tips || []).map(t => blockHTML(t, where)).join('') + `</div>`;
   }
@@ -334,7 +410,7 @@ function blockHTML(b, where) {
 
 function boxLineHTML(b, where) {
   if (typeof b === 'string') return `<div class="spec-line">${inline(b, where)}</div>`;
-  let h = b.spec ? `<div class="spec-line main">${inline(b.spec, where)}</div>` : '';
+  let h = b.spec ? `<div class="spec-line main">${inline(b.spec, where, true)}</div>` : '';
   for (const [k, v] of Object.entries(b.more || {}))
     h += `<div class="spec-line"><strong>${inline(k, where)}</strong> ${inline(v, where)}</div>`;
   return h;
@@ -349,14 +425,43 @@ function roomMeta(room) {
   return `<div class="room-meta">${parts.join('<span class="sep">·</span>')}</div>`;
 }
 
+/* Every item the current view mentions, in order of appearance */
+function loadout() {
+  if (used.size < 2) return '';
+  return `<div class="loadout"><div class="loadout-label">Used in this room</div><ul>${[...used.values()].map(i =>
+    `<li><img src="${iconSrc(i, true)}" alt="">${esc(i.label)}</li>`).join('')}</ul></div>`;
+}
+
+/* Boss art. Only touched when the picture changes, so switching seat or
+   size doesn't replay it. A file that won't load falls back to no art. */
+function showArt(room) {
+  const stage = document.getElementById('stage'), box = document.getElementById('art');
+  if (box.dataset.src === (room.art || '')) return;
+  box.dataset.src = room.art || '';
+  box.innerHTML = '';
+  stage.classList.remove('wide');
+  stage.classList.toggle('has-art', !!room.art);
+  if (!room.art) return;
+  const img = new Image();
+  img.alt = '';
+  img.style.objectPosition = room.focus || '50% 20%';
+  img.style.setProperty('--focus', room.focus || '50% 20%');
+  img.onload = () => { if (img.isConnected) stage.classList.toggle('wide', img.naturalWidth / img.naturalHeight > 1); };
+  img.onerror = () => { warn(`Missing art ${room.art} in ${room.id}`); if (img.isConnected) { img.remove(); stage.classList.remove('has-art'); } };
+  img.src = room.art;
+  box.appendChild(img);
+}
+
 function roomHTML(room) {
-  let h = `<div class="room-header"><div class="room-title">${room.title[0] ? esc(room.title[0]) + ' ' : ''}<span>${esc(room.title[1])}</span></div>`
-        + roomMeta(room) + `</div>`;
+  const head = `<div class="room-header"><div class="room-title">${room.title[0] ? esc(room.title[0]) + ' ' : ''}<span>${esc(room.title[1])}</span></div>`
+        + roomMeta(room);
   const seat = shownSeat(room);
+  let note = '';
   if (seat !== state.seat)
-    h += `<div class="fallback-note">Same as ${esc(seatLabel(seat, state.size))} — no separate write-up for this room yet</div>`;
+    note = `<div class="fallback-note">Same as ${esc(seatLabel(seat, state.size))} — no separate write-up for this room yet</div>`;
   // Each section is one card; on wide screens the cards flow into columns
   let body = '';
+  used = new Map();
   for (const sec of room.sections) {
     if (!inScope(sec, seat)) continue;
     const where = `${room.id} / ${sec.title || 'untitled'}`;
@@ -371,7 +476,7 @@ function roomHTML(room) {
     }
   }
   if (body) body = `<div class="room-body">${body}</div>`;
-  return h + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(seatLabel(state.seat, state.size))}</div>`);
+  return head + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(seatLabel(state.seat, state.size))}</div>`);
 }
 
 /* Render every string once, regardless of the current filters, so every
@@ -429,7 +534,7 @@ function render() {
       group = r.group;
     }
     side += `<button class="room-btn${r.kind === 'setup' ? ' setup' : ''}${r.id === room ? ' active' : ''}" data-id="${esc(r.id)}"${r.id === room ? ' aria-current="page"' : ''}>`
-          + `<span class="room-icon">${r.icon || ''}</span>${esc(r.nav || r.title.join(' ').trim())}</button>`;
+          + `<span class="room-icon">${r.thumb ? `<img src="${esc(r.thumb)}" alt="">` : r.icon || ''}</span>${esc(r.nav || r.title.join(' ').trim())}</button>`;
   });
   const sidebar = document.getElementById('sidebar');
   sidebar.innerHTML = side;
@@ -438,7 +543,9 @@ function render() {
   const on = sidebar.querySelector('.room-btn.active');
   if (on) sidebar.scrollLeft = on.offsetLeft - (sidebar.clientWidth - on.offsetWidth) / 2;
 
-  document.getElementById('main').innerHTML = roomHTML(raid.rooms.find(r => r.id === room));
+  const current = raid.rooms.find(r => r.id === room);
+  showArt(current);
+  document.getElementById('main').innerHTML = roomHTML(current);
   if (focused) {   // the buttons were just rebuilt - put keyboard focus back
     const again = document.querySelector(`#${focusedIn} [data-id="${CSS.escape(focused)}"]`);
     if (again) again.focus({ preventScroll: true });
@@ -480,6 +587,8 @@ function setMode(mode) { state.mode = mode; render(); }
 function setRoom(room) { state.room = room; render(); window.scrollTo(0, 0); }
 
 function start() {
+  const atmos = RAID_LIST.find(r => r.id === raid.id).atmos;
+  if (atmos) document.documentElement.style.setProperty('--atmos', atmos);
   document.title = `${raid.short || raid.name} · Resurgent`;
   document.getElementById('raid-name').textContent = '· ' + (raid.short || raid.name);
   document.getElementById('raid-list').innerHTML = RAID_LIST.map(r =>

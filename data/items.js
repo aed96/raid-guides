@@ -34,3 +34,41 @@ registerItems({
   /* Not items, so not listed: directions and damage types that ToB colours
      by meaning - [m:West] (melee nylo side), [r:Range] in a prio chain. */
 });
+
+/* ── Item icons ──────────────────────────────────────────────────────────
+   images/items/<id>-icon.webp is the small inventory icon, shown inside the
+   coloured tags. images/items/<id>.webp is the large render, shown in the
+   "Used in this room" strip; spells have only the small one.
+
+   <id>: [short name for the strip, ...every [Item] spelling that means it].
+   Separate from the colours above so bare ZCB can have an icon while still
+   needing an explicit colour. No entry = the tag is just text. */
+registerIcons({
+  'twisted-bow':             ['Tbow', 'Twisted bow'],
+  'toxic-blowpipe':          ['BP', 'Blowpipe'],
+  'scythe-of-vitur':         ['Scythe'],
+  'zaryte-crossbow':         ['ZCB', 'ZCB Spec', 'ZCB Auto', 'ZCB rag', 'Bolt rag'],
+  'ascension-crossbows':     ['Asc. crossbows', 'Asc. crossbow'],
+  'venator-bow':             ['Venator bow'],
+  'black-chinchompa':        ['Chins', 'Chin'],
+  'obligator':               ['Obligator'],
+  'inquisitors-mace':        ['Inq mace'],
+  'soulreaper-axe':          ['Soulreaper axe'],
+  'emberlight':              ['Emberlight'],
+  'abyssal-bludgeon':        ['Bludgeon'],
+  'zamorakian-hasta':        ['Hasta'],
+  'tumekens-shadow':         ['Shadow', "Tumeken's shadow"],
+  'eye-of-ayak':             ['Ayak'],
+  'volatile-nightmare-staff':['Volly', 'Volly Spec'],
+  'tonalztics-of-ralos':     ['Ralos', 'Ralos Spec'],
+  'crimson-kisten':          ['Kisten', 'Crimson Kisten'],
+  'elder-maul':              ['Elder Maul', 'Elder Maul Spec'],
+  'dinhs-bulwark':           ["Dinh's", 'Dinhs'],
+  'dragon-claws':            ['Claws', 'Claw', 'Claw Spec'],
+  'crystal-halberd':         ['Chally', 'Chally Spec'],
+  'bandos-godsword':         ['BGS', 'BGS Spec'],
+}, {
+  'death-charge':            ['Death Charge', 'Death Charges', 'DC', 'DCs'],
+  'ice-barrage':             ['Barrage'],
+  'undead-grasp':            ['Undead Grasp'],
+});
