@@ -198,28 +198,63 @@ registerRaid({
     {
       id: 'moia', art: 'images/tfa/moia.webp', focus: '50% 8%', thumb: 'images/tfa/moia-thumb.webp',
       title: ['', 'Moia'], subtitle: 'Room 3', icon: '🦴', group: 'Rooms',
+      tiles: [{ label: 'Rotation tiles', url: 'https://pastebin.com/eX67S5GF' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
-          { roles: 'horn', spec: '[Ralos] → [DCs] on your binders → 2× [Kisten] on enrage', more: {
-              'Backup':     'Ralos again if <2 splats',
-              '<100 spec':  '[ZCB Spec] on enrage instead of Kistens' } },
-          { roles: ['frz', 'dps'], spec: '[ZCB Spec] (insta) → [DCs] on your binders → [ZCB Spec] at enrage', more: {
+          { roles: 'horn', spec: '[Ralos] on entry → [DC] off undead #5 → 2× [Kisten] at enrage', more: {
+              'Under 2 splats': 'send the backup [Ralos] yourself',
+              'Under 100 spec': '[ZCB Spec] at enrage instead' } },
+          { roles: ['frz', 'dps'], spec: '[ZCB Spec] on entry → [DC] off your undead → [ZCB Spec] at enrage', more: {
               '100 spec': '2× [Kisten] at enrage instead' } },
         ]},
-        { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
-          "Nuke Moia while cycling Death Charge procs on teammates. Send [ZCB Spec] off cooldown — don't hold it for enrage. Faster enrage means faster [Obligator].",
-          'Get [Death Charges] on your assigned undead binders.',
-          "Venge your freezer so they aren't full HP when using moths. Use all moths here and take every possible mage attack on Venge. Supply trader is after this room; moths aren't needed after Moia.",
-          { warn: 'Leftover spec going into enrage: [Crimson Kisten]. Do not use your Surge potion here.' },
-          { step: 'Cough', do: 'Go east and kill the undead if one is there; return after 4 coughs', notes: [
-            'Run through the rotating undead like the CoX Vanguards room.',
-            'Damage ramps 2 → 5 → 13 → 20: Cure Me on the 5. Freezer has it: Cure Other on him.' ] },
-          { step: 'Enrage', do: 'Kill the middle undead and the front gap to reach melee, then follow the gap around', notes: [
-            'Moia heals all undead. When she teleports to the middle she consumes the middle undead and heals its HP + 80.',
-            'Use any moths left and Venge to tank a magic attack.' ] },
-          { highlight: '**Max efficiency — "Moia-walking":** skip Dinh\'s and walk the room with the skeletons, [Asc. crossbow] your assigned ones for [Death Charge] procs, then kill the middle skeleton and nearby skeletons on enrage.' },
+        { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your thrall' },
+          { roles: 'frz', step: 'Pre', do: '[Death Charge] right before the door' },
+          { roles: 'horn', step: 'A', do: '[Ralos] → 2× [Asc. crossbows] undead #2 → 1× [Asc. crossbows] Moia', notes: ['Backup Ralos needed? Send it first and skip the shot on Moia.'] },
+          { roles: ['frz', 'dps'], step: 'A', do: '[ZCB Spec] → 1× [Asc. crossbows] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1', notes: ['It walks from #9 to #1 as you shoot Moia.'] },
         ]},
-        { title: 'Team Specs', blocks: [
+        { title: 'Rotation', sizes: '3s', mode: 'efficient', blocks: [
+          { highlight: '[Tbow] Moia the whole time. Move one tile each time the undead rotate, and only shoot the undead listed here.' },
+          { roles: 'horn', step: 'B', do: 'After 1× [Tbow]' },
+          { step: 'C · D', do: 'One tile per rotation' },
+          { roles: 'horn', step: 'E', do: 'Undead #4 is back: 1× [Tbow] → **E** → 5× [Asc. crossbows] undead #5', notes: ['Get the kill: this is your [Death Charge].'] },
+          { roles: ['frz', 'dps'], step: 'E', do: 'Undead #4 is back: 1× [Tbow] → **E** → 1× [Obligator] the undead walking from #5 to #6' },
+          { step: 'F', do: 'No cough: carry on to **F**', notes: ['Recast [Death Charge] here if it has run out.'] },
+          { step: 'G', do: 'Next rotation. If a teammate is still coughing, keep apart from them', notes: ['Not enraged yet? Kill any undead about to walk from #7 to #8.'] },
+          { roles: ['horn', 'dps'], step: 'Venge', do: 'Off cooldown · take her mage attacks on it, prayer off', notes: ['{frz} next whenever yours is already up.'] },
+          { roles: 'frz', step: 'Venge', do: 'Venged by a teammate? Take a mage attack on it, prayer off' },
+          'Use all your moths in this room. The supply trader is next.',
+          'A tick behind? 2× [Asc. crossbows] on Moia puts you back on cycle.',
+        ]},
+        { title: 'Cough', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'You', do: 'Go to the **cough** tile · cure every cough', notes: [
+            'It comes every 8 ticks, up to 4 times. Uncured it ramps: 2 → 5 → 13 → 20.',
+            'Undead rotate before it ends? Use **cough 2** instead of G.' ] },
+          { roles: ['horn', 'dps'], step: 'Cure', do: 'Cure Me on yourself · Cure Other on {frz}' },
+          { roles: 'frz', step: 'Cure', do: 'Sanfew, or {horn} / {dps} cast Cure Other on you' },
+        ]},
+        { title: 'Enrage', sizes: '3s', mode: 'efficient', blocks: [
+          { step: '37%', do: 'A tick or two behind? Stop hitting Moia and get ready for the undead', notes: ['Hits that land after she drops under 34% are wasted.'] },
+          { step: '<34%', do: '2× [Asc. crossbows] undead #2', notes: ['Always the middle one first. Left alive, it heals her for its HP + 80.'] },
+          { roles: 'horn', step: 'Clear', do: 'Kill undead #8' },
+          { roles: 'frz', step: 'Clear', do: 'Kill undead #7' },
+          { roles: 'dps', step: 'Clear', do: 'Kill undead #6' },
+          { roles: 'horn', step: 'Skip', do: '2× [Kisten] → [Obligator] · every Venge you have' },
+          { roles: 'dps', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator] · every Venge you have' },
+          { roles: 'frz', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator]' },
+          { warn: 'Do not use your Surge potion here.' },
+          { step: 'End', do: 'Sip your divines before she dies', notes: ['Her death animation is short.'] },
+        ]},
+        { title: "Safer Enrage — Dinh's (optional)", sizes: '3s', mode: 'efficient', blocks: [
+          { roles: ['horn', 'dps'], strip: false, step: 'Bring', do: "[Dinh's], in place of your melee neck or an angler" },
+          { strip: false, step: 'Clear', do: "{horn} and {dps} clear every undead with 3 [Dinh's] specs between them", notes: ['{horn} goes first with [Death Charge] up: the kills pay for the 2nd spec.'] },
+          'Slower, but far less likely to wipe.',
+        ]},
+        { title: 'RuneLite', sizes: '3s', mode: 'efficient', blocks: [
+          'Custom Menu Swaps: makes left-click attack Moia first. Add this line under custom swaps:',
+          '**attack,moia*,quick-use,archive transporter**',
+        ]},
+        { title: 'Team Specs', notSizes: '3s', blocks: [
           '2× [Ralos] hitsplats',
           { notSizes: '3s', tip: 'Surge potion at the end of Moia (or save it for Xarth)' },
         ]},
