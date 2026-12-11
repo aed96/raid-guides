@@ -287,8 +287,9 @@ function inline(src, where) {
 /* ── Scoping ────────────────────────────────────────────────────────── */
 const list = v => v == null ? null : [].concat(v);
 function inScope(o, seat) {
-  const sizes = list(o.sizes), seats = list(o.seats), mode = list(o.mode);
+  const sizes = list(o.sizes), notSizes = list(o.notSizes), seats = list(o.seats), mode = list(o.mode);
   return (!sizes || sizes.includes(state.size))
+      && (!notSizes || !notSizes.includes(state.size))
       && (!seats || seats.includes(seat))
       && (!mode  || !raid.modes || mode.includes(state.mode));
 }
@@ -379,7 +380,7 @@ function validate() {
   const sizeIds = Object.keys(raid.sizes), seatIds = Object.keys(raid.seats);
   const modeIds = (raid.modes || []).map(m => m.id);
   const check = (o, where) => {
-    for (const s of list(o.sizes) || []) if (!sizeIds.includes(s)) warn(`Unknown size '${s}' in ${where}`);
+    for (const s of [...(list(o.sizes) || []), ...(list(o.notSizes) || [])]) if (!sizeIds.includes(s)) warn(`Unknown size '${s}' in ${where}`);
     for (const s of list(o.seats) || []) if (!seatIds.includes(s)) warn(`Unknown seat '${s}' in ${where}`);
     for (const m of list(o.mode)  || []) if (!modeIds.includes(m)) warn(`Unknown mode '${m}' in ${where}`);
   };

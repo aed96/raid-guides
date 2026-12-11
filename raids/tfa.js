@@ -5,6 +5,7 @@
    section or block can be narrowed with:
      sizes: '3s' or ['3s','4s']     seats: 'frz' or ['frz','dps']
      mode:  'casual' | 'efficient'
+     notSizes: '3s'                 everyone except that size
    Leave one out and it applies to all. A section whose blocks are all
    filtered out disappears, heading included.
 
@@ -29,7 +30,8 @@
    Write < > & as-is; they are escaped for you.
 
    Sources: Resurgent TFA sheets - Procedure Standards, Trio Spec
-   Procedure, 3s Efficient Procedure. */
+   Procedure, 3s Efficient Procedure. For 3s the two trio sheets win: a
+   Standards line that contradicts or repeats them has notSizes: '3s'. */
 
 registerRaid({
   id: 'tfa',
@@ -73,7 +75,7 @@ registerRaid({
           'Losing ticks while walking? [Tbow] beats [Asc. crossbows].',
         ]},
         { title: 'Spec — All Sizes', blocks: [
-          'Surge potion immediately after the start',
+          { notSizes: '3s', tip: 'Surge potion immediately after the start' },
           '4× [Ralos] hitsplats',
         ]},
         { title: 'Casual', mode: 'casual', blocks: [
@@ -81,8 +83,8 @@ registerRaid({
           'Prioritise [Asc. crossbows] while the Guardian is in the air; [Tbow] when needed to reposition and minimise tick loss.',
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
-          'Solo Venge the fire beam onto the SE pillar with a tick-eat.',
-          { step: '1-Down', do: '5× [Obligator] → 2× [Kisten]', notes: ['Ralos + Surge + Death Charge (100% spec).'] },
+          { notSizes: '3s', tip: 'Solo Venge the fire beam onto the SE pillar with a tick-eat.' },
+          { notSizes: '3s', step: '1-Down', do: '5× [Obligator] → 2× [Kisten]', notes: ['Ralos + Surge + Death Charge (100% spec).'] },
           { step: '1-Down', do: '1× [ZCB Spec] → 4× [Obligator] (5t thrust) → 1× (3t smash) → 1× (5t thrust)', notes: ['Ralos + Surge (75–90% spec).'] },
         ]},
       ],
@@ -125,7 +127,7 @@ registerRaid({
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           'Flinch the Smorks with [Obligator] to speed up the bomb throw.',
-          '{horn} horns once with both teammates in range (players 2, radius 3), then [Elder Maul] Bork once.',
+          { notSizes: '3s', tip: '{horn} horns once with both teammates in range (players 2, radius 3), then [Elder Maul] Bork once.' },
         ]},
       ],
     },
@@ -156,7 +158,7 @@ registerRaid({
         ]},
         { title: 'Spec — All Sizes', blocks: [
           '2× [Ralos] hitsplats',
-          'Surge potion at the end of Moia (or save it for Xarth)',
+          { notSizes: '3s', tip: 'Surge potion at the end of Moia (or save it for Xarth)' },
         ]},
         { title: 'Casual', mode: 'casual', blocks: [
           'Start one tile east of the most north-western tile — stops a skeleton damaging you if it spawns under you for enrage.',
@@ -165,10 +167,10 @@ registerRaid({
           "Step out for Cough so you don't cough your teammates.",
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
-          "All {dps} roles [Dinh's] spec the middle skeleton once.",
-          "{dps} roles save spec to [Dinh's] Moia twice on the north or south side of her.",
-          { warn: "Never [Dinh's] a skeleton in the enrage phase." },
-          { highlight: '**Max efficiency:** clear 1–3 skeletons on one side, leave the rest alive, and use 2× [Kisten] to skip the enrage skeleton explosion.' },
+          { notSizes: '3s', tip: "All {dps} roles [Dinh's] spec the middle skeleton once." },
+          { notSizes: '3s', tip: "{dps} roles save spec to [Dinh's] Moia twice on the north or south side of her." },
+          { notSizes: '3s', warn: "Never [Dinh's] a skeleton in the enrage phase." },
+          { notSizes: '3s', highlight: '**Max efficiency:** clear 1–3 skeletons on one side, leave the rest alive, and use 2× [Kisten] to skip the enrage skeleton explosion.' },
         ]},
       ],
     },
@@ -195,7 +197,7 @@ registerRaid({
           { warn: '[Obligator] through corpses drops max hit from 61 (Rancour) / 60 (Blood fury) to 51. Hit Xarth directly and take Venge melee hits instead of dropping range prayer to proc Venge.' },
         ]},
         { title: 'Spec — All Sizes', blocks: [
-          'Surge potion at the start of Xarth (if not used at Moia)',
+          { notSizes: '3s', tip: 'Surge potion at the start of Xarth (if not used at Moia)' },
           '2× [Ralos] hitsplats',
         ]},
         { title: 'Casual', mode: 'casual', blocks: [
@@ -203,7 +205,7 @@ registerRaid({
           'Prioritise corpses with [Obligator] or [Venator bow].',
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
-          'Once Xarth is under 10% HP, kill the remaining corpses, then focus the boss ({frz} freezes the final corpses, then also attacks Xarth).',
+          { notSizes: '3s', tip: 'Once Xarth is under 10% HP, kill the remaining corpses, then focus the boss ({frz} freezes the final corpses, then also attacks Xarth).' },
         ]},
       ],
     },
@@ -226,14 +228,14 @@ registerRaid({
         ]},
         { title: 'Spec — All Sizes', blocks: [
           '2× [Ralos] hitsplats',
-          'Surge potion in P1 / at the start of P2 as soon as available',
+          { notSizes: '3s', tip: 'Surge potion in P1 / at the start of P2 as soon as available' },
         ]},
         { title: 'Casual', mode: 'casual', blocks: [
           'Step on all cracks in the floor to stop Ocellus healing.',
           'Missing ticks or missing cracks? Then [Asc. crossbows] are better DPS than [Obligator].',
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
-          'Double [ZCB Spec] start with the Ancient censer, then hit the Armadylean censer and do one accurate [Tbow] shot.',
+          { notSizes: '3s', tip: 'Double [ZCB Spec] start with the Ancient censer, then hit the Armadylean censer and do one accurate [Tbow] shot.' },
         ]},
       ],
     },
@@ -251,7 +253,7 @@ registerRaid({
           { warn: "Wave skipping costs 0 ticks, but messing it up means less HP for Venge bombing in P3. Don't ego it if you can't do it perfectly." },
         ]},
         { title: 'Spec — All Sizes', blocks: [
-          '1× [Elder Maul] (optional in duos)',
+          { notSizes: '3s', tip: '1× [Elder Maul] (optional in duos)' },
         ]},
         { title: 'Casual', mode: 'casual', blocks: [
           { warn: 'Do not [Ralos] spec.' },
@@ -282,7 +284,7 @@ registerRaid({
           'Venge on cooldown. Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).',
         ]},
         { title: 'Spec — All Sizes', blocks: [
-          '1–2× [Elder Maul]',
+          { notSizes: '3s', tip: '1–2× [Elder Maul]' },
         ]},
         { title: 'Casual', mode: 'casual', blocks: [
           'Always stand opposite the tank for the 10% damage bonus.',
@@ -292,10 +294,10 @@ registerRaid({
           '{frz} [Shadow] the blue void augmenters.',
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
-          '2 [Tbow] hits before rotating to the next quadrant.',
+          { notSizes: '3s', tip: '2 [Tbow] hits before rotating to the next quadrant.' },
           'Coordinate Death Charges.',
           'Coordinate void siphon heals.',
-          { highlight: '**Max efficiency:** rotate quadrants clockwise; the tank forces Ocellus to face away from where you jump, keeping the 10% damage bonus for the 2 [Tbow] hits.' },
+          { notSizes: '3s', highlight: '**Max efficiency:** rotate quadrants clockwise; the tank forces Ocellus to face away from where you jump, keeping the 10% damage bonus for the 2 [Tbow] hits.' },
         ]},
       ],
     },
@@ -323,7 +325,7 @@ registerRaid({
           '{dps} Venge the Soul Siphon attacks Ocellus sends out that halve your HP.',
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
-          '[Obligator] first hit.',
+          { notSizes: '3s', tip: '[Obligator] first hit.' },
           '[Obligator] after the 2-tick [Tbow] walk on the first available hit.',
         ]},
       ],
