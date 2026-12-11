@@ -133,28 +133,47 @@ registerRaid({
     {
       id: 'bork', art: 'images/tfa/bork.webp', focus: '50% 8%', thumb: 'images/tfa/bork-thumb.webp',
       title: ['Bork', '& the Smorks'], nav: 'Bork & Smorks', subtitle: 'Room 2', icon: '💣', group: 'Rooms',
+      tiles: [{ label: 'Hot and bomb tiles', url: 'https://pastebin.com/mRPTF0vf' }],
       sections: [
         { title: 'Spec — 3s', sizes: '3s', box: true, blocks: [
-          { roles: 'horn', spec: '[Horn] (both in range, radius 3) → 1× [Elder Maul] Bork' },
-          { roles: 'frz',  spec: '1× [Elder Maul] Smorks → full range → [Ralos] Smorks' },
-          { roles: 'dps',  spec: '1× [Elder Maul] Smorks → Surge → full range → [ZCB Spec] Smorks' },
+          { roles: 'horn', spec: '[Horn] both teammates → [Elder Maul] Bork', more: { 'Horn settings': 'players 2, radius 3' } },
+          { roles: 'frz', spec: 'Get horned → [Elder Maul] Smorks → ranged gear → [Ralos] Smorks' },
+          { roles: 'dps', spec: 'Get horned → [Elder Maul] Smorks → ranged gear + Surge → [ZCB Spec] Smorks' },
         ]},
-        { title: '3s — Efficient', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: 'horn', step: 'Start', do: 'Horn once with both teammates in range → [Elder Maul] Bork once', notes: ['Horn settings: players 2, radius 3.'] },
-          { roles: 'horn', step: 'Bork', do: 'Stay on Bork while {frz} + {dps} flinch-hit the Smorks' },
-          { roles: 'frz', step: 'Start', do: 'Take the horn buff → [Elder Maul] Smorks once → full range → [Ralos] Smorks' },
-          { roles: 'frz', step: 'Smorks', do: 'Flinch-hit the Smorks with {dps} — usually time for 3 hits' },
-          { roles: 'dps', step: 'Start', do: 'Take the horn buff → [Elder Maul] Smorks once → Surge → full range → [ZCB Spec] Smorks' },
-          { roles: 'dps', step: 'Smorks', do: 'Flinch-hit the Smorks with {frz} — usually time for 3 hits' },
-          "Save Venge until Bork is stunned by the Smorks' big bomb.",
-          { warn: 'Do not be standing next to the Smorks when they throw their Flamebomb.' },
-          { step: 'Bomb', do: 'After the Flamebomb: move to tank, [Obligator]-flinch until Bork is stunned', notes: [
-            'Melee prayer off to max Venge damage — moth if under 60 HP; the stomp can hit 50s.',
-            'Not healthy? Venge your freezer and let him tank a stomp.' ] },
-          { step: 'Down', do: 'Bork still alive after the 1st down: finish with [Obligator] flinching', notes: ['Bait the Firebomb away from the Smorks and the tank.'] },
-          { step: 'Smorks', do: 'Kill the Smorks with [Obligator]', notes: ['Beats [Asc. crossbows] even if 0/4 Ralos hitsplats land. Save Venge until the Smorks die so you enter Moia pre-venged.'] },
+        { title: '3s — Entry', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap before the door · thrall once inside' },
+          { roles: 'horn', step: 'Start', do: 'Both teammates visible → 1× [Obligator] Smorks → [Horn] → [Elder Maul] Bork' },
+          { roles: 'frz', step: 'Start', do: 'Thrall · specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
+          { roles: 'dps', step: 'Start', do: 'Specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
+          'Pray melee.',
         ]},
-        { title: 'Spec — All Sizes', blocks: [
+        { title: '3s — 1st Bomb', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: 'horn', step: 'Fire', do: '[Obligator] Smorks while dragging Bork toward **hot 1**', notes: ['Faster Smorks means an earlier cannonball.'] },
+          { roles: ['frz', 'dps'], step: 'Fire', do: 'Flinch to **hot 1** and wait there for the fire attack' },
+          { warn: "Don't be next to the Smorks when they throw the fire." },
+          { roles: 'horn', step: 'Bomb', do: 'Fire is out: stop 1 tile before **bomb 1** → step back 2 tiles as the cannonball fires', notes: [
+            'A teammate right next to the Smorks? Step back 3, then run through Bork to flinch from his far side.' ] },
+          { roles: ['frz', 'dps'], step: 'Bomb', do: 'Fire is out: go to **bomb 1**, hitting the Smorks on the way' },
+          { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps → 1 more hit as they end', notes: [
+            'Hit him on the 1st stunned tick to fit all 4. Hold your attack for 2–3 ticks if you have to.' ] },
+          { step: 'Stomp', do: 'Take one on Venge, on a tick flinching would cost you', notes: [
+            'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
+            'Too low? Moth first, or Venge a teammate instead.' ] },
+        ]},
+        { title: '3s — 2nd Bomb', sizes: '3s', mode: 'efficient', blocks: [
+          { highlight: 'Bork names his next target in chat after the stomps. That player tanks.' },
+          { step: 'Tank', do: 'Stay on Bork and drag him through the fire → stop 1 tile before **bomb 2** → 2 tiles back as the cannonball fires', notes: ['Under 90 HP: wear Blood fury.'] },
+          { step: 'Others', do: '[Obligator] Smorks from **hot 2** → **bomb 2** once the fire is thrown → 1 tile back as the cannonball fires', notes: [
+            'Smorks at ~100 HP: leave them and flinch Bork.' ] },
+          { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps' },
+          { strip: false, step: 'Smorks', do: '{frz} finishes the Smorks while Bork is stomping', notes: [
+            'They take 11 ticks to die and still block stomps until then. Kill them last and you wait it out.',
+            '[Obligator] beats [Asc. crossbows] on them, even with no Ralos splats.' ] },
+          { step: 'Venge', do: 'Bork about to die? Keep yours for Moia and Venge a teammate' },
+          { roles: 'horn', tip: 'Optional: [Death Charge] on the last kill can win back a horn spec.' },
+          { step: 'End', do: 'Sip Divine ranging before he dies' },
+        ]},
+        { title: 'Spec — All Sizes', notSizes: '3s', blocks: [
           '**Bork** 1× [Elder Maul] — with the Soulflame horn spec',
           '**Smorks** 2× [Elder Maul] (1× in smaller scales) · 4× [Ralos] hitsplats',
         ]},
@@ -166,8 +185,8 @@ registerRaid({
           "Snowy knights / sunlight moths after the 1st down and after the Smorks' fire attack, once grouped up.",
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
-          'Flinch the Smorks with [Obligator] to speed up the bomb throw.',
-          { notSizes: '3s', tip: '{horn} horns once with both teammates in range (players 2, radius 3), then [Elder Maul] Bork once.' },
+          { notSizes: '3s', tip: 'Flinch the Smorks with [Obligator] to speed up the bomb throw.' },
+          { notSizes: '3s', tip: '{horn} horns the team (players 2, radius 3), then [Elder Maul] Bork once.' },
         ]},
       ],
     },
