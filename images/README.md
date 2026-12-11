@@ -86,8 +86,16 @@ sections of 2 images each:
 
 Same idea, in `images/tfa/gear/`, named `<role>-<size>-<slot>.png` with the
 TFA role keys: `horn` · `frz` · `dps` (e.g. `frz-3s-inv.png`). Each role
-already has its own section in the Gear room of `raids/tfa.js`: set the
-path in place of `null`.
+has its own section in the Gear room of `raids/tfa.js`. The 3s ones are
+cropped from one in-game screenshot per role (the "Equip Your Character"
+panel and the inventory), e.g.
+
+```
+ffmpeg -i shot.png -vf "crop=500:325:25:15"  frz-3s-gear.png
+ffmpeg -i shot.png -vf "crop=198:272:565:175" frz-3s-inv.png
+```
+
+(offsets for a 765×520 fixed-mode client).
 
 ## Notes
 

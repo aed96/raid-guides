@@ -584,13 +584,13 @@ registerRaid({
       id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', group: 'Setup', kind: 'setup',
       sections: [
         { roles: 'horn', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': null, Inventory: null } },
+          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png' } },
         ]},
         { roles: 'frz', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': null, Inventory: null } },
+          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-gear.png', Inventory: 'images/tfa/gear/frz-3s-inv.png' } },
         ]},
         { roles: 'dps', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': null, Inventory: null } },
+          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-gear.png', Inventory: 'images/tfa/gear/dps-3s-inv.png' } },
         ]},
       ],
     },

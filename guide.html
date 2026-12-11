@@ -196,6 +196,9 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .gear-size-label{font-family:var(--font-title);font-size:1.08rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);padding:.6rem 0 .4rem;border-bottom:1px solid var(--border);margin-bottom:.75rem;}
 .gear-image-row{display:flex;gap:1.1rem;flex-wrap:wrap;margin-bottom:1.2rem;}
 .gear-image-slot{flex:1;min-width:10.75rem;}
+/* A row with real screenshots takes the full width, and each slot its picture's own width */
+.gear-size-section:has(.gear-img){grid-column:1/-1;}
+.gear-image-slot:has(> .gear-img){flex:0 1 auto;min-width:0;}
 .gear-slot-label{font-family:var(--font-label);font-size:.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--label);margin-bottom:.45rem;}
 /* Screenshots render at natural size, capped - never upscaled */
 .gear-img{max-width:100%;max-height:420px;width:auto;height:auto;border-radius:4px;border:1px solid var(--border-bright);background:var(--panel);display:block;}
