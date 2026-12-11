@@ -454,7 +454,6 @@ registerRaid({
           { step: 'Start', do: 'Bandosian censer → 1st hit (see Spec) · thrall · [Death Charge]', notes: [
             'Thrall and Death Charge again at the start of every quadrant.',
             'Drop void pools on the edge of the quadrant, never next to him.' ] },
-          'Always tank/DPS north/south and bait Insolence from his middle tile. He throws it east; step out south-west to hit from the back and keep the 10% buff.',
           { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank, so you stay behind him' },
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
             '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
