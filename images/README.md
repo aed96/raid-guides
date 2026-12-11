@@ -82,6 +82,13 @@ sections of 2 images each:
 | RDPS | 3s · 4s · 5s |
 | MDPS | 3s · 4s · 5s |
 
+## TFA
+
+Same idea, in `images/tfa/gear/`, named `<role>-<size>-<slot>.png` with the
+TFA role keys: `horn` · `frz` · `dps` (e.g. `frz-3s-inv.png`). Each role
+already has its own section in the Gear room of `raids/tfa.js`: set the
+path in place of `null`.
+
 ## Notes
 
 - PNG preferred — screenshots of a game UI keep crisp edges and stay small.
