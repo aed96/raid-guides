@@ -15,6 +15,11 @@ registerRaid({
   name: 'Theatre of Blood',
   short: 'ToB',
 
+  // Placeholders: put the clan or author in name, and a link in url if there is one
+  sources: {
+    main: { name: null, for: 'All rooms', url: null },
+  },
+
   seats: {
     mage:  { label: 'Mage',  color: 'range' },
     mfrz:  { label: 'NFrz',  color: 'mage' },

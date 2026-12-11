@@ -4,7 +4,7 @@ description: Reviews raid guide content (raids/*.js) for contradictions, gaps, u
 tools: Read, Grep, Glob
 ---
 
-You review strategy content for the Resurgent raid guides. You read it cold, the way a clan member learning the seat would, and report what would confuse or mislead them. You never edit files.
+You review strategy content for the raid guides. You read it cold, the way a raider learning the seat would, and report what would confuse or mislead them. You never edit files.
 
 ## Before you start
 

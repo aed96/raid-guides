@@ -3,7 +3,8 @@
    node tools/check.mjs
      Opens every raid x size x seat x room (x mode) at every width, plus the
      hub. Fails (exit 1) on content WARNINGS, script errors, sideways scroll
-     or an image that is named in the data but missing from disk.
+     or an image that is named in the data but missing from disk. Sources
+     still without a name are listed, but don't fail it.
 
    node tools/check.mjs shot <outdir> <width>x<height> <view> [<view> ...]
      Saves a PNG per view. A view is a URL relative to the repo root, e.g.
@@ -117,6 +118,7 @@ const SWEEP = `(() => {
 })()`;
 
 async function sweep(b) {
+  const uncredited = [];
   const problems = [], layout = [];   // content problems print first
   let views = 0;
   await b.go('index.html');
@@ -139,11 +141,13 @@ async function sweep(b) {
     const images = await b.evaluate(`[...RAID_LIST.flatMap(r => [r.art, r.logo]), ...raid.rooms.flatMap(r => [r.art, r.thumb,
       ...r.sections.flatMap(s => s.blocks.flatMap(x => Object.values(x.slots || {})))]), ...Object.values(ICONS).flatMap(i => [iconSrc(i), iconSrc(i, true)])].filter(Boolean)`);
     for (const src of new Set(images)) if (!existsSync(new URL(src, ROOT))) problems.push(`missing image ${src}`);
+    uncredited.push(...await b.evaluate(`Object.entries(raid.sources || { 'no sources': {} }).filter(([, s]) => !s.name).map(([k]) => raid.id + ' ' + k)`));
     for (const w of await b.evaluate('WARNINGS')) problems.push(`${id} warning: ${w}`);
   }
   for (const e of new Set(b.errors)) problems.push(`script error: ${e}`);
   problems.push(...layout);
   console.log(`${raids.length} raids, ${views} views checked across ${WIDTHS.length} widths`);
+  if (uncredited.length) console.log(`To do - sources without a name: ${uncredited.join(', ')}`);
   if (!problems.length) return console.log('OK - no warnings, script errors, missing images or sideways scroll');
   console.log(`${problems.length} problem(s):`);
   for (const p of problems.slice(0, 50)) console.log('  ' + p);

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resurgent</title>
-<link rel="icon" href="images/clan-mark.png">
+<title>Raid Guides</title>
+<link rel="icon" href="images/site-mark.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* Palette copied from guide.html :root - keep the two in step. */
@@ -29,7 +29,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .hub{max-width:80rem;margin:0 auto;padding:40px var(--pad) 48px;}
 
 .hub-header{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:26px;}
-.hub-header img{width:72px;height:auto;flex-shrink:0;}
+.hub-header img{width:54px;height:auto;flex-shrink:0;}
 .hub-title{font-family:var(--font-title);font-size:2.308rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#e0e8f0;line-height:1.1;}
 .hub-sub{font-family:var(--font-label);font-size:0.769rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);margin-top:4px;}
 
@@ -59,6 +59,12 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .room-links a:hover{color:var(--brand-bright);border-color:var(--brand-bright);}
 .room-links a:focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px;}
 
+.credits{margin-top:2.2rem;color:var(--text-dim);font-size:1.05rem;}
+.credits dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem 1.2rem;margin-top:1rem;}
+.credits dt{font-weight:700;color:var(--text);}
+.credits .who{color:var(--text);}
+.credits .todo{font-style:italic;color:var(--label);}
+
 .credit{margin-top:2rem;font-size:.85rem;color:var(--label);}
 
 @media (min-width:1800px){ html{font-size:17px;} }
@@ -67,7 +73,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
   html{font-size:15px;}
   :root{--pad:12px;}
   .hub{padding-top:20px;}
-  .hub-header img{width:52px;}
+  .hub-header img{width:40px;}
   .hub-title{font-size:1.846rem;}
   .tool-card{min-height:0;padding:1.1rem;}
   .tool-name{font-size:1.7rem;}
@@ -86,16 +92,23 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 <div class="hub">
 
   <div class="hub-header">
-    <img src="images/clan-mark.png" alt="Resurgent phoenix">
+    <img src="images/site-mark.svg" alt="">
     <div>
-      <div class="hub-title">Resurgent</div>
-      <div class="hub-sub">Clan Tools</div>
+      <div class="hub-title">Raid Guides</div>
+      <div class="hub-sub">Old School RuneScape</div>
     </div>
   </div>
 
-  <div class="section-label">Raid Guides</div>
+  <div class="section-label">Raids</div>
   <!-- Filled from RAID_LIST (raids/index.js) - add a raid there, not here. -->
   <div class="tool-grid" id="raid-grid"></div>
+
+  <section class="credits">
+    <div class="section-label">Credits</div>
+    <p>Some of these procedures come from other clans and players. The work is theirs; this site collects it in one place.</p>
+    <!-- Filled from each raid file's sources: -->
+    <dl id="credits"></dl>
+  </section>
 
   <div class="credit">Boss and item art © Jagex, via the Old School RuneScape Wiki. Fan-made; not affiliated with Jagex.</div>
 
@@ -130,6 +143,11 @@ grid.innerHTML = RAID_LIST.map(r => `
     const card = grid.querySelector(`[data-raid="${CSS.escape(entry.id)}"]`);
     if (registered) {
       card.querySelector('.tool-meta').textContent = Object.keys(registered.sizes).join(' · ');
+      // name: null = not filled in yet
+      const sources = Object.values(registered.sources || {});
+      document.getElementById('credits').insertAdjacentHTML('beforeend', `<div><dt>${esc(entry.name)}</dt>${(sources.length ? sources : [{}]).map(s =>
+        `<dd>${s.for ? esc(s.for) + ': ' : ''}${!s.name ? '<span class="todo">source to be added</span>'
+          : s.url ? `<a class="who" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : `<span class="who">${esc(s.name)}</span>`}</dd>`).join('')}</div>`);
       // #--<room>: size and seat left empty, so the guide keeps your last ones
       card.querySelector('.room-links').innerHTML = registered.rooms.map(room =>
         `<a href="guide.html?raid=${encodeURIComponent(entry.id)}#--${encodeURIComponent(room.id)}">${esc(room.nav || room.title.join(' ').trim())}</a>`).join('');

@@ -35,7 +35,12 @@
      **bold**
    Write < > & as-is; they are escaped for you.
 
-   Sources: Resurgent TFA sheets - Procedure Standards, Trio Spec
+   Credits: sources: names who each part comes from. The hub lists them
+   all; a room shows every source of its raid unless the room or section
+   narrows it with credit: 'trio' or credit: ['trio', 'efficient'].
+   name: null = not known yet ("source to be added" on the hub).
+
+   Written from: Resurgent TFA sheets - Procedure Standards, Trio Spec
    Procedure, 3s Efficient Procedure. For 3s the two trio sheets win: a
    Standards line that contradicts or repeats them has notSizes: '3s'. */
 
@@ -43,6 +48,13 @@ registerRaid({
   id: 'tfa',
   name: 'The Fractured Archive',
   short: 'TFA',
+
+  // Placeholders: put the clan or author in name, and a link in url if there is one
+  sources: {
+    standards: { name: null, for: 'Procedure Standards',    url: null },
+    trio:      { name: null, for: 'Trio Spec Procedure',    url: null },
+    efficient: { name: null, for: '3s Efficient Procedure', url: null },
+  },
 
   seats: {
     horn: { label: 'Horn', color: 'warn' },

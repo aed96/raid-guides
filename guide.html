@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resurgent</title>
-<link rel="icon" href="images/clan-mark.png">
+<title>Raid Guides</title>
+<link rel="icon" href="images/site-mark.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* Palette is copied into index.html - keep the two in step. */
@@ -105,6 +105,12 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .room-meta .sep{color:var(--text-faint);}
 .room-meta .size{color:var(--accent);font-family:var(--font-ui);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
 .room-meta .seat{font-size:.85rem;line-height:1.35rem;padding:0 .4rem;}
+
+/* Who the procedure comes from - only shown once a source has a name */
+.sources{margin-top:.45rem;font-size:.92rem;color:var(--label);}
+.sources a{color:var(--text);}
+.sec > .sources{padding:.3rem var(--pad) .1rem;}
+.specs-block > .sources{padding:.3rem 0 0;}
 
 /* "Used in this room": built from the [Item] tags in the current view, so
    nobody maintains it. Warnings and strip: false blocks don't count. */
@@ -278,7 +284,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 
 <div id="chrome">
   <div id="brand">
-    <a class="site-title" href="index.html" title="All clan tools"><img class="site-logo" src="images/clan-mark.png" alt=""><span class="site-name">Resurgent</span><span class="raid-name" id="raid-name"></span></a>
+    <a class="site-title" href="index.html" title="All raids"><img class="site-logo" src="images/site-mark.svg" alt=""><span class="site-name">Raid Guides</span><span class="raid-name" id="raid-name"></span></a>
   </div>
   <nav id="raid-list" aria-label="Raids"></nav>
   <div id="controls">
@@ -430,6 +436,18 @@ function roomMeta(room) {
   return `<div class="room-meta">${parts.join('<span class="sep">·</span>')}</div>`;
 }
 
+/* raid.sources { key: { name, for, url } }. A room or section can narrow it
+   with credit: 'key' or ['a', 'b']; without that, every source of the raid
+   applies. name: null is a placeholder and stays off the page. */
+const creditKeys = (...scopes) => { const o = scopes.find(x => x.credit); return o ? list(o.credit) : Object.keys(raid.sources || {}); };
+function sourcesHTML(keys) {
+  const named = [...new Set(keys)].map(k => (raid.sources || {})[k]).filter(s => s && s.name);
+  // One clan can be behind several sources: name it once
+  const shown = named.filter((s, i) => named.findIndex(x => x.name === s.name) === i);
+  return shown.length ? `<div class="sources">Source: ${shown.map(s =>
+    s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)).join(' · ')}</div>` : '';
+}
+
 /* Every item the current view mentions, in order of appearance */
 function loadout() {
   if (used.size < 2) return '';
@@ -466,22 +484,25 @@ function roomHTML(room) {
     note = `<div class="fallback-note">Same as ${esc(seatLabel(seat, state.size))} — no separate write-up for this room yet</div>`;
   // Each section is one card; on wide screens the cards flow into columns
   let body = '';
+  const credits = [];
   used = new Map();
   for (const sec of room.sections) {
     if (!inScope(sec, seat)) continue;
     const where = `${room.id} / ${sec.title || 'untitled'}`;
     const blocks = sec.blocks.filter(b => typeof b === 'string' || inScope(b, seat));
     if (!blocks.length) continue;
+    credits.push(...creditKeys(sec, room));
+    const own = sec.credit ? sourcesHTML(list(sec.credit)) : '';
     if (sec.box) {
       body += `<section class="sec specs-block">${sec.title ? `<div class="specs-label">${esc(sec.title)}</div>` : ''}`
-            + blocks.map(b => boxLineHTML(b, where)).join('') + `</section>`;
+            + blocks.map(b => boxLineHTML(b, where)).join('') + own + `</section>`;
     } else {
       body += `<section class="sec">${sec.title ? `<div class="section-head">${esc(sec.title)}</div>` : ''}`
-            + blocks.map(b => blockHTML(b, where)).join('') + `</section>`;
+            + blocks.map(b => blockHTML(b, where)).join('') + own + `</section>`;
     }
   }
   if (body) body = `<div class="room-body">${body}</div>`;
-  return head + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(seatLabel(state.seat, state.size))}</div>`);
+  return head + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(seatLabel(state.seat, state.size))}</div>`);
 }
 
 /* Render every string once, regardless of the current filters, so every
@@ -494,13 +515,20 @@ function validate() {
     for (const s of list(o.seats) || []) if (!seatIds.includes(s)) warn(`Unknown seat '${s}' in ${where}`);
     for (const m of list(o.mode)  || []) if (!modeIds.includes(m)) warn(`Unknown mode '${m}' in ${where}`);
   };
+  const checkCredit = (o, where) => {
+    for (const k of list(o.credit) || []) if (!(raid.sources || {})[k]) warn(`Unknown source '${k}' in ${where}`);
+  };
+  for (const [k, s] of Object.entries(raid.sources || {}))
+    if (s.url && !/^https?:\/\//.test(s.url)) warn(`Source '${k}' link must start with https://`);
   const seen = new Set();
   for (const room of raid.rooms) {
+    checkCredit(room, room.id);
     if (seen.has(room.id)) warn(`Duplicate room id '${room.id}'`);
     seen.add(room.id);
     for (const sec of room.sections) {
       const where = `${room.id} / ${sec.title || 'untitled'}`;
       check(sec, where);
+      checkCredit(sec, where);
       for (const b of sec.blocks) {
         if (typeof b !== 'string') check(b, where);
         sec.box ? boxLineHTML(b, where) : blockHTML(b, where);
@@ -594,7 +622,7 @@ function setRoom(room) { state.room = room; render(); window.scrollTo(0, 0); }
 function start() {
   const atmos = RAID_LIST.find(r => r.id === raid.id).atmos;
   if (atmos) document.documentElement.style.setProperty('--atmos', atmos);
-  document.title = `${raid.short || raid.name} · Resurgent`;
+  document.title = `${raid.short || raid.name} · Raid Guides`;
   document.getElementById('raid-name').textContent = '· ' + (raid.short || raid.name);
   document.getElementById('raid-list').innerHTML = RAID_LIST.map(r =>
     `<a class="raid-link${r.id === raid.id ? ' active' : ''}" href="guide.html?raid=${encodeURIComponent(r.id)}">${esc(r.name)}</a>`).join('');
