@@ -5,3 +5,6 @@ images/source/
 
 # Other clans' procedures and video transcripts, for comparing only. Never commit.
 /sources/
+
+# Personal to-do list
+/.todo
