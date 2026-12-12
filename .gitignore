@@ -8,3 +8,6 @@ images/source/
 
 # Personal to-do list
 /.todo
+
+# Claude Code project notes - kept local, not published
+/CLAUDE.md
