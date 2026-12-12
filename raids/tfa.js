@@ -89,7 +89,7 @@ registerRaid({
         ]},
         { title: 'Notes', sizes: '3s', blocks: [
           'Orb order: {horn} → {frz} → {dps}.',
-          { mode: 'casual', strip: false, tip: 'Without an [Obligator], use a [Scythe] instead and stand right next to the target.' },
+          { mode: 'casual', strip: false, tip: 'Without an [Obligator], use a [Scythe] instead.' },
           { highlight: 'Install **Better Party Def** (Plugin Hub).' },
           '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
         ]},
@@ -435,7 +435,7 @@ registerRaid({
           { roles: 'frz', step: 'Pre', do: 'Mark of Darkness, so your freezes last longer' },
           { step: 'Boss', do: 'Melee gear · pray range → [Obligator] him → 1 tile back as his shot leaves → back in' },
           { roles: 'frz', step: 'Corpses', do: 'Purging staff, Ancestral top, Confliction gauntlets → [Undead Grasp] both, 1 tile before they reach him', notes: ['Without the magic gear the freeze can miss.'] },
-          { roles: ['horn', 'dps'], step: 'Corpses', do: '[Obligator] them as soon as {frz} has frozen them', notes: ['Attack from the far side of the corpse and Xarth gets hit too.'] },
+          { roles: ['horn', 'dps'], step: 'Corpses', do: '[Obligator] them as soon as {frz} has frozen them', notes: ['Attack from the far side of the corpse and Xarth gets hit too.', 'Without an Obligator, kill them with a Venator bow.'] },
           { warn: 'Corpses reach him twice within a minute and he explodes again, with no pillars left. The healthiest player stands in front and takes it, the others line up behind. Never share a tile: you would all take full damage.' },
           "Don't stand in the fires.",
         ]},
@@ -707,7 +707,7 @@ registerRaid({
         ]},
         { title: 'Melee Part', mode: 'casual', blocks: [
           { step: 'Start', do: 'Melee gear → right next to him', notes: ['Now everything further out is void.'] },
-          { step: 'Fragment', do: 'Walk around him to your fragment first' },
+          { step: 'Fragment', do: '2-tick walk towards your fragment between hits', notes: ['No need to collect it before you attack: you will get there in time.'] },
           { step: 'Hit', do: 'Corner tile → [Obligator] → back to the corner tile → repeat until the blast', notes: ['The chains are still falling, so keep moving.'] },
           { step: 'Again', do: 'Back to the ranged part, until he dies' },
         ]},
