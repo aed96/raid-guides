@@ -547,49 +547,6 @@ registerRaid({
       ],
     },
 
-    /* ── Standards ──────────────────────────────────────────────────── */
-    {
-      id: 'standards', title: ['Procedure', 'Standards'], nav: 'Standards', subtitle: 'Expected throughout the raid', icon: '📋', group: 'Setup', kind: 'setup',
-      sections: [
-        { title: 'Roles', sizes: '3s', box: true, blocks: [
-          { spec: '{horn} · {frz} · {dps}', more: { 'Orb order': 'Horn → Frz → DPS' } },
-        ]},
-        { title: 'Spellbooks', sizes: '3s', blocks: [
-          '{horn} {dps} Lunar, with runes for Spellbook Swap, Vengeance, thralls and Death Charge: Death, Aether, Astral, Law, Blood and Lava.',
-          '{frz} Arceuus, with Blood, Aether, Fire and Death runes.',
-          'Venging a teammate? {frz} first, since they have no Vengeance of their own.',
-        ]},
-        { title: 'Gear', sizes: '3s', blocks: [
-          "{frz} Freeze with [Undead Grasp] in **Inquisitor's**, with the 3-way (Purging staff, Ancestral robe top, Confliction gauntlets) and **Mark of Darkness**. That guarantees the freeze; Augury is not needed.",
-          "{frz} Bring a [Tumeken's shadow].",
-          '{horn} Soulflame horn settings: Players 2, Radius 3.',
-          'Full 8-way swap with the Venator ring. Leave the Lightbearer in the bank.',
-          'Rancour as your main amulet.',
-        ]},
-        { title: 'Supplies', sizes: '3s', blocks: [
-          'Surge potion.',
-          'Divine super combat and Divine ranging: stay potted.',
-          '1–2 snowy knight or sunlight moth mixes (2-dose).',
-        ]},
-        { title: 'Plugins', sizes: '3s', blocks: [
-          { highlight: 'Install **Better Party Def** (Plugin Hub).' },
-          '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
-        ]},
-        { title: 'Everyone', notSizes: '3s', blocks: [
-          '{dps} Lunar spellbook with runes for Spellbook Swap, Vengeance, Thralls and Death Charge.',
-          "{frz} Purging staff, Ancestral robe top, Confliction gauntlets and Tumeken's shadow. Freeze with [Undead Grasp].",
-          'Rancour — and primarily use it (especially Scythe users).',
-          'Venging a teammate? {frz} first, since they have no Vengeance of their own.',
-          'Surge potion.',
-          'Scale-specific and room-specific spec procedure.',
-          'Stay potted with Divine super combat and Divine ranging potions.',
-          'Full 8-way swap including Venator ring (bank the Lightbearer).',
-          'Bring 1–2 snowy knight or sunlight moth mixes (2-dose).',
-          { highlight: 'Install the **Better Party Def** plugin (Plugin Hub).' },
-        ]},
-      ],
-    },
-
     /* ── Gear & Inv ─────────────────────────────────────────────────── */
     {
       id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', thumb: 'images/gear-thumb.png', group: 'Setup', kind: 'setup',
@@ -597,11 +554,30 @@ registerRaid({
         { roles: 'horn', blocks: [
           { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png' } },
         ]},
+        { title: 'Notes', roles: 'horn', sizes: '3s', blocks: [
+          'Lunar, with runes for Spellbook Swap, Vengeance, thralls and Death Charge: Death, Aether, Astral, Law, Blood and Lava.',
+          'Soulflame horn settings: Players 2, Radius 3.',
+        ]},
         { roles: 'frz', blocks: [
           { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-gear.png', Inventory: 'images/tfa/gear/frz-3s-inv.png' } },
         ]},
+        { title: 'Notes', roles: 'frz', sizes: '3s', blocks: [
+          'Arceuus, with Blood, Aether, Fire and Death runes.',
+          "Freeze with [Undead Grasp] in **Inquisitor's**, with the 3-way (Purging staff, Ancestral robe top, Confliction gauntlets) and **Mark of Darkness**. That guarantees the freeze; Augury is not needed.",
+        ]},
         { roles: 'dps', blocks: [
           { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-gear.png', Inventory: 'images/tfa/gear/dps-3s-inv.png' } },
+        ]},
+        { title: 'Notes', roles: 'dps', sizes: '3s', blocks: [
+          'Lunar, with runes for Spellbook Swap, Vengeance, thralls and Death Charge: Death, Aether, Astral, Law, Blood and Lava.',
+        ]},
+        { title: 'Everyone', sizes: '3s', blocks: [
+          'Orb order: {horn} → {frz} → {dps}.',
+          'Full 8-way swap with the Venator ring. Leave the Lightbearer in the bank.',
+          'Rancour as your main amulet.',
+          'Venging a teammate? {frz} first, since they have no Vengeance of their own.',
+          { highlight: 'Install **Better Party Def** (Plugin Hub).' },
+          '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
         ]},
       ],
     },
