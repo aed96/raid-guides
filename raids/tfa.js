@@ -424,7 +424,7 @@ registerRaid({
 
     /* ── Ocellus P2 ─────────────────────────────────────────────────── */
     {
-      id: 'p2', art: 'images/tfa/ocellus.webp', focus: '40% 12%', thumb: 'images/tfa/ocellus-thumb.webp',
+      id: 'p2', art: 'images/tfa/ocellus-p2.webp', focus: '50% 16%', thumb: 'images/tfa/ocellus-p2-thumb.webp',
       title: ['Ocellus', 'P2'], subtitle: 'Final boss · Phase 2 — portal waves', icon: '②', group: 'Ocellus',
       tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/tsDVMD3w' }],
       sections: [
@@ -461,7 +461,7 @@ registerRaid({
 
     /* ── Ocellus P3 ─────────────────────────────────────────────────── */
     {
-      id: 'p3', art: 'images/tfa/ocellus.webp', focus: '40% 12%', thumb: 'images/tfa/ocellus-thumb.webp',
+      id: 'p3', art: 'images/tfa/ocellus-p3.webp', focus: '40% 22%', thumb: 'images/tfa/ocellus-p3-thumb.webp',
       title: ['Ocellus', 'P3'], subtitle: 'Final boss · Phase 3 — platforms', icon: '③', group: 'Ocellus',
       tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/tsDVMD3w' }],
       sections: [
@@ -525,7 +525,7 @@ registerRaid({
 
     /* ── Ocellus P4 ─────────────────────────────────────────────────── */
     {
-      id: 'p4', art: 'images/tfa/ocellus.webp', focus: '40% 12%', thumb: 'images/tfa/ocellus-thumb.webp',
+      id: 'p4', art: 'images/tfa/ocellus-p3.webp', focus: '40% 22%', thumb: 'images/tfa/ocellus-p3-thumb.webp',
       title: ['Ocellus', 'P4'], subtitle: 'Final boss · Phase 4', icon: '④', group: 'Ocellus',
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [

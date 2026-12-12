@@ -18,8 +18,7 @@ const ART = {
   'tob-nylocas': 'Nylocas Vasilias (melee)', 'tob-sotetseg': 'Sotetseg', 'tob-xarpus': 'Xarpus (phase 1)', 'tob-verzik': 'Verzik Vitur',
   'tfa-logo': 'The Fractured Archive logo', 'tfa-guardian': 'Archive Guardian', 'tfa-bork': 'Bork', 'tfa-smorks': 'The Smorks',
   'tfa-moia': 'Moia', 'tfa-xarth': 'Xarth', 'tfa-ocellus': 'Ocellus',
-  // Guesses, going by how the wiki names Xarpus: a phase with no picture of its own is listed as not found
-  'tfa-ocellus-p1': 'Ocellus (phase 1)', 'tfa-ocellus-p2': 'Ocellus (phase 2)', 'tfa-ocellus-p3': 'Ocellus (phase 3)', 'tfa-ocellus-p4': 'Ocellus (phase 4)',
+  // Ocellus P2 and P3 (P4 looks the same) were saved by hand as tfa-ocellus-p2.png and -p3.png
   'spell-ice-barrage': 'Ice Barrage', 'spell-death-charge': 'Death Charge', 'spell-undead-grasp': 'Undead Grasp',
 };
 // Each weapon has a small inventory icon and a large "detail" render
