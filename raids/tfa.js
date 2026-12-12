@@ -178,7 +178,7 @@ registerRaid({
     {
       id: 'bork', art: 'images/tfa/bork.webp', focus: '50% 8%', thumb: 'images/tfa/bork-thumb.webp',
       title: ['Bork', '& the Smorks'], nav: 'Bork & Smorks', subtitle: 'Room 2', icon: '💣', group: 'Rooms',
-      tiles: [{ label: 'Fire and bomb tiles', url: 'https://pastebin.com/XkaRb2cb' }],
+      tiles: [{ mode: 'efficient', label: 'Fire and bomb tiles', url: 'https://pastebin.com/XkaRb2cb' }],
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
           { roles: 'horn', spec: '[Horn] both teammates → [Elder Maul] Bork', more: { 'Horn settings': 'players 2, radius 3' } },
@@ -235,14 +235,14 @@ registerRaid({
         ]},
         { title: 'Fire and Bomb', mode: 'casual', blocks: [
           { step: 'Tank', do: 'Pray melee · stay next to Bork, in line with the middle of the Smorks · [Obligator] the Smorks', notes: ['{horn} starts the fight and tanks first. After the 4 stomps, Bork names the next tank in chat.'] },
-          { step: 'Others', do: '[Asc. crossbows] the Smorks · pray range or mage, whichever they throw' },
-          { step: 'Fire', do: 'Others: wait on **fire 1** → they throw it → leave the tile for **bomb 1**', notes: ['Never take it near the tank: it leaves burning ground behind. Landing it on Bork hurts him.'] },
-          { step: 'Bomb', do: 'Tank: stop 1 tile before **bomb 1** → they yell "Big bomb!" → 2 tiles back', notes: ['Bork follows you onto the spot where it lands.'] },
+          { step: 'Others', do: '[Asc. crossbows] the Smorks from the edge of the room, away from the tank · pray range or mage, whichever they throw' },
+          { step: 'Fire', do: 'Others: they throw it at one of you → move off the spot → stand behind the tank and keep shooting', notes: ['Never take it near the tank: it leaves burning ground behind. Landing it on Bork hurts him.'] },
+          { step: 'Bomb', do: 'Tank: they yell "Big bomb!" → 2 tiles back', notes: ['Bork follows you onto the spot where it lands.'] },
         ]},
         { title: 'Stun and Stomp', mode: 'casual', blocks: [
           { step: 'Stun', do: 'Melee gear → [Obligator] Bork for about 9 seconds' },
           { step: 'Stomp', do: 'Behind the Smorks until all 4 stomps are done', notes: ['Use your moths here, while you are all together.'] },
-          { step: 'Again', do: 'New tank → the same again with **fire 2** and **bomb 2**' },
+          { step: 'Again', do: 'New tank → the same again' },
           { step: 'Finish', do: 'Smorks low? Leave them alive and put everything into Bork → then finish them' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
@@ -342,8 +342,8 @@ registerRaid({
         ]},
         { title: 'Enrage — Under 34%', mode: 'casual', blocks: [
           { highlight: 'She disappears: kill the undead in the middle first. Left alive, it heals her.' },
-          { step: 'Clear', do: 'Pray melee → [Asc. crossbows] as many undead as you can', notes: ['When the timer under her HP runs out, you take about 25 damage for each one still alive.'] },
-          { step: 'Moia', do: 'Undead gone → pray range, mage for the blade → melee gear → [Kisten] or [ZCB Spec] → [Obligator]', notes: ['The blade comes faster than before.'] },
+          { step: 'Clear', do: 'Pray melee → [Asc. crossbows] as many undead as you can', notes: ['When the timer under her HP runs out, you take about 25 damage for each one still alive.', 'She is back? Pray range, even with undead left.'] },
+          { step: 'Moia', do: 'Undead gone → melee gear → [Kisten] or [ZCB Spec] → [Obligator]', notes: ['Still pray range, and mage for the blade: it comes faster than before.'] },
           { step: 'Again', do: 'Not dead when the timer ends? New undead spawn: clear them and go back to her' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
@@ -392,6 +392,7 @@ registerRaid({
         { title: 'Melee', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Start', do: 'Melee gear as the 3rd pillar falls · pray range · [Obligator]-flinch Xarth' },
           { roles: 'frz', step: 'Freeze', do: '[Undead Grasp] the 1st corpse as it gets into his melee range, the 2nd when it is 1 tile from him', notes: [
+            '3-way on first: Purging staff, Ancestral robe top, Confliction gauntlets. With Mark of Darkness up the freeze never misses.',
             'Between sets: 3× [Obligator], then 1× 3-tick [Obligator].' ] },
           { step: 'Corpses', do: '[Obligator] through the corpse so Xarth takes the hit too' },
           { roles: ['horn', 'dps'], step: 'Melee hit', do: 'Above 50 HP: take it on Venge. Otherwise flick melee when his attack lines up with yours' },
@@ -582,7 +583,7 @@ registerRaid({
           { step: 'Tank', do: 'Q1 {horn} → Q2 {frz} → Q3 {dps}', notes: [
             'The tank starts on the tank tile. Everyone else stands opposite on the numbered tile (1, 2, 3) for the 10% backstab bonus.' ] },
           'Preposition the tank so the others get the 10% damage buff immediately.',
-          { step: 'Start', do: 'Bandosian censer → 1st hit (see Spec) · thrall · [Death Charge]', notes: [
+          { step: 'Start', do: '{horn} clicks the Bandosian censer → 1st hit (see Spec) · thrall · [Death Charge]', notes: [
             'Thrall and Death Charge again at the start of every quadrant.',
             'Drop void pools on the edge of the quadrant, never next to him.' ] },
           { roles: ['horn', 'dps'], tip: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your thrall.' },
@@ -656,23 +657,24 @@ registerRaid({
       title: ['Ocellus', 'P4'], subtitle: 'Final boss · Phase 4', icon: '④', group: 'Ocellus',
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
-          { spec: '[ZCB Spec] as ranged hit 2 or 7 → Surge → [Kisten] in melee', more: {
+          { spec: '[ZCB Spec] outside the damage reduction → Surge → [Kisten] in melee', more: {
               '100 + Surge': '[ZCB Spec] → Surge → [Kisten]',
               '100, no Surge': '2× [Kisten]',
               '75–99': '[ZCB Spec]',
               '50–74': '[Kisten]',
-              'Never': 'during the 2-tick part',
               'Option': 'ZCB as your 2nd shot leaving Q3: it lands in P4 for full damage' } },
         ]},
         { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
-          { highlight: 'Before your HP is halved: be healthy, with an active Venge, a **thrall** summoned and Death Charge active.' },
+          { roles: ['horn', 'dps'], highlight: 'Before your HP is halved: be healthy, with an active Venge, a **thrall** summoned and Death Charge active.' },
+          { roles: 'frz', highlight: 'Before your HP is halved: be healthy, with a **thrall** summoned and Death Charge active.' },
           'Cast [Death Charge] in Q3 of P3, or during a melee phase here.',
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself · too low to take it? Venge {frz} instead' },
           { step: 'Melee', do: '1× [Obligator]' },
-          { step: 'Range', do: 'Ranged gear → 7 hits: [Tbow], with [ZCB Spec] as hit 2 or 7', notes: [
-            '2 hits, then the 2-tick walk to your Soul Fragment.',
+          { step: 'Range', do: 'Ranged gear → 7 hits: [Tbow], with [ZCB Spec] outside the damage reduction', notes: [
+            '2 hits, then the 2-tick walk to your Soul Fragment: your damage is reduced during it.',
             'Thrall after your 1st ranged hit.',
-            'Soul Siphon halves your HP: Venge it.' ] },
+            'Soul Siphon halves your HP.' ] },
+          { roles: ['horn', 'dps'], tip: 'Have Venge up for the Soul Siphon.' },
           { step: 'Melee', do: 'Collect your fragment → melee gear → Surge → [Kisten] → [Obligator]', notes: [
             'Pray against the Void Blast. A fragment left behind heals him.' ] },
           { step: 'Again', do: 'Not dead by the next ranged phase? [Tbow] him and repeat' },
