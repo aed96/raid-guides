@@ -100,7 +100,7 @@ registerRaid({
     {
       id: 'guardian', art: 'images/tfa/guardian.webp', focus: '50% 18%', thumb: 'images/tfa/guardian-thumb.webp',
       title: ['Archive', 'Guardian'], subtitle: 'Room 1', icon: '💀', group: 'Rooms',
-      tiles: [{ label: 'Web run', url: 'https://pastebin.com/0DUBhFgB' }],
+      tiles: [{ label: 'Web run', url: 'https://pastebin.com/paBKsqqw' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: ['horn', 'frz'], spec: '[Ralos] → Surge → [Death Charge] off your inert → 2× [Kisten] on the down' },
@@ -154,7 +154,7 @@ registerRaid({
     {
       id: 'bork', art: 'images/tfa/bork.webp', focus: '50% 8%', thumb: 'images/tfa/bork-thumb.webp',
       title: ['Bork', '& the Smorks'], nav: 'Bork & Smorks', subtitle: 'Room 2', icon: '💣', group: 'Rooms',
-      tiles: [{ label: 'Fire and bomb tiles', url: 'https://pastebin.com/mRPTF0vf' }],
+      tiles: [{ label: 'Fire and bomb tiles', url: 'https://pastebin.com/XkaRb2cb' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '[Horn] both teammates → [Elder Maul] Bork', more: { 'Horn settings': 'players 2, radius 3' } },
@@ -370,7 +370,7 @@ registerRaid({
     {
       id: 'p1', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P1'], subtitle: 'Final boss · Phase 1', icon: '①', group: 'Ocellus',
-      tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/sTYVH53u' }],
+      tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/tsDVMD3w' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '[Ralos] → [ZCB Spec]', more: { 'Censers': 'Ancient before the ZCB, Armadylean after it' } },
@@ -426,7 +426,7 @@ registerRaid({
     {
       id: 'p2', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P2'], subtitle: 'Final boss · Phase 2 — portal waves', icon: '②', group: 'Ocellus',
-      tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/sTYVH53u' }],
+      tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/tsDVMD3w' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '[Elder Maul Spec] 1st hit → [Tbow]', more: {
@@ -463,7 +463,7 @@ registerRaid({
     {
       id: 'p3', art: 'images/tfa/ocellus.webp', focus: '40% 12%',
       title: ['Ocellus', 'P3'], subtitle: 'Final boss · Phase 3 — platforms', icon: '③', group: 'Ocellus',
-      tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/sTYVH53u' }],
+      tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/tsDVMD3w' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
           { roles: 'horn', spec: '1st hit: [Kisten], or a normal hit with the maul if you have no spec', more: {
