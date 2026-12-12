@@ -474,7 +474,8 @@ function sourcesHTML(keys) {
 
 /* room.tiles [{ label, url }]: ground markers to import into RuneLite */
 function tilesHTML(room) {
-  return room.tiles ? `<div class="sources">Tiles: ${room.tiles.map(t =>
+  const tiles = (room.tiles || []).filter(t => inScope(t, state.role));
+  return tiles.length ? `<div class="sources">Tiles: ${tiles.map(t =>
     `<a href="${esc(t.url)}" target="_blank" rel="noopener" title="Copy the text, then import it as ground markers in RuneLite">${esc(t.label)}</a>`).join(' · ')}</div>` : '';
 }
 
@@ -564,6 +565,7 @@ function validate() {
   const seen = new Set();
   for (const room of raid.rooms) {
     checkCredit(room, room.id);
+    for (const t of room.tiles || []) check(t, `${room.id} tiles`);
     for (const t of room.tiles || []) if (!t.label || !/^https?:\/\//.test(t.url)) warn(`Tiles link in ${room.id} needs a label and an https:// url`);
     if (seen.has(room.id)) warn(`Duplicate room id '${room.id}'`);
     seen.add(room.id);
