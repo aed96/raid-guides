@@ -82,12 +82,12 @@ registerRaid({
       tiles: [{ label: 'Web run', url: 'https://pastebin.com/0DUBhFgB' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
-          { roles: ['horn', 'frz'], spec: '[Ralos] → Surge → [DC] off your inert → 2× [Kisten] on the down' },
+          { roles: ['horn', 'frz'], spec: '[Ralos] → Surge → [Death Charge] off your inert → 2× [Kisten] on the down' },
           { roles: 'dps', spec: 'Hold → 2× [Kisten] on the down', more: {
               'Ralos under 3 splats': 'send a backup [Ralos], then 1× [Kisten] on the down' } },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: 'horn', step: 'Pre', do: 'Venge yourself + {frz} · [Death Charge] · Spellbook Swap again for your thrall' },
+          { roles: 'horn', step: 'Pre', do: 'Venge yourself + {frz} → Spellbook Swap → [Death Charge] → Spellbook Swap again for your thrall' },
           { roles: 'frz',  step: 'Pre', do: '[Death Charge] · thrall ready' },
           { roles: 'dps',  step: 'Pre', do: 'Venge yourself · Spellbook Swap for your thrall' },
           'Drop an angler near Bork door',
@@ -113,7 +113,7 @@ registerRaid({
           { step: 'End', do: 'Drift to the Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
           'Use [Tbow] while walking to avoid losing ticks',
         ]},
-        { title: 'Team Specs', blocks: [
+        { title: 'Team Specs', notSizes: '3s', blocks: [
           { notSizes: '3s', tip: 'Surge potion immediately after the start' },
           '4× [Ralos] hitsplats',
         ]},
@@ -143,8 +143,8 @@ registerRaid({
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap before the door · thrall once inside' },
           { roles: 'horn', step: 'Start', do: 'Both teammates visible → 1× [Obligator] Smorks → [Horn] → [Elder Maul] Bork' },
-          { roles: 'frz', step: 'Start', do: 'Thrall · specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
-          { roles: 'dps', step: 'Start', do: 'Specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
+          { roles: 'frz', step: 'Start', do: 'Thrall · get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
+          { roles: 'dps', step: 'Start', do: 'Get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
           'Pray melee.',
         ]},
         { title: '1st Bomb', sizes: '3s', mode: 'efficient', blocks: [
@@ -169,7 +169,7 @@ registerRaid({
           { step: 'Others', do: '[Obligator] Smorks from **fire 2** → **bomb 2** once the fire is thrown → 1 tile back as the bomb is thrown', notes: [
             'Smorks at ~100 HP: leave them and flinch Bork.' ] },
           { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps' },
-          { strip: false, step: 'Smorks', do: '{frz} finishes the Smorks while Bork is stomping', notes: [
+          { strip: false, step: 'Smorks', do: 'One player finishes the Smorks while Bork is stomping: agree who before the raid', notes: [
             'They take 11 ticks to die and still block stomps until then. Kill them last and you wait it out.',
             '[Obligator] beats [Asc. crossbows] on them, even with no Ralos splats.' ] },
           { roles: ['horn', 'dps'], step: 'Venge', do: 'Bork about to die? Keep yours for Moia and Venge {frz}' },
@@ -201,26 +201,31 @@ registerRaid({
       tiles: [{ label: 'Rotation tiles', url: 'https://pastebin.com/eX67S5GF' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
-          { roles: 'horn', spec: '[Ralos] on entry → [DC] off undead #5 → 2× [Kisten] at enrage', more: {
+          { roles: 'horn', spec: '[Ralos] on entry → [Death Charge] off undead #5 → 2× [Kisten] at enrage', more: {
               'Under 2 splats': 'send the backup [Ralos] yourself',
               'Under 100 spec': '[ZCB Spec] at enrage instead' } },
-          { roles: ['frz', 'dps'], spec: '[ZCB Spec] on entry → [DC] off your undead → [ZCB Spec] at enrage', more: {
+          { roles: ['frz', 'dps'], spec: '[ZCB Spec] on entry → [Death Charge] off the undead you [Obligator] → [ZCB Spec] at enrage', more: {
               '100 spec': '2× [Kisten] at enrage instead' } },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your thrall' },
-          { roles: 'frz', step: 'Pre', do: '[Death Charge] right before the door' },
+          { roles: 'frz', step: 'Pre', do: 'Thrall · [Death Charge] right before the door' },
           { roles: 'horn', step: 'A', do: '[Ralos] → 2× [Asc. crossbows] undead #2 → 1× [Asc. crossbows] Moia', notes: ['Backup Ralos needed? Send it first and skip the shot on Moia.'] },
-          { roles: ['frz', 'dps'], step: 'A', do: '[ZCB Spec] → 1× [Asc. crossbows] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1', notes: ['It walks from #9 to #1 as you shoot Moia.'] },
+          { roles: ['frz', 'dps'], step: 'A', do: '[ZCB Spec] → 1× [Asc. crossbows] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1 → back to [Tbow]', notes: ['It walks from #9 to #1 as you shoot Moia.'] },
         ]},
         { title: 'Rotation', sizes: '3s', mode: 'efficient', blocks: [
           { highlight: '[Tbow] Moia the whole time. Move one tile each time the undead rotate, and only shoot the undead listed here.' },
-          { roles: 'horn', step: 'B', do: 'After 1× [Tbow]' },
-          { step: 'C · D', do: 'One tile per rotation' },
-          { roles: 'horn', step: 'E', do: 'Undead #4 is back: 1× [Tbow] → **E** → 5× [Asc. crossbows] undead #5', notes: ['Get the kill: this is your [Death Charge].'] },
-          { roles: ['frz', 'dps'], step: 'E', do: 'Undead #4 is back: 1× [Tbow] → **E** → 1× [Obligator] the undead walking from #5 to #6' },
-          { step: 'F', do: 'No cough: carry on to **F**', notes: ['Recast [Death Charge] here if it has run out.'] },
-          { step: 'G', do: 'Next rotation. If a teammate is still coughing, keep apart from them', notes: ['Not enraged yet? Kill any undead about to walk from #7 to #8.'] },
+          { roles: 'horn', step: 'B', do: '1× [Tbow] → step to **B**' },
+          { roles: 'horn', step: 'C', do: 'Undead rotate → **C**' },
+          { roles: ['frz', 'dps'], step: 'C', do: 'Undead rotate → straight from **A** to **C**' },
+          { step: 'D', do: 'Undead rotate → **D**' },
+          { roles: 'horn', step: 'E', do: 'Undead #4 respawns → 1× [Tbow] → **E** → 5× [Asc. crossbows] undead #5', notes: ['Get the kill: this is your [Death Charge].'] },
+          { roles: ['frz', 'dps'], step: 'E', do: 'Undead #4 respawns → 1× [Tbow] → **E** → 1× [Obligator] the undead walking from #5 to #6 → back to [Tbow]' },
+          { roles: 'horn', step: 'F', do: 'Coughing? Go to the **cough** tile and cure (see Cough). No cough → **F**' },
+          { roles: 'frz', step: 'F', do: 'Coughing? Go to the **cough** tile and cure (see Cough). No cough → **F**', notes: ['Either way: [Death Charge] again.'] },
+          { roles: 'dps', step: 'F', do: 'Coughing? Go to the **cough** tile and cure (see Cough). No cough → **F**', notes: ['Either way: Spellbook Swap → [Death Charge] again.'] },
+          { step: 'G', do: 'Undead rotate → **G**, or **cough 2** if still coughing', notes: ['Keep apart from a coughing teammate.'] },
+          { step: '—', do: 'Still not enraged? Kill any undead about to walk from #7 to #8' },
           { roles: ['horn', 'dps'], step: 'Venge', do: 'Off cooldown · take her mage attacks on it, prayer off', notes: ['{frz} next whenever yours is already up.'] },
           { roles: 'frz', step: 'Venge', do: 'Venged by a teammate? Take a mage attack on it, prayer off' },
           'Use all your moths in this room. The supply trader is next.',
@@ -239,7 +244,7 @@ registerRaid({
           { roles: 'horn', step: 'Clear', do: 'Kill undead #8' },
           { roles: 'frz', step: 'Clear', do: 'Kill undead #7' },
           { roles: 'dps', step: 'Clear', do: 'Kill undead #6' },
-          { roles: 'horn', step: 'Skip', do: '2× [Kisten] → [Obligator] · every Venge you have' },
+          { roles: 'horn', step: 'Skip', do: '2× [Kisten], or [ZCB Spec] under 100 spec → [Obligator] · every Venge you have' },
           { roles: 'dps', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator] · every Venge you have' },
           { roles: 'frz', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator]' },
           { warn: 'Do not use your Surge potion here.' },
@@ -300,7 +305,7 @@ registerRaid({
             'Only when healthy. Low? Use the pillar and take a mage hit on Venge later.',
             'Armadyl brew back up afterwards.' ] },
           { roles: 'frz', step: 'Binds', do: 'Get behind the pillar every time' },
-          { roles: ['horn', 'dps'], step: 'Bind 2 · 3', do: 'Get behind the pillar' },
+          { roles: ['horn', 'dps'], step: 'Bind 2–3', do: 'Get behind the pillar' },
           { roles: ['horn', 'dps'], step: 'Pillar 2', do: 'As it goes down: Spellbook Swap → [Death Charge]', notes: ['Any earlier and it runs out before melee.'] },
           { roles: 'frz', step: 'Pillar 2', do: 'As it goes down: [Death Charge]', notes: ['Any earlier and it runs out before melee.'] },
           { step: 'Repot', do: 'Super restore + Divine super combat while the 3rd pillar still stands' },
@@ -348,17 +353,17 @@ registerRaid({
       tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/sTYVH53u' }],
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
-          { roles: 'horn', spec: '[Ralos] → [ZCB Spec]', more: { 'Censers': 'Ancient before the ZCB, Armadyl after it' } },
+          { roles: 'horn', spec: '[Ralos] → [ZCB Spec]', more: { 'Censers': 'Ancient before the ZCB, Armadylean after it' } },
           { roles: 'frz', spec: '[ZCB Spec] → [ZCB Spec] → Surge', more: {
               'Ralos under 2 splats': 'backup [Ralos] in place of the 2nd ZCB, then no spec until P3' } },
-          { roles: 'dps', spec: '[ZCB Spec] → [ZCB Spec] → Surge', more: { 'Censers': 'Ancient between the ZCBs, Armadyl after the 2nd' } },
+          { roles: 'dps', spec: '[ZCB Spec] → [ZCB Spec] → Surge', more: { 'Censers': 'Ancient between the ZCBs, Armadylean after the 2nd' } },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap · thrall as you start' },
           { roles: 'frz', step: 'Pre', do: 'Thrall as you start' },
           { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
-          { roles: 'frz', step: 'Start', do: '[ZCB Spec] → Ancient censer is up → [ZCB Spec] → Armadylean censer is up → 1× accurate [Tbow]' },
-          { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
+          { roles: 'frz', step: 'Start', do: '[ZCB Spec] → Ancient censer is up → [ZCB Spec] → Armadylean censer is up → 1× accurate [Tbow] → Surge' },
+          { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow] → Surge' },
           { roles: ['horn', 'dps'], tip: 'Each censer needs one click: agree before the fight which of you takes each one.' },
         ]},
         { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
@@ -375,6 +380,7 @@ registerRaid({
           { step: 'End', do: 'Stand opposite the Bandosian censer · fresh thrall for P2' },
         ]},
         { title: '545 Opening (optional)', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: 'horn', step: 'Specs', do: '[Ralos] as your 1st attack' },
           { roles: ['frz', 'dps'], step: 'Specs', do: '[ZCB Spec] → 1× [Tbow] → [ZCB Spec]' },
           { step: 'Censers', do: 'One player: 1st attack → Armadylean censer → run to the Ancient censer, [Tbow] → Ancient censer → [ZCB Spec]', notes: [
             'That player starts the fight last. Easiest for {dps}.',
@@ -454,6 +460,7 @@ registerRaid({
           { step: 'Start', do: 'Bandosian censer → 1st hit (see Spec) · thrall · [Death Charge]', notes: [
             'Thrall and Death Charge again at the start of every quadrant.',
             'Drop void pools on the edge of the quadrant, never next to him.' ] },
+          { roles: ['horn', 'dps'], tip: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your thrall.' },
           { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank, so you stay behind him' },
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
             '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
@@ -466,6 +473,7 @@ registerRaid({
           { warn: "Don't Venge a sawblade that would phase him. It costs you several [Obligator] hits and makes everyone late to [Tbow]." },
           { step: 'Low HP', do: 'Under 60 with a Venge coming: Blood fury on · Saradomin censer for healing around a Venge' },
           { tip: 'Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).' },
+          { tip: 'Too low to take a Venge? Venge {frz} instead.' },
         ]},
         { title: 'Voids', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Blue', do: 'Void Augmenter: {frz} 3-way [Shadow], even while tanking' },
@@ -502,16 +510,19 @@ registerRaid({
       sections: [
         { title: 'Spec', sizes: '3s', box: true, blocks: [
           { spec: '[ZCB Spec] as ranged hit 2 or 7 → Surge → [Kisten] in melee', more: {
-              'ZCB': 'with 75+ spec, or 100 and a Surge',
-              'Kisten': 'with 50+ spec, or 100 and no Surge',
+              '100 + Surge': '[ZCB Spec] → Surge → [Kisten]',
+              '100, no Surge': '2× [Kisten]',
+              '75–99': '[ZCB Spec]',
+              '50–74': '[Kisten]',
               'Never': 'during the 2-tick part',
               'Option': 'ZCB as your 2nd shot leaving Q3: it lands in P4 for full damage' } },
         ]},
         { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           { highlight: 'Before your HP is halved: be healthy, with an active Venge, a **thrall** summoned and Death Charge active.' },
-          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge {frz}, or yourself when your HP is high' },
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself · too low to take it? Venge {frz} instead' },
           { step: 'Melee', do: '1× [Obligator]' },
-          { step: 'Range', do: 'Ranged gear → 7× [Tbow]: 2, then the 2-tick walk to your Soul Fragment', notes: [
+          { step: 'Range', do: 'Ranged gear → 7 hits: [Tbow], with [ZCB Spec] as hit 2 or 7', notes: [
+            '2 hits, then the 2-tick walk to your Soul Fragment.',
             'Thrall after your 1st ranged hit.',
             'Soul Siphon halves your HP: Venge it.' ] },
           { step: 'Melee', do: 'Collect your fragment → melee gear → Surge → [Kisten] → [Obligator]', notes: [
