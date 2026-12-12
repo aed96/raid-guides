@@ -133,7 +133,7 @@ registerRaid({
           { roles: 'dps', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires', notes: [
             'Guthix rest at 103 HP or less, Armadyl brew at 109 or less. Any higher and the tick-eat fails.' ] },
           { roles: ['horn', 'frz'], tip: '{dps} takes the first laser alone at the SE inert. Stack for any additional lasers.' },
-          { step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again', notes: ['You have time for at least 3 [Obligator] hits before he gets back up.'] },
+          { step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again', notes: ['On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
           { step: 'End', do: 'Move towards Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
         ]},
         { title: 'Team Specs', notSizes: '3s', blocks: [
