@@ -111,13 +111,13 @@ registerRaid({
               'Ralos under 3 splats': 'send a backup [Ralos], then 1× [Kisten] on the down' } },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: 'horn', step: 'Pre', do: 'Venge yourself + {frz} → Spellbook Swap → [Death Charge] → Spellbook Swap again for your thrall' },
-          { roles: 'frz',  step: 'Pre', do: '[Death Charge] · thrall ready' },
-          { roles: 'dps',  step: 'Pre', do: 'Venge yourself · Spellbook Swap for your thrall' },
+          { roles: 'horn', step: 'Pre', do: 'Venge yourself + {frz} → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
+          { roles: 'frz',  step: 'Pre', do: '[Death Charge] · [Thrall] ready' },
+          { roles: 'dps',  step: 'Pre', do: 'Venge yourself · Spellbook Swap for your [Thrall]' },
           'Drop an angler near Bork door',
-          { roles: 'horn', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → thrall + Surge → [Asc. crossbows] NW inert until dead' },
-          { roles: 'frz',  step: 'Start', do: '[Ralos] → thrall + Surge → [Asc. crossbows] SW inert until dead' },
-          { roles: 'dps',  step: 'Start', do: 'Thrall → chip both west inerts with [Asc. crossbows] → boss', notes: [
+          { roles: 'horn', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [Asc. crossbows] NW inert until dead' },
+          { roles: 'frz',  step: 'Start', do: '[Ralos] → [Thrall] + Surge → [Asc. crossbows] SW inert until dead' },
+          { roles: 'dps',  step: 'Start', do: '[Thrall] → chip both west inerts with [Asc. crossbows] → boss', notes: [
             'Take neither past half, and be off both before the last hit: {horn} and {frz} need the kills for Death Charge.' ] },
           'First boss hit: take it on Venge with prayer off, then pray range.',
           { step: 'Shield', do: '[Asc. crossbows] the boss until he goes down' },
@@ -188,9 +188,9 @@ registerRaid({
           { roles: 'dps', spec: 'Get horned → [Elder Maul] Smorks → ranged gear + Surge → [ZCB Spec] Smorks' },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap while running to your angler after Archive Guardian dies · thrall once inside' },
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap while running to your angler after Archive Guardian dies · [Thrall] once inside' },
           { roles: 'horn', step: 'Start', do: 'Both teammates visible → start the room → 1× [Obligator] Smorks → [Horn] → [Elder Maul] Bork' },
-          { roles: 'frz', step: 'Start', do: 'Thrall · get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
+          { roles: 'frz', step: 'Start', do: '[Thrall] · get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
           { roles: 'dps', step: 'Start', do: 'Get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
           'Pray melee.',
         ]},
@@ -267,8 +267,8 @@ registerRaid({
               '100 spec': '2× [Kisten] at enrage instead' } },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your thrall' },
-          { roles: 'frz', step: 'Pre', do: 'Thrall · [Death Charge] right before the door' },
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
+          { roles: 'frz', step: 'Pre', do: '[Thrall] · [Death Charge] right before the door' },
           { roles: 'horn', step: 'A', do: '[Ralos] → 2× [Asc. crossbows] undead #2 → 1× [Asc. crossbows] Moia', notes: ['If the backup Ralos is needed, send it first and skip the shot on Moia.'] },
           { roles: ['frz', 'dps'], step: 'A', do: '[ZCB Spec] → 1× [Asc. crossbows] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1 → back to [Tbow]' },
         ]},
@@ -361,11 +361,11 @@ registerRaid({
           { roles: 'dps', spec: '[ZCB Spec] on entry → [Kisten] for the skip' },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap for your thrall' },
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap for your [Thrall]' },
           { roles: 'frz', step: 'Pre', do: 'Mark of Darkness · set autocast to [Undead Grasp]' },
-          { roles: 'horn', step: 'Start', do: '[Ralos] → Surge → [ZCB Spec] · thrall once it is up', notes: ['Tell {frz} how many splats you got.'] },
-          { roles: 'frz', step: 'Start', do: '[ZCB Spec] · thrall once it is up', notes: ['Wait for {horn} to call the splats.'] },
-          { roles: 'dps', step: 'Start', do: '[ZCB Spec] · thrall once it is up' },
+          { roles: 'horn', step: 'Start', do: '[Ralos] → Surge → [ZCB Spec] · [Thrall] once it is up', notes: ['Tell {frz} how many splats you got.'] },
+          { roles: 'frz', step: 'Start', do: '[ZCB Spec] · [Thrall] once it is up', notes: ['Wait for {horn} to call the splats.'] },
+          { roles: 'dps', step: 'Start', do: '[ZCB Spec] · [Thrall] once it is up' },
         ]},
         { title: 'Pillars', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Boss', do: '[Tbow] Xarth · pray mage' },
@@ -446,8 +446,8 @@ registerRaid({
           { roles: 'dps', spec: '[ZCB Spec] → [ZCB Spec] → Surge' },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap · thrall as you start' },
-          { roles: 'frz', step: 'Pre', do: 'Thrall as you start' },
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap · [Thrall] as you start' },
+          { roles: 'frz', step: 'Pre', do: '[Thrall] as you start' },
           { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
           { roles: 'frz', step: 'Start', do: '[ZCB Spec] → Ancient censer is up → [ZCB Spec] → Armadylean censer is up → 1× accurate [Tbow] → Surge' },
           { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow] → Surge' },
@@ -464,7 +464,7 @@ registerRaid({
           { warn: 'Stay above 30 HP for the green special that ends this part.' },
           { step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special', notes: [
             'Good damage sends him straight into the 25% special. Otherwise he walks to a corner: range him until he gets there, then repeat.' ] },
-          { step: 'End', do: 'Stand opposite the Bandosian censer · fresh thrall for P2' },
+          { step: 'End', do: 'Stand opposite the Bandosian censer · fresh [Thrall] for P2' },
         ]},
         { title: '545 Opening (optional)', sizes: '3s', mode: 'efficient', blocks: [
           { roles: 'horn', step: 'Specs', do: '[Ralos] as your 1st attack' },
@@ -567,10 +567,10 @@ registerRaid({
         { title: 'Quadrants', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Tank', do: 'Q1 {horn} → Q2 {frz} → Q3 {dps}', notes: [
             'The tank starts on the tank tile. Everyone else stands opposite on the numbered tile (1, 2, 3) for the 10% backstab bonus.' ] },
-          { step: 'Start', do: '{horn} clicks the Bandosian censer → 1st hit (see Spec) · thrall · [Death Charge]', notes: [
+          { step: 'Start', do: '{horn} clicks the Bandosian censer → 1st hit (see Spec) · [Thrall] · [Death Charge]', notes: [
             'Thrall and Death Charge again at the start of every quadrant.',
             'Drop void pools on the edge of the quadrant, never next to him.' ] },
-          { roles: ['horn', 'dps'], tip: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your thrall.' },
+          { roles: ['horn', 'dps'], tip: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall].' },
           { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank, so you stay behind him' },
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
             '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',

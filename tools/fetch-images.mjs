@@ -20,6 +20,7 @@ const ART = {
   'tfa-moia': 'Moia', 'tfa-xarth': 'Xarth', 'tfa-ocellus': 'Ocellus',
   // Ocellus P2 and P3 (P4 looks the same) were saved by hand as tfa-ocellus-p2.png and -p3.png
   'spell-ice-barrage': 'Ice Barrage', 'spell-death-charge': 'Death Charge', 'spell-undead-grasp': 'Undead Grasp',
+  'spell-thrall': 'Resurrect Greater Ghost',
 };
 // Each weapon has a small inventory icon and a large "detail" render
 const WEAPONS = ['Twisted bow', 'Toxic blowpipe', 'Scythe of Vitur', 'Zaryte crossbow', 'Dragon claws', 'Elder maul',

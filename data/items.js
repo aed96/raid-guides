@@ -23,7 +23,7 @@ registerItems({
   ],
   magic: [
     'DC', 'DCs', 'Death Charge', 'Death Charges', 'Freeze', 'Barrage',
-    'Shadow', "Tumeken's shadow", 'Undead Grasp', 'Ayak', 'Prefire', 'Volly',
+    'Shadow', "Tumeken's shadow", 'Undead Grasp', 'Thrall', 'Ayak', 'Prefire', 'Volly',
     'Volly Spec', 'Mage',
   ],
   spec: [
@@ -71,4 +71,5 @@ registerIcons({
   'death-charge':            ['Death Charge', 'Death Charges', 'DC', 'DCs'],
   'ice-barrage':             ['Barrage'],
   'undead-grasp':            ['Undead Grasp'],
+  'thrall':                  ['Thrall'],
 });
