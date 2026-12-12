@@ -573,9 +573,6 @@ registerRaid({
         ]},
         { title: 'Everyone', sizes: '3s', blocks: [
           'Orb order: {horn} → {frz} → {dps}.',
-          'Full 8-way swap with the Venator ring. Leave the Lightbearer in the bank.',
-          'Rancour as your main amulet.',
-          'Venging a teammate? {frz} first, since they have no Vengeance of their own.',
           { highlight: 'Install **Better Party Def** (Plugin Hub).' },
           '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
         ]},
