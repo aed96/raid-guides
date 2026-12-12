@@ -322,12 +322,9 @@ registerRaid({
           { roles: 'horn', spec: '[Ralos] on entry → save the rest for enrage' },
           { roles: ['frz', 'dps'], spec: '[ZCB Spec] on entry → save the rest for enrage' },
         ]},
-        { title: 'How It Works', mode: 'casual', blocks: [
-          'Undead walk clockwise around the room, one spot every 6 seconds.',
-        ]},
         { title: 'Corner', mode: 'casual', blocks: [
           { step: 'Spot', do: 'All together, 1 tile east of the most north-western tile · pray range' },
-          { step: 'Undead', do: 'Kill the middle one whenever it is there', notes: ['Ascension crossbows or a Venator bow both work.'] },
+          { step: 'Undead', do: 'Kill the middle one whenever it is there', notes: ['They walk clockwise around the room, one spot every 6 seconds.', 'Ascension crossbows or a Venator bow both work.'] },
           { step: 'Moia', do: '[Tbow] her the rest of the time' },
           { step: 'Blade', do: 'She teleports and attacks → pray mage for the blue blade → back to range', notes: ['Stay on range until you see her attack: a normal ranged hit lands first.'] },
           { warn: "Don't stand under an undead. It shoves you out and hurts you." },
