@@ -623,7 +623,7 @@ registerRaid({
 
     /* ── Gear & Inv ────────────────────────────────────────────────── */
     {
-      id: "gear", title: ["Gear", "& Inventory"], nav: "Gear & Inv", icon: "🎒", group: "Setup", kind: 'setup',
+      id: "gear", title: ["Gear", "& Inventory"], nav: "Gear & Inv", icon: "🎒", thumb: "images/gear-thumb.png", group: "Setup", kind: 'setup',
       sections: [
         { roles: ["mage", "mdps"], blocks: [
           { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },

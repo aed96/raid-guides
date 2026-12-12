@@ -592,7 +592,7 @@ registerRaid({
 
     /* ── Gear & Inv ─────────────────────────────────────────────────── */
     {
-      id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', group: 'Setup', kind: 'setup',
+      id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', thumb: 'images/gear-thumb.png', group: 'Setup', kind: 'setup',
       sections: [
         { roles: 'horn', blocks: [
           { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png' } },
