@@ -330,7 +330,7 @@ registerRaid({
         ]},
         { title: 'Corner', mode: 'casual', blocks: [
           { step: 'Spot', do: 'All together, 1 tile east of the most north-western tile · pray range' },
-          { step: 'Undead', do: '[Asc. crossbows] the middle one whenever it is there' },
+          { step: 'Undead', do: 'Kill the middle one whenever it is there', notes: ['Ascension crossbows or a Venator bow both work.'] },
           { step: 'Moia', do: '[Tbow] her the rest of the time' },
           { step: 'Blade', do: 'She teleports and attacks → pray mage for the blue blade → back to range', notes: ['Stay on range until you see her attack: a normal ranged hit lands first.'] },
           { warn: "Don't stand under an undead. It shoves you out and hurts you." },
@@ -342,7 +342,7 @@ registerRaid({
         ]},
         { title: 'Enrage — Under 34%', mode: 'casual', blocks: [
           { highlight: 'She disappears: kill the undead in the middle first. Left alive, it heals her.' },
-          { step: 'Clear', do: 'Stay in the corner · pray melee → [Asc. crossbows] the middle one and the one closest to you → pray range before Moia starts attacking again', notes: ['You can usually kill both before her first ranged attack.', 'When the timer under her HP runs out, you take about 25 damage for each one still alive.'] },
+          { step: 'Clear', do: 'Stay in the corner · pray melee → kill the middle one and the one closest to you → pray range before Moia starts attacking again', notes: ['You can usually kill both before her first ranged attack.', 'When the timer under her HP runs out, you take about 25 damage for each one still alive.'] },
           { step: 'Moia', do: 'Undead gone → melee gear → [Kisten] or [ZCB Spec] → [Obligator]', notes: ['Still pray range, and mage for the blade: it comes faster than before.'] },
           { step: 'Again', do: 'If she outlives the timer, new undead spawn: clear them and go back to her' },
         ]},
