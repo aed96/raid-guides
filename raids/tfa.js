@@ -89,6 +89,7 @@ registerRaid({
         ]},
         { title: 'Notes', sizes: '3s', blocks: [
           'Orb order: {horn} → {frz} → {dps}.',
+          { mode: 'casual', strip: false, tip: 'Without an [Obligator], use a [Scythe] instead and stand right next to the target.' },
           { highlight: 'Install **Better Party Def** (Plugin Hub).' },
           '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
         ]},
