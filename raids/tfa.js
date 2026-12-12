@@ -341,8 +341,8 @@ registerRaid({
           { roles: 'frz', step: 'Cure', do: 'Sip Sanfew once it starts to hurt', notes: ['Left alone, each cough hits harder: 2 → 5 → 13 → 20.'] },
         ]},
         { title: 'Enrage — Under 34%', mode: 'casual', blocks: [
-          { highlight: 'She disappears: kill the undead in the middle first. Left alive, it heals her.' },
-          { step: 'Clear', do: 'Stay in the corner · pray melee → kill the middle one and the one closest to you → pray range before Moia starts attacking again', notes: ['You can usually kill both before her first ranged attack.', 'When the timer under her HP runs out, you take about 25 damage for each one still alive.'] },
+          { highlight: 'She disappears: kill the middle undead first, then the one closest to you. The middle one heals her and the close one damages you.' },
+          { step: 'Clear', do: 'Stay in the corner · pray melee → kill the middle one, then the closest → pray range before Moia starts attacking again → kill the rest', notes: ['You can usually kill the first two before her first ranged attack.', 'When the timer under her HP runs out, you take about 25 damage for each one still alive.'] },
           { step: 'Moia', do: 'Undead gone → melee gear → [Kisten] or [ZCB Spec] → [Obligator]', notes: ['Still pray range, and mage for the blade: it comes faster than before.'] },
           { step: 'Again', do: 'If she outlives the timer, new undead spawn: clear them and go back to her' },
         ]},
