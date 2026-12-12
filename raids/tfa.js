@@ -707,7 +707,7 @@ registerRaid({
         ]},
         { title: 'Melee Part', mode: 'casual', blocks: [
           { step: 'Start', do: 'Melee gear → right next to him', notes: ['Now everything further out is void.'] },
-          { step: 'Fragment', do: '2-tick walk towards your fragment between hits', notes: ['No need to collect it before you attack: you will get there in time.'] },
+          { step: 'Fragment', do: 'Pick it up before the chains end' },
           { step: 'Hit', do: 'Corner tile → [Obligator] → back to the corner tile → repeat until the blast', notes: ['The chains are still falling, so keep moving.'] },
           { step: 'Again', do: 'Back to the ranged part, until he dies' },
         ]},
