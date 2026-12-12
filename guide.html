@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Raid Guides</title>
+<meta name="description" content="Old School RuneScape raid strategy, room by room, for your role and team size.">
+<!-- Link preview (Discord etc.). It never runs the script, so every guide link shows the same one; the image needs its full address. -->
+<meta property="og:site_name" content="Old School RuneScape">
+<meta property="og:title" content="Raid Guides">
+<meta property="og:description" content="Raid strategy, room by room, for your role and team size.">
+<meta property="og:image" content="https://aed96.github.io/raid-guides/images/clan-mark.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="images/clan-mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +68,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .pill:hover{color:var(--text);border-color:#5a4a78;}
 .size-pill.active{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);}
 /* Mode is neutral on purpose: yellow is size/spec, colours are roles */
-.mode-pill.active{background:var(--panel2);border-color:#5a4a78;color:#e0e8f0;}
+.mode-pill.active,#steps-only[aria-pressed=true]{background:var(--panel2);border-color:#5a4a78;color:#e0e8f0;}
 /* Role colours - the raid file picks one per role */
 .role-pill.active.c-range{background:var(--range-dim);border-color:var(--range-border);color:var(--range);}
 .role-pill.active.c-mage {background:var(--mage-dim); border-color:var(--mage-border); color:var(--mage);}
@@ -79,6 +86,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .room-icon{font-size:1rem;flex-shrink:0;width:1.9rem;text-align:center;}
 .room-icon img{display:block;width:1.9rem;height:1.9rem;border-radius:3px;background:var(--bg);object-fit:contain;filter:saturate(.55) brightness(.85);transition:filter .12s;}
 .room-btn:hover .room-icon img,.room-btn.active .room-icon img{filter:none;}
+.room-btn .soon{margin-left:auto;font-size:.8rem;font-weight:500;color:var(--label);}
 .sidebar-divider{height:1px;background:var(--border);margin:.6rem 1.25rem;}
 
 /* ══ MAIN ═══════════════════════════════════════════════════════════════ */
@@ -204,6 +212,17 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .gear-img{max-width:100%;max-height:420px;width:auto;height:auto;border-radius:4px;border:1px solid var(--border-bright);background:var(--panel);display:block;}
 .gear-placeholder{width:100%;aspect-ratio:4/3;border-radius:4px;border:1px dashed var(--border-bright);background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--label);font-family:var(--font-label);font-size:.77rem;letter-spacing:0.07em;text-align:center;padding:.9rem;}
 
+/* Steps only: just the actions, for a glance mid-raid. Warnings and starred
+   tips stay, spec boxes stay whole, and so does a card with nothing but tips. */
+.steps-only .step-notes,.steps-only .sec:has(.step) .tip:not(.warn,.highlight),.steps-only .loadout{display:none;}
+
+/* Previous / next room, after the last card */
+#room-nav{display:flex;gap:1rem;max-width:112rem;padding:1rem var(--pad) 0;}
+#room-nav button{display:flex;flex-direction:column;gap:.1rem;min-width:min(14rem,46%);padding:.55rem 1rem;border:1px solid var(--border-bright);border-radius:5px;background:var(--panel);color:var(--text);font-family:var(--font-ui);font-size:1.1rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;text-align:left;cursor:pointer;transition:all 0.12s;}
+#room-nav button:hover{color:var(--brand-bright);border-color:var(--brand-bright);}
+#room-nav .next{margin-left:auto;text-align:right;}
+#room-nav .dir{font-size:.72rem;font-weight:500;letter-spacing:0.18em;color:var(--label);}
+
 .placeholder{padding:4.5rem var(--pad);text-align:center;color:var(--label);font-family:var(--font-label);font-size:.85rem;letter-spacing:0.1em;line-height:2.2;}
 .placeholder strong{display:block;font-size:1.15rem;color:var(--text-dim);margin-bottom:.6rem;font-family:var(--font-title);letter-spacing:0.1em;text-transform:uppercase;}
 
@@ -233,6 +252,9 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 @media (min-width:1800px){ html{font-size:17px;} }
 @media (min-width:2200px){ html{font-size:20px;} }
 
+/* Shorter than a 1080p screen: tighter room list, so it stays in view */
+@media (min-width:561px) and (max-height:1080px){ .room-btn{min-height:2.3rem;padding-top:.2rem;padding-bottom:.2rem;} }
+
 /* ══ NARROW MODE ═════════════════════════════════════════════════════════
    Below 560px the left column becomes a sticky bar along the top: logo +
    raid name + the pill groups, wrapping, then the same room buttons in one
@@ -254,6 +276,9 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   .ctl#mode-ctl[hidden]{display:none;}
   /* 5s ToB has five role pills - more than fit beside the rest at 320px */
   .pill-group{display:flex;flex-wrap:wrap;gap:4px;row-gap:4px;margin-right:6px;}
+  /* Steps only goes next to the sizes, where there is always room for it */
+  #role-pills,#mode-pills,#sidebar{order:1;}
+  #mode-pills{margin-right:0;}
   .pill{font-size:13px;min-height:32px;padding:3px 11px;}
   #sidebar{position:relative;flex:0 0 calc(100% + 20px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:1px -10px 0;padding:6px 10px;border-top:1px solid var(--border);}
   #sidebar::-webkit-scrollbar{display:none;}
@@ -262,6 +287,8 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   .room-btn.active{border-color:var(--brand);}
   .room-btn.setup.active{border-color:var(--green);}
   .room-icon{width:auto;}
+  .room-btn .soon{margin-left:0;}
+  #room-nav{gap:8px;padding-top:16px;}
   .room-icon img{width:24px;height:24px;}
   #stage{min-height:0;--art-w:45%;}
   #art{height:132px;}
@@ -280,6 +307,8 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   .sec:has(> .gear-size-section){display:block;}
   .specs-block{background:var(--panel);border:1px solid var(--border);border-radius:4px;margin:10px var(--pad);}
 }
+/* Small phones: slimmer pills, so they don't need another row */
+@media (max-width:380px){ .pill{padding:3px 8px;} }
 </style>
 <script src="data/items.js" defer></script>
 <script src="raids/index.js" defer></script>
@@ -295,6 +324,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
     <div class="ctl"><div class="ctl-label">Team size</div><div class="pill-group" id="size-pills"></div></div>
     <div class="ctl"><div class="ctl-label">Role</div><div class="pill-group" id="role-pills"></div></div>
     <div class="ctl" id="mode-ctl"><div class="ctl-label">Mode</div><div class="pill-group" id="mode-pills"></div></div>
+    <div class="pill-group" id="detail-pills" style="--cols:1"><button class="pill" id="steps-only" aria-pressed="false" title="Hide the notes and show only what to do">Steps only</button></div>
   </div>
   <nav id="sidebar" aria-label="Rooms"></nav>
   <div class="credit">Boss and item art © Jagex, via the Old School RuneScape Wiki. Fan-made; not affiliated with Jagex.</div>
@@ -518,6 +548,17 @@ function roomHTML(room) {
   return head + tilesHTML(room) + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(roleLabel(state.role, state.size))}</div>`);
 }
 
+/* Previous and next room in the raid file's order. data-id keeps keyboard
+   focus on the button when the page is rebuilt. */
+function neighbour(step) { return raid.rooms[raid.rooms.findIndex(r => r.id === state.room) + step]; }
+function roomNavHTML() {
+  const button = (step, id, dir, key) => {
+    const r = neighbour(step);
+    return r ? `<button class="${id}" data-id="${id}" title="${key} arrow key"><span class="dir">${dir}</span>${esc(r.nav || r.title.join(' ').trim())}</button>` : '';
+  };
+  return `<nav id="room-nav" aria-label="Previous and next room">${button(-1, 'prev', '← Previous', 'Left')}${button(1, 'next', 'Next →', 'Right')}</nav>`;
+}
+
 /* Render every string once, regardless of the current filters, so every
    unknown item or role is reported - not just the ones on screen. */
 function validate() {
@@ -581,7 +622,7 @@ function render() {
       group = r.group;
     }
     side += `<button class="room-btn${r.kind === 'setup' ? ' setup' : ''}${r.id === room ? ' active' : ''}" data-id="${esc(r.id)}"${r.id === room ? ' aria-current="page"' : ''}>`
-          + `<span class="room-icon">${r.thumb ? `<img src="${esc(r.thumb)}" alt="">` : r.icon || ''}</span>${esc(r.nav || r.title.join(' ').trim())}</button>`;
+          + `<span class="room-icon">${r.thumb ? `<img src="${esc(r.thumb)}" alt="">` : r.icon || ''}</span>${esc(r.nav || r.title.join(' ').trim())}${roomIsEmpty(r) ? '<span class="soon">soon</span>' : ''}</button>`;
   });
   const sidebar = document.getElementById('sidebar');
   sidebar.innerHTML = side;
@@ -592,13 +633,18 @@ function render() {
 
   const current = raid.rooms.find(r => r.id === room);
   showArt(current);
-  document.getElementById('main').innerHTML = roomHTML(current);
+  document.getElementById('main').innerHTML = roomHTML(current) + roomNavHTML();
+  document.querySelectorAll('#room-nav button').forEach(b => b.onclick = () => stepRoom(b.dataset.id === 'next' ? 1 : -1));
+  // Gear and setup pages are all notes, so they always show in full
+  document.body.classList.toggle('steps-only', stepsOnly && current.kind !== 'setup');
+  document.getElementById('steps-only').setAttribute('aria-pressed', stepsOnly);
   if (focused) {   // the buttons were just rebuilt - put keyboard focus back
     const again = document.querySelector(`#${focusedIn} [data-id="${CSS.escape(focused)}"]`);
     if (again) again.focus({ preventScroll: true });
   }
-  // Keep the address on the view being shown, so a refresh or a copied link opens it
-  try { history.replaceState(null, '', '#' + [size, role, room, mode].filter(Boolean).join('-')); } catch (e) {}
+  // Keep the address on the view being shown, so a refresh or a copied link opens it.
+  // { room } marks the history entry as ours (see the hashchange handler)
+  try { history.replaceState({ room }, '', '#' + [size, role, room, mode].filter(Boolean).join('-')); } catch (e) {}
   saveState();
 }
 
@@ -631,7 +677,22 @@ function applyHash() {
 function setSize(size) { applyState({ size }); render(); }
 function setRole(role) { state.role = role; render(); }
 function setMode(mode) { state.mode = mode; render(); }
-function setRoom(room) { state.room = room; render(); window.scrollTo(0, 0); }
+/* Each room is a step in the browser's history, so Back returns to the last one */
+function setRoom(room) {
+  if (room !== state.room) try { history.pushState({ room }, '', location.href); } catch (e) {}
+  state.room = room; render(); window.scrollTo(0, 0);
+}
+function stepRoom(step) { const r = neighbour(step); if (r) setRoom(r.id); }
+
+/* Steps only is how you like to read, not part of the view: it isn't in the
+   address, and it carries over between raids. */
+let stepsOnly = false;
+try { stepsOnly = localStorage.getItem('guide-steps-only') === '1'; } catch (e) {}
+function toggleSteps() {
+  stepsOnly = !stepsOnly;
+  try { localStorage.setItem('guide-steps-only', stepsOnly ? '1' : '0'); } catch (e) {}
+  render();
+}
 
 function start() {
   const atmos = RAID_LIST.find(r => r.id === raid.id).atmos;
@@ -650,7 +711,19 @@ function start() {
     applyState({ ...saved, role: saved.role || saved.seat });   // saved as seat before the rename
   } catch (e) {}
   applyHash();
-  window.addEventListener('hashchange', () => { if (applyHash()) { render(); window.scrollTo(0, 0); } });
+  // Back / Forward (an entry of ours) changes the room but keeps your current
+  // size, role and mode. A typed or pasted address applies in full.
+  window.addEventListener('hashchange', () => {
+    if (history.state && history.state.room) applyState({ room: history.state.room });
+    else if (!applyHash()) return;
+    render(); window.scrollTo(0, 0);
+  });
+  document.getElementById('steps-only').onclick = toggleSteps;
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowLeft') stepRoom(-1);
+    if (e.key === 'ArrowRight') stepRoom(1);
+  });
   render();
 }
 

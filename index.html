@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Raid Guides</title>
+<meta name="description" content="Old School RuneScape raid strategy, room by room, for your role and team size.">
+<!-- Link preview (Discord etc.). It never runs the script, so every guide link shows the same one; the image needs its full address. -->
+<meta property="og:site_name" content="Old School RuneScape">
+<meta property="og:title" content="Raid Guides">
+<meta property="og:description" content="Raid strategy, room by room, for your role and team size.">
+<meta property="og:image" content="https://aed96.github.io/raid-guides/images/clan-mark.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="images/clan-mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +63,8 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .tool-meta{min-height:1.5em;font-family:var(--font-ui);font-size:1.1rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
 .room-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;}
 .room-links a{padding:.35rem .75rem;border-radius:3px;border:1px solid var(--border-bright);background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:1.05rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;transition:all 0.12s;}
+.room-links .soon{margin-left:.45rem;font-size:.8rem;color:var(--label);}
+.room-links a.empty{color:var(--text-dim);border-color:var(--border);}
 .room-links a:hover{color:var(--brand-bright);border-color:var(--brand-bright);}
 .room-links a:focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px;}
 
@@ -151,7 +160,7 @@ grid.innerHTML = RAID_LIST.map(r => `
           : s.url ? `<a class="who" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : `<span class="who">${esc(s.name)}</span>`}</dd>`).join('')}</div>`);
       // #--<room>: size and role left empty, so the guide keeps your last ones
       card.querySelector('.room-links').innerHTML = registered.rooms.map(room =>
-        `<a href="guide.html?raid=${encodeURIComponent(entry.id)}#--${encodeURIComponent(room.id)}">${esc(room.nav || room.title.join(' ').trim())}</a>`).join('');
+        `<a${roomIsEmpty(room) ? ' class="empty"' : ''} href="guide.html?raid=${encodeURIComponent(entry.id)}#--${encodeURIComponent(room.id)}">${esc(room.nav || room.title.join(' ').trim())}${roomIsEmpty(room) ? '<span class="soon">soon</span>' : ''}</a>`).join('');
     }
     registered = null;
     next(i + 1);
