@@ -120,7 +120,7 @@ registerRaid({
           { roles: 'dps',  step: 'Start', do: 'Thrall → chip both west inerts with [Asc. crossbows] → boss', notes: [
             'Take neither past half, and be off both before the last hit: {horn} and {frz} need the kills for Death Charge.' ] },
           'First boss hit: take it on Venge with prayer off, then pray range.',
-          { step: 'Shield', do: '[Asc. crossbows] the boss until he goes down', notes: ['Each inert takes 40% off the shield when it dies, so he can drop early. Watch the bar.'] },
+          { step: 'Shield', do: '[Asc. crossbows] the boss until he goes down' },
           { warn: "Don't hug the boss or stand by the west start tile before he's down: mushrooms spawn on you, poison you and turn run off." },
         ]},
         { title: '1-Down', sizes: '3s', mode: 'efficient', blocks: [
@@ -132,9 +132,9 @@ registerRaid({
           { roles: 'dps', step: '<34%', do: 'Range the boss from the SE inert · Venge up for the laser' },
           { roles: 'dps', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires', notes: [
             'Guthix rest at 103 HP or less, Armadyl brew at 109 or less. Any higher and the tick-eat fails.' ] },
-          { roles: ['horn', 'frz'], tip: '{dps} takes the first laser alone at the SE inert. Any later one is yours to split.' },
-          { step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again → repeat the run, starting north', notes: ['You have time for at least 3 [Obligator] hits before he gets back up.'] },
-          { step: 'End', do: 'Drift to the Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
+          { roles: ['horn', 'frz'], tip: '{dps} takes the first laser alone at the SE inert. Stack for any additional lasers.' },
+          { step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again', notes: ['You have time for at least 3 [Obligator] hits before he gets back up.'] },
+          { step: 'End', do: 'Move towards Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
         ]},
         { title: 'Team Specs', notSizes: '3s', blocks: [
           { notSizes: '3s', tip: 'Surge potion immediately after the start' },
@@ -188,8 +188,8 @@ registerRaid({
           { roles: 'dps', spec: 'Get horned → [Elder Maul] Smorks → ranged gear + Surge → [ZCB Spec] Smorks' },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap before the door · thrall once inside' },
-          { roles: 'horn', step: 'Start', do: 'Both teammates visible → 1× [Obligator] Smorks → [Horn] → [Elder Maul] Bork' },
+          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap while running to your angler after Archive Guardian dies · thrall once inside' },
+          { roles: 'horn', step: 'Start', do: 'Both teammates visible → start the room → 1× [Obligator] Smorks → [Horn] → [Elder Maul] Bork' },
           { roles: 'frz', step: 'Start', do: 'Thrall · get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
           { roles: 'dps', step: 'Start', do: 'Get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
           'Pray melee.',
@@ -203,10 +203,10 @@ registerRaid({
           { roles: ['frz', 'dps'], step: 'Bomb', do: 'Fire is out: go to **bomb 1**, hitting the Smorks on the way' },
           { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps → 1 more hit as they end', notes: [
             'Hit him on the 1st stunned tick to fit all 4. Hold your attack for 2–3 ticks if you have to.' ] },
-          { roles: ['horn', 'dps'], step: 'Stomp', do: 'Take one on Venge, on a tick flinching would cost you', notes: [
+          { roles: ['horn', 'dps'], step: 'Stomp', do: 'Tank one on Venge when flinching would cost you ticks', notes: [
             'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
             'If you are too low, moth first or Venge {frz} instead.' ] },
-          { roles: 'frz', step: 'Stomp', do: 'If a teammate Venged you, take one on a tick flinching would cost you', notes: [
+          { roles: 'frz', step: 'Stomp', do: 'If a teammate Venged you, tank one when flinching would cost you ticks', notes: [
             'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
             'If you are too low, moth first.' ] },
         ]},
