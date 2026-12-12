@@ -554,24 +554,13 @@ registerRaid({
         { roles: 'horn', blocks: [
           { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png' } },
         ]},
-        { title: 'Notes', roles: 'horn', sizes: '3s', blocks: [
-          'Lunar, with runes for Spellbook Swap, Vengeance, thralls and Death Charge: Death, Aether, Astral, Law, Blood and Lava.',
-          'Soulflame horn settings: Players 2, Radius 3.',
-        ]},
         { roles: 'frz', blocks: [
           { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-gear.png', Inventory: 'images/tfa/gear/frz-3s-inv.png' } },
-        ]},
-        { title: 'Notes', roles: 'frz', sizes: '3s', blocks: [
-          'Arceuus, with Blood, Aether, Fire and Death runes.',
-          "Freeze with [Undead Grasp] in **Inquisitor's**, with the 3-way (Purging staff, Ancestral robe top, Confliction gauntlets) and **Mark of Darkness**. That guarantees the freeze; Augury is not needed.",
         ]},
         { roles: 'dps', blocks: [
           { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-gear.png', Inventory: 'images/tfa/gear/dps-3s-inv.png' } },
         ]},
-        { title: 'Notes', roles: 'dps', sizes: '3s', blocks: [
-          'Lunar, with runes for Spellbook Swap, Vengeance, thralls and Death Charge: Death, Aether, Astral, Law, Blood and Lava.',
-        ]},
-        { title: 'Everyone', sizes: '3s', blocks: [
+        { title: 'Notes', sizes: '3s', blocks: [
           'Orb order: {horn} → {frz} → {dps}.',
           { highlight: 'Install **Better Party Def** (Plugin Hub).' },
           '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
