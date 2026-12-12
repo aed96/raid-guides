@@ -103,7 +103,8 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
   <!-- Filled from RAID_LIST (raids/index.js) - add a raid there, not here. -->
   <div class="tool-grid" id="raid-grid"></div>
 
-  <section class="credits">
+  <!-- Hidden until some raid names a source (name: null = not filled in yet) -->
+  <section class="credits" id="credits-section" hidden>
     <div class="section-label">Credits</div>
     <!-- Filled from each raid file's sources: -->
     <dl id="credits"></dl>
@@ -144,6 +145,7 @@ grid.innerHTML = RAID_LIST.map(r => `
       card.querySelector('.tool-meta').textContent = Object.keys(registered.sizes).join(' · ');
       // name: null = not filled in yet
       const sources = Object.values(registered.sources || {});
+      if (sources.some(s => s.name)) document.getElementById('credits-section').hidden = false;
       document.getElementById('credits').insertAdjacentHTML('beforeend', `<div><dt>${esc(entry.name)}</dt>${(sources.length ? sources : [{}]).map(s =>
         `<dd>${s.for ? esc(s.for) + ': ' : ''}${!s.name ? '<span class="todo">source to be added</span>'
           : s.url ? `<a class="who" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : `<span class="who">${esc(s.name)}</span>`}</dd>`).join('')}</div>`);
