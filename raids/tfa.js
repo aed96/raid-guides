@@ -173,7 +173,6 @@ registerRaid({
             'They take 11 ticks to die and still block stomps until then. Kill them last and you wait it out.',
             '[Obligator] beats [Asc. crossbows] on them, even with no Ralos splats.' ] },
           { roles: ['horn', 'dps'], step: 'Venge', do: 'Bork about to die? Keep yours for Moia and Venge {frz}' },
-          { roles: 'horn', tip: 'Optional: [Death Charge] on the last kill can win back a horn spec.' },
           { step: 'End', do: 'Sip Divine ranging before he dies' },
         ]},
         { title: 'Team Specs', notSizes: '3s', blocks: [
@@ -519,6 +518,7 @@ registerRaid({
         ]},
         { title: 'Procedure', sizes: '3s', mode: 'efficient', blocks: [
           { highlight: 'Before your HP is halved: be healthy, with an active Venge, a **thrall** summoned and Death Charge active.' },
+          'Cast [Death Charge] in Q3 of P3, or during a melee phase here.',
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself · too low to take it? Venge {frz} instead' },
           { step: 'Melee', do: '1× [Obligator]' },
           { step: 'Range', do: 'Ranged gear → 7 hits: [Tbow], with [ZCB Spec] as hit 2 or 7', notes: [
