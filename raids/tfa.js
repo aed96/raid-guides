@@ -74,6 +74,27 @@ registerRaid({
   defaultMode: 'efficient',
 
   rooms: [
+    /* ── Gear & Inv ─────────────────────────────────────────────────── */
+    {
+      id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', thumb: 'images/gear-thumb.png', group: 'Setup', kind: 'setup',
+      sections: [
+        { roles: 'horn', blocks: [
+          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png' } },
+        ]},
+        { roles: 'frz', blocks: [
+          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-gear.png', Inventory: 'images/tfa/gear/frz-3s-inv.png' } },
+        ]},
+        { roles: 'dps', blocks: [
+          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-gear.png', Inventory: 'images/tfa/gear/dps-3s-inv.png' } },
+        ]},
+        { title: 'Notes', sizes: '3s', blocks: [
+          'Orb order: {horn} → {frz} → {dps}.',
+          { highlight: 'Install **Better Party Def** (Plugin Hub).' },
+          '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
+        ]},
+      ],
+    },
+
 
     /* ── Archive Guardian ───────────────────────────────────────────── */
     {
@@ -543,27 +564,6 @@ registerRaid({
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: '[Obligator] first hit.' },
           { notSizes: '3s', tip: '[Obligator] after the 2-tick [Tbow] walk on the first available hit.' },
-        ]},
-      ],
-    },
-
-    /* ── Gear & Inv ─────────────────────────────────────────────────── */
-    {
-      id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', thumb: 'images/gear-thumb.png', group: 'Setup', kind: 'setup',
-      sections: [
-        { roles: 'horn', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png' } },
-        ]},
-        { roles: 'frz', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-gear.png', Inventory: 'images/tfa/gear/frz-3s-inv.png' } },
-        ]},
-        { roles: 'dps', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-gear.png', Inventory: 'images/tfa/gear/dps-3s-inv.png' } },
-        ]},
-        { title: 'Notes', sizes: '3s', blocks: [
-          'Orb order: {horn} → {frz} → {dps}.',
-          { highlight: 'Install **Better Party Def** (Plugin Hub).' },
-          '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
         ]},
       ],
     },

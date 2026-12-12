@@ -35,6 +35,27 @@ registerRaid({
   roleFallback: { mdps2: 'mdps' },
 
   rooms: [
+    /* ── Gear & Inv ────────────────────────────────────────────────── */
+    {
+      id: "gear", title: ["Gear", "& Inventory"], nav: "Gear & Inv", icon: "🎒", thumb: "images/gear-thumb.png", group: "Setup", kind: 'setup',
+      sections: [
+        { roles: ["mage", "mdps"], blocks: [
+          { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "3s", label: "3-Man", slots: { "Gear Setup": null, Inventory: null } },
+        ]},
+        { roles: "mfrz", blocks: [
+          { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
+        ]},
+        { roles: "rdps", blocks: [
+          { gear: "3s", label: "3-Man", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
+        ]},
+      ],
+    },
+
 
     /* ── Maiden ────────────────────────────────────────────────────── */
     {
@@ -617,27 +638,6 @@ registerRaid({
         ]},
         { roles: "mdps", blocks: [
           { placeholder: "Coming Soon", text: "Add Verzik Vitur · MDPS write-up" },
-        ]},
-      ],
-    },
-
-    /* ── Gear & Inv ────────────────────────────────────────────────── */
-    {
-      id: "gear", title: ["Gear", "& Inventory"], nav: "Gear & Inv", icon: "🎒", thumb: "images/gear-thumb.png", group: "Setup", kind: 'setup',
-      sections: [
-        { roles: ["mage", "mdps"], blocks: [
-          { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "3s", label: "3-Man", slots: { "Gear Setup": null, Inventory: null } },
-        ]},
-        { roles: "mfrz", blocks: [
-          { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
-        ]},
-        { roles: "rdps", blocks: [
-          { gear: "3s", label: "3-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
         ]},
       ],
     },

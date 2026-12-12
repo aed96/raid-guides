@@ -68,7 +68,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .pill:hover{color:var(--text);border-color:#5a4a78;}
 .size-pill.active{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);}
 /* Mode is neutral on purpose: yellow is size/spec, colours are roles */
-.mode-pill.active,#steps-only[aria-pressed=true]{background:var(--panel2);border-color:#5a4a78;color:#e0e8f0;}
+.mode-pill.active{background:var(--panel2);border-color:#5a4a78;color:#e0e8f0;}
 /* Role colours - the raid file picks one per role */
 .role-pill.active.c-range{background:var(--range-dim);border-color:var(--range-border);color:var(--range);}
 .role-pill.active.c-mage {background:var(--mage-dim); border-color:var(--mage-border); color:var(--mage);}
@@ -212,10 +212,6 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .gear-img{max-width:100%;max-height:420px;width:auto;height:auto;border-radius:4px;border:1px solid var(--border-bright);background:var(--panel);display:block;}
 .gear-placeholder{width:100%;aspect-ratio:4/3;border-radius:4px;border:1px dashed var(--border-bright);background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--label);font-family:var(--font-label);font-size:.77rem;letter-spacing:0.07em;text-align:center;padding:.9rem;}
 
-/* Steps only: just the actions, for a glance mid-raid. Warnings and starred
-   tips stay, spec boxes stay whole, and so does a card with nothing but tips. */
-.steps-only .step-notes,.steps-only .sec:has(.step) .tip:not(.warn,.highlight),.steps-only .loadout{display:none;}
-
 /* Previous / next room, after the last card */
 #room-nav{display:flex;gap:1rem;max-width:112rem;padding:1rem var(--pad) 0;}
 #room-nav button{display:flex;flex-direction:column;gap:.1rem;min-width:min(14rem,46%);padding:.55rem 1rem;border:1px solid var(--border-bright);border-radius:5px;background:var(--panel);color:var(--text);font-family:var(--font-ui);font-size:1.1rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;text-align:left;cursor:pointer;transition:all 0.12s;}
@@ -252,9 +248,6 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 @media (min-width:1800px){ html{font-size:17px;} }
 @media (min-width:2200px){ html{font-size:20px;} }
 
-/* Shorter than a 1080p screen: tighter room list, so it stays in view */
-@media (min-width:561px) and (max-height:1080px){ .room-btn{min-height:2.3rem;padding-top:.2rem;padding-bottom:.2rem;} }
-
 /* ══ NARROW MODE ═════════════════════════════════════════════════════════
    Below 560px the left column becomes a sticky bar along the top: logo +
    raid name + the pill groups, wrapping, then the same room buttons in one
@@ -276,9 +269,6 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   .ctl#mode-ctl[hidden]{display:none;}
   /* 5s ToB has five role pills - more than fit beside the rest at 320px */
   .pill-group{display:flex;flex-wrap:wrap;gap:4px;row-gap:4px;margin-right:6px;}
-  /* Steps only goes next to the sizes, where there is always room for it */
-  #role-pills,#mode-pills,#sidebar{order:1;}
-  #mode-pills{margin-right:0;}
   .pill{font-size:13px;min-height:32px;padding:3px 11px;}
   #sidebar{position:relative;flex:0 0 calc(100% + 20px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:1px -10px 0;padding:6px 10px;border-top:1px solid var(--border);}
   #sidebar::-webkit-scrollbar{display:none;}
@@ -307,8 +297,6 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   .sec:has(> .gear-size-section){display:block;}
   .specs-block{background:var(--panel);border:1px solid var(--border);border-radius:4px;margin:10px var(--pad);}
 }
-/* Small phones: slimmer pills, so they don't need another row */
-@media (max-width:380px){ .pill{padding:3px 8px;} }
 </style>
 <script src="data/items.js" defer></script>
 <script src="raids/index.js" defer></script>
@@ -324,7 +312,6 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
     <div class="ctl"><div class="ctl-label">Team size</div><div class="pill-group" id="size-pills"></div></div>
     <div class="ctl"><div class="ctl-label">Role</div><div class="pill-group" id="role-pills"></div></div>
     <div class="ctl" id="mode-ctl"><div class="ctl-label">Mode</div><div class="pill-group" id="mode-pills"></div></div>
-    <div class="pill-group" id="detail-pills" style="--cols:1"><button class="pill" id="steps-only" aria-pressed="false" title="Hide the notes and show only what to do">Steps only</button></div>
   </div>
   <nav id="sidebar" aria-label="Rooms"></nav>
   <div class="credit">Boss and item art © Jagex, via the Old School RuneScape Wiki. Fan-made; not affiliated with Jagex.</div>
@@ -614,12 +601,14 @@ function render() {
   document.getElementById('mode-ctl').hidden = !raid.modes;
   if (raid.modes) pills(modeEl, raid.modes, 'mode-pill', mode, setMode); else modeEl.innerHTML = '';
 
-  let side = '', group = null;
+  let side = '', group = null, setup = false;
   raid.rooms.forEach(r => {
     if (r.group !== group) {
-      if (group !== null && r.kind === 'setup') side += `<div class="sidebar-divider"></div>`;
+      // A line between setup and the rooms, whichever comes first
+      if (group !== null && setup !== (r.kind === 'setup')) side += `<div class="sidebar-divider"></div>`;
       if (r.group) side += `<div class="sidebar-label">${esc(r.group)}</div>`;
       group = r.group;
+      setup = r.kind === 'setup';
     }
     side += `<button class="room-btn${r.kind === 'setup' ? ' setup' : ''}${r.id === room ? ' active' : ''}" data-id="${esc(r.id)}"${r.id === room ? ' aria-current="page"' : ''}>`
           + `<span class="room-icon">${r.thumb ? `<img src="${esc(r.thumb)}" alt="">` : r.icon || ''}</span>${esc(r.nav || r.title.join(' ').trim())}${roomIsEmpty(r) ? '<span class="soon">soon</span>' : ''}</button>`;
@@ -635,9 +624,6 @@ function render() {
   showArt(current);
   document.getElementById('main').innerHTML = roomHTML(current) + roomNavHTML();
   document.querySelectorAll('#room-nav button').forEach(b => b.onclick = () => stepRoom(b.dataset.id === 'next' ? 1 : -1));
-  // Gear and setup pages are all notes, so they always show in full
-  document.body.classList.toggle('steps-only', stepsOnly && current.kind !== 'setup');
-  document.getElementById('steps-only').setAttribute('aria-pressed', stepsOnly);
   if (focused) {   // the buttons were just rebuilt - put keyboard focus back
     const again = document.querySelector(`#${focusedIn} [data-id="${CSS.escape(focused)}"]`);
     if (again) again.focus({ preventScroll: true });
@@ -684,16 +670,6 @@ function setRoom(room) {
 }
 function stepRoom(step) { const r = neighbour(step); if (r) setRoom(r.id); }
 
-/* Steps only is how you like to read, not part of the view: it isn't in the
-   address, and it carries over between raids. */
-let stepsOnly = false;
-try { stepsOnly = localStorage.getItem('guide-steps-only') === '1'; } catch (e) {}
-function toggleSteps() {
-  stepsOnly = !stepsOnly;
-  try { localStorage.setItem('guide-steps-only', stepsOnly ? '1' : '0'); } catch (e) {}
-  render();
-}
-
 function start() {
   const atmos = RAID_LIST.find(r => r.id === raid.id).atmos;
   if (atmos) document.documentElement.style.setProperty('--atmos', atmos);
@@ -703,7 +679,7 @@ function start() {
     `<a class="raid-link${r.id === raid.id ? ' active' : ''}" href="guide.html?raid=${encodeURIComponent(r.id)}">${esc(r.name)}</a>`).join('');
   state.size = Object.keys(raid.sizes)[0];
   state.role = raid.sizes[state.size].roles[0];
-  state.room = raid.rooms[0].id;
+  state.room = (raid.rooms.find(r => r.kind !== 'setup') || raid.rooms[0]).id;   // open on the first real room
   state.mode = raid.modes ? (raid.defaultMode || raid.modes[0].id) : null;
   validate();
   try {
@@ -718,7 +694,6 @@ function start() {
     else if (!applyHash()) return;
     render(); window.scrollTo(0, 0);
   });
-  document.getElementById('steps-only').onclick = toggleSteps;
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
     if (e.key === 'ArrowLeft') stepRoom(-1);
