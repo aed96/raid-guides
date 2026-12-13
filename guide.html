@@ -472,6 +472,13 @@ function sourcesHTML(keys) {
     s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)).join(' · ')}</div>` : '';
 }
 
+/* room.sheets [{ label, url }]: one-page pictures of the whole raid */
+function sheetsHTML(room) {
+  const sheets = (room.sheets || []).filter(t => inScope(t, state.role));
+  return sheets.length ? `<div class="sources">One-page sheets: ${sheets.map(t =>
+    `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.label)}</a>`).join(' · ')}</div>` : '';
+}
+
 /* room.tiles [{ label, url }]: ground markers to import into RuneLite */
 function tilesHTML(room) {
   const tiles = (room.tiles || []).filter(t => inScope(t, state.role));
@@ -533,7 +540,7 @@ function roomHTML(room) {
     }
   }
   if (body) body = `<div class="room-body">${body}</div>`;
-  return head + tilesHTML(room) + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(roleLabel(state.role, state.size))}</div>`);
+  return head + sheetsHTML(room) + tilesHTML(room) + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(roleLabel(state.role, state.size))}</div>`);
 }
 
 /* Previous and next room in the raid file's order. data-id keeps keyboard

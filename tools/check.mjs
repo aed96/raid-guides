@@ -143,7 +143,7 @@ async function sweep(b) {
       for (const v of r.notShown) problems.push(`${id} ${v} could not be shown at ${w}px`);
       for (const v of r.bad) layout.push(`${id} ${v} scrolls sideways at ${w}px`);
     }
-    const images = await b.evaluate(`[...RAID_LIST.flatMap(r => [r.art, r.logo]), ...raid.rooms.flatMap(r => [r.art, r.thumb,
+    const images = await b.evaluate(`[...RAID_LIST.flatMap(r => [r.art, r.logo]), ...raid.rooms.flatMap(r => [r.art, r.thumb, ...(r.sheets || []).map(s => s.url),
       ...r.sections.flatMap(s => s.blocks.flatMap(x => Object.values(x.slots || {})))]), ...Object.values(ICONS).flatMap(i => [iconSrc(i), iconSrc(i, true)])].filter(Boolean)`);
     for (const src of new Set(images)) if (!existsSync(new URL(src, ROOT))) problems.push(`missing image ${src}`);
     uncredited.push(...await b.evaluate(`Object.entries(raid.sources || { 'no sources': {} }).filter(([, s]) => !s.name).map(([k]) => raid.id + ' ' + k)`));

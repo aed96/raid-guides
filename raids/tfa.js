@@ -16,6 +16,9 @@
    tiles: [{ label: 'Web run', url: 'https://...' }] on a room links ground
    markers (RuneLite import text) under the title. Add mode: 'efficient' to one that only fits that mode.
 
+   sheets: [{ label, url }] links one-page pictures the same way. Redraw them
+   after changing a step they show (top of tools/check.mjs).
+
    Blocks:
      'plain text'                          tip
      { warn: '...' }                       orange "do NOT" tip
@@ -77,6 +80,10 @@ registerRaid({
     /* ── Gear & Inv ─────────────────────────────────────────────────── */
     {
       id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', thumb: 'images/gear-thumb.png', group: 'Setup', kind: 'setup',
+      sheets: [
+        { sizes: '3s', label: 'Procedure standards', url: 'images/tfa/sheets/3s-standards.png' },
+        { sizes: '3s', label: 'Efficient specs by role', url: 'images/tfa/sheets/3s-specs.png' },
+      ],
       sections: [
         { roles: 'horn', blocks: [
           { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png' } },
