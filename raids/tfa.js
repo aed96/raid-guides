@@ -81,8 +81,8 @@ registerRaid({
     {
       id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', thumb: 'images/gear-thumb.png', group: 'Setup', kind: 'setup',
       sheets: [
-        { sizes: '3s', label: 'One-page sheet: standards', url: 'images/tfa/sheets/3s-standards.png' },
-        { sizes: '3s', label: 'One-page sheet: Efficient specs', url: 'images/tfa/sheets/3s-specs.png' },
+        { sizes: '3s', label: 'Procedure standards', url: 'images/tfa/sheets/3s-standards.png' },
+        { sizes: '3s', label: 'Efficient specs', url: 'images/tfa/sheets/3s-specs.png' },
       ],
       sections: [
         { roles: 'horn', blocks: [
