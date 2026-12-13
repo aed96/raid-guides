@@ -103,7 +103,7 @@ registerRaid({
     {
       id: 'guardian', art: 'images/tfa/guardian.webp', focus: '50% 18%', thumb: 'images/tfa/guardian-thumb.webp',
       title: ['Archive', 'Guardian'], subtitle: 'Room 1', icon: '💀', group: 'Rooms',
-      tiles: [{ label: 'Web run', url: 'https://pastebin.com/paBKsqqw' }],
+      tiles: [{ mode: 'efficient', label: 'Web run', url: 'https://pastebin.com/paBKsqqw' }],
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
           { roles: ['horn', 'frz'], spec: '[Ralos] → Surge → [Death Charge] off your inert → 2× [Kisten] on the down' },
@@ -140,33 +140,18 @@ registerRaid({
           { notSizes: '3s', tip: 'Surge potion immediately after the start' },
           '4× [Ralos] hitsplats',
         ]},
-        { title: 'Spec', mode: 'casual', box: true, blocks: [
-          { roles: ['horn', 'frz'], spec: '1× [Ralos] at the start → [Kisten] while he is down' },
-          { roles: 'dps', spec: 'Hold → [Kisten] while he is down' },
+        { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '4× [Ralos] hitsplats' },
+          { spec: 'Surge right after the Ralos' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'Break his shield with range and he goes down. Melee him for 20 seconds, then he gets up with a new shield.',
-          'Under 34% HP he gets up early, stays in the air and fires a laser.',
+          'A dead inert takes 40% off his shield.',
+          { step: 'Laser', do: 'Under 34% HP he fires it at the player named in chat → pray mage → everyone stacks on them', notes: ['Alone, it kills.'] },
         ]},
-        { title: 'Shield', mode: 'casual', blocks: [
-          { step: 'Pray', do: 'Range' },
-          { step: 'Tank', do: 'Stay within 5 tiles of him, with nobody else on your side', notes: ['The party leader tanks first. After every down it passes on: {horn} → {frz} → {dps}.'] },
-          { step: 'Others', do: 'Stand off to his side, more than 5 tiles away', notes: ['His rocks hit everyone in front of him.'] },
-          { roles: ['horn', 'frz'], step: 'Hit', do: '[Ralos] him → [Asc. crossbows] one west inert until dead → boss' },
-          { roles: 'dps', step: 'Hit', do: '[Asc. crossbows] one west inert until dead → boss' },
-          'A dead inert takes 40% off his shield. Kill one per shield, all together.',
-          { step: 'Mushroom', do: 'Step next to it → 2 tiles away before it pops', notes: ['Stay beside it and it poisons you and turns run off.'] },
-        ]},
-        { title: 'Down', mode: 'casual', blocks: [
-          { warn: "Don't be right next to him as he falls: it hits up to 30." },
-          { step: 'Melee', do: 'Pray melee → melee gear → spec → [Obligator]' },
-          { step: 'Move', do: 'Circle him clockwise with your team, hitting as you go', notes: ['Vines grow beside you every few seconds. The web run tiles mark the path.'] },
-          { step: 'Up', do: 'Ranged gear → pray range → break the next shield' },
-        ]},
-        { title: 'Laser — Under 34%', mode: 'casual', blocks: [
-          { highlight: 'The chat names the target. Everyone stacks on that player to share the damage: alone, it kills.' },
-          { step: 'Laser', do: 'Healthy → pray mage → stack on the target, right beside the boss, so the laser hits an inert behind you' },
-          { step: 'Between', do: 'Dodge the mushrooms · [Asc. crossbows] him until he dies' },
+        { title: 'Procedure', mode: 'casual', blocks: [
+          { step: 'Inerts', do: '[Asc. crossbows]: the party leader kills NW, the others kill SW, then help finish NW', notes: ['Aim to kill both at the same time.'] },
+          { step: 'Boss', do: '[Asc. crossbows] while he is up in the air · [Tbow] when you have to reposition, to lose fewer ticks' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: 'Solo Venge the fire beam onto the SE pillar with a tick-eat.' },
@@ -225,26 +210,23 @@ registerRaid({
           '**Bork** 1× [Elder Maul] — with the Soulflame horn spec',
           '**Smorks** 2× [Elder Maul] (1× in smaller scales) · 4× [Ralos] hitsplats',
         ]},
-        { title: 'Spec', mode: 'casual', box: true, blocks: [
-          { roles: 'horn', spec: '[Horn] both teammates → [Elder Maul] Bork', more: { 'Horn settings': 'players 2, radius 3' } },
-          { roles: ['frz', 'dps'], spec: 'Get horned → [Elder Maul] Smorks' },
+        { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '**Bork** 1× [Elder Maul]' },
+          { spec: '**Smorks** 2× [Elder Maul] · 4× [Ralos] hitsplats' },
+          { spec: 'Mauls go in after the [Horn] spec' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'The Smorks throw fire, then a big bomb. Get the bomb to hit Bork and he is stunned: that is when you damage him.',
-          'After the stun he stomps 4 times. Only standing behind the Smorks keeps you safe.',
+          { step: 'Stomps', do: 'After the stun he stomps 4 times → stand behind the Smorks until it is over' },
           { warn: 'Never kill the Smorks first. Bork then stomps non-stop and there is nothing left to hide behind.' },
         ]},
-        { title: 'Fire and Bomb', mode: 'casual', blocks: [
-          { step: 'Tank', do: 'Pray melee · stay next to Bork, in line with the middle of the Smorks · [Obligator] the Smorks', notes: ['{horn} starts the fight and tanks first. After the 4 stomps, Bork names the next tank in chat.'] },
-          { step: 'Others', do: '[Asc. crossbows] the Smorks from the edge of the room, away from the tank · pray range or mage, whichever they throw' },
-          { step: 'Fire', do: 'Others: they throw it at one of you → move off the spot → stand behind the tank and keep shooting', notes: ['Never take it near the tank: it leaves burning ground behind.'] },
-          { step: 'Bomb', do: 'Tank: they yell "Big bomb!" → 2 tiles back' },
-        ]},
-        { title: 'Stun and Stomp', mode: 'casual', blocks: [
-          { step: 'Stun', do: 'Melee gear → [Obligator] Bork for about 9 seconds' },
-          { step: 'Stomp', do: 'Behind the Smorks until all 4 stomps are done', notes: ['Use your moths here, while you are all together.'] },
-          { step: 'Again', do: 'New tank → the same again' },
-          { step: 'Finish', do: 'Leave the Smorks alive once they are low → put everything into Bork → then finish them' },
+        { title: 'Procedure', mode: 'casual', blocks: [
+          { step: 'Spot', do: 'Stand so the Smorks\' fire attack damages Bork' },
+          { step: 'Smorks', do: '[Asc. crossbows] them', notes: ['Aim to have them under 50% HP before the first bomb is thrown.'] },
+          { step: 'Bork', do: 'While he is up: [g:ZCB] him, or [Asc. crossbows] the Smorks' },
+          { warn: 'No [Scythe] on Bork while he is up.' },
+          { warn: 'No [Tbow] on Bork or the Smorks.' },
+          { step: 'Moths', do: 'After the 1st down, and after the Smorks\' fire attack, once you are grouped up' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: 'Flinch the Smorks with [Obligator] to speed up the bomb throw.' },
@@ -318,26 +300,21 @@ registerRaid({
           '2× [Ralos] hitsplats',
           { notSizes: '3s', tip: 'Surge potion at the end of Moia (or save it for Xarth)' },
         ]},
-        { title: 'Spec', mode: 'casual', box: true, blocks: [
-          { roles: 'horn', spec: '[Ralos] on entry → save the rest for enrage' },
-          { roles: ['frz', 'dps'], spec: '[ZCB Spec] on entry → save the rest for enrage' },
+        { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '2× [Ralos] hitsplats' },
+          { spec: 'Surge at enrage for [ZCB Spec] + [Kisten], if available' },
         ]},
-        { title: 'Corner', mode: 'casual', blocks: [
-          { step: 'Spot', do: 'All together, 1 tile east of the most north-western tile · pray range' },
-          { step: 'Undead', do: 'Kill the middle one whenever it is there', notes: ['They walk clockwise around the room, one spot every 6 seconds.', 'Ascension crossbows or a Venator bow both work.'] },
-          { step: 'Moia', do: '[Tbow] her the rest of the time' },
-          { step: 'Blade', do: 'She teleports and attacks → pray mage for the blue blade → back to range', notes: ['Stay on range until you see her attack: a normal ranged hit lands first.'] },
-          { warn: "Don't stand under an undead. It shoves you out and hurts you." },
+        { title: 'How It Works', mode: 'casual', blocks: [
+          'The undead walk clockwise around the room, one spot every 6 seconds.',
+          { step: 'Blade', do: 'She teleports and attacks → pray mage for the blue blade → back to range' },
+          { step: 'Cough', do: '4 coughs, and it spreads to anyone next to you → a gap of 1 tile is enough' },
+          { step: 'Enrage', do: 'Under 34% HP a timer starts. When it runs out, every undead still alive hits you for about 25' },
         ]},
-        { title: 'Cough', mode: 'casual', blocks: [
-          { step: 'You', do: 'Chat says you are coughing → step away from your team for all 4 coughs', notes: ['It spreads to teammates and drains prayer. A gap of 1 tile is enough: go within 5 seconds, come back once it is over.'] },
-          { roles: ['horn', 'dps'], step: 'Cure', do: 'Cure Me after every cough' },
-          { roles: 'frz', step: 'Cure', do: 'Sip Sanfew once it starts to hurt' },
-        ]},
-        { title: 'Enrage — Under 34%', mode: 'casual', blocks: [
-          { step: 'Clear', do: 'Stay in the corner · pray melee → kill the middle one, then the closest → pray range before Moia starts attacking again → kill the rest', notes: ['You can usually kill the first two before her first ranged attack.', 'When the timer under her HP runs out, you take about 25 damage for each one still alive.'] },
-          { step: 'Moia', do: 'Undead gone → melee gear → [Kisten] or [ZCB Spec] → [Obligator]', notes: ['Still pray range, and mage for the blade: it comes faster than before.'] },
-          { step: 'Again', do: 'If she outlives the timer, new undead spawn: clear them and go back to her' },
+        { title: 'Procedure', mode: 'casual', blocks: [
+          { step: 'Spot', do: '1 tile east of the most north-western tile', notes: ['So no undead spawns under you at enrage and damages you.'] },
+          { step: 'Undead', do: 'Kill the middle one any time it is there' },
+          { step: 'Cough', do: 'Step out, so you don\'t cough on your teammates' },
+          { step: 'Enrage', do: 'Moia disappears for a moment → kill the middle undead straight away' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: "All {dps} roles [Dinh's] spec the middle skeleton once." },
@@ -404,28 +381,18 @@ registerRaid({
           { notSizes: '3s', tip: 'Surge potion at the start of Xarth (if not used at Moia)' },
           '2× [Ralos] hitsplats',
         ]},
-        { title: 'Spec', mode: 'casual', box: true, blocks: [
-          { roles: 'horn', spec: '[Ralos] on entry → [Kisten] in the melee part' },
-          { roles: ['frz', 'dps'], spec: '[ZCB Spec] on entry → [Kisten] in the melee part' },
+        { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '2× [Ralos] hitsplats' },
+          { spec: 'Surge at the start, if not used at Moia' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
-          'He explodes 3 times. Hide behind a pillar each time: every explosion destroys the one you used.',
+          'He explodes 3 times. Hide behind a pillar each time: every explosion destroys the one you used, so all use the same one.',
           'After the 3rd you can melee him, and corpses start walking in to heal him.',
           'Every burn on you makes you take more damage, so share the tanking.',
         ]},
-        { title: 'Pillars', mode: 'casual', blocks: [
-          { step: 'Boss', do: '[Tbow] him · pray mage' },
-          { step: 'Tank', do: 'Stand closest to him. Swap after every explosion: {horn} → {frz} → {dps}' },
-          { step: 'Bind', do: 'He binds you → run off the 2 fireballs → behind the pillar', notes: ['You still take about 25 behind it, so be healthy first.'] },
-          { highlight: 'All go behind the same pillar, running the same way round. Split up and you lose more than one.' },
-          { step: 'Repot', do: 'Before the 3rd explosion: restore prayer and sip Divine super combat' },
-        ]},
-        { title: 'Melee', mode: 'casual', blocks: [
-          { roles: 'frz', step: 'Pre', do: 'Mark of Darkness, so your freezes last longer' },
-          { step: 'Boss', do: 'Melee gear · pray range → [Obligator] him → 1 tile back as his shot leaves → back in' },
-          { roles: 'frz', step: 'Corpses', do: 'Purging staff, Ancestral top, Confliction gauntlets → [Undead Grasp] both, 1 tile before they reach him' },
-          { roles: ['horn', 'dps'], step: 'Corpses', do: '[Obligator] them as soon as {frz} has frozen them', notes: ['Attack from the far side of the corpse and Xarth gets hit too.', 'Without an Obligator, kill them with a Venator bow.'] },
-          { warn: 'Corpses reach him twice within a minute and he explodes again, with no pillars left. The healthiest player stands in front and takes it, the others line up behind. Never share a tile: you would all take full damage.' },
+        { title: 'Procedure', mode: 'casual', blocks: [
+          { step: 'Tank', do: 'Swap often, to keep everyone\'s burn damage down' },
+          { step: 'Corpses', do: 'Kill them first, with [Obligator] or [Venator bow]' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: 'Once Xarth is under 10% HP, kill the remaining corpses, then focus the boss ({frz} freezes the final corpses, then also attacks Xarth).' },
@@ -478,31 +445,18 @@ registerRaid({
           '2× [Ralos] hitsplats',
           { notSizes: '3s', tip: 'Surge potion in P1 / at the start of P2 as soon as available' },
         ]},
-        { title: 'Spec', mode: 'casual', box: true, blocks: [
-          { roles: 'horn', spec: '[Ralos] at the start' },
-          { roles: ['frz', 'dps'], spec: '[ZCB Spec] → Ancient censer → [ZCB Spec]' },
+        { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '2× [Ralos] hitsplats' },
+          { spec: 'Surge if available', more: { 'P2 starts first': 'hold it for P4' } },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
-          'He walks to a corner and draws power through cracks in the floor. Stand on the cracks, or he heals.',
-          'At 67% and 25% he does it in the middle of the room instead.',
-        ]},
-        { title: 'Corner', mode: 'casual', blocks: [
-          { step: 'Walking', do: '[Asc. crossbows] him: he prays melee until he gets there', notes: ['Pray range for orange, mage for blue.'] },
-          { step: 'Cracks', do: 'He stops → melee gear → step on all 7 cracks, [Obligator] in between' },
-          { step: 'Slam', do: 'Last crack done → run 2 tiles out from your spot next to him', notes: ['Up to 35 damage, and it reaches 2 tiles.'] },
-          'If you keep missing cracks, stay on [Asc. crossbows] and only worry about your feet.',
-        ]},
-        { title: 'Middle — 67% and 25%', mode: 'casual', blocks: [
-          { step: 'Cracks', do: 'Melee gear → block 2 → 2 tiles out for the slam → back in. 4 times', notes: ['They start at his front left and go clockwise.'] },
-          { warn: 'He ends it with a hit you cannot block. Every crack you missed makes it bigger, so be healthy.' },
-        ]},
-        { title: 'Censers', mode: 'casual', blocks: [
-          'One click helps the whole team, and each works once. You have to be in its quadrant. Agree who clicks what.',
-          { step: 'Ancient', do: '+50 spec' },
-          { step: 'Saradomin', do: '+40 HP and prayer, when the team is low' },
-          { step: 'Armadylean', do: 'Your next ranged hit within 6 seconds is a max hit' },
+          'He walks to a corner and draws power through cracks in the floor. At 67% and 25% HP he does it in the middle of the room instead.',
+          { step: 'Slam', do: 'Last crack done → 2 tiles out', notes: ['Up to 35 damage.'] },
           { warn: 'Leave the Bandosian censer for P3.' },
-          { step: 'End', do: 'All three finish in the quadrant opposite the Bandosian censer' },
+        ]},
+        { title: 'Procedure', mode: 'casual', blocks: [
+          { step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
+          { step: 'Cracks', do: 'Step on all of them so he doesn\'t heal, but not at the cost of losing ticks' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: 'Double [ZCB Spec] start with the Ancient censer, then hit the Armadylean censer and do one accurate [Tbow] shot.' },
@@ -536,17 +490,16 @@ registerRaid({
         { title: 'Team Specs', blocks: [
           { notSizes: '3s', tip: '1× [Elder Maul] (optional in duos)' },
         ]},
-        { title: 'Spec', mode: 'casual', box: true, blocks: [
-          { spec: 'No spec: hold it for P3' },
+        { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '1× [Elder Maul] (optional)' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'Purple portals fire at you, orange ones show you where it is safe. The pattern is the same every time.',
+          { step: 'Move', do: 'Purple pools cover the floor → through the orange portal, all together' },
         ]},
-        { title: 'Portals', mode: 'casual', blocks: [
-          { step: 'Start', do: 'All in the same quadrant · heal up' },
-          { step: 'Waves', do: '[Tbow] him → move to where the 2 orange portals cross → [Tbow] again', notes: ['There are 5 waves in every quadrant.'] },
-          { step: 'Move', do: 'Purple pools cover the floor → through the orange portal, all together', notes: ['The quadrant you were in is no longer safe.'] },
-          'Missing a shot is fine. Getting hit is not: you want to enter P3 healthy.',
+        { title: 'Procedure', mode: 'casual', blocks: [
+          { warn: 'No [Ralos] spec here.' },
+          { step: 'Waves', do: 'If you are losing ticks, learn wave skipping or get the Orange / Red / Green tiles to know where to go' },
         ]},
       ],
     },
@@ -597,34 +550,22 @@ registerRaid({
         { title: 'Team Specs', blocks: [
           { notSizes: '3s', tip: '1–2× [Elder Maul]' },
         ]},
-        { title: 'Spec', mode: 'casual', box: true, blocks: [
-          { roles: 'horn', spec: 'Everyone ready in melee gear → click the Bandosian censer → [Kisten] on your 1st hit', more: { 'Quick': 'the censer only lasts 6 seconds' } },
-          { roles: ['frz', 'dps'], spec: 'Melee gear → [Elder Maul Spec] on your 1st hit, straight after the Bandosian censer', more: { 'Quick': 'the censer only lasts 6 seconds, so do this before you drop your void pools' } },
+        { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '1–2× [Elder Maul]' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'Four platforms. At 75%, 50% and 25% HP he destroys the one you are on, and you jump to the next.',
-          'He follows one player per platform: {horn} → {frz} → {dps}. Everyone else hits him from behind for 10% more damage.',
+          { step: 'Sweep', do: 'After every 2 normal attacks → 1 tile sideways, out of its line' },
+          { step: 'Sawblade', do: 'Pray melee for the spin → prayer off before the purple flash ends → pray melee again as the blade forms' },
+          { step: 'Untether', do: 'He floats up → pray mage → stand under him, inside the purple border → out on its last glow' },
+          { step: 'Voids', do: 'Kill them within 18 seconds or they explode' },
+          { step: 'Leave', do: 'He says "Obliteration" or "Run" → jump the rocks counterclockwise straight away', notes: ['Still on the platform or the rocks when they go, and you die.'] },
         ]},
-        { title: 'Every Platform', mode: 'casual', blocks: [
-          { step: 'Pray', do: 'Melee' },
-          { step: 'Tank', do: '[Obligator] him, starting on the tank tile', notes: ['Out of his reach, he hits the whole team instead.'] },
-          { step: 'Others', do: 'Stack at the edge until your void pools drop → opposite the tank → [Obligator]', notes: ['Pools stay, and P4 needs the space in the middle.'] },
-          { step: 'Sweep', do: 'After every 2 normal attacks: 1 tile sideways, out of its line' },
-          { step: 'Leave', do: 'He says "Obliteration" or "Run" → jump the rocks counterclockwise straight away' },
-          { warn: 'You die if you are still on the platform or the rocks when they go.' },
-        ]},
-        { title: 'Specials', mode: 'casual', blocks: [
-          'One after every 2nd sweep: sawblade → untether → sawblade → insolence.',
-          { step: 'Sawblade', do: 'Pray melee for the spin → prayer off before the purple flash ends → pray melee again as the blade forms under him', notes: ['Leave it on and he turns your prayers off. Step away from the falling rubble too.', 'It explodes once on platform 1, twice on 2, and 3 times on 3.'] },
-          { step: 'Untether', do: 'He floats up → pray mage · [Tbow] him → stand under him, inside the purple border → out on its last glow', notes: ['The floor outside hits for about 40, and so does his landing inside.'] },
-          { step: 'Insolence', do: 'Rotate clockwise with the team for every sweep', notes: ['Stay off the cracks it leaves.'] },
-          { step: 'Vine', do: 'If a teammate is stuck after a sawblade, kill the vine: they cannot' },
-        ]},
-        { title: 'Voids', mode: 'casual', blocks: [
-          'Kill them within 18 seconds or they explode.',
-          { step: 'Blue', do: '{frz} [Shadow]' },
-          { step: 'Green', do: '{horn}, or {dps} when Horn tanks → [Tbow]', notes: ['It heals him. Stand in between and it heals you instead.'] },
-          { step: 'Purple', do: '{dps}, or {horn} when DPS tanks → [Asc. crossbows]' },
+        { title: 'Procedure', mode: 'casual', blocks: [
+          { step: 'Spot', do: 'Always opposite the tank, for the 10% damage bonus' },
+          { step: 'Pools', do: 'Drop void pools along the edges of the quadrant' },
+          { step: 'Insolence', do: 'Rotate clockwise with the team on each attack, whether or not it targets you', notes: ['On a corner: 1 tile diagonal, then on to the other corner.'] },
+          { step: 'Voids', do: '[Death Charge] off the Void Augmenters, Rifts and Siphons · {frz} [Shadow] on the blue Augmenters' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: '2 [Tbow] hits before rotating to the next quadrant.' },
@@ -666,31 +607,21 @@ registerRaid({
           '[ZCB Spec] / [Kisten] on full-damage windows',
           'Surge potion during P4 (if available)',
         ]},
-        { title: 'Spec', mode: 'casual', box: true, blocks: [
-          { spec: '[Kisten] in a melee part, or [ZCB Spec] on your 1st ranged hits' },
+        { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '[ZCB Spec] / [Kisten] on full-damage windows' },
+          { spec: 'Surge if available' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'He switches between a ranged part and a melee part until he dies.',
-          'Each part starts by taking half your HP and dropping it as a Soul Fragment. Only you can see yours: collect it to get the HP back, or he heals instead.',
-        ]},
-        { title: 'Ranged Part', mode: 'casual', blocks: [
-          { step: 'Start', do: 'Ranged gear → away from him → [Tbow]', notes: ['The floor around him is void, and melee hits reflect onto you.'] },
-          { step: 'Chain', do: 'It circles above you → move 1 tile toward your fragment → shoot → repeat', notes: ['6 chains, about 15 damage each if you stand still.'] },
-          { step: 'Fragment', do: 'Pick it up before the chains end' },
-          { roles: ['horn', 'dps'], tip: 'Have Venge up before he takes your HP: it reflects.' },
-          'Purple voids appear too. {frz} clears them with [Tbow], after 2 hits on him.',
-        ]},
-        { title: 'Void Blast', mode: 'casual', blocks: [
+          { step: 'Fragment', do: 'He takes half your HP and drops it as a Soul Fragment → pick it up before the chains end', notes: ['You get the HP back. Leave it and he heals instead.'] },
           { highlight: 'Each part ends with a blast. Pray against the shape under him: wrong, and it hits up to 60 and heals him.' },
           { step: 'Melee', do: 'Blades closing in from the outside', notes: ['Looks like the mage one at first.'] },
           { step: 'Mage', do: 'A large circle pulsing, with small rays' },
           { step: 'Range', do: 'Arrows pointing outwards, appearing clockwise' },
         ]},
-        { title: 'Melee Part', mode: 'casual', blocks: [
-          { step: 'Start', do: 'Melee gear → right next to him', notes: ['Now everything further out is void.'] },
-          { step: 'Fragment', do: 'Pick it up before the chains end' },
-          { step: 'Hit', do: 'Corner tile → [Obligator] → back to the corner tile → repeat until the blast' },
-          { step: 'Again', do: 'Back to the ranged part, until he dies' },
+        { title: 'Procedure', mode: 'casual', blocks: [
+          { step: 'Range', do: '2× [Tbow] Ocellus before you hit any voids', notes: ['Those first 2 shots are full damage.','After that, only hit voids once in cycle with the 2-tick [Tbow] walk.'] },
+          { step: 'Venge', do: '{horn} {dps} Venge the Soul Siphon attacks that halve your HP' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: '[Obligator] first hit.' },
