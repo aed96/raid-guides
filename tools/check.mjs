@@ -11,6 +11,11 @@
      "guide.html?raid=tob#4s-rdps-maiden" or "index.html". Add "full" after
      the size to capture the whole page instead of one screen.
 
+   node tools/check.mjs sheet <out.png> <raid> <size> [<mode>]
+     Draws the raid's spec sheet from the guide's own text (tools/spec-sheet.js).
+   node tools/check.mjs sheet <out.png> <raid> <size> standards
+     Draws its Procedure Standards sheet instead (text: tools/standards-<raid>.js).
+
    Set CHROME to the browser's path if it isn't found. */
 
 import { spawn } from 'node:child_process';
@@ -170,9 +175,26 @@ async function shots(b, [outdir, dims, ...views]) {
   }
 }
 
+async function sheet(b, [out, id, size, mode = '']) {
+  if (!out || !id || !size) throw new Error('Usage: sheet <out.png> <raid> <size> [<mode>]');
+  const std = mode === 'standards';
+  const options = std ? `{ size: '${size}', standards: ${readFileSync(new URL(`standards-${id}.js`, import.meta.url), 'utf8')} }` : JSON.stringify({ size, mode });
+  const screen = height => b.send('Emulation.setDeviceMetricsOverride', { width: std ? 1840 : 1440, height, deviceScaleFactor: 2, mobile: false });
+  await screen(900);
+  await b.go(`guide.html?raid=${id}`);
+  const code = readFileSync(new URL('spec-sheet.js', import.meta.url), 'utf8');
+  await screen(await b.evaluate(`${code}(${options})`));
+  const warnings = await b.evaluate('WARNINGS');
+  if (warnings.length || b.errors.length) throw new Error([...warnings, ...b.errors].join('\n'));
+  const { data } = await b.send('Page.captureScreenshot', { format: 'png' });
+  writeFileSync(out, Buffer.from(data, 'base64'));
+  console.log(resolve(out));
+}
+
 const [cmd, ...args] = process.argv.slice(2);
-if (cmd && cmd !== 'shot') { console.error(`Unknown command "${cmd}" - see the top of tools/check.mjs`); process.exit(2); }
+const COMMANDS = { shot: shots, sheet };
+if (cmd && !COMMANDS[cmd]) { console.error(`Unknown command "${cmd}" - see the top of tools/check.mjs`); process.exit(2); }
 const browser = await openBrowser();
-try { await (cmd === 'shot' ? shots(browser, args) : sweep(browser)); }
+try { await (cmd ? COMMANDS[cmd](browser, args) : sweep(browser)); }
 catch (e) { console.error(e.message); process.exitCode = 1; }
 finally { await browser.close(); }
