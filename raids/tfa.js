@@ -574,6 +574,7 @@ registerRaid({
           { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank, so you stay behind him' },
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
             '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
+            'The 1st hits for half, the 2nd for full once he has moved. Don\'t rush: too early and the 2nd hits for half as well.',
             'Put the 2nd on accurate for +3 max hit, then back to rapid.' ] },
         ]},
         { title: 'Venge', sizes: '3s', mode: 'efficient', roles: ['horn', 'dps'], blocks: [
