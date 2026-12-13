@@ -249,7 +249,7 @@ registerRaid({
     {
       id: 'moia', art: 'images/tfa/moia.webp', focus: '50% 8%', thumb: 'images/tfa/moia-thumb.webp',
       title: ['', 'Moia'], subtitle: 'Room 3', icon: '🦴', group: 'Rooms',
-      tiles: [{ mode: 'efficient', label: 'Rotation tiles', url: 'https://pastebin.com/eX67S5GF' }],
+      tiles: [{ mode: 'efficient', label: 'Rotation tiles', url: 'https://pastebin.com/jMKLWApq' }],
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
           { roles: 'horn', spec: '[Ralos] on entry → [Death Charge] off undead #5 → 2× [Kisten] at enrage', more: {
@@ -266,16 +266,14 @@ registerRaid({
         ]},
         { title: 'Rotation', sizes: '3s', mode: 'efficient', blocks: [
           { highlight: '[Tbow] Moia the whole time. Move one tile each time the undead rotate, and only shoot the undead listed here.' },
-          { roles: 'horn', step: 'B', do: '1× [Tbow] → step to **B**' },
-          { roles: 'horn', step: 'C', do: 'Undead rotate → **C**' },
-          { roles: ['frz', 'dps'], step: 'C', do: 'Undead rotate → straight from **A** to **C**' },
-          { step: 'D', do: 'Undead rotate → **D**' },
-          { roles: 'horn', step: 'E', do: 'Undead #4 respawns → 1× [Tbow] → **E** → 5× [Asc. crossbows] undead #5', notes: ['Get the kill: this is your [Death Charge].'] },
-          { roles: ['frz', 'dps'], step: 'E', do: 'Undead #4 respawns → 1× [Tbow] → **E** → 1× [Obligator] the undead walking from #5 to #6 → back to [Tbow]' },
-          { roles: 'horn', step: 'F', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **F**' },
-          { roles: 'frz', step: 'F', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **F**', notes: ['Either way: [Death Charge] again.'] },
-          { roles: 'dps', step: 'F', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **F**', notes: ['Either way: Spellbook Swap → [Death Charge] again.'] },
-          { step: 'G', do: 'Undead rotate → **G**, or **cough 2** if still coughing', notes: ['Keep apart from a coughing teammate.'] },
+          { step: 'B', do: 'Undead rotate → **B**' },
+          { step: 'C', do: 'Undead rotate → **C**' },
+          { roles: 'horn', step: 'D', do: 'Undead #4 respawns → 1× [Tbow] → **D** → 5× [Asc. crossbows] undead #5', notes: ['Get the kill: this is your [Death Charge].'] },
+          { roles: ['frz', 'dps'], step: 'D', do: 'Undead #4 respawns → 1× [Tbow] → **D** → 1× [Obligator] the undead walking from #5 to #6 → back to [Tbow]' },
+          { roles: 'horn', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**' },
+          { roles: 'frz', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**', notes: ['Either way: [Death Charge] again.'] },
+          { roles: 'dps', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**', notes: ['Either way: Spellbook Swap → [Death Charge] again.'] },
+          { step: 'F', do: 'Undead rotate → **F**, or **cough 2** if still coughing', notes: ['Keep apart from a coughing teammate.'] },
           { step: '—', do: 'If she is still not enraged, kill any undead about to walk from #7 to #8' },
           { roles: ['horn', 'dps'], step: 'Venge', do: 'Off cooldown · take her mage attacks on it, prayer off', notes: ['{frz} next whenever yours is already up.'] },
           { roles: 'frz', step: 'Venge', do: 'If a teammate Venged you, take a mage attack on it, prayer off' },
@@ -285,7 +283,7 @@ registerRaid({
         { title: 'Cough', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'You', do: 'Go to the **cough** tile', notes: [
             'It comes every 8 ticks, 4 at most. Uncured it ramps: 2 → 5 → 13 → 20.',
-            'If the undead rotate before it ends, use **cough 2** instead of G.' ] },
+            'If the undead rotate before it ends, use **cough 2** instead of F.' ] },
           { roles: ['horn', 'dps'], step: 'Cure', do: 'Every cough: Cure Me on yourself' },
           { roles: 'frz', step: 'Cure', do: 'Sip Sanfew on the 5, not on every cough', notes: ['Your doses are limited. {horn} and {dps} can also cast Cure Other on you.'] },
         ]},
