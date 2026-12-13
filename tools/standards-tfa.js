@@ -1,6 +1,6 @@
 /* Text of TFA's Procedure Standards sheet, for 3s. Drawn by tools/spec-sheet.js.
-   Every room line is the guide's (raids/tfa.js) cut short: when a step changes
-   there, change it here too. Same [Item] and {role} shorthand as the guide. */
+   The Specs column is read from the guide's Team Specs boxes. The other lines are
+   the guide's (raids/tfa.js) cut short: when a step changes there, change it here too. Same [Item] and {role} shorthand as the guide. */
 ({
   title: 'Procedure standards',
   intro: ['Every raid, Casual and Efficient', [
@@ -16,8 +16,6 @@
   columns: ['Specs', 'Casual', 'Efficient'],
   rooms: {
     guardian: [
-      ['4× [Ralos] hitsplats',
-       'Surge right after the Ralos'],
       ['[Asc. crossbows] the inerts: the party leader kills NW, the others kill SW, then help finish NW. Aim to kill both at the same time',
        '[Asc. crossbows] while he is up in the air, [Tbow] when you have to reposition'],
       ['{horn} kills the NW inert, {frz} the SW, {dps} chips both',
@@ -26,9 +24,6 @@
        'No 1-down: [Asc. crossbows] the shield again'],
     ],
     bork: [
-      ['**Bork** 1× [Elder Maul]',
-       '**Smorks** 2× [Elder Maul] · 4× [Ralos] hitsplats',
-       'Mauls go in after the [Horn] spec'],
       ['Stand so the Smorks\' fire attack damages Bork',
        '[Asc. crossbows] the Smorks: under 50% HP before the first bomb',
        'While Bork is up: [g:ZCB] him, or [Asc. crossbows] the Smorks',
@@ -40,9 +35,6 @@
        'One player finishes the Smorks while Bork is stomping'],
     ],
     moia: [
-      ['2× [Ralos] hitsplats',
-       'Casual: Surge at enrage for [ZCB Spec] + [Kisten]',
-       'Efficient: no Surge here'],
       ['Start 1 tile east of the most north-western tile',
        'Kill the middle undead any time it is there',
        'Step out for the cough',
@@ -53,8 +45,6 @@
        'Then 2× [Kisten], or [ZCB Spec] under 100 spec → [Obligator] before the undead explode'],
     ],
     xarth: [
-      ['2× [Ralos] hitsplats',
-       'Surge at the start, if not used at Moia'],
       ['Swap tanks often, to keep burn damage down',
        'Kill corpses first, with [Obligator] or [Venator bow]'],
       ['One pillar each: {horn} → {frz} → {dps}. Swap early at 3/4 burn',
@@ -62,9 +52,6 @@
        'Under 500 HP: ignore the corpses and [Obligator] Xarth, with every spec and Venge you have. {frz} still freezes'],
     ],
     p1: [
-      ['2× [Ralos] hitsplats',
-       'Surge if available',
-       'Casual: if P2 starts first, hold it for P4'],
       ['[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]',
        'Step on all the cracks so he doesn\'t heal, but not at the cost of losing ticks'],
       ['Open with the specs and the Ancient censer, then the Armadylean censer and 1× accurate [Tbow]',
@@ -72,15 +59,11 @@
        '{horn} {dps} Venge the slam if that puts him under 67%'],
     ],
     p2: [
-      ['1× [Elder Maul]',
-       'Casual: optional'],
       ['!No [Ralos] spec here',
        'If you are losing ticks, learn wave skipping or get the Orange / Red / Green tiles'],
       ['Wave skip with [Tbow], but only if you can do it perfectly'],
     ],
     p3: [
-      ['Casual: 1–2× [Elder Maul]',
-       'Efficient: 2× [Elder Maul]'],
       ['Always opposite the tank, for the 10% damage bonus',
        'Drop void pools along the edges of the quadrant',
        'Insolence: rotate clockwise with the team on each attack. On a corner, 1 tile diagonal, then on to the other corner',
@@ -91,8 +74,6 @@
        'Go into P4 with 90+ spec'],
     ],
     p4: [
-      ['[ZCB Spec] / [Kisten] on full-damage windows',
-       'Surge if available'],
       ['2× [Tbow] Ocellus before any voids: those are full damage. Then voids only once in cycle with the 2-tick walk',
        '{horn} {dps} Venge the Soul Siphon attacks that halve your HP'],
       ['1× [Obligator] first',

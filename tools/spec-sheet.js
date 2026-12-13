@@ -5,7 +5,7 @@
 (options => {
   // Rooms whose Start step says more than their spec box (censers, the shot after the specs)
   const START_STEP = { tfa: ['p1'] };
-  const { size, mode, standards } = options;
+  const { size, standards } = options, mode = standards ? 'casual' : options.mode;   // Team Specs boxes are in Casual
   applyState({ size, mode });
   const roles = raid.sizes[size].roles;
 
@@ -20,7 +20,8 @@
 
   const points = (list, where, icons) => `<ul>${list.map(t => t[0] === '!' ? `<li class="no">${inline(t.slice(1), where, icons)}</li>`
     : `<li>${inline(t, where, icons)}</li>`).join('')}</ul>`;
-  const columns = room => standards.rooms[room.id].map((list, i) => `<div class="col c${i}">${points(list, `standards ${room.id}`, true)}</div>`).join('');
+  const teamSpecs = room => room.sections.filter(s => s.box && s.title === 'Team Specs' && inScope(s)).flatMap(s => s.blocks.map(b => b.spec));
+  const columns = room => [teamSpecs(room), ...standards.rooms[room.id]].map((list, i) => `<div class="col c${i}">${points(list, `standards ${room.id}`, true)}</div>`).join('');
 
   const rows = raid.rooms.filter(r => r.kind !== 'setup').map(room => {
     const lines = roles.map(id => [badge(id), line(room, id)]);

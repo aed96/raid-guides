@@ -81,8 +81,8 @@ registerRaid({
     {
       id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', thumb: 'images/gear-thumb.png', group: 'Setup', kind: 'setup',
       sheets: [
-        { sizes: '3s', label: 'Procedure standards', url: 'images/tfa/sheets/3s-standards.png' },
-        { sizes: '3s', label: 'Efficient specs by role', url: 'images/tfa/sheets/3s-specs.png' },
+        { sizes: '3s', label: 'One-page sheet: standards', url: 'images/tfa/sheets/3s-standards.png' },
+        { sizes: '3s', label: 'One-page sheet: Efficient specs', url: 'images/tfa/sheets/3s-specs.png' },
       ],
       sections: [
         { roles: 'horn', blocks: [
@@ -148,8 +148,10 @@ registerRaid({
           '4× [Ralos] hitsplats',
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '4× [Ralos] hitsplats' },
-          { spec: 'Surge right after the Ralos' },
+          { spec: '2× [Ralos] at the start: {horn} {frz}' },
+          { spec: 'Backup [Ralos] from {dps} under 3 splats' },
+          { spec: 'Surge right after the [Ralos]' },
+          { spec: 'On the down: 2× [Kisten] each, 1× if you sent the backup' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'Break his shield with range and he goes down. Melee him for 20 seconds, then he gets up with a new shield.',
@@ -218,9 +220,10 @@ registerRaid({
           '**Smorks** 2× [Elder Maul] (1× in smaller scales) · 4× [Ralos] hitsplats',
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '[Horn] both teammates first' },
           { spec: '**Bork** 1× [Elder Maul]' },
-          { spec: '**Smorks** 2× [Elder Maul] · 4× [Ralos] hitsplats' },
-          { spec: 'Mauls go in after the [Horn] spec' },
+          { spec: '**Smorks** 2× [Elder Maul] → 1× [Ralos] · 1× [ZCB Spec]' },
+          { spec: 'Surge: {dps}, before the [ZCB Spec]' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'The Smorks throw fire, then a big bomb. Get the bomb to hit Bork and he is stunned: that is when you damage him.',
@@ -308,8 +311,10 @@ registerRaid({
           { notSizes: '3s', tip: 'Surge potion at the end of Moia (or save it for Xarth)' },
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '2× [Ralos] hitsplats' },
-          { spec: 'Surge at enrage for [ZCB Spec] + [Kisten], if available' },
+          { spec: '1× [Ralos] on entry, backup under 2 splats' },
+          { spec: '2× [ZCB Spec] on entry: {frz} {dps}' },
+          { spec: 'At enrage: 2× [Kisten] each, or [ZCB Spec] under 100 spec' },
+          { spec: 'No Surge here' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'The undead walk clockwise around the room, one spot every 6 seconds.',
@@ -389,8 +394,9 @@ registerRaid({
           '2× [Ralos] hitsplats',
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '2× [Ralos] hitsplats' },
-          { spec: 'Surge at the start, if not used at Moia' },
+          { spec: '1× [Ralos] on entry, backup under 2 splats' },
+          { spec: '3× [ZCB Spec]: {horn} after the [Ralos] and Surge' },
+          { spec: 'To finish him: [Kisten]. {horn} without the spec: [Horn]' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'He explodes 3 times. Hide behind a pillar each time: every explosion destroys the one you used, so all use the same one.',
@@ -453,8 +459,9 @@ registerRaid({
           { notSizes: '3s', tip: 'Surge potion in P1 / at the start of P2 as soon as available' },
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '2× [Ralos] hitsplats' },
-          { spec: 'Surge if available', more: { 'P2 starts first': 'hold it for P4' } },
+          { spec: '1× [Ralos] from {horn}, backup under 2 splats' },
+          { spec: '[ZCB Spec]: 1× {horn} · 2× {frz} {dps}' },
+          { spec: 'Surge after the opening: {frz} {dps}' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'He walks to a corner and draws power through cracks in the floor. At 67% and 25% HP he does it in the middle of the room instead.',
@@ -498,7 +505,8 @@ registerRaid({
           { notSizes: '3s', tip: '1× [Elder Maul] (optional in duos)' },
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '1× [Elder Maul] (optional)' },
+          { spec: '1× [Elder Maul] from {horn}' },
+          { spec: '{frz} {dps} hold theirs for P3' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'Purple portals fire at you, orange ones show you where it is safe. The pattern is the same every time.',
@@ -558,7 +566,8 @@ registerRaid({
           { notSizes: '3s', tip: '1–2× [Elder Maul]' },
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '1–2× [Elder Maul]' },
+          { spec: '1st hits: 2× [Elder Maul] from {frz} {dps} · [Kisten] from {horn}' },
+          { spec: 'Then [Kisten] at 90+ spec, or keep 90+ for P4' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'Four platforms. At 75%, 50% and 25% HP he destroys the one you are on, and you jump to the next.',
@@ -615,8 +624,8 @@ registerRaid({
           'Surge potion during P4 (if available)',
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '[ZCB Spec] / [Kisten] on full-damage windows' },
-          { spec: 'Surge if available' },
+          { spec: '[ZCB Spec] outside the damage reduction' },
+          { spec: 'Surge → [Kisten] in melee' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
           'He switches between a ranged part and a melee part until he dies.',
