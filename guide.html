@@ -117,6 +117,10 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 /* Tile links, and who the procedure comes from - only shown once a source has a name */
 .sources{margin-top:.45rem;font-size:.92rem;color:var(--label);}
 .sources a{color:var(--text);}
+.videos{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem;}
+.videos a{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .8rem;border:1px solid var(--label);border-radius:4px;background:var(--panel);color:#fff;font-family:var(--font-ui);font-size:1rem;font-weight:700;text-decoration:none;}
+.videos a::before{content:'';border-left:.65rem solid currentColor;border-top:.4rem solid transparent;border-bottom:.4rem solid transparent;}
+.videos a:hover,.videos a:focus-visible{border-color:#fff;background:var(--border-bright);}
 .sec > .sources{padding:.3rem var(--pad) .1rem;}
 .specs-block > .sources{padding:.3rem 0 0;}
 
@@ -489,8 +493,8 @@ function tilesHTML(room) {
 /* room.videos [{ label, url }]: YouTube examples of the whole room */
 function videosHTML(room) {
   const videos = (room.videos || []).filter(v => inScope(v, state.role));
-  return videos.length ? `<div class="sources">Video: ${videos.map(v =>
-    `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.label)}</a>`).join(' · ')}</div>` : '';
+  return videos.length ? `<div class="videos">${videos.map(v =>
+    `<a href="${esc(v.url)}" target="_blank" rel="noopener">Watch: ${esc(v.label)}</a>`).join('')}</div>` : '';
 }
 
 /* Every item the current view mentions, in order of appearance */
