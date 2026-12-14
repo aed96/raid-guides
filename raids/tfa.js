@@ -16,9 +16,8 @@
    tiles: [{ label: 'Web run', url: 'https://...' }] on a room links ground
    markers (RuneLite import text) under the title. Add mode: 'efficient' to one that only fits that mode.
 
-   videos: [{ roles: 'horn', mode: 'efficient', label: 'Horn POV', url: 'https://www.youtube.com/watch?v=...',
-   steps: { B: '0:20' } }] links an example video under the title, and each
-   step named in steps to its time in the video.
+   videos: [{ roles: 'horn', mode: 'efficient', label: 'Horn POV', url: 'https://www.youtube.com/watch?v=...' }]
+   links an example video of the whole room under the title.
 
    sheets: [{ label, url }] links one-page pictures the same way. Redraw them
    after changing a step they show (top of tools/check.mjs).
@@ -254,8 +253,7 @@ registerRaid({
       id: 'moia', art: 'images/tfa/moia.webp', focus: '50% 8%', thumb: 'images/tfa/moia-thumb.webp',
       title: ['', 'Moia'], subtitle: 'Room 3', icon: '🦴', group: 'Rooms',
       tiles: [{ mode: 'efficient', label: 'Rotation tiles', url: 'https://pastebin.com/jMKLWApq' }],
-      videos: [{ roles: 'horn', mode: 'efficient', label: 'Horn POV', url: 'https://www.youtube.com/watch?v=FVkCYFkM5SA',
-        steps: { A: '0:00', B: '0:20', C: '0:29', D: '0:37', E: '0:48' } }],
+      videos: [{ roles: 'horn', mode: 'efficient', label: 'Horn POV', url: 'https://www.youtube.com/watch?v=FVkCYFkM5SA' }],
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
           { roles: 'horn', spec: '[Ralos] on entry → [Death Charge] off undead #5 → 2× [Kisten] at enrage', more: {

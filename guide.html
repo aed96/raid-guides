@@ -158,8 +158,6 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .step-header{display:flex;align-items:baseline;gap:.6rem;margin-bottom:2px;}
 .step-label{font-family:var(--font-ui);font-weight:700;font-size:1.08rem;color:var(--accent);min-width:3rem;flex-shrink:0;white-space:nowrap;}
 .step-action{font-size:1.08rem;font-weight:500;color:#d8e2ec;line-height:1.4;min-width:0;overflow-wrap:break-word;}
-.step-time{margin-left:.5rem;font-size:.92rem;font-weight:500;color:var(--label);text-decoration:none;white-space:nowrap;}
-.step-time:hover,.step-time:focus-visible{color:var(--text);text-decoration:underline;}
 .step-notes{padding-left:var(--notes-indent);color:var(--text-dim);font-size:1rem;line-height:1.55;}
 .step-notes p{margin-top:2px;}
 
@@ -437,7 +435,7 @@ function blockBody(b, where) {
   if (b.step != null) {
     const notes = (b.notes || []).map(n => `<p>${inline(n, where)}</p>`).join('');
     return `<div class="step"><div class="step-header"><span class="step-label">${inline(b.step || '—', where)}</span>`
-         + `<span class="step-action">${inline(b.do || '', where, true)}${stepTime(b.step)}</span></div>`
+         + `<span class="step-action">${inline(b.do || '', where, true)}</span></div>`
          + (notes ? `<div class="step-notes">${notes}</div>` : '')
          + (b.tips || []).map(t => blockHTML(t, where)).join('') + `</div>`;
   }
@@ -488,19 +486,11 @@ function tilesHTML(room) {
     `<a href="${esc(t.url)}" target="_blank" rel="noopener" title="Copy the text, then import it as ground markers in RuneLite">${esc(t.label)}</a>`).join(' · ')}</div>` : '';
 }
 
-/* room.videos [{ label, url, steps: { 'B': '0:20' } }]: a YouTube example. Each
-   step named in steps links to its moment in the first video shown. */
-const roomVideos = room => (room.videos || []).filter(v => inScope(v, state.role));
-const seconds = t => t.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
-let video = null;
+/* room.videos [{ label, url }]: YouTube examples of the whole room */
 function videosHTML(room) {
-  const videos = roomVideos(room);
+  const videos = (room.videos || []).filter(v => inScope(v, state.role));
   return videos.length ? `<div class="sources">Video: ${videos.map(v =>
     `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.label)}</a>`).join(' · ')}</div>` : '';
-}
-function stepTime(step) {
-  const t = video && (video.steps || {})[step];
-  return t ? ` <a class="step-time" href="${esc(video.url)}&t=${seconds(t)}s" target="_blank" rel="noopener" aria-label="Watch this step at ${esc(t)}">▶ ${esc(t)}</a>` : '';
 }
 
 /* Every item the current view mentions, in order of appearance */
@@ -541,7 +531,6 @@ function roomHTML(room) {
   let body = '';
   const credits = [];
   used = new Map();
-  video = roomVideos(room)[0] || null;
   for (const sec of room.sections) {
     if (!inScope(sec, role)) continue;
     const where = `${room.id} / ${sec.title || 'untitled'}`;
@@ -592,14 +581,9 @@ function validate() {
     checkCredit(room, room.id);
     for (const t of room.tiles || []) check(t, `${room.id} tiles`);
     for (const t of room.tiles || []) if (!t.label || !/^https?:\/\//.test(t.url)) warn(`Tiles link in ${room.id} needs a label and an https:// url`);
-    const steps = room.sections.flatMap(s => s.blocks.map(b => b.step));
     for (const v of room.videos || []) {
       check(v, `${room.id} videos`);
       if (!v.label || !/^https:\/\/www\.youtube\.com\/watch\?v=/.test(v.url)) warn(`Video in ${room.id} needs a label and a https://www.youtube.com/watch?v= url`);
-      for (const [k, t] of Object.entries(v.steps || {})) {
-        if (!steps.includes(k)) warn(`Video time for unknown step '${k}' in ${room.id}`);
-        if (!/^\d+:\d\d$/.test(t)) warn(`Video time '${t}' in ${room.id} must look like 0:20`);
-      }
     }
     if (seen.has(room.id)) warn(`Duplicate room id '${room.id}'`);
     seen.add(room.id);
