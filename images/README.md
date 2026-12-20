@@ -72,13 +72,13 @@ them an image means splitting it into a section per role
 
 ## The 22 slots
 
-MFrz has no 3-man setup (the role does not exist on 3s), so there are 11
+NFrz has no 3-man setup (the role does not exist on 3s), so there are 11
 sections of 2 images each:
 
 | Role | Sizes |
 |------|-------|
 | Mage | 3s · 4s · 5s |
-| MFrz | 4s · 5s |
+| NFrz | 4s · 5s |
 | RDPS | 3s · 4s · 5s |
 | MDPS | 3s · 4s · 5s |
 

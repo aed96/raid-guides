@@ -29,7 +29,7 @@ registerItems({
   spec: [
     'Ralos', 'Ralos Spec', 'Kisten', 'Crimson Kisten', 'Elder Maul', 'Elder Maul Spec',
     'ZCB Spec', 'ZCB Auto', 'Horn', "Dinh's", 'Dinhs', 'Claw', 'Claw Spec',
-    'Chally', 'Chally Spec', 'BGS', 'BGS Spec',
+    'Chally', 'Chally Spec', 'BGS', 'BGS Spec', 'Dawnbringer',
   ],
   /* Not items, so not listed: directions and damage types that ToB colours
      by meaning - [m:West] (melee nylo side), [r:Range] in a prio chain. */
