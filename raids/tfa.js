@@ -19,6 +19,9 @@
    videos: [{ roles: 'horn', mode: 'efficient', label: 'Horn POV', url: 'https://www.youtube.com/watch?v=...' }]
    links an example video of the whole room under the title.
 
+   labels: { frz: 'Mage' } on a room renames a role there. sheet: false keeps a
+   room off the one-page sheets.
+
    sheets: [{ label, url }] links one-page pictures the same way. Redraw them
    after changing a step they show (top of tools/check.mjs).
 
@@ -63,6 +66,7 @@ registerRaid({
     standards: { name: null, for: 'Procedure Standards',    url: null },
     trio:      { name: null, for: '3s Spec Procedure',    url: null },
     efficient: { name: null, for: '3s Efficient Procedure', url: null },
+    dagonhai:  { name: null, for: "Dagon'hai, Efficient", url: null },
   },
 
   roles: {
@@ -411,6 +415,61 @@ registerRaid({
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: 'Once Xarth is under 10% HP, kill the remaining corpses, then focus the boss ({frz} freezes the final corpses, then also attacks Xarth).' },
+        ]},
+      ],
+    },
+
+    /* ── Dagon'hai (4th room on the other route) ─────────────────────── */
+    {
+      id: 'dagonhai', labels: { frz: 'Mage' }, sheet: false, credit: 'dagonhai',
+      title: ['The', "Dagon'hai"], nav: "Dagon'hai", subtitle: 'Room 4 · instead of Xarth', icon: '📖', group: 'Rooms',
+      sections: [
+        { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
+          { roles: 'dps', spec: "Surge · [Death Charge] → [Dinh's] each set of imps", more: {
+              'Gear': 'Torva top and bottom on for the spec',
+              'Energy': 'enough for 3 specs, so the last imps stay alive' } },
+          { roles: 'frz', spec: '[Ralos] the Elder → [Kisten]', more: { 'Under 2 splats': 'backup [Ralos]' } },
+          { roles: 'horn', spec: '[Ralos] the staff monk → [Kisten]', more: { 'Under 2 splats': 'backup [Ralos]' } },
+        ]},
+        { title: 'Elder', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Drag', do: 'Pull the Elder next to a monk → [Obligator] both at once', notes: [
+            'He walks 2 tiles when you are out of his range as he sets off, otherwise 1. He stands still while attacking or stunned.' ] },
+          { step: 'Apart', do: '[Tbow] until they line up again' },
+          { step: 'Stunned', do: 'Hit whoever is stunned: 15% more damage' },
+        ]},
+        { title: 'Spells', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: 'frz', step: 'Book', do: 'Standard spellbook', notes: ['**Max efficiency:** Lunar, for [Thrall] and Venge. Spellbook Swap to standard before the first shout, and again on your next hit after every spell.'] },
+          { roles: 'frz', step: 'Cast', do: 'Same element as the shout: flames → Fire · flow → Water · winds → Wind · bond → Earth' },
+          { roles: 'frz', step: 'Order', do: 'Elder → far monk → Elder → close monk → Elder, then repeat', notes: ['The far monk can be skipped.'] },
+          { roles: ['horn', 'dps'], tip: '{frz} stuns the Elder and the close monk. The far monk can be skipped.' },
+        ]},
+        { title: 'Tomes', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Zamorak', do: '{horn} blocks it → move 1–3 tiles out of the fire' },
+          { step: 'Bandos', do: 'Let it through: about 25 damage each → run through the shockwave' },
+          { step: 'Saradomin', do: 'Let it through to heal, unless the yellow bar is at 75%: then block it' },
+        ]},
+        { title: 'Imps', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: 'dps', step: 'Clear', do: "All imps out → [Dinh's], on the Elder if he is in reach" },
+          { step: 'Tank', do: 'First in orb order takes them: pray melee', notes: ['The last set stays up, so keep melee on until the room ends.'] },
+          { step: 'End', do: 'Each of the three needs about 10 more damage: [Obligator] if two are lined up, otherwise [Tbow]' },
+        ]},
+        { title: 'Team Specs', mode: 'casual', box: true, blocks: [
+          { spec: '**Elder** 1× [Ralos]: {frz}, backup under 2 splats' },
+          { spec: '**Staff monk** 1× [Ralos]: {horn}, backup under 2 splats' },
+          { spec: "**Imps** [Dinh's]: {dps}, with Surge and [Death Charge]" },
+          { spec: '[Kisten]: {horn} and {frz}' },
+        ]},
+        { title: 'How It Works', mode: 'casual', blocks: [
+          'The Elder and his two monks share one health bar. Empty it 5 times to break their ritual.',
+          'They charge the cauldron with spells and tomes. Each one you miss fills a quarter of its bar, and a full bar usually wipes the team.',
+          'Every time you empty their health, portals open in a corner and imps come out.',
+        ]},
+        { title: 'Procedure', mode: 'casual', blocks: [
+          { step: 'Elder', do: 'Only he attacks. Drag him next to a monk → [Venator bow] hits both' },
+          { step: 'Spells', do: '{frz} casts the element they shout: flames → Fire · flow → Water · winds → Wind · bond → Earth', notes: ['It stuns them, and they take 15% more damage.'] },
+          { step: 'Tomes', do: 'Stand in the beam between the monk and the cauldron to block Zamorak and Bandos', notes: ['The others keep away from whoever blocks. Saradomin heals, so let it through if the bar has room.'] },
+          { step: 'Imps', do: 'Stand next to the portals to close them · pray melee against any imps' },
+          { step: 'End', do: 'The cauldron explodes → one hit on each of the three' },
         ]},
       ],
     },

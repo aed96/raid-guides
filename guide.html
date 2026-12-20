@@ -363,8 +363,10 @@ let state = { size: null, role: null, room: null, mode: null };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function roleLabel(id, size) {
+  // room.labels renames a role in one room; the key and colour stay
+  const room = raid.rooms.find(r => r.id === state.room);
   const over = raid.sizes[size] && raid.sizes[size].labels;
-  return (over && over[id]) || raid.roles[id].label;
+  return (room && room.labels && room.labels[id]) || (over && over[id]) || raid.roles[id].label;
 }
 
 /* icons: show item icons in the tags (action lines only - notes stay text) */

@@ -23,7 +23,7 @@
   const teamSpecs = room => room.sections.filter(s => s.box && s.title === 'Team Specs' && inScope(s)).flatMap(s => s.blocks.map(b => b.spec));
   const columns = room => [teamSpecs(room), ...standards.rooms[room.id]].map((list, i) => `<div class="col c${i}">${points(list, `standards ${room.id}`, true)}</div>`).join('');
 
-  const rows = raid.rooms.filter(r => r.kind !== 'setup').map(room => {
+  const rows = raid.rooms.filter(r => r.kind !== 'setup' && r.sheet !== false).map(room => {
     const lines = roles.map(id => [badge(id), line(room, id)]);
     const same = lines.every(l => l[1] === lines[0][1]);
     return `<section><div class="boss"><img src="${esc(room.art)}" style="object-position:${esc((room.focus || '50%').split(' ')[0])} 0" alt="">
