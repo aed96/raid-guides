@@ -384,12 +384,13 @@ registerRaid({
         ]},
         { title: 'Mid Waves', sizes: '4s', roles: 'mage', blocks: [
           { step: '11', do: '[Ayak] west mage big on its 1st tick → stay until dead' },
+          { step: '12', do: 'Clear the room until W13' },
           { step: '13', do: '[Ayak] west → splits', notes: ['If {mdps} leaves the west ranger alive and you have no mages to hit, [BP] it before your next prefire.'] },
           { step: '14', do: '[Ayak] west → [Ayak] south small' },
           { step: '15', do: '[Ayak] south', notes: ['If the big dies in one hit you can [Ayak] W16 east, but other smalls come first.'] },
           { step: '17', do: '[Ayak] south big on its 1st tick → stay until dead' },
           { step: '18', do: 'Smalls and leftover W17s, south before west' },
-          { step: '19', do: '[Prefire] the big, but not on its 1st or 2nd tick' },
+          { step: '19', do: '[Prefire] south mage big, but not on its 1st or 2nd tick' },
         ]},
         { title: 'Post-Cap', sizes: '4s', roles: 'mage', blocks: [
           { step: '20', do: '2× [Ayak] south big → [Scythe] if it lives', notes: ['It has to die.'] },
@@ -398,20 +399,19 @@ registerRaid({
             'If the east big lives, stay on it.',
             'The west big is worth more than smalls: those expire before they can stall you.' ] },
           { highlight: 'From here, only hit smalls from W23 or later.' },
-          { step: '23', do: '[Ayak] east big → path south, filling on the way', notes: ['Mage splits in the west first.', '[Ayak] W23 south if {rdps} leaves it alive.'] },
+          { step: '23', do: '[Ayak] east big → path south, filling 5 ticks on the way', notes: ['Mage splits in the west first.', '[Ayak] W23 south if {rdps} leaves it alive.'] },
           { step: '24', do: '[Ayak] south big until dead', notes: ['If it takes more than one hit, path through the middle between hits or you will be late for W25.'] },
-          { step: '25', do: '[Prefire] on its 1st tick → again if it lives → fill on the west side' },
-          { step: '26–27', do: '[Ayak] both east bigs until dead', notes: [
+          { step: '25', do: '[Prefire] east big on its 1st tick → again if it lives → fill up to 6 ticks on the west side' },
+          { step: '26–27', do: '[Ayak] both west bigs until dead', notes: [
             'W26 dies in one hit: [Ayak] once in the room, then W27 until dead.',
             'W26 lives: hit it once more, then W27 until dead.',
             'Being 1 tick late to W26 is fine.' ] },
           { warn: "Don't help {mfrz} with their bigs." },
-          { step: '28–30', do: 'Splits → [Prefire] W30 big on its 1st tick → stay until dead', notes: ['Hit the W28 east mage if it walks into the room.', 'Queue your attack while you wait for the W30 big.'] },
+          { step: '28–30', do: 'Splits → [Prefire] W30 east mage big on its 1st tick → stay until dead', notes: ['Hit the W28 east mage if it walks into the room.', 'Queue your attack while you wait for the W30 big.'] },
           { step: '31', do: '[Prefire] east small', notes: ['It always walks to the NE pillar. If it will form a barrage clump, leave it.'] },
         ]},
         { title: 'Cleanup', sizes: '4s', roles: 'mage', blocks: [
           { step: 'Prio', do: '[Barrage] clumps, formed or forming › mages south › mages north' },
-          { step: 'W31 west', do: "{mfrz}'s job. Take it if it will form a clump, or if they are busy and almost no mages are left" },
           "Watch what {mfrz} is hitting so you don't double up.",
         ]},
 
@@ -437,28 +437,28 @@ registerRaid({
           { highlight: 'If 2 or more W17s got into the room, hit smalls instead of prefiring W19, so W20 does not stall.' },
         ]},
         { title: 'Post-Cap', sizes: '4s', roles: 'mfrz', blocks: [
-          { step: '20', do: '[BP] → [Scythe] east melee big as it enters' },
+          { step: '20', do: '[Scythe] east melee big as it enters', notes: ['You can [BP] it once first.'] },
           { step: '21', do: 'Splits → be ready for W22 east' },
           { step: '22', do: '[Prefire] east big on its 1st tick', notes: ['Lives: stay on it.', 'Dies: [Tbow] west big as it flashes range.'] },
           { step: '23', do: '[Prefire] east big on its 1st tick', notes: ['Lives: stay on it.', 'Dies: go straight to the W22 east big splits.'] },
           { highlight: 'From here, ignore smalls from W22 or earlier. They explode before they can stall you.' },
           { step: '24', do: '[Scythe] east melee big on its 1st tick', notes: ['It takes a while to enter: hit splits from W23 or later while you wait.', 'You can fit 1× [BP] before the scythe, as splits come out.'] },
-          { step: '25', do: 'W24 big until dead → fill on splits', notes: ['If {mage} leaves the W25 east big alive, [Ayak] it in the room, then prefire W26.'] },
+          { step: '25', do: 'W24 big until dead → fill 6 ticks on splits', notes: ['If {mage} leaves the W25 east big alive, [Ayak] it in the room, then prefire W26.'] },
           { step: '26–27', do: '[Prefire] both east mage bigs until dead', notes: [
             'W26 dies in one hit: fill in the room, then hit W27.',
             'W26 lives: hit W27 twice, then back to W26.' ] },
-          { step: '28–29', do: '[Prefire] north W28 and W29 → [Melee] south W28 as it enters, and north W29 if it lived', notes: ['You can skip the melee part and go west for cleanup. Kill north W29 before it flashes mage.'] },
+          { step: '28–29', do: '[Prefire] east lane, north W28 and W29 → [Melee] south W28 as it enters, and north W29 if it lived', notes: ['You can skip the melee part and start cleanup. Kill north W29 before it flashes mage.'] },
         ]},
         { title: 'Cleanup', sizes: '4s', roles: 'mfrz', blocks: [
-          { step: 'Yours', do: 'W31 west · splits in the north', notes: ['W31 east is for {mage}.'] },
-          { step: 'Few mages', do: '{mage} takes them. Clear north, and range if you need to' },
-          { warn: "Don't break up barrage clumps, W31 west included. {mage} takes those." },
+          { step: 'Splits', do: 'Go where nylos are still alive', notes: ['W31 east is for {mage}, W31 west is for {rdps}.'] },
+          { step: 'Few mages', do: '{mage} takes them. Clear the rest, and range if you need to' },
+          { warn: "Don't break up barrage clumps. {mage} takes those." },
         ]},
 
         /* 4s RDPS */
         { title: 'Early Waves', sizes: '4s', roles: 'rdps', blocks: [
           { step: '1–3', do: 'W1 west → W2 east → W3 south' },
-          { step: '4–5', do: '[Tbow] W5 west big → [Asc. crossbows] W4 west small', notes: ['If the big lives, finish it with [Asc. crossbows].', 'Then clear splits from W4 south mage and W5 west range until W6.'] },
+          { step: '4–5', do: '[Tbow] W5 west big → [Asc. crossbows] W4 west small', notes: ['If the big lives, finish it with [Asc. crossbows].', 'You have 10 ticks after the W5 bow to clear splits from W4 south mage and W5 west range.'] },
           { step: '6–7', do: '[Chin] W6 south small → [Tbow] W7 south big → [Asc. crossbows] what is left, big first', notes: ['If everything is dead, back up the W6 east big with [Scythe].'] },
           { step: '8', do: '1× [Ayak] west mage big' },
           { step: '9', do: '[Tbow] west range big → [Asc. crossbows] until dead', notes: ['If the W8 and W9 bigs died on their 1st tick, fill on splits before you chin.'] },
@@ -473,13 +473,13 @@ registerRaid({
             'The aim is to have its splits come out after the W14 check.',
             'If it lives, carry on with your rotation.' ] },
           { step: '13', do: '[Asc. crossbows] range smalls south and west → W12 big splits' },
-          { step: '14', do: '[Ayak] south → [Asc. crossbows], or [Chin] on the 1st tick → smalls → east range big', notes: [
+          { step: '14', do: '[Ayak] south, or [Chin] on the 1st tick → [Asc. crossbows] splits until the east range big walks in → big until dead', notes: [
             'If {mfrz} killed the W13 big on its 1st tick, hit its split once before the W14 big.',
             'You can also [Chin] W15, then [Asc. crossbows] the W14 big.' ] },
           { step: '15–16', do: 'W15 range smalls in the east and west lanes → W16 west range small', notes: [
             'W15 west already dead: [Chin] W16 west on its 1st tick.',
             'Late for W16 west: leave it, hit the W17 big first, then finish it.' ] },
-          { step: '17', do: '[Ayak] west mage big on its 1st tick → fill' },
+          { step: '17', do: '[Ayak] west mage big on its 1st tick → fill 8 ticks' },
           { step: '18', do: '[Tbow] west range big on its 1st tick → splits', notes: [
             'If it lives, leave it until it is in the room and on someone, or W19 stalls.',
             'Hit the W18 bigs in the room 1 tick before the W19 mage bigs in the lanes flash melee.',
@@ -487,13 +487,13 @@ registerRaid({
           { step: '19', do: 'W18 range bigs until dead', notes: ['All dead: help with any W19 mage bigs before your next prefire.'] },
         ]},
         { title: 'Post-Cap', sizes: '4s', roles: 'rdps', blocks: [
-          { step: '20', do: '[Tbow] west big in the lane as it flashes range → fill', notes: ['Good time to Spellbook Swap for a [Thrall].'] },
-          { step: '21', do: '[Chin] east range doubles → fill' },
+          { step: '20', do: '[Tbow] west big in the lane as it flashes range → fill 6–8 ticks', notes: ['Good time to Spellbook Swap for a [Thrall].'] },
+          { step: '21', do: '[Chin] east range doubles → fill', notes: ['10 ticks to fill if you chinned on their 1st tick.'] },
           { step: '22', do: 'Hug the gate · [Tbow] west big in the lane as it flashes range → move south', notes: ['You can fit 1× [Asc. crossbows] before W23, but hugging the gate matters more than old splits.'] },
           { step: '23', do: '[Tbow] south' },
-          { step: '24', do: '[Asc. crossbows] both west flashers → [Tbow] the big → 1× [Asc. crossbows]' },
+          { step: '24', do: '[Asc. crossbows] both west flashers → [Tbow] west range big → 1× [Asc. crossbows]' },
           { step: '25–26', do: '[Tbow] W25 south range big → [Asc. crossbows] until dead → smalls', notes: ['Newest splits first: W24 west range and W24 east melee.'] },
-          { step: '27', do: '[Asc. crossbows] south range big until dead' },
+          { step: '27', do: '[Asc. crossbows] south range big until dead', notes: ['From the 1st tick you have 6 ticks before the W28 flashers, counting your first hit.'] },
           { step: '28', do: '[Asc. crossbows] south smalls as they flash range, east then west', notes: [
             'No stall on W29: path west for the next flashers, without losing ticks.',
             'Stall on W29: clear splits until it spawns.',
@@ -514,7 +514,7 @@ registerRaid({
           { step: '2', do: 'East → [Melee] south' },
           { step: '3', do: '[Melee] west' },
           { step: '4–5', do: '[BP] west range small and big with {rdps} → [Melee] W5 south' },
-          { step: '6–7', do: 'West big splits → [Tbow] prefire W7', notes: ['Then clear what is left in the south lane.', 'If everything is dead, back up the W6 east big with [Scythe].'] },
+          { step: '6–7', do: 'West big splits → [Tbow] W7 south big', notes: ['Then clear what is left in the south lane.', 'If everything is dead, back up the W6 east big with [Scythe].'] },
           { step: '8', do: '[Prefire] west mage big on its 1st tick' },
           { step: '9', do: '[Tbow] west range big' },
           { step: '10', do: 'Splits' },
@@ -534,10 +534,10 @@ registerRaid({
           { step: '20', do: 'Splits', notes: ['If {rdps} leaves the west big alive: [BP] as it flashes range, then [Melee] it.'] },
           { step: '21', do: '[Scythe] south melee doubles → straight to the west gate' },
           { step: '22', do: 'Hug the gate · [Tbow] west big as it flashes range', notes: ['You can fit 1× [BP] before W23.'] },
-          { step: '23', do: '[Tbow] south → wait for the W22 west big to split' },
-          { highlight: 'From here, only hit smalls from W23 or later.' },
+          { step: '23', do: '[Tbow] south → go to the W22 west big, about to split' },
+          { highlight: 'From here, only hit smalls from W23 or later, plus the W22 west big splits.' },
           { step: '24', do: 'W22 west big splits → smalls until W25', notes: ['If {rdps} leaves the range big alive: [BP] → [Ayak] → Sulphur.'] },
-          { step: '25–26', do: '[Scythe] W25 west big on its 1st tick in the room → fill → [Scythe] W26 big', notes: [
+          { step: '25–26', do: '[Scythe] W25 west big on its 1st tick in the room → fill → [Scythe] W26 south big', notes: [
             'You can fit 1× [BP] before W25, as the W24 splits come out.',
             'Wait at least 7 ticks between the two scythes, or the W26 splits come out too early.',
             'With your metronome synced to the room, click the W26 big on tick 3.' ] },
@@ -550,7 +550,7 @@ registerRaid({
         ]},
         { title: 'Cleanup', sizes: '4s', roles: 'mdps', blocks: [
           { step: 'Prio', do: '[Melee] › [r:Range] › [Mage]' },
-          { warn: "Don't break up a big chin clump, and leave the W31s to {rdps}." },
+          { warn: "Don't break up a big chin clump, and leave the W31s to {rdps} and {mage}." },
         ]},
         { notSizes: "4s", roles: "mage", title: "Boss Specs", box: true, blocks: [
           "**Boss** BGS · re-BGS if hit <15",
