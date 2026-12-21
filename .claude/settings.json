@@ -32,6 +32,19 @@
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node tools/sync-hook.mjs",
+            "timeout": 100,
+            "statusMessage": "Pulling the latest from GitHub"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
