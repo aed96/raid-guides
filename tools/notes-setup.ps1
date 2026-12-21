@@ -28,6 +28,17 @@ if (-not (Test-Path .notes)) {
     Invoke-Git --git-dir=.notes reset -q
 }
 
+# Commit notes as the site repo does (the GitHub no-reply address). GitHub refuses
+# a push that would publish a private email, and the global address may be one.
+$name = git config user.name
+$email = git config user.email
+if (-not $email -or $email -notmatch '@users\.noreply\.github\.com$') {
+    throw "The site repo's user.email is not a GitHub no-reply address. Set it first: git config user.email <id>+<user>@users.noreply.github.com"
+}
+if (-not $name) { throw "The site repo has no user.name. Set it first: git config user.name <name>" }
+Invoke-Git --git-dir=.notes config user.name $name
+Invoke-Git --git-dir=.notes config user.email $email
+
 # Keep .notes out of the public site repo
 if (-not (Select-String -Path .git\info\exclude -Pattern '^/\.notes/$' -Quiet)) {
     Add-Content .git\info\exclude "`n/.notes/"
