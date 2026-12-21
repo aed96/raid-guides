@@ -53,9 +53,20 @@ registerRaid({
           { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
           { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
         ]},
-        { title: 'Plugins', sizes: '4s', roles: ['mage', 'mfrz'], blocks: [
-          '**ToB Predicted Hit** (RuneLite) shows Maiden\'s live HP, counting projectiles still in the air. The freezers time the Maiden procs with it.',
-          { tip: 'Settings: Maiden Live HP on · Update on tick only on · Sync hits off · Update Threshold 0.1' },
+        { title: 'Plugins', blocks: [
+          { step: 'ToB QoL', do: 'Quality-of-life settings for every room. Most are personal taste; set at least these:', notes: [
+            'Maiden: Display Crab Proc on · Display Crab Health: Hitpoints',
+            'Nylocas: Instance Timer on',
+            'Sotetseg: Instance Timer: Both · Hide White Screen on · Show Chosen Text on',
+            'Xarpus: Instance Timer on',
+            'Verzik: Verzik Reds Health Overlay on',
+            'Time Tracking: Display Room Times: All · Display Splits on' ] },
+          { roles: ['mage', 'mfrz'], step: 'Predicted Hit', do: "**ToB Predicted Hit** shows Maiden's live HP, counting projectiles still in the air. Time the Maiden procs with it.", notes: [
+            'Maiden Live HP on · Update on tick only on · Sync hits off · Update Threshold 0.1' ] },
+          { step: 'Radius', do: "**Radius Markers** shows the nylos' true tiles, so you can see where the splits spawn when a big pops", notes: [
+            'Import: `https://pastebin.com/MhTJK0hN`' ] },
+          { step: 'Highlight', do: '**Better NPC Highlight** shows true tiles on NPCs, and where bigs spawn their smalls in Nylocas. An alternative to Radius Markers.' },
+          { step: 'Tracker', do: '**Advanced Raid Tracker** gives a tick-by-tick breakdown of each room to review mistakes, plus stats across all your raids.' },
         ]},
       ],
     },
