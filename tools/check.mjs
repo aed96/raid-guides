@@ -16,7 +16,8 @@
    node tools/check.mjs sheet <out.png> <raid> <size> standards
      Draws its Procedure Standards sheet instead (text: tools/standards-<raid>.js).
 
-   Set CHROME to the browser's path if it isn't found. */
+   Uses Chrome, or Edge if there is no Chrome. Set CHROME to the browser's
+   path if neither is found. */
 
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -30,6 +31,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CHROME = [process.env.CHROME,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  /* Edge is the same engine and comes with Windows */
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome'].find(p => p && existsSync(p));
 
