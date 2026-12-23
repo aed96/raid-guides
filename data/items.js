@@ -35,6 +35,16 @@ registerItems({
      by meaning - [m:West] (melee nylo side), [r:Range] in a prio chain. */
 });
 
+/* ── Spellbooks ──────────────────────────────────────────────────────────
+   A role's book: 'lunar' shows this beside its gear setup.
+   icon: a small image in images/items/, or null for the name alone. */
+registerSpellbooks({
+  standard: { label: 'Standard', icon: 'images/items/spellbook-standard.webp' },
+  ancient:  { label: 'Ancient', icon: 'images/items/spellbook-ancient.webp' },
+  lunar:    { label: 'Lunar', icon: 'images/items/spellbook-lunar.webp' },
+  arceuus:  { label: 'Arceuus', icon: 'images/items/spellbook-arceuus.webp' },
+});
+
 /* ── Item icons ──────────────────────────────────────────────────────────
    images/items/<id>-icon.webp is the small inventory icon, shown inside the
    coloured tags. images/items/<id>.webp is the large render, shown in the

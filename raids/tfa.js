@@ -33,8 +33,9 @@
      { spec: 'main line', more: { Label: '...' } }   (inside box: true sections)
      { placeholder: 'Coming Soon', text: '5s Bloat · Mage write-up' }
      { maul: '13', label: 'Elder Maul' }        maul-phase badge
-     { gear: '4s', label: '4-Man', slots: { 'Gear Setup': 'images/mage-4s-gear.png', Inventory: null } }
-                                           (null = empty slot; rows for other sizes are dimmed, not hidden)
+     { gear: '4s', label: '4s', slots: { 'Gear Setup': 'images/mage-4s-gear.png', Inventory: null } }
+                                           (null = empty slot; a row shows only for its own size)
+                                           setup: 'https://pastebin.com/...' links its Inventory Setups export
    strip: false on a block keeps its items out of "Used in this room" (for
    rankings and comparisons; warnings are left out already).
    Section-level box: true renders the section as a spec box titled by its title.
@@ -70,9 +71,9 @@ registerRaid({
   },
 
   roles: {
-    horn: { label: 'Horn', color: 'warn' },
-    frz:  { label: 'Frz',  color: 'range' },
-    dps:  { label: 'DPS',  color: 'melee' },
+    horn: { label: 'Horn', color: 'warn',  book: 'lunar' },
+    frz:  { label: 'Frz',  color: 'range', book: 'arceuus' },
+    dps:  { label: 'DPS',  color: 'melee', book: 'lunar' },
   },
   sizes: {
     '3s': { roles: ['horn', 'frz', 'dps'] },

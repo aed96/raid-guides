@@ -51,7 +51,11 @@ ffmpeg -i source/tob-verzik.png -vf "format=rgba,scale=-2:1200:flags=lanczos" -c
 - **size** — `3s` · `4s` · `5s`
 - **slot** — `gear` (equipment) · `inv` (inventory)
 
-Examples: `mage-4s-gear.png`, `rdps-3s-inv.png`
+The rune pouch is one picture per spellbook, shared by its roles: `pouch-lunar.png`,
+`pouch-ancient.png` (slot `"Rune Pouch"`).
+
+ToB ones go in `images/tob/gear/`. Examples: `mage-4s-gear.png`, `rdps-3s-inv.png`.
+For a setup used in one mode only, give the gear row a `mode:`.
 
 ## Using one
 
@@ -60,15 +64,11 @@ slot's path in place of `null`:
 
 ```js
 // before
-{ gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
+{ gear: "4s", label: "4s", slots: { "Gear Setup": null, Inventory: null } },
 
 // after
-{ gear: "4s", label: "4-Man", slots: { "Gear Setup": "images/mage-4s-gear.png", Inventory: null } },
+{ gear: "4s", label: "4s", slots: { "Gear Setup": "images/tob/gear/mage-4s-gear.png", Inventory: null } },
 ```
-
-Mage and MDPS share one Gear section while both are empty. Giving one of
-them an image means splitting it into a section per role
-(`roles: "mage"` / `roles: "mdps"`), or both roles get the picture.
 
 ## The 22 slots
 

@@ -22,11 +22,11 @@ registerRaid({
   },
 
   roles: {
-    mage:  { label: 'Mage',  color: 'range' },
-    mfrz:  { label: 'NFrz',  color: 'mage' },
-    rdps:  { label: 'RDPS',  color: 'green' },
-    mdps:  { label: 'MDPS',  color: 'melee' },
-    mdps2: { label: 'MDPS 2', color: 'melee' },
+    mage:  { label: 'Mage',  color: 'range', book: 'ancient' },
+    mfrz:  { label: 'NFrz',  color: 'mage',  book: 'ancient' },
+    rdps:  { label: 'RDPS',  color: 'green', book: 'lunar' },
+    mdps:  { label: 'MDPS',  color: 'melee', book: 'lunar' },
+    mdps2: { label: 'MDPS 2', color: 'melee', book: 'lunar' },
   },
   sizes: {
     '3s': { roles: ['mage', 'rdps', 'mdps'] },
@@ -47,22 +47,31 @@ registerRaid({
     {
       id: "gear", title: ["Gear", "& Inventory"], nav: "Gear & Inv", icon: "🎒", thumb: "images/gear-thumb.png", group: "Setup", kind: 'setup',
       sections: [
-        { roles: ["mage", "mdps"], blocks: [
-          { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "3s", label: "3-Man", slots: { "Gear Setup": null, Inventory: null } },
+        { roles: "mage", blocks: [
+          { gear: "4s", mode: 'efficient', label: "4s", slots: { "Gear Setup": "images/tob/gear/mage-4s-gear.png", Inventory: "images/tob/gear/mage-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-ancient.png" } },
+          { gear: "4s", mode: 'casual', label: "4s", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "5s", label: "5s", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "3s", label: "3s", slots: { "Gear Setup": null, Inventory: null } },
+        ]},
+        { roles: "mdps", blocks: [
+          { gear: "4s", mode: 'efficient', label: "4s", slots: { "Gear Setup": "images/tob/gear/mdps-4s-gear.png", Inventory: "images/tob/gear/mdps-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-lunar.png" } },
+          { gear: "4s", mode: 'casual', label: "4s", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "5s", label: "5s", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "3s", label: "3s", slots: { "Gear Setup": null, Inventory: null } },
         ]},
         { roles: "mfrz", blocks: [
-          { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "4s", mode: 'efficient', label: "4s", slots: { "Gear Setup": "images/tob/gear/mfrz-4s-gear.png", Inventory: "images/tob/gear/mfrz-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-ancient.png" } },
+          { gear: "4s", mode: 'casual', label: "4s", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "5s", label: "5s", slots: { "Gear Setup": null, Inventory: null } },
         ]},
         { roles: "rdps", blocks: [
-          { gear: "3s", label: "3-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "4s", label: "4-Man", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5-Man", slots: { "Gear Setup": null, Inventory: null } },
+          /* the screenshot has the phoenix necklaces, so it is the Efficient setup */
+          { gear: "4s", mode: 'efficient', label: "4s", slots: { "Gear Setup": "images/tob/gear/rdps-4s-gear.png", Inventory: "images/tob/gear/rdps-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-lunar.png" }, setup: 'https://pastebin.com/ucvA5BNc' },
+          { gear: "4s", mode: 'casual', label: "4s", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "5s", label: "5s", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "3s", label: "3s", slots: { "Gear Setup": null, Inventory: null } },
         ]},
         { title: 'Plugins', blocks: [
-          'Install **ToB QoL**, with at least the settings below.',
           '**ToB QoL** (Maiden): Display Crab Proc on · Display Crab Health: Hitpoints',
           '**ToB QoL** (Nylocas): Instance Timer on',
           '**ToB QoL** (Sotetseg): Instance Timer: Both · Hide White Screen on · Show Chosen Text on',

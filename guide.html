@@ -143,9 +143,14 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 /* A section that is only a maul badge doesn't need a card around it */
 .sec:has(> .maul-wrap:only-child){background:none;border:none;padding:0;}
 .sec:has(> .maul-wrap:only-child) .maul-wrap{padding:0;}
-/* Gear: the section spans every column and its size rows sit side by side */
-.sec:has(> .gear-size-section){column-span:all;display:grid;grid-template-columns:repeat(auto-fill,minmax(26rem,1fr));}
+/* Gear: the section spans every column */
+.sec:has(> .gear-size-section){column-span:all;display:grid;grid-template-columns:1fr;}
 .sec:has(> .gear-size-section) > .section-head{grid-column:1/-1;}
+/* Setup room: the notes sit beside the setup on a wide screen, under it at full width otherwise */
+.room-body:has(.gear-size-section){columns:auto;}
+@media (min-width:1600px){
+  .room-body:has(.gear-size-section){display:grid;grid-template-columns:calc(946px + 2*var(--pad) + 2px) minmax(0,1fr);column-gap:1rem;align-items:start;}
+}
 
 .specs-block{padding:.75rem 1rem;border-left:2px solid var(--accent-border);}
 .specs-label{margin:-.75rem -1rem .6rem;padding:.45rem 1rem;}
@@ -202,18 +207,30 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .maul-phase-label{color:var(--label);font-family:var(--font-label);font-size:.72rem;letter-spacing:0.15em;}
 .maul-phase-num{font-size:1.08rem;font-weight:800;color:var(--accent);}
 
-/* Gear rows - every size stays visible, inactive sizes dimmed */
-.gear-size-section{margin:1.1rem var(--pad) 0;transition:opacity 0.2s;}
-.gear-size-section.dim{opacity:0.3;}
-.gear-size-label{font-family:var(--font-title);font-size:1.08rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);padding:.6rem 0 .4rem;border-bottom:1px solid var(--border);margin-bottom:.75rem;}
-.gear-image-row{display:flex;gap:1.1rem;flex-wrap:wrap;margin-bottom:1.2rem;}
-.gear-image-slot{flex:1;min-width:10.75rem;}
-/* A row with real screenshots takes the full width, and each slot its picture's own width */
-.gear-size-section:has(.gear-img){grid-column:1/-1;}
-.gear-image-slot:has(> .gear-img){flex:0 1 auto;min-width:0;}
-.gear-slot-label{font-family:var(--font-label);font-size:.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--label);margin-bottom:.45rem;}
-/* Screenshots render at natural size, capped - never upscaled */
-.gear-img{max-width:100%;max-height:420px;width:auto;height:auto;border-radius:4px;border:1px solid var(--border-bright);background:var(--panel);display:block;}
+/* Gear rows - only the selected size is shown (inScope) */
+.gear-size-section{margin:1.1rem var(--pad) 1.2rem;container-type:inline-size;}
+/* Heading and pictures share one centred width: gear picture + gap + side column */
+.gear-size-label,.gear-image-row{max-width:946px;margin-inline:auto;}
+.gear-size-label{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.4rem;font-family:var(--font-ui);font-size:1rem;color:var(--text);padding-bottom:.6rem;border-bottom:1px solid var(--border);margin-bottom:1.1rem;}
+.gear-size{font-family:var(--font-title);font-size:1.15rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-right:auto;}
+.spellbook{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;}
+.spellbook img{height:1.6rem;width:auto;}
+.gear-setup{color:var(--text);}
+/* Gear first, everything else in a column beside it; under it when there is no room */
+.gear-image-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px;}
+.gear-image-slot{flex:1;min-width:0;}
+.gear-image-slot:has(> .gear-img){flex:0 1 auto;}
+.gear-side{display:flex;flex-direction:column;gap:14px;flex:0 0 276px;}
+.gear-side .gear-image-slot{flex:none;}
+@container (max-width:943px){
+  .gear-image-row > .gear-image-slot{flex:0 1 648px;}
+  .gear-image-row > .gear-image-slot:has(> .gear-img){flex:0 1 auto;}
+  .gear-side{flex:1 0 100%;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;}
+  .gear-side .gear-image-slot:has(> .gear-placeholder){flex:0 1 276px;}
+}
+.gear-slot-label{font-family:var(--font-label);font-size:.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--label);text-align:center;margin-bottom:.45rem;}
+/* Screenshots render at natural size, capped - never upscaled. They bring their own frame */
+.gear-img{max-width:100%;max-height:420px;width:auto;height:auto;border-radius:4px;display:block;margin-inline:auto;}
 .gear-placeholder{width:100%;aspect-ratio:4/3;border-radius:4px;border:1px dashed var(--border-bright);background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--label);font-family:var(--font-label);font-size:.77rem;letter-spacing:0.07em;text-align:center;padding:.9rem;}
 
 /* Previous / next room, after the last card */
@@ -339,6 +356,8 @@ function registerItems(groups) {
   for (const [type, names] of Object.entries(groups))
     for (const n of names) ITEMS[n.toLowerCase()] = type;
 }
+const BOOKS = {};
+function registerSpellbooks(books) { Object.assign(BOOKS, books); }
 /* ICONS: item name -> { id, label, big }. Second group has no large render.
    A name with a colour, 'm:Thrall', is the icon for that coloured tag only. */
 const ICONS = {};
@@ -397,6 +416,7 @@ const list = v => v == null ? null : [].concat(v);
 function inScope(o, role) {
   const sizes = list(o.sizes), notSizes = list(o.notSizes), roles = list(o.roles), mode = list(o.mode);
   return (!sizes || sizes.includes(state.size))
+      && (!o.gear || o.gear === state.size)   // a gear row shows for its own size only
       && (!notSizes || !notSizes.includes(state.size))
       && (!roles || roles.includes(role))
       && (!mode  || !raid.modes || mode.includes(state.mode));
@@ -410,6 +430,15 @@ function shownRole(room) {
   if (!fb) return state.role;
   const names = o => typeof o !== 'string' && (list(o.roles) || []).includes(state.role);
   return room.sections.some(sec => names(sec) || sec.blocks.some(names)) ? state.role : fb;
+}
+
+/* The spellbook a role starts on, shown beside its gear: roles: { rdps: { book: 'lunar' } } */
+function bookHTML() {
+  const id = raid.roles[state.role].book;
+  if (!id) return '';
+  const b = BOOKS[id];
+  if (!b) { warn(`Unknown spellbook '${id}' for role ${state.role} — add it to data/items.js`); return ''; }
+  return `<span class="spellbook">${b.icon ? `<img src="${esc(b.icon)}" alt="">` : ''}${esc(b.label)} spellbook</span>`;
 }
 
 /* ── Blocks ─────────────────────────────────────────────────────────── */
@@ -433,12 +462,15 @@ function blockBody(b, where) {
   if (b.maul) return `<div class="maul-wrap"><div class="maul-phase"><span class="maul-phase-label">${esc(b.label || '')}</span>`
                    + `<span class="maul-phase-num">${esc(b.maul)}</span></div></div>`;
   if (b.gear) {
-    // { gear: '4s', label: '4-Man', slots: { 'Gear Setup': 'images/x.png' | null, ... } }
-    const slots = Object.entries(b.slots || {}).map(([label, src]) =>
+    // { gear: '4s', label: '4s', slots: { 'Gear Setup': 'images/x.png' | null, ... } }
+    const [main, ...side] = Object.entries(b.slots || {}).map(([label, src]) =>
       `<div class="gear-image-slot"><div class="gear-slot-label">${esc(label)}</div>`
-      + (src ? `<img class="gear-img" src="${esc(src)}" alt="${esc(b.label + ' ' + label)}">` : `<div class="gear-placeholder">Add image URL</div>`)
-      + `</div>`).join('');
-    return `<div class="gear-size-section${b.gear === state.size ? '' : ' dim'}"><div class="gear-size-label">${esc(b.label || b.gear)}</div><div class="gear-image-row">${slots}</div></div>`;
+      + (src ? `<img class="gear-img" src="${esc(src)}" alt="${esc(b.label + ' ' + label)}">` : `<div class="gear-placeholder">Coming soon</div>`)
+      + `</div>`);
+    // setup: a pastebin with the RuneLite Inventory Setups export
+    if (b.setup && !/^https:\/\//.test(b.setup)) warn(`Setup link in ${where} needs an https:// url`);
+    const setup = b.setup ? `<a class="gear-setup" href="${esc(b.setup)}" target="_blank" rel="noopener" title="Copy the text, then import it in the Inventory Setups plugin in RuneLite">Copy to Inventory Setups</a>` : '';
+    return `<div class="gear-size-section"><div class="gear-size-label"><span class="gear-size">${esc(b.label || b.gear)}</span>${setup}${bookHTML()}</div><div class="gear-image-row">${main || ''}${side.length ? `<div class="gear-side">${side.join('')}</div>` : ''}</div></div>`;
   }
   if (b.step != null) {
     const notes = (b.notes || []).map(n => `<p>${inline(n, where)}</p>`).join('');
