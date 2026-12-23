@@ -104,7 +104,7 @@ registerRaid({
         { title: 'Notes', sizes: '3s', blocks: [
           'Orb order: {horn} → {frz} → {dps}.',
           { mode: 'casual', strip: false, tip: 'Without an [Obligator], use a [Scythe] instead.' },
-          { highlight: 'Install **Better Party Def** (Plugin Hub).' },
+          'Install **Better Party Def** (Plugin Hub).',
           { mode: 'efficient', tip: '**Custom Menu Swaps** (Moia): left-click attacks her first. Add under custom swaps: `attack,moia*,quick-use,archive transporter`' },
           { mode: 'efficient', tip: '**Custom Menu Swaps** (Xarth): left-click attacks corpses before him. Add under custom swaps: `attack,corpse*,attack,xarth*`' },
           '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
@@ -132,10 +132,10 @@ registerRaid({
           { roles: 'horn', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [Asc. crossbows] NW inert until dead' },
           { roles: 'frz',  step: 'Start', do: '[Ralos] → [Thrall] + Surge → [Asc. crossbows] SW inert until dead' },
           { roles: 'dps',  step: 'Start', do: '[Thrall] → chip both west inerts with [Asc. crossbows] → boss', notes: [
-            'Take neither past half, and be off both before the last hit: {horn} and {frz} need the kills for Death Charge.' ] },
+            'Leave both above half, and the last hit to {horn} and {frz}.' ] },
           'First boss hit: take it on Venge with prayer off, then pray range.',
           { step: 'Shield', do: '[Asc. crossbows] the boss until he goes down' },
-          { warn: "Don't hug the boss or stand by the west start tile before he's down: mushrooms spawn on you, poison you and turn run off." },
+          { warn: 'Until he is down, keep your distance from him and the west start tile.' },
         ]},
         { title: '1-Down', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Down', do: '5× [Obligator] → 2× [Kisten] → 1× [Obligator]', notes: [
@@ -145,7 +145,7 @@ registerRaid({
           { roles: ['horn', 'frz'], step: '<34%', do: '[Asc. crossbows] NE inert until dead → boss' },
           { roles: 'dps', step: '<34%', do: 'Range the boss from the SE inert · Venge up for the laser' },
           { roles: 'dps', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires', notes: [
-            'Guthix rest at 103 HP or less, Armadyl brew at 109 or less. Any higher and the tick-eat fails.' ] },
+            'Guthix rest at 103 HP or less, Armadyl brew at 109 or less.' ] },
           { roles: ['horn', 'frz'], tip: '{dps} takes the first laser alone at the SE inert. Stack for any additional lasers.' },
           { step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again', notes: ['On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
           { step: 'End', do: 'Move towards Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
@@ -198,12 +198,12 @@ registerRaid({
         { title: '1st Bomb', sizes: '3s', mode: 'efficient', blocks: [
           { roles: 'horn', step: 'Fire', do: '[Obligator] Smorks while dragging Bork toward **fire 1**' },
           { roles: ['frz', 'dps'], step: 'Fire', do: 'Flinch to **fire 1** and wait there for the fire attack' },
-          { warn: "Don't be next to the Smorks when they throw the fire." },
+          { warn: 'Be away from the Smorks when they throw the fire.' },
           { roles: 'horn', step: 'Bomb', do: 'Fire is out: stop 1 tile before **bomb 1** → step back 2 tiles as the bomb is thrown', notes: [
             'If the bomb is sent a tile further by mistake, move Bork an additional tile and flinch from the other side.' ] },
           { roles: ['frz', 'dps'], step: 'Bomb', do: 'Fire is out: go to **bomb 1**, hitting the Smorks on the way' },
           { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps → 1 more hit as they end', notes: [
-            'Hit him on the 1st stunned tick to fit all 4. Hold your attack for 2–3 ticks if you have to.' ] },
+            'Hit him on the 1st stunned tick. Hold your attack for 2–3 ticks if you have to.' ] },
           { roles: ['horn', 'dps'], step: 'Stomp', do: 'Tank one on Venge when flinching would cost you ticks', notes: [
             'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
             'If you are too low, moth first or Venge {frz} instead.' ] },
@@ -217,8 +217,7 @@ registerRaid({
           { step: 'Others', do: '[Obligator] Smorks from **fire 2** → **bomb 2** once the fire is thrown → 1 tile back as the bomb is thrown', notes: [
             'Smorks at ~100 HP: leave them and flinch Bork.' ] },
           { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps' },
-          { strip: false, step: 'Smorks', do: 'One player finishes the Smorks while Bork is stomping: agree who before the raid', notes: [
-            'They take 11 ticks to die and still block stomps until then. Kill them last and you wait it out.' ] },
+          { strip: false, step: 'Smorks', do: 'One player finishes the Smorks while Bork is stomping: agree who before the raid' },
           { roles: ['horn', 'dps'], step: 'Venge', do: 'If Bork is about to die, keep yours for Moia and Venge {frz}' },
           { step: 'End', do: 'Sip Divine ranging before he dies' },
         ]},
@@ -276,16 +275,16 @@ registerRaid({
           { highlight: '[Tbow] Moia the whole time. Move one tile each time the undead rotate, and only shoot the undead listed here.' },
           { step: 'B', do: 'Undead rotate → **B**' },
           { step: 'C', do: 'Undead rotate → **C**' },
-          { roles: 'horn', step: 'D', do: 'Undead #4 respawns → 1× [Tbow] → **D** → 5× [Asc. crossbows] undead #5', notes: ['Get the kill: this is your [Death Charge].'] },
+          { roles: 'horn', step: 'D', do: 'Undead #4 respawns → 1× [Tbow] → **D** → 5× [Asc. crossbows] undead #5', notes: ['Kill it for [Death Charge].'] },
           { roles: ['frz', 'dps'], step: 'D', do: 'Undead #4 respawns → 1× [Tbow] → **D** → 1× [Obligator] the undead walking from #5 to #6 → back to [Tbow]' },
           { roles: 'horn', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**' },
           { roles: 'frz', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**', notes: ['Either way: [Death Charge] again.'] },
           { roles: 'dps', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**', notes: ['Either way: Spellbook Swap → [Death Charge] again.'] },
           { step: 'F', do: 'Undead rotate → **F**, or **cough 2** if still coughing', notes: ['Keep apart from a coughing teammate.'] },
           { step: '—', do: 'If she is still not enraged, kill any undead about to walk from #7 to #8' },
-          { roles: ['horn', 'dps'], step: 'Venge', do: 'Off cooldown · take her mage attacks on it, prayer off', notes: ['{frz} next whenever yours is already up.'] },
-          { roles: 'frz', step: 'Venge', do: 'If a teammate Venged you, take a mage attack on it, prayer off' },
-          'Use all your moths in this room. The supply trader is next.',
+          { roles: ['horn', 'dps'], step: 'Venge', do: 'Off cooldown · rotate as needed · take her mage attacks on it, prayer off' },
+          { roles: 'frz', step: 'Venge', do: 'When Venged, take a mage attack on it, prayer off' },
+          'Use all your moths in this room.',
           'If you are a tick behind, 2× [Asc. crossbows] on Moia puts you back on cycle.',
         ]},
         { title: 'Cough', sizes: '3s', mode: 'efficient', blocks: [
@@ -293,24 +292,23 @@ registerRaid({
             'It comes every 8 ticks, 4 at most. Uncured it ramps: 2 → 5 → 13 → 20.',
             'If the undead rotate before it ends, use **cough 2** instead of F.' ] },
           { roles: ['horn', 'dps'], step: 'Cure', do: 'Every cough: Cure Me on yourself' },
-          { roles: 'frz', step: 'Cure', do: 'Sip Sanfew on the 5, not on every cough', notes: ['Your doses are limited. {horn} and {dps} can also cast Cure Other on you.'] },
+          { roles: 'frz', step: 'Cure', do: 'Sip Sanfew on the 5', notes: ['{horn} and {dps} can also cast Cure Other on you.'] },
         ]},
         { title: 'Enrage', sizes: '3s', mode: 'efficient', blocks: [
-          { step: '37%', do: 'If you are a tick or two behind, stop hitting Moia and get ready for the undead', notes: ['Hits that land after she drops under 34% are wasted.'] },
-          { step: '<34%', do: '2× [Asc. crossbows] undead #2', notes: ['Always the middle one first. Left alive, it heals her for its HP + 80.'] },
+          { step: '37%', do: 'If you are a tick or two behind, stop hitting Moia and get ready for the undead' },
+          { step: '<34%', do: '2× [Asc. crossbows] undead #2', notes: ['Always the middle one first.'] },
           { roles: 'horn', step: 'Clear', do: 'Kill undead #8' },
           { roles: 'frz', step: 'Clear', do: 'Kill undead #7' },
           { roles: 'dps', step: 'Clear', do: 'Kill undead #6' },
           { roles: 'horn', step: 'Skip', do: '2× [Kisten], or [ZCB Spec] under 100 spec → [Obligator] · every Venge you have' },
           { roles: 'dps', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator] · every Venge you have' },
           { roles: 'frz', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator]' },
-          { warn: 'Do not use your Surge potion here.' },
+          'Save your Surge potion for Xarth.',
           { step: 'End', do: 'Sip your divines before she dies' },
         ]},
         { title: "Safer Enrage — Dinh's (optional)", sizes: '3s', mode: 'efficient', blocks: [
           { roles: ['horn', 'dps'], strip: false, step: 'Bring', do: "[Dinh's], in place of your melee neck or an angler" },
-          { strip: false, step: 'Clear', do: "{horn} and {dps} clear every undead with 3 [Dinh's] specs between them", notes: ['{horn} goes first with [Death Charge] up: the kills pay for the 2nd spec.'] },
-          'Slower, but far less likely to wipe.',
+          { strip: false, step: 'Clear', do: "{horn} and {dps} clear every undead with 3 [Dinh's] specs between them", notes: ['{horn} goes first with [Death Charge] up.'] },
         ]},
         { title: 'Team Specs', notSizes: '3s', blocks: [
           '2× [Ralos] hitsplats',
@@ -365,27 +363,27 @@ registerRaid({
         { title: 'Pillars', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Boss', do: '[Tbow] Xarth · pray mage' },
           { step: 'Tank', do: 'One pillar each: {horn} → {frz} → {dps}', notes: [
-            'He targets whoever is closest, so the tank stands in front.',
+            'The tank stands in front.',
             'Swap early if the tank reaches 3/4 burn.' ] },
           { roles: ['horn', 'dps'], step: 'Bind 1', do: 'Venge as he binds you → dodge the fireballs → take the explosion', notes: [
             'Only when healthy. If you are low, use the pillar and take a mage hit on Venge later.',
             'Armadyl brew back up afterwards.' ] },
           { roles: 'frz', step: 'Binds', do: 'Get behind the pillar every time' },
           { roles: ['horn', 'dps'], step: 'Bind 2–3', do: 'Get behind the pillar' },
-          { roles: ['horn', 'dps'], step: 'Pillar 2', do: 'As it goes down: Spellbook Swap → [Death Charge]', notes: ['Any earlier and it runs out before melee.'] },
-          { roles: 'frz', step: 'Pillar 2', do: 'As it goes down: [Death Charge]', notes: ['Any earlier and it runs out before melee.'] },
+          { roles: ['horn', 'dps'], step: 'Pillar 2', do: 'As it goes down: Spellbook Swap → [Death Charge]' },
+          { roles: 'frz', step: 'Pillar 2', do: 'As it goes down: [Death Charge]' },
           { step: 'Repot', do: 'Super restore + Divine super combat while the 3rd pillar still stands' },
           'Burn: 20 ticks, restarted by every new one. It never clears next to fire or a corpse.',
         ]},
         { title: 'Melee', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Start', do: 'Melee gear as the 3rd pillar falls · pray range · [Obligator]-flinch Xarth' },
           { roles: 'frz', step: 'Freeze', do: '[Undead Grasp] the 1st corpse as it gets into his melee range, the 2nd when it is 1 tile from him', notes: [
-            '3-way on first: Purging staff, Ancestral robe top, Confliction gauntlets. With Mark of Darkness up the freeze never misses.',
+            '3-way on first: Purging staff, Ancestral robe top, Confliction gauntlets.',
             'Between sets: 3× [Obligator], then 1× 3-tick [Obligator].' ] },
           { step: 'Corpses', do: '[Obligator] through the corpse so Xarth takes the hit too' },
           { roles: ['horn', 'dps'], step: 'Melee hit', do: 'Above 50 HP: take it on Venge. Otherwise flick melee when his attack lines up with yours' },
           { roles: 'frz', step: 'Melee hit', do: 'Flick melee when his attack lines up with yours', notes: ['If a teammate Venged you and you are above 50 HP, take it.'] },
-          { warn: 'A melee hit makes you bleed as you move. Back off a single tile at most.' },
+          { warn: 'After a melee hit, back off a single tile at most.' },
           'Rancour while healthy, Blood fury when low.',
           'Optional: if 2 corpses leaked, stand behind a teammate to block most of the damage. Everyone still burns.',
         ]},
@@ -492,10 +490,10 @@ registerRaid({
           { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
           { roles: 'frz', step: 'Start', do: '[ZCB Spec] → Ancient censer is up → [ZCB Spec] → Armadylean censer is up → 1× accurate [Tbow] → Surge' },
           { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow] → Surge' },
-          { roles: ['horn', 'dps'], tip: 'Each censer needs one click: agree before the fight which of you takes each one.' },
+          { roles: ['horn', 'dps'], tip: 'Agree before the fight who takes each censer.' },
         ]},
         { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
-          { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 5× [Obligator]', notes: ['Step on every crack, or he heals.'] },
+          { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 5× [Obligator]', notes: ['Step on every crack.'] },
           { roles: 'horn', tip: 'Your Ralos opening costs you the 5th hit, unless he is already under 67%.' },
           { roles: ['horn', 'dps'], step: 'Slam', do: 'Take it on Venge if that puts him under 67%' },
         ]},
@@ -560,7 +558,7 @@ registerRaid({
           { step: 'Skip', do: 'Accurate [Tbow] → rapid [Tbow] → move in as the 2nd hit lands → back out and keep shooting', notes: [
             'Repeat for every set. Start on the skip tiles.' ] },
           { step: 'New set', do: '1× [Asc. crossbows] to stay in cycle → back to [Tbow]' },
-          { warn: "Wave skipping costs 0 ticks, but messing it up means less HP for Venge bombing in P3. Don't ego it if you can't do it perfectly." },
+          { warn: 'Only wave skip if you can do it perfectly.' },
         ]},
         { title: 'Team Specs', blocks: [
           { notSizes: '3s', tip: '1× [Elder Maul] (optional in duos)' },
@@ -598,18 +596,18 @@ registerRaid({
             'The tank starts on the tank tile. Everyone else stands opposite on the numbered tile (1, 2, 3) for the 10% backstab bonus.' ] },
           { step: 'Start', do: '{horn} clicks the Bandosian censer → 1st hit (see Spec) · [Thrall] · [Death Charge]', notes: [
             'Thrall and Death Charge again at the start of every quadrant.',
-            'Drop void pools on the edge of the quadrant, never next to him.' ] },
+            'Drop void pools on the edge of the quadrant.' ] },
           { roles: ['horn', 'dps'], tip: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall].' },
-          { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank, so you stay behind him' },
+          { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank' },
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
             '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
-            'The 1st hits for half, the 2nd for full once he has moved. Don\'t rush: too early and the 2nd hits for half as well.',
+            'Wait for him to move before the 2nd shot.',
             'Put the 2nd on accurate for +3 max hit, then back to rapid.' ] },
         ]},
         { title: 'Venge', sizes: '3s', mode: 'efficient', roles: ['horn', 'dps'], blocks: [
           { step: 'Prio', do: 'Insolence › sawblade › sweep › auto' },
-          'Cast it once the special starts. On cooldown it goes to an auto and is wasted.',
-          { warn: "Don't Venge a sawblade that would phase him. It costs you several [Obligator] hits and makes everyone late to [Tbow]." },
+          'Cast it once the special starts.',
+          'If a sawblade would phase him, hold your Venge.',
           { step: 'Low HP', do: 'Under 60 with a Venge coming: Blood fury on · Saradomin censer for healing around a Venge' },
           { tip: 'Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).' },
           { tip: 'If you are too low to take a Venge, Venge {frz} instead.' },
@@ -620,7 +618,7 @@ registerRaid({
             'Blocking it heals you. At full HP, Heal Other a teammate.',
             'The kill heals 22: leave it to whoever is lowest.' ] },
           { step: 'Purple', do: 'Void Rift: {dps}, or {horn} when DPS tanks → 2× [Asc. crossbows] → [Obligator] straight away for a 1-tick hit', notes: [
-            'Shoot from 5 tiles or closer, or the 1-tick hit fails. Leaving the backstab spot for it is still worth it.',
+            'Shoot from 5 tiles or closer.',
             'Back behind him right after.' ] },
         ]},
         { title: 'Team Specs', blocks: [
@@ -675,7 +673,7 @@ registerRaid({
             '2 hits, then the 2-tick walk to your Soul Fragment: your damage is reduced during it.',
             'Thrall after your 1st ranged hit.' ] },
           { step: 'Melee', do: 'Collect your fragment → melee gear → Surge → [Kisten] → [Obligator]', notes: [
-            'Pray against the Void Blast. A fragment left behind heals him.' ] },
+            'Pray against the Void Blast.' ] },
           { step: 'Again', do: 'If he lives to the next ranged phase, [Tbow] him and repeat' },
           { roles: 'frz', tip: "If he still won't die in time, clear each Void Rift before it blows up." },
           { roles: ['horn', 'dps'], tip: "Void Rifts are {frz}'s job, and only if he won't die in time." },

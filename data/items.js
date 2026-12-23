@@ -72,4 +72,5 @@ registerIcons({
   'ice-barrage':             ['Barrage'],
   'undead-grasp':            ['Undead Grasp'],
   'thrall':                  ['Thrall'],
+  'melee-thrall':            ['m:Thrall'],   // red: write [m:Thrall]
 });

@@ -339,12 +339,13 @@ function registerItems(groups) {
   for (const [type, names] of Object.entries(groups))
     for (const n of names) ITEMS[n.toLowerCase()] = type;
 }
-/* ICONS: item name -> { id, label, big }. Second group has no large render. */
+/* ICONS: item name -> { id, label, big }. Second group has no large render.
+   A name with a colour, 'm:Thrall', is the icon for that coloured tag only. */
 const ICONS = {};
 function registerIcons(items, small = {}) {
   for (const [group, big] of [[items, true], [small, false]])
     for (const [id, names] of Object.entries(group))
-      for (const n of names) ICONS[n.toLowerCase()] = { id, label: names[0], big };
+      for (const n of names) ICONS[n.toLowerCase()] = { id, label: names[0].replace(/^\w+:/, ''), big };
 }
 const iconSrc = (icon, large) => `images/items/${icon.id}${large && icon.big ? '' : '-icon'}.webp`;
 const TYPE_CLASS = { range: 'tag-g', melee: 'tag-m', magic: 'tag-mg', spec: 'tag-y' };
@@ -378,7 +379,8 @@ function inline(src, where, icons) {
   s = s.replace(/\[(?:(g|r|m|mg|y):)?([^\]]+)\]/g, (_, t, name) => {
     let cls = t ? 'tag-' + t : TYPE_CLASS[ITEMS[name.toLowerCase()]];
     if (!cls) { warn(`Unknown item [${name}] in ${where} — add it to data/items.js or give a colour like [y:${name}]`); cls = 'tag-unknown'; }
-    const icon = ICONS[name.toLowerCase().replace(/&#39;/g, "'")];
+    const key = name.toLowerCase().replace(/&#39;/g, "'");
+    const icon = (t && ICONS[`${t}:${key}`]) || ICONS[key];
     if (icon) used.set(icon.id, icon);
     return `<span class="tag ${cls}">${icon && icons ? `<img src="${iconSrc(icon)}" alt="">` : ''}${name}</span>`;
   });
