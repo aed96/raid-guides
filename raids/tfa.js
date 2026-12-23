@@ -104,6 +104,7 @@ registerRaid({
         ]},
         { title: 'Notes', sizes: '3s', blocks: [
           'Orb order: {horn} → {frz} → {dps}.',
+          'Prepot with a chugging barrel, then bank it before entering.',
           { mode: 'casual', strip: false, tip: 'Without an [Obligator], use a [Scythe] instead.' },
           'Install **Better Party Def** (Plugin Hub).',
           { mode: 'efficient', tip: '**Custom Menu Swaps** (Moia): left-click attacks her first. Add under custom swaps: `attack,moia*,quick-use,archive transporter`' },
