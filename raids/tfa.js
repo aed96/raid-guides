@@ -20,7 +20,7 @@
    links an example video of the whole room under the title.
 
    labels: { frz: 'Mage' } on a room renames a role there. sheet: false keeps a
-   room off the one-page sheets.
+   room off the one-page sheets. draft: true hides a room from the site.
 
    sheets: [{ label, url }] links one-page pictures the same way. Redraw them
    after changing a step they show (top of tools/check.mjs).
@@ -421,7 +421,7 @@ registerRaid({
 
     /* ── Dagon'hai (4th room on the other route) ─────────────────────── */
     {
-      id: 'dagonhai', labels: { frz: 'Mage' }, sheet: false, credit: 'dagonhai',
+      id: 'dagonhai', draft: true, labels: { frz: 'Mage' }, sheet: false, credit: 'dagonhai',
       title: ['The', "Dagon'hai"], nav: "Dagon'hai", subtitle: 'Room 4 · instead of Xarth', icon: '📖', group: 'Rooms',
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [

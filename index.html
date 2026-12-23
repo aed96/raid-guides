@@ -131,7 +131,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
    each registration is matched to the entry that loaded it. */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 let registered = null;
-function registerRaid(r) { registered = r; }
+function registerRaid(r) { registered = r; r.rooms = r.rooms.filter(x => !x.draft); }
 
 const grid = document.getElementById('raid-grid');
 grid.innerHTML = RAID_LIST.map(r => `

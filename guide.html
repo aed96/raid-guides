@@ -370,7 +370,7 @@ const iconSrc = (icon, large) => `images/items/${icon.id}${large && icon.big ? '
 const TYPE_CLASS = { range: 'tag-g', melee: 'tag-m', magic: 'tag-mg', spec: 'tag-y' };
 
 let raid = null;
-function registerRaid(r) { raid = r; }
+function registerRaid(r) { raid = r; raid.rooms = r.rooms.filter(x => !x.draft); }
 
 /* Problems found in the content (unknown items/roles/sizes). Logged to the
    console and kept here so a headless check can read them. */
