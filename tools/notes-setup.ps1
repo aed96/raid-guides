@@ -1,5 +1,5 @@
 # One-time setup, per computer, for syncing the git-ignored private notes
-# (CLAUDE.md, .todo, sources/, TFA/) through a separate private GitHub repo.
+# (CLAUDE.md, CONTENT.md, DESIGN.md, .todo, sources/, TFA/) through a separate private GitHub repo.
 # The repo is the site's own address with "-notes" added. Safe to run again.
 #
 #   powershell -ExecutionPolicy Bypass -File tools\notes-setup.ps1
@@ -48,7 +48,7 @@ $n = '!git --git-dir=.notes --work-tree=.'
 Invoke-Git config --global alias.notes-git $n
 Invoke-Git config --global alias.notes-status "$n status --short"
 Invoke-Git config --global alias.notes-get "$n pull --ff-only"
-Invoke-Git config --global alias.notes-save "$n add -A -f -- CLAUDE.md .todo sources TFA && { git --git-dir=.notes --work-tree=. commit -q -m notes || true; } && git --git-dir=.notes --work-tree=. push -q"
+Invoke-Git config --global alias.notes-save "$n add -A -f -- CLAUDE.md CONTENT.md DESIGN.md .todo sources TFA && { git --git-dir=.notes --work-tree=. commit -q -m notes || true; } && git --git-dir=.notes --work-tree=. push -q"
 
 $changed = git notes-status
 if (-not $changed) {

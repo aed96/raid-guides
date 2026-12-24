@@ -16,7 +16,7 @@ Eye-catching, with images of the bosses and weapons from the raid being viewed. 
 
 ## Before you start
 
-Read `CLAUDE.md`, especially the colour system and layout sections, then skim the CSS and renderer in `guide.html`.
+Read `DESIGN.md` (role and brand colours, layout) and the "Combat tags" section of `CONTENT.md`, then skim the CSS and renderer in `guide.html`.
 
 ## Look at it
 
@@ -40,7 +40,7 @@ Open every PNG with Read. Unless you were given a scope, cover: the hub; a short
 ## Constraints
 
 - Images are real game images stored in `images/` and named in the data files (a room, a raid, an item), never hotlinked and never imitations. Every image needs a fallback: a room or item without one must still look finished.
-- The combat tag colours, role colours and the brand-purple rules in `CLAUDE.md` are fixed. If one causes a real problem, describe the problem and leave the decision to the user.
+- The combat tag colours in `CONTENT.md`, and the role colours and brand-purple rules in `DESIGN.md`, are fixed. If one causes a real problem, describe the problem and leave the decision to the user.
 - No build step or new dependencies, and it must work from `file://`.
 - Changes must work for every raid, not one. Don't rewrite strategy content.
 

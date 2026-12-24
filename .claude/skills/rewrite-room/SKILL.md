@@ -9,7 +9,7 @@ One room at a time, for one raid and one size unless the user says otherwise. Al
 
 ## 1. Read first
 
-- `CLAUDE.md` (writing rules, colours, roles) and the format notes at the top of `raids/tfa.js`.
+- `CONTENT.md` (writing rules, item tag colours, roles) and the format notes at the top of `raids/tfa.js`.
 - The room in `raids/<raid>.js`, and how it already reads for each role at that size.
 - The user's notes for it: `sources/<raid>-<size>.txt` (for example `sources/tob-4s.txt`), anything pasted in chat, and for TFA the sheets in `TFA/`. Other clans' files in `sources/` are for comparing strategy only: never copy their wording.
 - `.todo` for decisions already made about this room.
@@ -24,12 +24,12 @@ List, role by role, only what needs a decision:
 - two roles told incompatible things in the same team;
 - anything that would confuse a new player.
 
-Number the questions, quote both sides briefly, and say what you will leave alone (decisions already in `.todo` or `CLAUDE.md`). Wait for the answers. Skipped questions leave those lines unchanged. Add the open questions to `.todo` so a later session can pick them up.
+Number the questions, quote both sides briefly, and say what you will leave alone (decisions already in `.todo` or `CONTENT.md`). Wait for the answers. Skipped questions leave those lines unchanged. Add the open questions to `.todo` so a later session can pick them up.
 
 ## 3. Edit
 
 - Small, targeted edits in the room's existing style. Scope with `sizes` / `roles` / `mode`; write shared content once with a `roles:` list.
-- Follow `CLAUDE.md`: `→ › ·`, en-dash ranges, short step labels, no question-and-answer phrasing, abbreviations, `warn` / `highlight` use, ZCB colour rule, "3s" never "Trio", no size in a section title.
+- Follow `CONTENT.md`: `→ › ·`, en-dash ranges, short step labels, no question-and-answer phrasing, abbreviations, `warn` / `highlight` use, ZCB colour rule, "3s" never "Trio", no size in a section title.
 - Unknown items go in `data/items.js` once, not as inline colours.
 - Leave placeholders the user has parked (tiles, clips) as they are.
 
@@ -44,4 +44,4 @@ Run the `content-reviewer` agent on just this room and size, cold. Pass on to th
 
 ## 6. Hand back
 
-Summarise what changed per role, what is still open, and update `.todo` and the Status section of `CLAUDE.md`. Don't commit or push until the user says so; commit to the branch in use (`wip`) with a message like `ToB: Maiden 4s - freezer S2 calls, MDPS no-N1`.
+Summarise what changed per role, what is still open, and update `.todo`, including its Status section. Don't commit or push until the user says so; commit to the branch in use (`wip`) with a message like `ToB: Maiden 4s - freezer S2 calls, MDPS no-N1`.
