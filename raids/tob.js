@@ -34,7 +34,7 @@ registerRaid({
     '5s': { roles: ['mage', 'mfrz', 'rdps', 'mdps', 'mdps2'], labels: { mage: 'SFrz', mdps: 'MDPS 1' } },
   },
   roleFallback: { mdps2: 'mdps' },
-  /* Casual exists for 4s, and for Maiden and Verzik in 3s, so far. A section with no mode shows in both. Casual follows the clan's standards:
+  /* Casual exists for 4s, and for Maiden, Xarpus and Verzik in 3s, so far. A section with no mode shows in both. Casual follows the clan's standards:
      the same procedure as Efficient, except Bloat (two downs) and Verzik P1 (416), plus basics cards */
   modes: [
     { id: 'casual',    label: 'Casual' },
@@ -821,11 +821,17 @@ registerRaid({
       id: "xarpus", art: 'images/tob/xarpus.webp', focus: '18% 20%', thumb: 'images/tob/xarpus-thumb.webp',
       title: ["", "Xarpus"], icon: "🦇", group: "Rooms",
       sections: [
-        /* 4s: rewritten 2026-12 in the TFA style. 3s and 5s below are still the old text */
-        { title: 'How It Works', sizes: '4s', mode: 'casual', blocks: [
+        /* 4s: rewritten 2026-12 in the TFA style. 5s below is still the old text.
+           3s: rewritten 2026-12-26 from sources/tob-3s.txt and the user's answers */
+        { title: 'How It Works', sizes: ['3s', '4s'], mode: 'casual', blocks: [
           { step: 'P1', do: 'Exhumeds spawn on the floor and heal him → stand on them to block it' },
           { step: 'P2', do: 'He spits acid every 4 ticks' },
           { step: 'P3', do: 'He screeches at about 33% HP and stops spitting', notes: ['8 ticks later he stares at one quarter of the room, then turns to a different one every 8 ticks.', 'Between hits, move into the quarter he is staring at.'] },
+        ]},
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
+          { roles: ['mage', 'mdps'], spec: '1× [Elder Maul] → 1× [Ralos]' },
+          { roles: 'rdps', spec: '1× [Elder Maul] → [Scythe] → [Claw] after the screech', more: {
+              'Defence over 25 after the {mage} and {mdps} specs': 'backup [BGS] right away, before the screech, instead of the [Claw]' } },
         ]},
         { title: 'Spec', sizes: '4s', box: true, blocks: [
           { roles: 'mage', spec: '1× [Elder Maul] → 1× [Ralos]' },
@@ -834,39 +840,32 @@ registerRaid({
           { roles: ['rdps', 'mdps'], spec: '1× [Elder Maul] → [Claw] after the screech', more: {
               '0 mauls landed': 'a 2nd [Elder Maul] instead of the [Claw]' } },
         ]},
+        { title: 'P1 — Exhumed', sizes: '3s', blocks: [
+          { step: 'Position', do: 'Always hold a triangle shape with the other two' },
+        ]},
         { title: 'P1 — Exhumed', sizes: '4s', blocks: [
           { step: 'Start', do: 'Go to your Sotetseg corner' },
           { step: '1st', do: 'Exhumed outside your corner: nudge toward the middle' },
           { step: '2nd', do: 'The closer of the two players who nudged takes it' },
           { step: 'Swap', do: 'The player on the older exhumed takes over the corner that was left empty' },
         ]},
-        { title: 'P2 — Scythe', sizes: '4s', mode: 'casual', blocks: [
+        { title: 'P2 — Scythe', sizes: ['3s', '4s'], mode: 'casual', blocks: [
           { step: 'Hit 1', do: '[Scythe] as you run in' },
           { step: 'Hit 2', do: '[Scythe] next to him' },
           { step: 'Hit 3', do: '[Scythe] as you run out' },
           { step: 'Hit 4 (rag hit)', do: '[Scythe] from the acid tile in front of him → repeat' },
           { highlight: 'Keep count: the hit he screeches on decides how you start P3.' },
         ]},
-        { title: 'P3 — 22121', sizes: '4s', blocks: [
+        { title: 'P3 — 22121', sizes: ['3s', '4s'], blocks: [
           { highlight: 'Each number is how many times you [Scythe] before he turns: 2, 2, 1, 2, 1, then repeat.' },
           { step: 'Hit 1', do: '**22121** right away' },
           { step: 'Hit 2', do: '**21** → **22121**' },
           { step: 'Hit 3', do: '**2121** → **22121**' },
-          { step: 'Hit 4 (rag hit)', do: '[Claw] spec or scratch → **2121** → **22121**', notes: ['The claw is part of the first **2**.'] },
+          { sizes: '3s', roles: ['mage', 'mdps'], step: 'Hit 4 (rag hit)', do: '[Claw] scratch → **2121** → **22121**', notes: ['The claw is part of the first **2**.'] },
+          { sizes: '3s', roles: 'rdps', step: 'Hit 4 (rag hit)', do: '[Claw] spec or scratch → **2121** → **22121**', notes: ['The claw is part of the first **2**.'] },
+          { sizes: '4s', step: 'Hit 4 (rag hit)', do: '[Claw] spec or scratch → **2121** → **22121**', notes: ['The claw is part of the first **2**.'] },
           { roles: 'rdps', step: 'Hit 5', do: '[Asc. crossbows] → **21** → **22121**, same as Hit 2', notes: ['The crossbow hit is part of the first **2**.'] },
           { roles: ['mage', 'mfrz', 'mdps'], step: 'Hit 5', do: '[BP] → **21** → **22121**, same as Hit 2', notes: ['The blowpipe is part of the first **2**.'] },
-        ]},
-        { sizes: "3s", title: "P1 Exhumed", blocks: [
-          { step: "Setup", do: "Form a triangle" },
-        ]},
-        { sizes: "3s", roles: ["mage", "mdps"], title: "Spec Order", blocks: [
-          { step: "Spec", do: "1× [Elder Maul] · 1× [BGS] (1:1)" },
-        ]},
-        { sizes: "3s", roles: "mfrz", blocks: [
-          { placeholder: "NFrz role not in 3s", text: "Use Mage role instead" },
-        ]},
-        { sizes: "3s", roles: "rdps", title: "Spec Order", blocks: [
-          { step: "Spec", do: "1× [Elder Maul] · [Scythe] (1:0)", notes: ["If 0 or 1 mauls hit after your first hit — 1 more [Scythe] before BGS. If 2 mauls hit — [BGS]. If 3 mauls hit — hold BGS, only re-BGS if def > 25."] },
         ]},
         { sizes: "5s", title: "P1 Exhumed", blocks: [
           { step: "Setup", do: "Stay in your corner all of P1 · floater = whoever was middle at Sote" },
@@ -889,7 +888,7 @@ registerRaid({
         { sizes: "5s", roles: "mdps", title: "Spec Order (Meleers)", blocks: [
           { step: "Spec", do: "1× [Elder Maul] — post-screech" },
         ]},
-        { notSizes: "4s", title: "P3 — 22121 Pattern", blocks: [
+        { sizes: "5s", title: "P3 — 22121 Pattern", blocks: [
           { step: "Hit 1", do: "Instantly **22121**" },
           { step: "Hit 2", do: "Do **21** before **22121**" },
           { step: "Hit 3", do: "Do **2121** before **22121**" },
