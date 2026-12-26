@@ -34,7 +34,7 @@ registerRaid({
     '5s': { roles: ['mage', 'mfrz', 'rdps', 'mdps', 'mdps2'], labels: { mage: 'SFrz', mdps: 'MDPS 1' } },
   },
   roleFallback: { mdps2: 'mdps' },
-  /* Casual exists for 4s, and for Maiden, Sotetseg, Xarpus and Verzik in 3s, so far. A section with no mode shows in both. Casual follows the clan's standards:
+  /* Casual exists for 4s, and for every 3s room but Nylocas, so far. A section with no mode shows in both. Casual follows the clan's standards:
      the same procedure as Efficient, except Bloat (two downs) and Verzik P1 (416), plus basics cards */
   modes: [
     { id: 'casual',    label: 'Casual' },
@@ -321,12 +321,31 @@ registerRaid({
       id: "bloat", art: 'images/tob/bloat.webp', focus: '50% 22%', thumb: 'images/tob/bloat-thumb.webp',
       title: ["Pestilent", "Bloat"], nav: "Bloat", icon: "🪲", group: "Rooms",
       sections: [
-        /* 4s: rewritten 2026-12 in the TFA style. 3s and 5s below are still the old text */
-        { title: 'How It Works', sizes: '4s', mode: 'casual', blocks: [
+        /* 4s: rewritten 2026-12 in the TFA style. 5s below is still the old text.
+           3s: rewritten 2026-12-26 from sources/tob-3s.txt and the user's answers; two downs in both modes */
+        { title: 'How It Works', sizes: ['3s', '4s'], mode: 'casual', blocks: [
           { step: 'Walk', do: 'He walks laps around the pillar and can turn around after his 3rd corner' },
           { step: 'Flies', do: 'He sends flies at anyone in his line of sight, in front or behind → keep the pillar between you', notes: ['Take each corner 1 tile at a time, so you can step back if he turns.'] },
           { step: 'Limbs', do: 'Shadows show where limbs fall → click every tick to walk around them', notes: ['A tile that was just hit is safe for the next set.'] },
           { step: 'Down', do: 'He stops for 32 ticks, then stomps', notes: ['The lights on his back go dark when he goes down, and flash again before the stomp.'] },
+        ]},
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
+          { spec: '2× [Chally] on the 1st down → [Claw] on the 2nd down', more: {
+              'Late on the 1st down': '[Claw] → [Chally] on the 1st down, [Chally] on the 2nd down' } },
+        ]},
+        { title: 'Entry', sizes: '3s', blocks: [
+          { step: 'Pre', do: 'Eat your anglers on the way', notes: ['Boost back to 118 if Maiden drained you.'] },
+          { roles: ['rdps', 'mdps'], step: 'SBS', do: 'Red-X the door and Spellbook Swap' },
+          { step: 'Walk', do: '[ZCB rag] him on the corners until he goes down' },
+        ]},
+        { title: '1st Down', sizes: '3s', blocks: [
+          { step: 'DPS', do: '[Chally] → 4× [Scythe] → [Chally]' },
+          { step: 'Late', do: '[Claw] → 3× [Scythe] → [Chally]' },
+          { step: 'Out', do: 'Run before he stomps → back behind the pillar' },
+        ]},
+        { title: '2nd Down', sizes: '3s', blocks: [
+          { step: 'DPS', do: '[Claw] → [Scythe] until dead' },
+          { step: 'Late on 1st', do: '[Chally] to finish him' },
         ]},
         { title: 'Spec', sizes: '4s', mode: 'casual', box: true, blocks: [
           { spec: '2× [Chally] on the 1st down → [Claw] on the 2nd down' },
@@ -367,23 +386,15 @@ registerRaid({
           { step: '<10%', do: 'His head starts moving: stay and finish him' },
           { step: '10%+', do: 'His head starts moving: run' },
         ]},
-        { notSizes: "4s", title: "General Notes — All Roles", box: true, blocks: [
+        { sizes: "5s", title: "General Notes — All Roles", box: true, blocks: [
           "**Travel** Eat anglers on the way to free inventory space",
           "**Boost** Make sure you are 118 if drained at Maiden",
           "**SBS** Red-X the door on the way in and cast SBS",
           "**1D threshold** Stay if Bloat is below 10% when head starts moving — tickeat allows an extra swing",
           "**Plugin** Phoenix Necklace Jingle (RuneLite) — plays sound on neck proc",
         ]},
-        { sizes: "3s", roles: "mage", title: "All roles enter together", blocks: [
-          { step: "Entry", do: "[ZCB Auto] on corners" },
-          { step: "Down", do: "4× [Scythe] → [Chally Spec]", notes: ["If late: 3× [Scythe] → [Chally] instead. Claw spec if further behind."] },
-        ]},
         { sizes: "5s", roles: "mage", blocks: [
           { placeholder: "Coming Soon", text: "5s Bloat · Mage write-up" },
-        ]},
-        { sizes: "3s", roles: ["mfrz", "rdps", "mdps"], title: "All roles enter together", blocks: [
-          { step: "Entry", do: "[ZCB Auto] on corners" },
-          { step: "Down", do: "4× [Scythe] → [Chally Spec]", notes: ["If late: 3× [Scythe] → [Chally]. Claw spec if further behind."] },
         ]},
         { sizes: "5s", roles: "mfrz", blocks: [
           { placeholder: "Coming Soon", text: "5s Bloat · NFrz write-up" },
