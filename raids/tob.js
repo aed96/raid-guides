@@ -34,7 +34,7 @@ registerRaid({
     '5s': { roles: ['mage', 'mfrz', 'rdps', 'mdps', 'mdps2'], labels: { mage: 'SFrz', mdps: 'MDPS 1' } },
   },
   roleFallback: { mdps2: 'mdps' },
-  /* Casual exists for 4s, and for Verzik in 3s, so far. A section with no mode shows in both. Casual follows the clan's standards:
+  /* Casual exists for 4s, and for Maiden and Verzik in 3s, so far. A section with no mode shows in both. Casual follows the clan's standards:
      the same procedure as Efficient, except Bloat (two downs) and Verzik P1 (416), plus basics cards */
   modes: [
     { id: 'casual',    label: 'Casual' },
@@ -93,25 +93,27 @@ registerRaid({
       id: "maiden", art: 'images/tob/maiden.webp', focus: '50% 8%', thumb: 'images/tob/maiden-thumb.webp',
       title: ["Maiden", "of Sugadinti"], nav: "Maiden", icon: "⚔", group: "Rooms",
       sections: [
-        /* 4s: rewritten 2026-12 in the TFA style. 3s and 5s below are still the old text */
+        /* 4s: rewritten 2026-12 in the TFA style. 5s below is still the old text */
         /* Casual adds these two cards; the procedure below them is the same in both modes (the user, 2026-12-22) */
-        { title: 'How It Works', sizes: '4s', mode: 'casual', blocks: [
+        { title: 'How It Works', sizes: ['3s', '4s'], mode: 'casual', blocks: [
           { step: 'Aggro', do: 'She attacks the closest player every 10 ticks', notes: [
             'The tiles along her north and east sides count as 1 tile closer than her south and west sides.',
             'At the same distance, she picks whoever is higher in orb order.' ] },
           { step: 'Hit', do: 'Magic damage → pray mage to halve it', notes: ['It can also drain your stats.'] },
           { step: 'Blood', do: 'Some attacks throw blood on the floor → move 3 tiles', notes: ['Standing in it makes a blood spawn more likely.', 'Keep the north-east corner clear.'] },
-          { step: 'Crabs', do: 'At 70%, 50% and 30% HP, 8 crabs spawn and walk to her', notes: ['Each one that reaches her heals her for double the HP it has left.'] },
+          { sizes: '3s', step: 'Crabs', do: 'At 70%, 50% and 30% HP, crabs spawn and walk to her', notes: ['Each one that reaches her heals her for double the HP it has left.'] },
+          { sizes: '4s', step: 'Crabs', do: 'At 70%, 50% and 30% HP, 8 crabs spawn and walk to her', notes: ['Each one that reaches her heals her for double the HP it has left.'] },
           { step: 'Names', do: 'S1, S2, S3 in the south · N1, N2, N3 in the north · 4s on both sides', notes: ['Which ones spawn is random.'] },
         ]},
-        { title: 'Tanking', sizes: '4s', mode: 'casual', blocks: [
+        { title: 'Tanking', sizes: ['3s', '4s'], mode: 'casual', blocks: [
           { roles: 'rdps', step: 'Spot', do: 'Her south-east corner' },
           { roles: 'mdps', step: 'Spot', do: 'Her north-east corner' },
           { roles: 'rdps', step: 'Venge', do: 'Yours is up: walk to her east side → take the hit with prayer off → back south' },
           { roles: 'mdps', step: 'Venge', do: 'Yours is up: take the hit with prayer off · otherwise step back for {rdps}' },
           { roles: ['rdps', 'mdps'], step: 'Prayer', do: 'Pray mage when your Venge is down, you are low, or crabs are about to spawn', notes: ['A Venge does nothing if the crabs spawn at the same time.'] },
           { roles: ['mage', 'mfrz'], step: 'After 30s', do: 'Tank her from the front row' },
-          { roles: ['rdps', 'mdps'], step: 'After 30s', do: 'Stay off the front row · Venge and Heal Other the freezers' },
+          { sizes: '3s', roles: ['rdps', 'mdps'], step: 'After 30s', do: 'Stay off the front row · Venge and Heal Other {mage}' },
+          { sizes: '4s', roles: ['rdps', 'mdps'], step: 'After 30s', do: 'Stay off the front row · Venge and Heal Other the freezers' },
         ]},
         { title: 'Spec', sizes: '4s', box: true, blocks: [
           { roles: 'mage', spec: '[Ralos] → Surge → [ZCB Spec] to push the 50s or the 30s', more: { 'Defence over 60': 'send a backup [Ralos]' } },
@@ -173,22 +175,64 @@ registerRaid({
           { step: 'Venge', do: 'Off cooldown · rotate as needed' },
           { step: 'Heal Other', do: 'As needed' },
         ]},
-        { sizes: "3s", roles: "mage", title: "Entry", blocks: [
-          { step: "Entry", do: "[Tbow] (accurate) → [Ralos Spec] + Surge → [Tbow] (accurate)", notes: ["This puts you 2 ticks behind ranger/mdps — projectile travel time means your hit lands the same tick as the scythes, critical for consistent procs."] },
+        /* 3s: rewritten 2026-12-26 from sources/tob-3s.txt and the user's answers */
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
+          { roles: 'mage', spec: '[Ralos] → Surge → [ZCB Spec] to push the 50s or the 30s', more: { 'Defence over 60': 'send a backup [Ralos] → [Claw] Maiden on the 30s' } },
+          { roles: 'rdps', spec: '[Elder Maul] on entry + Surge → [ZCB Spec] Maiden after the 70s crabs' },
+          { roles: 'mdps', spec: "[Ralos] on entry + Surge → [Dinh's] the 70s S1 on the 50s → [Claw] or [ZCB Spec] on the 30s" },
         ]},
-        { sizes: "3s", roles: "mage", title: "70s Proc", blocks: [
-          { step: "Freeze", do: "Prio: S1 → S2 → N2", notes: ["If no S1 and S2 exists — first tick the S2. Ping teammates if late.", "If no S1 and no S2 — freeze N2 a tick late and eye fill."] },
-          { step: "DPS", do: "[Tbow] until 50s proc", tips: ["If 50s looks doomed, ZCB early to ensure an 18-tick 50s proc"] },
+        { title: 'Entry', sizes: '3s', blocks: [
+          { roles: ['rdps', 'mdps'], step: 'Pre', do: 'Spellbook Swap before entering' },
+          { roles: 'mage', step: 'Start', do: '[Tbow] on accurate → [Ralos] + Surge → [Tbow] on accurate → [Tbow] until 70s' },
+          { roles: 'rdps', step: 'Start', do: '[Tbow] → [Elder Maul] + Surge · [Thrall] as soon as possible' },
+          { roles: 'mdps', step: 'Start', do: '[Tbow] → [Ralos] + Surge · [Thrall] as soon as possible' },
+          { roles: ['rdps', 'mdps'], step: 'Setup', do: '1st [Scythe] after Maiden attacks: Spellbook Swap → [Death Charge]' },
+          { roles: ['rdps', 'mdps'], step: 'DPS', do: '[Scythe] Maiden until 70s' },
         ]},
-        { sizes: "3s", roles: "mage", title: "50s Proc", blocks: [
-          { step: "Freeze", do: "Same freeze priority · tick fill on clump" },
-          { step: "Push", do: "After freezing 4s: [Barrage] clump once → [ZCB Spec]", notes: ["After ZCB: pre-click clump to barrage again if crabs don't spawn."] },
+        { title: 'Crab Procedure', sizes: '3s', roles: ['rdps', 'mdps'], blocks: [
+          { step: 'Look', do: 'Check which crabs spawned before you pick one' },
+          { step: 'N1', do: '[Scythe] it while you decide if N2 needs a hit' },
+          { step: 'N2', do: 'Step back on your [Scythe] XP drop to reach it without losing ticks' },
+          { step: 'No N1', do: '[Scythe] N2 twice', notes: ['You can take the 2nd hit next to Maiden, so the 3rd splat lands on her.'] },
         ]},
-        { sizes: "3s", roles: "mage", title: "30s Proc", blocks: [
-          { step: "Freeze", do: "Same freeze priority" },
-          { step: "DPS", do: "[Scythe] until dead · if Bu-Ralos'd → [Claw] Maiden" },
-          { warn: "Do NOT stand south of Maiden — you need to take venges off prayer" },
-          "Can stack S2 with no 3s and eye fill to clump S2 in a 124 spawn",
+        { title: '70s Proc', sizes: '3s', blocks: [
+          { roles: 'mage', step: 'Freeze', do: 'S1 → S2 → N2 → 3s → 4s', notes: [
+            'No S1: freeze S2 on its 1st tick. Ping your team if you are late.',
+            'No S1 or S2: freeze N2 1 tick late, with an [Ayak] to fill.',
+            'No 3s: you can stack S2, then [Ayak] to fill and clump it.' ] },
+          { roles: 'mage', step: 'DPS', do: '[Tbow] Maiden until 50s', notes: ['If the 50s looks late: [ZCB Spec] early to push an 18s.'] },
+          { roles: ['rdps', 'mdps'], step: 'Crabs', do: 'Crab procedure' },
+          { roles: 'rdps', step: 'Push', do: 'Right after the crabs: [ZCB Spec] Maiden to push a 15s or faster' },
+          { roles: ['rdps', 'mdps'], step: 'DPS', do: '[Scythe] Maiden until 50s' },
+        ]},
+        { title: '50s Proc', sizes: '3s', blocks: [
+          { roles: 'mage', step: 'Freeze', do: 'Same order as the 70s · [Ayak] the clump to fill' },
+          { roles: 'mage', step: 'Push', do: 'After the 4s: [Barrage] the clump once → [ZCB Spec] Maiden to push an 18s', notes: [
+            "Then pre-click the clump, to barrage it again if the 30s crabs don't spawn.",
+            'If you already used your ZCB on the 70s: [Tbow] Maiden instead.' ] },
+          { roles: 'rdps', step: 'Crabs', do: '50s crabs about to leak → N2 from the 70s or 50s', notes: [
+            'Leave the south crabs to {mdps}.',
+            'No N1, but N2 and a 70s S1: [Scythe] N2 twice.' ] },
+          { roles: 'rdps', step: 'Push', do: '[Scythe] Maiden to push an 18s' },
+          { roles: 'mdps', step: 'Crabs', do: "Crab procedure → [Dinh's] the 70s S1 as it walks in", notes: ["Your [Dinh's] tile depends on which crabs spawned.", "On an 18s 50s: [Scythe] N1 → [Dinh's] S1 as it walks in."] },
+          { roles: 'mdps', step: 'Then', do: 'Kill the remaining crabs for [Death Charge]' },
+          { roles: 'mdps', step: 'DPS', do: '[Scythe] Maiden until 30s' },
+        ]},
+        { title: '30s Proc', sizes: '3s', blocks: [
+          { roles: 'mage', step: 'Freeze', do: 'Same order as the 70s' },
+          { roles: 'mage', step: 'Backup sent', do: '[Claw] Maiden' },
+          { roles: 'rdps', step: 'Claw', do: 'If {mdps} has a [Claw]: stay on Maiden and leave N1 to them', notes: ["Check {mdps}'s spec in the party hub."] },
+          { roles: 'rdps', step: 'No Claw', do: 'Crab procedure with {mdps}' },
+          { roles: 'rdps', step: 'Both 1s + 2s', do: '[Scythe] N2 once, even if {mdps} has a [Claw] → again if it is over 20 HP' },
+          { roles: 'mdps', step: 'ZCB ready', do: 'After 2 [Death Charge] kills: crab procedure → [ZCB Spec] Maiden, instead of the [Claw]' },
+          { roles: 'mdps', step: 'ZCB not back', do: '[Claw] N1', notes: ['No N1 and N2 is leaking: [Claw] N2 instead.'] },
+          { roles: 'mdps', step: 'Both 1s + 2s', do: '[Claw] N1 → if N2 is over 50 HP, [Scythe] it with {rdps}' },
+          { step: 'DPS', do: '[Scythe] Maiden until dead' },
+          { roles: 'mage', step: 'Venge', do: 'When Venged, take the hit with prayer off' },
+        ]},
+        { title: 'Venge', sizes: '3s', roles: ['rdps', 'mdps'], blocks: [
+          { step: 'Venge', do: 'Off cooldown · rotate as needed' },
+          { step: 'Heal Other', do: '{mage} as needed' },
         ]},
         { sizes: "5s", roles: "mage", title: "SFrz (South Freeze)", blocks: [
           { highlight: "If NFrz is late: catch 3s on 70s/50s, 4s on 30s" },
@@ -224,59 +268,6 @@ registerRaid({
         ]},
         { sizes: "5s", roles: "mfrz", title: "30s Proc", blocks: [
           { step: "Freeze", do: "S1 → N2 → 3s → hit boss" },
-        ]},
-        { sizes: "3s", roles: "rdps", title: "Notes", blocks: [
-          { highlight: "Cast SBS before entering. Do NOT cast Death Charge before entering" },
-          { highlight: "Venge off cooldown · flinch so MDPS can proc veng" },
-          "Look at crab spawn before deciding which crabs to hit",
-          "Be ready to flinch back on scythe EXP drop to reach N2 without losing ticks",
-          "Swing on N1 if it spawns while deciding whether to hit N2",
-          "On no-N1 + N2 spawn: can scythe N2 twice. Can also scythe N2 while standing next to boss on 2nd hit for 3rd scythe hitsplat on Maiden",
-        ]},
-        { sizes: "3s", roles: "rdps", title: "Entry", blocks: [
-          { step: "Entry", do: "[Tbow] → [Elder Maul Spec] + Surge · summon thrall ASAP" },
-          { step: "Setup", do: "On first scythe after Maiden attacks: SBS → Death Charge" },
-          { step: "DPS", do: "[Scythe] Maiden until 70s" },
-        ]},
-        { sizes: "3s", roles: "rdps", title: "70s Proc", blocks: [
-          { step: "Crabs", do: "General crab procedure" },
-          { step: "Push", do: "[ZCB Spec] right after hitting crabs — push for 15s 50s proc ideally" },
-          { step: "DPS", do: "[Scythe] Maiden until 50s" },
-        ]},
-        { sizes: "3s", roles: "rdps", title: "50s Proc", blocks: [
-          { highlight: "Prioritize damaging Maiden to push 18s 30s proc — melee is Dinhs'ing for Death Charge" },
-          { step: "General", do: "Handle leaking 50s crabs → N2 (70s/50s crab) → [Scythe] Maiden · let melee handle south crabs", notes: ["Example: 50s proc with no N1, N2 + 70s S1 — scythe N2 twice."] },
-        ]},
-        { sizes: "3s", roles: "rdps", title: "30s Proc", blocks: [
-          { step: "With melee claw", do: "Stay on Maiden · ignore N1" },
-          { step: "1122 spawn", do: "[Scythe] N2 once · rescythe if above 20 HP" },
-          { step: "No melee claw", do: "General crab procedure with MDPS" },
-        ]},
-        { sizes: "3s", roles: "mdps", title: "Notes", blocks: [
-          { highlight: "Cast SBS before entering. Do NOT cast Death Charge before entering · venge off cooldown" },
-          "Look at crab spawn before deciding which crabs to hit",
-          "Be ready to flinch back on scythe EXP drop to reach N2 without losing ticks",
-          "Swing N1 if it spawns while deciding whether to hit N2",
-          "On no-N1 + N2 spawn: can scythe N2 twice. Can also scythe N2 next to boss on 2nd hit for 3rd hitsplat",
-        ]},
-        { sizes: "3s", roles: "mdps", title: "Entry", blocks: [
-          { step: "Entry", do: "[Tbow] → [Elder Maul Spec] + Surge · summon thrall ASAP" },
-          { step: "Setup", do: "On first scythe after Maiden attacks: SBS → Death Charge" },
-          { step: "DPS", do: "[Scythe] Maiden until 70s proc" },
-        ]},
-        { sizes: "3s", roles: "mdps", title: "70s Proc", blocks: [
-          { step: "Crabs", do: "General crab procedure" },
-          { step: "DPS", do: "[Scythe] Maiden until 50s" },
-        ]},
-        { sizes: "3s", roles: "mdps", title: "50s Proc", blocks: [
-          { step: "Crabs", do: "General crab procedure · Dinhs tile changes based on crab spawns", notes: ["Ideally Dinhs the 70s S1 at 24 as it walks in.", "Example — 18s 50s proc: scythe N1 → Dinhs S1 as it walks in."] },
-          { step: "Push", do: "Kill remaining crabs → [Scythe] Maiden until 30s proc", notes: ["Death Charge for ZCB skip is important here."] },
-        ]},
-        { sizes: "3s", roles: "mdps", title: "30s Proc", blocks: [
-          { step: "Crabs", do: "General crab procedure" },
-          { step: "ZCB regen", do: "[Claw] N1 · if no N1 and N2 leaking → [Claw] N2 instead" },
-          { step: "1122 spawn", do: "[Claw] N1 → check N2 HP · if over 50 → [Scythe] with ranger" },
-          { step: "Double DC", do: "General crab procedure → [ZCB Spec] → [Scythe] until dead" },
         ]},
         { sizes: "5s", roles: "rdps", title: "Notes", blocks: [
           { highlight: "SBS to avoid thrall or veng proc on 70s · stay south before 50s proc — let meleers tank" },
