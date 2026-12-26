@@ -34,7 +34,7 @@ registerRaid({
     '5s': { roles: ['mage', 'mfrz', 'rdps', 'mdps', 'mdps2'], labels: { mage: 'SFrz', mdps: 'MDPS 1' } },
   },
   roleFallback: { mdps2: 'mdps' },
-  /* Casual exists for 4s, and for Maiden, Xarpus and Verzik in 3s, so far. A section with no mode shows in both. Casual follows the clan's standards:
+  /* Casual exists for 4s, and for Maiden, Sotetseg, Xarpus and Verzik in 3s, so far. A section with no mode shows in both. Casual follows the clan's standards:
      the same procedure as Efficient, except Bloat (two downs) and Verzik P1 (416), plus basics cards */
   modes: [
     { id: 'casual',    label: 'Casual' },
@@ -735,13 +735,21 @@ registerRaid({
       id: "sotetseg", art: 'images/tob/sotetseg.webp', focus: '22% 70%', thumb: 'images/tob/sotetseg-thumb.webp',
       title: ["", "Sotetseg"], icon: "👁", group: "Rooms",
       sections: [
-        /* 4s: rewritten 2026-12 in the TFA style. 3s and 5s below are still the old text */
-        { title: 'How It Works', sizes: '4s', mode: 'casual', blocks: [
+        /* 4s: rewritten 2026-12 in the TFA style. 5s below is still the old text.
+           3s: rewritten 2026-12-26 from sources/tob-3s.txt and the user's answers */
+        { title: 'How It Works', sizes: ['3s', '4s'], mode: 'casual', blocks: [
           { step: 'Phases', do: 'P1 → maze → P2 → maze → P3' },
           { step: 'Runner', do: 'One player is chosen to run the real maze → take the shortest path, moving every tick' },
           { step: 'Everyone else', do: 'Follow the same tiles', notes: ['A wrong tile damages you and the team.'] },
           { step: 'Timing', do: 'The room runs on a 4-tick count: 0, 1, 2, 3', notes: ['The maze only disappears on 0, once everyone is off it. That is why you step off on 3.'] },
           { step: 'Last rows', do: 'Be on the 2nd last row before you step off', notes: ['Someone is behind: wait for them, or finish the real path.'] },
+        ]},
+        { title: 'Spec', sizes: '3s', box: true, blocks: [
+          { roles: 'mage', spec: '[Elder Maul] as backup on P1 or P2 → [Elder Maul] on P3', more: {
+              'P1 backup': 'if your Shadow Barrage or the {mdps} maul misses',
+              'P2 backup': 'if a maul misses and you did not maul on P1' } },
+          { roles: 'rdps', spec: '[Elder Maul] on P2 and P3' },
+          { roles: 'mdps', spec: '[Elder Maul] on P1 and P2' },
         ]},
         { title: 'Spec', sizes: '4s', box: true, blocks: [
           { roles: 'mage', spec: '[Elder Maul] on P1 and P3' },
@@ -750,15 +758,16 @@ registerRaid({
           { roles: 'rdps', spec: '[Elder Maul] on P2 and P3' },
           { roles: 'mdps', spec: '[Elder Maul] on P1 and P2' },
         ]},
-        { title: 'Boss', sizes: '4s', blocks: [
+        { title: 'Boss', sizes: ['3s', '4s'], blocks: [
           { roles: ['rdps', 'mdps'], step: 'Pre', do: 'Spellbook Swap before entering' },
           { roles: 'rdps', step: 'Start', do: 'Prefire with [Tbow] on accurate → [Scythe] → [Thrall]' },
           { roles: 'mdps', step: 'Start', do: 'Prefire with [Tbow] on rapid → [Scythe] → [Thrall]' },
-          { roles: ['mage', 'mfrz'], step: 'Start', do: 'Prefire with [Tbow] on rapid → [Scythe]' },
+          { sizes: '3s', roles: 'mage', step: 'Start', do: 'Shadow Barrage as you run in → [Scythe]' },
+          { sizes: '4s', roles: ['mage', 'mfrz'], step: 'Start', do: 'Prefire with [Tbow] on rapid → [Scythe]' },
           { roles: ['rdps', 'mdps'], step: 'Venge', do: 'Venge yourself · if you are low HP, Venge a teammate' },
           { roles: ['rdps', 'mdps'], step: 'Heal Other', do: 'Teammates who already have a Venge', notes: ['If you are Venged and high HP, take your Venge first.'] },
         ]},
-        { title: 'Maze', sizes: '4s', blocks: [
+        { title: 'Maze', sizes: ['3s', '4s'], blocks: [
           { step: 'Right side', do: 'Run right away' },
           { step: 'Left side', do: 'Wait 2 ticks on the 1st tile → run' },
           { step: 'On the way', do: 'Eat sharks' },
@@ -768,12 +777,9 @@ registerRaid({
           { step: 'End', do: 'Everyone steps off on tick 3' },
           'Tiles to run to: to be added.',
         ]},
-        { notSizes: "4s", title: "General — All Roles", box: true, blocks: [
+        { sizes: "5s", title: "General — All Roles", box: true, blocks: [
           "**Entry** SBS before entering the room",
           "**Prefire** Ranger: accurate [Tbow] or [ZCB rag] · everyone else: rapid [Tbow]",
-        ]},
-        { sizes: "3s", roles: "mage", blocks: [
-          { maul: "13", label: "Elder Maul" },
         ]},
         { sizes: "5s", roles: "mage", blocks: [
           { maul: "Backup", label: "Elder Maul" },
@@ -785,29 +791,23 @@ registerRaid({
         { sizes: "5s", roles: "mfrz", blocks: [
           { maul: "23", label: "Elder Maul" },
         ]},
-        { sizes: "3s", roles: "rdps", blocks: [
-          { maul: "23", label: "Elder Maul" },
-        ]},
         { sizes: "5s", roles: "rdps", blocks: [
           { maul: "2nd Backup", label: "Elder Maul" },
         ]},
         { sizes: "5s", roles: "rdps", title: "2nd Backup Role", blocks: [
           { highlight: "If both melees land P1 maul — [ZCB Spec] instead" },
         ]},
-        { sizes: "3s", roles: "mdps", blocks: [
-          { maul: "12", label: "Elder Maul" },
-        ]},
         { sizes: "5s", roles: "mdps", blocks: [
           { maul: "M1: 12  ·  M2: 13", label: "Elder Maul" },
         ]},
-        { notSizes: "4s", title: "General Combat", blocks: [
+        { sizes: "5s", title: "General Combat", blocks: [
           { step: "Setup", do: "Summon thrall after first [Scythe]" },
           { step: "Veng", do: "Veng as much as possible" },
           "Lunar roles can **Heal Other** to let others take venges if below 50 HP",
           "If another lunar has the death ball and lacks tickeats — they can stall with SBS, Heal Other them to save",
           { warn: "If your hammer is late — do NOT send it. Mager will backup the missed maul" },
         ]},
-        { notSizes: "4s", title: "Maze", blocks: [
+        { sizes: "5s", title: "Maze", blocks: [
           { step: "Follow", do: "Run to the tile shown · everything on right side = instant run" },
           { step: "Left side", do: "Wait 2 ticks · wait on the **1st tile**, NOT the 3rd" },
           "Pre-equip Maul if speccing · eat sharks for next phase venges",
