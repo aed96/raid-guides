@@ -16,6 +16,10 @@
    node tools/check.mjs sheet <out.png> <raid> <size> standards
      Draws its Procedure Standards sheet instead (text: tools/standards-<raid>.js).
 
+   node tools/check.mjs coverage [<raid>]
+     Shows what is written for every size x role x room x mode, draft rooms
+     included. A report, not a test: gaps don't fail it.
+
    Uses Chrome, or Edge if there is no Chrome. Set CHROME to the browser's
    path if neither is found. */
 
@@ -164,6 +168,72 @@ async function sweep(b) {
   process.exitCode = 1;
 }
 
+/* Runs inside the page: how much of each view is written. Scoping and the
+   "Same as" fallback are the guide's own functions, so this can't disagree
+   with what a reader sees. Takes the unfiltered raid: drafts count too. */
+const COVERAGE = `(() => {
+  const gaps = b => b.placeholder ? [true] : b.gear ? Object.values(b.slots || {}).map(src => !src) : [false];
+  const views = [];
+  for (const [size, s] of Object.entries(raid.sizes)) for (const room of raid.rooms)
+    for (const role of s.roles) for (const mode of (raid.modes || [{}])) {
+      Object.assign(state, { size, role, room: room.id, mode: mode.id });
+      const as = shownRole(room);
+      const parts = room.sections.filter(sec => inScope(sec, as))
+        .flatMap(sec => sec.blocks.filter(b => typeof b === 'string' || inScope(b, as))).flatMap(gaps);
+      const written = parts.includes(false), missing = parts.includes(true);
+      views.push({ size, room: room.nav || room.title.join(' ').trim(), draft: !!room.draft, role: roleLabel(role, size), roleId: role,
+        mode: mode.label, sameAs: as === role ? null : roleLabel(as, size),
+        status: written ? (missing ? 'part' : 'written') : missing ? 'placeholder' : 'empty' });
+    }
+  return { name: raid.name, modes: (raid.modes || []).map(m => m.label), views };
+})()`;
+
+async function coverage(b, [only]) {
+  const MARK = { written: '#', part: '~', placeholder: 'o', empty: '-' };
+  const unique = list => [...new Set(list)];
+  await b.go('index.html');
+  const raids = (await b.evaluate('RAID_LIST')).filter(r => !only || r.id === only);
+  if (!raids.length) throw new Error(`No raid called "${only}"`);
+  console.log('#  written             ~  part: some of it written, plus a "Coming soon"');
+  console.log('o  placeholder only    -  empty: nothing for this view');
+  console.log('=  in front: no write-up of its own, shows another role\'s ("Same as ...")');
+  for (const r of raids) {
+    await b.go(`guide.html?raid=${r.id}`);
+    // The guide drops draft rooms as it registers a raid: register it again with them in
+    await b.evaluate(`new Promise((ok, bad) => {
+      registerRaid = r => { raid = r; };
+      const s = document.createElement('script');
+      s.src = ${JSON.stringify(r.file)}; s.onload = () => ok(true); s.onerror = () => bad(new Error('Could not load ' + s.src));
+      document.head.appendChild(s);
+    })`);
+    const { name, modes, views } = await b.evaluate(COVERAGE);
+    for (const size of unique(views.map(v => v.size))) {
+      const here = views.filter(v => v.size === size);
+      const roles = unique(here.map(v => v.roleId));
+      const label = id => here.find(v => v.roleId === id && !v.draft).role;
+      console.log(`\n${name} ${size}${modes.length > 1 ? `   (each pair: ${modes.join(', ')})` : ''}`);
+      console.log(' '.repeat(22) + roles.map(id => label(id).padEnd(10)).join('').trimEnd());
+      for (const room of unique(here.map(v => v.room))) {
+        const row = here.filter(v => v.room === room);
+        console.log('  ' + (room + (row[0].draft ? ' [draft]' : '')).padEnd(20) + roles.map(id =>
+          row.filter(v => v.roleId === id).map(v => (v.sameAs ? '=' : ' ') + MARK[v.status]).join(' ').padEnd(10)).join('').trimEnd());
+      }
+    }
+    // Every view is on exactly one line: fallbacks and drafts are not mixed into the rest
+    const count = list => Object.keys(MARK).map(k => `${list.filter(v => v.status === k).length} ${k}`).join(', ');
+    const live = views.filter(v => !v.draft), draft = views.filter(v => v.draft);
+    const own = live.filter(v => !v.sameAs), same = live.filter(v => v.sameAs);
+    console.log(`\n${name}: ${views.length} views`);
+    console.log(`  Own write-up: ${own.length} (${count(own)})`);
+    for (const as of unique(same.map(v => v.sameAs))) {
+      const list = same.filter(v => v.sameAs === as);
+      console.log(`  Same as ${as}: ${list.length} (${count(list)})`);
+    }
+    if (draft.length) console.log(`  Draft rooms, hidden from the site: ${draft.length} (${count(draft)})`);
+  }
+  if (b.errors.length) throw new Error([...new Set(b.errors)].join('\n'));
+}
+
 async function shots(b, [outdir, dims, ...views]) {
   const full = views[0] === 'full' && views.shift();
   const [w, h] = (dims || '').split('x').map(Number);
@@ -196,7 +266,7 @@ async function sheet(b, [out, id, size, mode = '']) {
 }
 
 const [cmd, ...args] = process.argv.slice(2);
-const COMMANDS = { shot: shots, sheet };
+const COMMANDS = { shot: shots, sheet, coverage };
 if (cmd && !COMMANDS[cmd]) { console.error(`Unknown command "${cmd}" - see the top of tools/check.mjs`); process.exit(2); }
 const browser = await openBrowser();
 try { await (cmd ? COMMANDS[cmd](browser, args) : sweep(browser)); }

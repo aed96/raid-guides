@@ -34,7 +34,7 @@ registerRaid({
     '5s': { roles: ['mage', 'mfrz', 'rdps', 'mdps', 'mdps2'], labels: { mage: 'SFrz', mdps: 'MDPS 1' } },
   },
   roleFallback: { mdps2: 'mdps' },
-  /* Casual exists for 4s only so far. A section with no mode shows in both. Casual follows the clan's standards:
+  /* Casual exists for 4s, and for Verzik in 3s, so far. A section with no mode shows in both. Casual follows the clan's standards:
      the same procedure as Efficient, except Bloat (two downs) and Verzik P1 (416), plus basics cards */
   modes: [
     { id: 'casual',    label: 'Casual' },
@@ -914,16 +914,29 @@ registerRaid({
       title: ["Verzik", "Vitur"], nav: "Verzik", icon: "👑", group: "Rooms",
       sections: [
         /* 4s: written 2026-12 from sources/tob-4s.txt, sources/tob-4s-chart.png (P1 ticks) and the
-           Raid Analysis project's mechanics/verzik notes (Boak, ducktank, tanking), confirmed by the user 2026-12-14 */
-        { title: 'How It Works', sizes: '4s', mode: 'casual', blocks: [
+           Raid Analysis project's mechanics/verzik notes (Boak, ducktank, tanking), confirmed by the user 2026-12-14.
+           3s: written 2026-12-26 from sources/tob-3s-chart.png (P1 ticks) and the user's answers. P1 is its own, the rest is shared with 4s */
+        { title: 'How It Works', sizes: ['3s', '4s'], mode: 'casual', blocks: [
           { step: 'P1', do: 'Pillars block her attack → be behind one when she fires', notes: ['Her max hit is 68.', 'A quick start fits 1 extra [Scythe] before the pillar.'] },
           { step: 'P2', do: 'She hits melee if you are next to her on her attack → step back for that tick' },
           { step: 'Crabs', do: 'They spawn in P2 and P3 → stand next to one to pop it → run away before it explodes' },
           { step: 'Reds', do: 'Late in P2 she spawns red crabs and heals' },
           { step: 'P3', do: 'She attacks every 7 ticks, and every 5 once tornados are out', notes: ['One player tanks her.'] },
         ]},
-        { title: 'Spec', sizes: '4s', mode: 'casual', box: true, blocks: [
+        { title: 'Spec', sizes: ['3s', '4s'], mode: 'casual', box: true, blocks: [
           { spec: '2× [Dawnbringer] in P1 → [Claw] for the P2 skip → [Claw] as your last hit of webs in P3' },
+        ]},
+        { title: 'P1', sizes: '3s', mode: 'casual', blocks: [
+          { step: 'Pre', do: 'Pray mage and Piety' },
+          { roles: ['rdps', 'mdps'], step: 'Thrall', do: '[m:Thrall] → Spellbook Swap again' },
+          { highlight: '[Dawnbringer] order: {mage} → {rdps} → {mdps}' },
+          { roles: 'mage', step: 'Start', do: 'Quick start → 2× [Dawnbringer] → drop it for {rdps} → 2× [Scythe] → behind the pillar' },
+          { roles: 'mage', step: '2nd turn', do: 'After {mdps} drops it: 1× [Dawnbringer] → drop it for {rdps}' },
+          { roles: ['rdps', 'mdps'], step: 'Start', do: '4× [Scythe] → behind the pillar' },
+          { roles: 'rdps', step: 'Your turn', do: '2nd: 2× [Dawnbringer] → drop it for {mdps}' },
+          { roles: 'mdps', step: 'Your turn', do: '3rd: 2× [Dawnbringer] → drop it for {mage}' },
+          { step: 'Repeat', do: '1× [Ayak] as you run back → 2× [Scythe] → behind the pillar' },
+          { step: 'HP', do: 'Brew after every hit you take' },
         ]},
         { title: 'P1', sizes: '4s', mode: 'casual', blocks: [
           { step: 'Pre', do: 'Pray mage and Piety' },
@@ -938,8 +951,23 @@ registerRaid({
           { step: 'Repeat', do: '1× [Ayak] as you run back → 2× [Scythe] → behind the pillar' },
           { step: 'HP', do: 'Brew after every hit you take' },
         ]},
-        { title: 'Spec', sizes: '4s', mode: 'efficient', box: true, blocks: [
+        { title: 'Spec', sizes: ['3s', '4s'], mode: 'efficient', box: true, blocks: [
           { spec: '[Dawnbringer] in P1 + Surge → [Claw] for the P2 skip → [Claw] as your last hit of webs in P3' },
+        ]},
+        { title: 'P1', sizes: '3s', mode: 'efficient', blocks: [
+          { step: 'Pre', do: 'Wear Lightbearer' },
+          { roles: ['rdps', 'mdps'], step: 'Thrall', do: '[m:Thrall] → Spellbook Swap again' },
+          { highlight: 'Every [Dawnbringer] spec has to be tick perfect.' },
+          { roles: 'mage', step: 'Start', do: '2× [Scythe] → [Dawnbringer] + Surge → keep it → 1× [Scythe]' },
+          { roles: 'mage', step: 'Pillar', do: 'Behind the pillar → 2× [Dawnbringer] → drop it for {rdps}' },
+          { roles: 'mage', step: 'After', do: '4× [Scythe] → behind the pillar → 1× [Ayak] → [Scythe] until dead' },
+          { roles: 'rdps', step: 'Start', do: '1× [Scythe] → [Dawnbringer] + Surge → drop it for {mage} → 2× [Scythe]' },
+          { roles: 'rdps', step: 'Pillar', do: 'Behind the pillar → 2× [Scythe] → 1× [Dawnbringer] → keep it' },
+          { roles: 'rdps', step: '2nd pillar', do: 'Behind the pillar → 1× [Dawnbringer] → drop it for {mdps} → 2× [Scythe]' },
+          { roles: 'rdps', step: '3rd pillar', do: 'Behind the pillar → 1× [Ayak] → 1× [Scythe] → 1× [Dawnbringer] → [Scythe] until dead' },
+          { roles: 'mdps', step: 'Start', do: '[Dawnbringer] → drop it for {rdps} → 3× [Scythe]' },
+          { roles: 'mdps', step: 'Pillar', do: 'Behind the pillar → 1× [Ayak]' },
+          { roles: 'mdps', step: 'After', do: '4× [Scythe] → [Dawnbringer] + Surge → 2× [Dawnbringer] → drop it for {rdps} → [Scythe] until dead' },
         ]},
         { title: 'P1', sizes: '4s', mode: 'efficient', blocks: [
           { roles: 'mdps', step: 'Pre', do: 'Wear Lightbearer from the start' },
@@ -958,21 +986,24 @@ registerRaid({
           { roles: 'mfrz', step: 'Pillar', do: 'Behind the pillar → 2× [Dawnbringer] → drop it for {rdps}' },
           { roles: 'mfrz', step: 'After', do: '[Scythe] until dead' },
         ]},
-        { title: 'P2', sizes: '4s', blocks: [
+        { title: 'P2', sizes: ['3s', '4s'], blocks: [
           { mode: 'casual', step: 'Pre', do: 'Restore to 99 → Divine super combat to 118' },
-          { roles: 'rdps', step: 'Spells', do: '[Thrall] → Venge yourself and the freezers' },
-          { roles: 'mdps', step: 'Spells', do: '[Thrall] → Venge yourself and the freezers → [Death Charge]', notes: ['The purple crab is your [Death Charge] kill.'] },
-          { step: 'Side', do: '2 players west, 2 east' },
+          { sizes: '3s', roles: 'rdps', step: 'Spells', do: '[Thrall] → Venge yourself · you or {mdps} Venges {mage}', notes: ['{mdps} usually takes the purple crab. If you take it: [Death Charge] first.'] },
+          { sizes: '3s', roles: 'mdps', step: 'Spells', do: '[Thrall] → Venge yourself · you or {rdps} Venges {mage} → [Death Charge]', notes: ['The purple crab is usually your [Death Charge] kill.'] },
+          { sizes: '4s', roles: 'rdps', step: 'Spells', do: '[Thrall] → Venge yourself and the freezers' },
+          { sizes: '4s', roles: 'mdps', step: 'Spells', do: '[Thrall] → Venge yourself and the freezers → [Death Charge]', notes: ['The purple crab is your [Death Charge] kill.'] },
+          { sizes: '3s', step: 'Side', do: '2 players on one side, 1 on the other', notes: ['Either side can have the 2.'] },
+          { sizes: '4s', step: 'Side', do: '2 players west, 2 east' },
           { step: 'Cycle', do: '[Scythe] diagonally from 2 tiles back: 3 ticks next to her → step back on the tick she hits melee' },
         ]},
-        { title: 'P2 — West Boak', sizes: '4s', mode: 'efficient', blocks: [
+        { title: 'P2 — West Boak', sizes: ['3s', '4s'], mode: 'efficient', blocks: [
           { step: 'Wait', do: 'Cycle from tile **0** until crabs spawn' },
           { step: '1', do: 'Crabs spawn: tile **1** → [Scythe] → wait 1 tick' },
           { step: '2–4', do: 'Tile **2** → **3** → **4**, one per tick → [Scythe] → wait 1 tick' },
           { step: '5–6', do: 'Tile **5** → [Scythe] → finish on **6**' },
           'Tiles: to be added.',
         ]},
-        { title: 'P2 — East Boak', sizes: '4s', mode: 'efficient', blocks: [
+        { title: 'P2 — East Boak', sizes: ['3s', '4s'], mode: 'efficient', blocks: [
           'Do this when the west side Boaks too.',
           { step: 'Wait', do: 'Cycle from the north-east tile **0** until crabs spawn' },
           { step: '1', do: 'Crabs spawn: tile **1** → [Scythe] → wait 2 ticks' },
@@ -980,56 +1011,57 @@ registerRaid({
           { step: '4–5', do: 'Tile **4** → **5** → [Scythe]', notes: ['Check where you are in her cycle. You may have to step back right away.'] },
           'Tiles: to be added.',
         ]},
-        { title: 'P2 — Reds Skip', sizes: '4s', blocks: [
+        { title: 'P2 — Reds Skip', sizes: ['3s', '4s'], blocks: [
+          { sizes: '3s', highlight: 'Usually aim for a 2-down.' },
           { step: 'Bouncetech', do: "Your 2nd hit after the reds spawn: stay next to her" },
           { step: 'Spec', do: '1× [Claw] on Verzik' },
           { step: 'Over 4%', do: 'Last [Scythe] on a red crab' },
           { roles: ['mage', 'mfrz'], step: '2nd reds', do: 'Leave them to {rdps} and {mdps} for [Death Charge]' },
           { roles: ['rdps', 'mdps'], step: '2nd reds', do: '[Scythe] them once for [Death Charge]' },
         ]},
-        { title: 'P2 — Spellbook Swap', sizes: '4s', roles: ['rdps', 'mdps'], blocks: [
+        { title: 'P2 — Spellbook Swap', sizes: ['3s', '4s'], roles: ['rdps', 'mdps'], blocks: [
           { step: 'Item', do: 'Drop an item 2 tiles from Verzik → on the hit you would skip, red-X it and cast while you walk', notes: ['Walk for this, then turn run back on.'] },
           { step: 'Horse SBS', do: 'After your 2nd [Scythe] of the cycle, click back → click Verzik and cast SBS on the same tick' },
         ]},
-        { title: 'P3', sizes: '4s', blocks: [
+        { title: 'P3', sizes: ['3s', '4s'], blocks: [
           { step: 'Start', do: 'Spread out until she picks a tank → tank goes east, everyone else stacks north' },
           { mode: 'casual', step: 'Potions', do: 'Brew → super combat whenever you can, 1 brew dose at a time' },
           { roles: ['rdps', 'mdps'], step: 'Venge', do: 'Off cooldown · take it with prayer off', notes: ['Restore before it comes off cooldown.', 'Spellbook Swap right after your 1st [Scythe] of P3.'] },
           { roles: ['mage', 'mfrz'], step: 'Venge', do: 'When Venged, take the hit with prayer off' },
           { mode: 'casual', step: 'Webs', do: '[Scythe] the whole way → [Claw] as your last hit', notes: ['No spec: [Scythe] instead.'] },
         ]},
-        { title: 'P3 — Non-Tank Boak', sizes: '4s', mode: 'efficient', blocks: [
+        { title: 'P3 — Non-Tank Boak', sizes: ['3s', '4s'], mode: 'efficient', blocks: [
           { step: '1', do: 'Stack on tile **1**, north of her and west of the carpet' },
           { step: '2', do: '2 ticks after the crabs start moving: tile **2** → wait for your [Scythe]' },
           { step: '3–4', do: 'Tile **3** → **4** → [Scythe]' },
           { step: '5–6', do: 'Back to **5** (the same tile as 1) → finish on **6** (the same tile as 2)' },
           'Tiles: to be added.',
         ]},
-        { title: 'P3 — Ducktank', sizes: '4s', mode: 'efficient', blocks: [
+        { title: 'P3 — Ducktank', sizes: ['3s', '4s'], mode: 'efficient', blocks: [
           { step: 'Tank', do: 'Stand on the **duck** tile east of her · step under her every time she attacks, every 7 ticks' },
           { step: '1', do: '2 ticks after the crabs start moving: tile **1** → [Scythe]' },
           { step: '2–3', do: 'Tile **2** → **3** → drag her to the **3t** tile' },
           { step: 'Fill', do: 'Before webs: [Ayak], or eat a shark' },
           'Tiles: to be added.',
         ]},
-        { title: 'P3 — Tanking', sizes: '4s', mode: 'casual', blocks: [
+        { title: 'P3 — Tanking', sizes: ['3s', '4s'], mode: 'casual', blocks: [
           { step: 'Tank', do: 'Stand east of her · step under her every time she attacks, every 7 ticks' },
         ]},
-        { title: 'P3 — Pogtank', sizes: '4s', blocks: [
+        { title: 'P3 — Pogtank', sizes: ['3s', '4s'], blocks: [
           { step: 'Tornados', do: 'Her cycle drops to 5 ticks: [Scythe] → run around her → step under on the 4th tick' },
           { step: 'Green ball', do: 'She takes 7 ticks for that attack: wait 2 extra ticks before you step under' },
           { step: 'Meleed', do: 'Hit as you scythe: wait 1 tick at her corner → step under' },
         ]},
-        { notSizes: "4s", roles: "mage", blocks: [
+        { sizes: "5s", roles: "mage", blocks: [
           { placeholder: "Coming Soon", text: "Add Verzik Vitur · Mage write-up" },
         ]},
-        { notSizes: "4s", roles: "mfrz", blocks: [
+        { sizes: "5s", roles: "mfrz", blocks: [
           { placeholder: "Coming Soon", text: "Add Verzik Vitur · NFrz write-up" },
         ]},
-        { notSizes: "4s", roles: "rdps", blocks: [
+        { sizes: "5s", roles: "rdps", blocks: [
           { placeholder: "Coming Soon", text: "Add Verzik Vitur · RDPS write-up" },
         ]},
-        { notSizes: "4s", roles: "mdps", blocks: [
+        { sizes: "5s", roles: "mdps", blocks: [
           { placeholder: "Coming Soon", text: "Add Verzik Vitur · MDPS write-up" },
         ]},
       ],
