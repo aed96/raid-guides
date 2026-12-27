@@ -23,7 +23,7 @@ registerItems({
   ],
   magic: [
     'DC', 'DCs', 'Death Charge', 'Death Charges', 'Freeze', 'Barrage',
-    'Shadow', "Tumeken's shadow", 'Undead Grasp', 'Thrall', 'Ayak', 'Prefire', 'Volly',
+    'Shadow Barrage', 'Shadow', "Tumeken's shadow", 'Undead Grasp', 'Thrall', 'Ayak', 'Prefire', 'Volly',
     'Volly Spec', 'Mage',
   ],
   spec: [
