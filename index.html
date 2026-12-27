@@ -9,8 +9,10 @@
 <meta property="og:site_name" content="Old School RuneScape">
 <meta property="og:title" content="Raid Guides">
 <meta property="og:description" content="Raid strategy, room by room, for your role and team size.">
-<meta property="og:image" content="https://aed96.github.io/raid-guides/images/clan-mark.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://aed96.github.io/raid-guides/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/clan-mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -67,6 +69,12 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .room-links a.empty{color:var(--text-dim);border-color:var(--border);}
 .room-links a:hover{color:var(--brand-bright);border-color:var(--brand-bright);}
 .room-links a:focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px;}
+
+/* A raid with no file yet: a low strip under the finished ones, nothing to click */
+.tool-card.dev{grid-column:1/-1;min-height:0;flex-flow:row wrap;align-items:baseline;gap:.2rem 1.2rem;padding-block:1.1rem;border-color:var(--border);border-left-color:var(--border-bright);}
+.tool-card.dev:hover{background:var(--panel);}
+.tool-card.dev .tool-name{color:var(--text-dim);font-size:1.7rem;}
+.tool-card.dev .tool-meta{color:var(--label);}
 
 .credits{margin-top:2.2rem;color:var(--text-dim);font-size:1.05rem;}
 .credits dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem 1.2rem;}
@@ -135,17 +143,18 @@ function registerRaid(r) { registered = r; r.rooms = r.rooms.filter(x => !x.draf
 
 const grid = document.getElementById('raid-grid');
 grid.innerHTML = RAID_LIST.map(r => `
-  <article class="tool-card${r.art ? ' has-art' : ''}" data-raid="${esc(r.id)}"${r.atmos ? ` style="--atmos:${esc(r.atmos)}"` : ''}>
+  <article class="tool-card${r.art ? ' has-art' : ''}${r.file ? '' : ' dev'}" data-raid="${esc(r.id)}"${r.atmos ? ` style="--atmos:${esc(r.atmos)}"` : ''}>
     ${r.art ? `<div class="card-art"><img src="${esc(r.art)}" alt="" style="object-position:${esc(r.focus || '50% 20%')}"></div>` : ''}
-    <h2 class="tool-name"><a href="guide.html?raid=${encodeURIComponent(r.id)}">${r.logo ? `<img src="${esc(r.logo)}" alt="${esc(r.name)}">` : esc(r.name)}</a></h2>
-    <div class="tool-meta"></div>
-    <div class="tool-desc">${esc(r.desc || '')}</div>
-    <div class="room-links"></div>
+    <h2 class="tool-name">${r.file ? `<a href="guide.html?raid=${encodeURIComponent(r.id)}">` : ''}${r.logo ? `<img src="${esc(r.logo)}" alt="${esc(r.name)}">` : esc(r.name)}${r.file ? '</a>' : ''}</h2>
+    <div class="tool-meta">${r.file ? '' : 'In development'}</div>
+    ${r.desc ? `<div class="tool-desc">${esc(r.desc)}</div>` : ''}
+    ${r.file ? '<div class="room-links"></div>' : ''}
   </article>`).join('');
 
 (function next(i) {
   if (i >= RAID_LIST.length) return;
   const entry = RAID_LIST[i];
+  if (!entry.file) return next(i + 1);
   const s = document.createElement('script');
   s.src = entry.file;
   s.onload = s.onerror = () => {

@@ -8,6 +8,7 @@ Referenced from `guide.html`, `index.html` and the raid data files by relative p
 |------|------|
 | `clan-logo.png` | Original Resurgent logo as supplied — phoenix over wordmark, 247×203, black background baked in. **Source of truth; don't edit.** |
 | `clan-mark.png` | Derived: black keyed out to transparency, cropped to the phoenix alone (191×139). Used in the header and as the favicon, beside the name "Raid Guides". |
+| `preview.png` | The picture Discord shows under a link to the site, 1200×630. Named in the `og:image` line of both pages. |
 
 `clan-mark.png` exists because the full logo's baked "RESURGENT" wordmark is
 illegible at the ~24px header size, and its opaque black background rendered

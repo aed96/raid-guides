@@ -33,6 +33,10 @@
      { spec: 'main line', more: { Label: '...' } }   (inside box: true sections)
      { placeholder: 'Coming Soon', text: '5s Bloat · Mage write-up' }
      { maul: '13', label: 'Elder Maul' }        maul-phase badge
+     { chart: { ticks: 61, key: { S: '[Scythe]', x: 'Behind the pillar' }, rows: { mage: '1S 6S 19x' } } }
+                                           tick chart, one row per role: tick + letter. The letter is
+                                           coloured like its item; x (grey stripes) has no letter.
+                                           hits: { at: [19, 33], label: '...' } marks the boss's attacks in the top row
      { gear: '4s', label: '4s', slots: { 'Gear Setup': 'images/mage-4s-gear.png', Inventory: null } }
                                            (null = empty slot; a row shows only for its own size)
                                            setup: 'https://pastebin.com/...' links its Inventory Setups export
@@ -149,7 +153,7 @@ registerRaid({
           { roles: 'dps', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires', notes: [
             'Guthix rest at 103 HP or less, Armadyl brew at 109 or less.' ] },
           { roles: ['horn', 'frz'], tip: '{dps} takes the first laser alone at the SE inert. Stack for any additional lasers.' },
-          { step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again', notes: ['On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
+          { step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again', notes: ['Everyone stacks for both lasers, {dps} too.', 'On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
           { step: 'End', do: 'Move towards Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
         ]},
         { title: 'Team Specs', notSizes: '3s', blocks: [
@@ -305,7 +309,8 @@ registerRaid({
           { roles: 'horn', step: 'Skip', do: '2× [Kisten], or [ZCB Spec] under 100 spec → [Obligator] · every Venge you have' },
           { roles: 'dps', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator] · every Venge you have' },
           { roles: 'frz', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator]' },
-          'Save your Surge potion for Xarth.',
+          { roles: ['horn', 'frz'], tip: 'Save your Surge potion for Xarth.' },
+          { roles: 'dps', tip: 'Save your Surge potion for Ocellus P1.' },
           { step: 'End', do: 'Sip your divines before she dies' },
         ]},
         { title: "Safer Enrage — Dinh's (optional)", sizes: '3s', mode: 'efficient', blocks: [
@@ -317,7 +322,8 @@ registerRaid({
           { notSizes: '3s', tip: 'Surge potion at the end of Moia (or save it for Xarth)' },
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '1× [Ralos] on entry, backup under 2 splats' },
+          { spec: '1× [Ralos] on entry: {horn}' },
+          { spec: 'Backup [Ralos] from {horn} under 2 splats' },
           { spec: '2× [ZCB Spec] on entry: {frz} {dps}' },
           { spec: 'At enrage: 2× [Kisten] each, or [ZCB Spec] under 100 spec' },
           { spec: 'No Surge here' },
@@ -364,8 +370,9 @@ registerRaid({
         ]},
         { title: 'Pillars', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Boss', do: '[Tbow] Xarth · pray mage' },
-          { step: 'Tank', do: 'One pillar each: {horn} → {frz} → {dps}', notes: [
+          { step: 'Tank', do: 'One player tanks at each pillar: {horn} → {frz} → {dps}', notes: [
             'The tank stands in front.',
+            'Keep rotating the tank throughout the phase, so nobody takes too much burn damage.',
             'Swap early if the tank reaches 3/4 burn.' ] },
           { roles: ['horn', 'dps'], step: 'Bind 1', do: 'Venge as he binds you → dodge the fireballs → take the explosion', notes: [
             'Only when healthy. If you are low, use the pillar and take a mage hit on Venge later.',
@@ -400,7 +407,8 @@ registerRaid({
           '2× [Ralos] hitsplats',
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '1× [Ralos] on entry, backup under 2 splats' },
+          { spec: '1× [Ralos] on entry: {horn}' },
+          { spec: 'Backup [Ralos] from {frz} under 2 splats, after a Surge' },
           { spec: '3× [ZCB Spec]: {horn} after the [Ralos] and Surge' },
           { spec: 'To finish him: [Kisten]. {horn} without the spec: [Horn]' },
         ]},
@@ -410,8 +418,11 @@ registerRaid({
           'Every burn on you makes you take more damage, so share the tanking.',
         ]},
         { title: 'Procedure', mode: 'casual', blocks: [
-          { step: 'Tank', do: 'Swap often, to keep everyone\'s burn damage down' },
-          { step: 'Corpses', do: 'Kill them first, with [Obligator] or [Venator bow]' },
+          { step: 'Tank', do: 'One player tanks at each pillar: {horn} → {frz} → {dps}', notes: [
+            'The tank stands in front.',
+            'Keep rotating the tank throughout the phase, so nobody takes too much burn damage.',
+            'Swap early if the tank reaches 3/4 burn.' ] },
+          { step: 'Corpses', do: '{frz} freezes them with [Undead Grasp] → everyone kills them first, with [Obligator] or [Venator bow]' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: 'Once Xarth is under 10% HP, kill the remaining corpses, then focus the boss ({frz} freezes the final corpses, then also attacks Xarth).' },
@@ -520,7 +531,8 @@ registerRaid({
           { notSizes: '3s', tip: 'Surge potion in P1 / at the start of P2 as soon as available' },
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
-          { spec: '1× [Ralos] from {horn}, backup under 2 splats' },
+          { spec: '1× [Ralos] at the start: {horn}' },
+          { spec: 'Backup [Ralos] from {frz} under 2 splats, in place of the 2nd [ZCB Spec]' },
           { spec: '[ZCB Spec]: 1× {horn} · 2× {frz} {dps}' },
           { spec: 'Surge after the opening: {frz} {dps}' },
         ]},
@@ -530,8 +542,10 @@ registerRaid({
           { warn: 'Leave the Bandosian censer for P3.' },
         ]},
         { title: 'Procedure', mode: 'casual', blocks: [
-          { step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
-          { step: 'Cracks', do: 'Step on all of them so he doesn\'t heal, but not at the cost of losing ticks' },
+          { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
+          { roles: ['frz', 'dps'], step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
+          { step: 'Cracks', do: 'Step on every crack so he doesn\'t heal' },
+          { warn: 'Middle: stay above 30 HP for the green special that ends this part.' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: '3s', tip: 'Double [ZCB Spec] start with the Ancient censer, then hit the Armadylean censer and do one accurate [Tbow] shot.' },
@@ -639,6 +653,8 @@ registerRaid({
           { step: 'Leave', do: 'He says "Obliteration" or "Run" → jump the rocks counterclockwise straight away', notes: ['Still on the platform or the rocks when they go, and you die.'] },
         ]},
         { title: 'Procedure', mode: 'casual', blocks: [
+          { step: 'Tank', do: 'Q1 {horn} → Q2 {frz} → Q3 {dps}' },
+          { step: 'Start', do: '{horn} clicks the Bandosian censer → 1st hit (see Team Specs)' },
           { step: 'Spot', do: 'Always opposite the tank, for the 10% damage bonus' },
           { step: 'Pools', do: 'Drop void pools along the edges of the quadrant' },
           { step: 'Insolence', do: 'Rotate clockwise with the team on each attack, whether or not it targets you', notes: ['On a corner: 1 tile diagonal, then on to the other corner.'] },

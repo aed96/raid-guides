@@ -5,14 +5,18 @@
    comes from here. logo, art, focus and atmos are optional.
 
      focus  the point of the art that stays in frame when it is cropped
-     atmos  one very dark colour, used only as a glow behind the art */
+     atmos  one very dark colour, used only as a glow behind the art
+
+   An entry with no file is a raid still being written: it shows as
+   "In development" with nothing to click. Adding the file opens it. */
 const RAID_LIST = [
   { id: 'tob', name: 'Theatre of Blood',      file: 'raids/tob.js',
     desc: 'Room-by-room strategy by role and team size.',
     logo: 'images/tob/logo.webp', art: 'images/tob/verzik.webp', focus: '50% 45%', atmos: '#5c1020' },
   { id: 'tfa', name: 'The Fractured Archive', file: 'raids/tfa.js',
     desc: 'Room-by-room strategy by role, plus gear and inventory setups.',
-    logo: 'images/tfa/logo.webp', art: 'images/tfa/ocellus.webp', focus: '50% 10%', atmos: '#1d4a2a' },
+    logo: 'images/tfa/logo.webp', art: 'images/tfa/ocellus.webp', focus: '0% 10%', atmos: '#1d4a2a' },
+  { id: 'cox', name: 'Chambers of Xeric' },
 ];
 
 /* Nothing written for any role or size yet: only placeholders and empty gear

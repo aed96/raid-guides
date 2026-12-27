@@ -9,8 +9,10 @@
 <meta property="og:site_name" content="Old School RuneScape">
 <meta property="og:title" content="Raid Guides">
 <meta property="og:description" content="Raid strategy, room by room, for your role and team size.">
-<meta property="og:image" content="https://aed96.github.io/raid-guides/images/clan-mark.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://aed96.github.io/raid-guides/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/clan-mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +58,9 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 /* Raid switcher - one row per RAID_LIST entry */
 #raid-list{display:flex;flex-direction:column;gap:2px;padding:0 .75rem 1rem;border-bottom:1px solid var(--border);}
 .raid-link{display:block;padding:.4rem .55rem;border-radius:4px;border-left:2px solid transparent;font-family:var(--font-ui);font-size:1.05rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:all 0.12s;}
-.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
+.raid-link.dev{color:var(--label);}
+.raid-link.dev span{display:block;font-size:.8rem;font-weight:500;line-height:1.2;}
+a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 .raid-link.active{color:#e0e8f0;background:var(--panel2);border-left-color:var(--border-bright);}
 
 #controls{display:flex;flex-direction:column;gap:.9rem;padding:1rem 1.25rem 1.1rem;border-bottom:1px solid var(--border);}
@@ -207,6 +211,26 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
 .maul-phase-label{color:var(--label);font-family:var(--font-label);font-size:.72rem;letter-spacing:0.15em;}
 .maul-phase-num{font-size:1.08rem;font-weight:800;color:var(--accent);}
 
+/* Tick chart: one row per role, one column per tick. The card spans every column;
+   where 61 ticks don't fit it scrolls sideways inside the card, names staying put */
+.sec:has(> .chart){column-span:all;margin-top:1rem;}
+.chart{overflow-x:auto;margin:.5rem var(--pad) .2rem;}
+.chart table{width:100%;min-width:50rem;table-layout:fixed;border-collapse:separate;border-spacing:1px;font-family:var(--font-ui);text-align:center;}
+.chart th,.chart td{padding:0;height:1.5rem;line-height:1.5rem;font-size:.8rem;font-weight:800;border-radius:2px;}
+.chart thead th{height:1.1rem;line-height:1.1rem;font-size:.62rem;font-weight:500;color:var(--label);}
+.chart th:first-child{width:4.3rem;position:sticky;left:0;z-index:1;background:var(--panel);text-align:left;}
+.chart td:not([class]){background:rgba(255,255,255,0.025);}
+.chart .you td:not([class]){background:rgba(255,255,255,0.1);}
+.chart .you th:first-child{box-shadow:inset 2px 0 var(--text);padding-left:.4rem;}
+.chart-key{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;padding:.4rem var(--pad) .3rem;font-size:.95rem;color:var(--text-dim);}
+.chart-key span{display:inline-flex;align-items:center;gap:.35rem;}
+.chart-key i{width:1.25rem;border-radius:2px;text-align:center;font:800 .8rem/1.25rem var(--font-ui);height:1.25rem;}
+/* The tags' colours, stronger: a cell is small */
+.tk-g{background:rgba(76,175,130,0.3);color:#8fe0b8;} .tk-m{background:rgba(255,107,74,0.3);color:#ffb3a1;}
+.tk-mg{background:rgba(77,184,255,0.32);color:#b5e0ff;} .tk-y{background:var(--accent);color:var(--bg);}
+.tk-n{background:#ece7f5;color:var(--bg);} .tk-x{background:repeating-linear-gradient(135deg,#75698c 0 3px,#3a3150 3px 6px);}
+.chart thead .tk-hit{background:#ff9d92;color:var(--bg);font-weight:800;}
+
 /* Gear rows - only the selected size is shown (inScope) */
 .gear-size-section{margin:1.1rem var(--pad) 1.2rem;container-type:inline-size;}
 /* Heading and pictures share one centred width: gear picture + gap + side column */
@@ -226,12 +250,11 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   .gear-image-row > .gear-image-slot{flex:0 1 648px;}
   .gear-image-row > .gear-image-slot:has(> .gear-img){flex:0 1 auto;}
   .gear-side{flex:1 0 100%;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;}
-  .gear-side .gear-image-slot:has(> .gear-placeholder){flex:0 1 276px;}
 }
 .gear-slot-label{font-family:var(--font-label);font-size:.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--label);text-align:center;margin-bottom:.45rem;}
 /* Screenshots render at natural size, capped - never upscaled. They bring their own frame */
 .gear-img{max-width:100%;max-height:420px;width:auto;height:auto;border-radius:4px;display:block;margin-inline:auto;}
-.gear-placeholder{width:100%;aspect-ratio:4/3;border-radius:4px;border:1px dashed var(--border-bright);background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--label);font-family:var(--font-label);font-size:.77rem;letter-spacing:0.07em;text-align:center;padding:.9rem;}
+.gear-none{max-width:946px;margin-inline:auto;color:var(--text-dim);}
 
 /* Previous / next room, after the last card */
 #room-nav{display:flex;gap:1rem;max-width:112rem;padding:1rem var(--pad) 0;}
@@ -316,6 +339,7 @@ a.site-title:hover .site-name,a.site-title:focus-visible .site-name{color:var(--
   .sec:first-child:not(.specs-block){border-top:none;}
   .sec:has(> .maul-wrap:only-child) .maul-wrap{padding:14px var(--pad) 0;}
   .sec:has(> .gear-size-section){display:block;}
+  .sec:has(> .chart){margin-top:0;}
   .specs-block{background:var(--panel);border:1px solid var(--border);border-radius:4px;margin:10px var(--pad);}
 }
 </style>
@@ -442,10 +466,10 @@ function bookHTML() {
 }
 
 /* ── Blocks ─────────────────────────────────────────────────────────── */
-/* Items in a warning, or in a block marked strip: false, aren't things you
-   use here, so they stay out of the "Used in this room" strip. */
+/* Items in a warning, in a chart (it shows every role) or in a block marked
+   strip: false aren't things you use here, so they stay out of the "Used in this room" strip. */
 function blockHTML(b, where) {
-  if (!b.warn && b.strip !== false) return blockBody(b, where);
+  if (!b.warn && !b.chart && b.strip !== false) return blockBody(b, where);
   const keep = used;
   used = new Map();
   const h = blockBody(b, where);
@@ -461,16 +485,18 @@ function blockBody(b, where) {
   if (b.placeholder) return `<div class="placeholder"><strong>${esc(b.placeholder)}</strong>${inline(b.text || '', where)}</div>`;
   if (b.maul) return `<div class="maul-wrap"><div class="maul-phase"><span class="maul-phase-label">${esc(b.label || '')}</span>`
                    + `<span class="maul-phase-num">${esc(b.maul)}</span></div></div>`;
+  if (b.chart) return chartHTML(b.chart, where);
   if (b.gear) {
     // { gear: '4s', label: '4s', slots: { 'Gear Setup': 'images/x.png' | null, ... } }
-    const [main, ...side] = Object.entries(b.slots || {}).map(([label, src]) =>
-      `<div class="gear-image-slot"><div class="gear-slot-label">${esc(label)}</div>`
-      + (src ? `<img class="gear-img" src="${esc(src)}" alt="${esc(b.label + ' ' + label)}">` : `<div class="gear-placeholder">Coming soon</div>`)
-      + `</div>`);
+    // A slot with no picture yet is left out
+    const [main, ...side] = Object.entries(b.slots || {}).filter(([, src]) => src).map(([label, src]) =>
+      `<div class="gear-image-slot"><div class="gear-slot-label">${esc(label)}</div><img class="gear-img" src="${esc(src)}" alt="${esc(b.label + ' ' + label)}"></div>`);
+    const mode = (raid.modes || []).find(m => m.id === state.mode);
+    const none = `<p class="gear-none">No setup picture${mode ? ' for ' + esc(mode.label) : ''} yet.</p>`;
     // setup: a pastebin with the RuneLite Inventory Setups export
     if (b.setup && !/^https:\/\//.test(b.setup)) warn(`Setup link in ${where} needs an https:// url`);
     const setup = b.setup ? `<a class="gear-setup" href="${esc(b.setup)}" target="_blank" rel="noopener" title="Copy the text, then import it in the Inventory Setups plugin in RuneLite">Copy to Inventory Setups</a>` : '';
-    return `<div class="gear-size-section"><div class="gear-size-label"><span class="gear-size">${esc(b.label || b.gear)}</span>${setup}${bookHTML()}</div><div class="gear-image-row">${main || ''}${side.length ? `<div class="gear-side">${side.join('')}</div>` : ''}</div></div>`;
+    return `<div class="gear-size-section"><div class="gear-size-label"><span class="gear-size">${esc(b.label || b.gear)}</span>${setup}${bookHTML()}</div>${main ? `<div class="gear-image-row">${main}${side.length ? `<div class="gear-side">${side.join('')}</div>` : ''}</div>` : none}</div>`;
   }
   if (b.step != null) {
     const notes = (b.notes || []).map(n => `<p>${inline(n, where)}</p>`).join('');
@@ -481,6 +507,32 @@ function blockBody(b, where) {
   }
   warn(`Unrecognised block in ${where}: ${JSON.stringify(b).slice(0, 80)}`);
   return '';
+}
+
+/* { chart: { ticks: 61, key: { S: '[Scythe]', x: 'Behind the pillar' }, rows: { mage: '1S 6S 19x' } } }
+   A letter takes the colour of the item in its key; plain text is neutral;
+   x (grey stripes) is a cell without a letter.
+   hits: { at: [19, 33], label: 'Verzik attacks' } marks the boss's ticks in the top row */
+function chartHTML(c, where) {
+  const kinds = {}, blank = k => k === 'x';
+  for (const [k, text] of Object.entries(c.key)) {
+    const item = inline(text, where).match(/tag-(mg|[gmy])\b/);
+    kinds[k] = { cls: 'tk-' + (blank(k) ? k : item ? item[1] : 'n'), text: text.replace(/\[(?:\w+:)?([^\]]+)\]/g, '$1') };
+  }
+  const ticks = Array.from({ length: c.ticks }, (_, i) => i + 1), hits = c.hits ? c.hits.at : [];
+  const rows = Object.entries(c.rows).map(([role, line]) => {
+    if (!raid.roles[role]) { warn(`Unknown role '${role}' in chart, ${where}`); return ''; }
+    const at = {};
+    for (const cell of line.split(/\s+/).filter(Boolean)) {
+      const [, t, k] = cell.match(/^(\d+)(.)$/) || [];
+      if (!kinds[k] || t < 1 || t > c.ticks || at[t]) { warn(`Bad chart cell '${cell}' for ${role} in ${where}`); continue; }
+      at[t] = k;
+    }
+    return `<tr${role === state.role ? ' class="you"' : ''}><th scope="row">${inline(`{${role}}`, where)}</th>${ticks.map(t => !at[t] ? '<td></td>'
+      : `<td class="${kinds[at[t]].cls}" title="Tick ${t}: ${esc(kinds[at[t]].text)}">${blank(at[t]) ? '' : esc(at[t])}</td>`).join('')}</tr>`;
+  }).join('');
+  return `<div class="chart" tabindex="0" role="region" aria-label="Tick chart"><table><thead><tr><th></th>${ticks.map(t => `<th scope="col"${hits.includes(t) ? ` class="tk-hit" title="Tick ${t}: ${esc(c.hits.label)}"` : ''}>${t}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`
+    + `<div class="chart-key">${Object.entries(kinds).map(([k, v]) => `<span><i class="${v.cls}">${blank(k) ? '' : esc(k)}</i>${esc(v.text)}</span>`).join('')}</div>`;
 }
 
 function boxLineHTML(b, where) {
@@ -648,6 +700,7 @@ function pills(el, items, cls, active, onclick) {
   el.querySelectorAll('button').forEach(b => b.onclick = () => onclick(b.dataset.id));
 }
 
+let shownRoom = null;
 function render() {
   const { size, role, room, mode } = state;
   const focused = document.activeElement && document.activeElement.dataset.id;
@@ -679,6 +732,14 @@ function render() {
   // On a phone the rooms are one scrolling row: keep the current one in the middle
   const on = sidebar.querySelector('.room-btn.active');
   if (on) sidebar.scrollLeft = on.offsetLeft - (sidebar.clientWidth - on.offsetWidth) / 2;
+  // On a low screen the left column scrolls: bring the room into view, but only when it changes,
+  // so the size, role and mode buttons stay put while you press them
+  if (on && shownRoom !== room) {
+    const chrome = document.getElementById('chrome'), box = chrome.getBoundingClientRect(), r = on.getBoundingClientRect();
+    if (r.bottom > box.bottom) chrome.scrollTop += r.bottom - box.bottom + r.height;
+    else if (r.top < box.top) chrome.scrollTop -= box.top - r.top + r.height;
+  }
+  shownRoom = room;
 
   const current = raid.rooms.find(r => r.id === room);
   showArt(current);
@@ -730,13 +791,19 @@ function setRoom(room) {
 }
 function stepRoom(step) { const r = neighbour(step); if (r) setRoom(r.id); }
 
+/* The sidebar's raid switcher. A raid with no file yet is a label, not a link */
+function raidList(current) {
+  document.getElementById('raid-list').innerHTML = RAID_LIST.map(r =>
+    !r.file ? `<div class="raid-link dev">${esc(r.name)}<span>In development</span></div>`
+    : `<a class="raid-link${r.id === current ? ' active' : ''}" href="guide.html?raid=${encodeURIComponent(r.id)}">${esc(r.name)}</a>`).join('');
+}
+
 function start() {
   const atmos = RAID_LIST.find(r => r.id === raid.id).atmos;
   if (atmos) document.documentElement.style.setProperty('--atmos', atmos);
   document.title = `${raid.short || raid.name} · Raid Guides`;
   document.getElementById('raid-name').textContent = '· ' + (raid.short || raid.name);
-  document.getElementById('raid-list').innerHTML = RAID_LIST.map(r =>
-    `<a class="raid-link${r.id === raid.id ? ' active' : ''}" href="guide.html?raid=${encodeURIComponent(r.id)}">${esc(r.name)}</a>`).join('');
+  raidList(raid.id);
   state.size = Object.keys(raid.sizes)[0];
   state.role = raid.sizes[state.size].roles[0];
   state.room = (raid.rooms.find(r => r.kind !== 'setup') || raid.rooms[0]).id;   // open on the first real room
@@ -756,20 +823,24 @@ function start() {
   });
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    if (e.target.closest && e.target.closest('.chart')) return;   // the arrows scroll a chart
     if (e.key === 'ArrowLeft') stepRoom(-1);
     if (e.key === 'ArrowRight') stepRoom(1);
   });
   render();
 }
 
-function fail(msg) {
-  document.getElementById('main').innerHTML = `<div class="placeholder"><strong>Guide not found</strong>${esc(msg)}</div>`;
+function fail(msg, title = 'Guide not found') {
+  raidList();
+  document.getElementById('controls').style.display = 'none';   // no raid, nothing to pick
+  document.getElementById('main').innerHTML = `<div class="placeholder"><strong>${esc(title)}</strong>${esc(msg)}</div>`;
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   const id = new URLSearchParams(location.search).get('raid') || RAID_LIST[0].id;
   const entry = RAID_LIST.find(r => r.id === id);
   if (!entry) return fail(`No raid called "${id}"`);
+  if (!entry.file) return fail(entry.name, 'In development');
   const s = document.createElement('script');
   s.src = entry.file;
   s.onload = () => raid ? start() : fail(`${entry.file} did not register a raid`);

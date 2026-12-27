@@ -135,7 +135,7 @@ async function sweep(b) {
   const problems = [], layout = [];   // content problems print first
   let views = 0;
   await b.go('index.html');
-  const raids = await b.evaluate('RAID_LIST.map(r => r.id)');
+  const raids = await b.evaluate('RAID_LIST.filter(r => r.file).map(r => r.id)');   // no file = in development
   for (const w of WIDTHS) {
     await b.size(w, 900);
     if (await b.evaluate('document.documentElement.scrollWidth > document.documentElement.clientWidth'))
@@ -192,7 +192,7 @@ async function coverage(b, [only]) {
   const MARK = { written: '#', part: '~', placeholder: 'o', empty: '-' };
   const unique = list => [...new Set(list)];
   await b.go('index.html');
-  const raids = (await b.evaluate('RAID_LIST')).filter(r => !only || r.id === only);
+  const raids = (await b.evaluate('RAID_LIST')).filter(r => r.file && (!only || r.id === only));
   if (!raids.length) throw new Error(`No raid called "${only}"`);
   console.log('#  written             ~  part: some of it written, plus a "Coming soon"');
   console.log('o  placeholder only    -  empty: nothing for this view');

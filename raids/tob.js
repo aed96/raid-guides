@@ -110,7 +110,7 @@ registerRaid({
 
     /* ── Maiden ────────────────────────────────────────────────────── */
     {
-      id: "maiden", art: 'images/tob/maiden.webp', focus: '50% 8%', thumb: 'images/tob/maiden-thumb.webp',
+      id: "maiden", art: 'images/tob/maiden.webp', focus: '50% 0%', thumb: 'images/tob/maiden-thumb.webp',
       title: ["Maiden", "of Sugadinti"], nav: "Maiden", icon: "⚔", group: "Rooms",
       sections: [
         /* 4s: rewritten 2026-12 in the TFA style */
@@ -147,7 +147,7 @@ registerRaid({
           { roles: ['rdps', 'mdps'], step: 'Pre', do: 'Spellbook Swap before entering' },
           { roles: 'mage', step: 'Start', do: '[Tbow] on accurate → [Ralos] + Surge → [Tbow] on accurate → [Tbow] on rapid until 70s' },
           { roles: 'mfrz', step: 'Start', do: '[Tbow] on rapid → [BP] → [Ralos] + Surge → [Tbow] on rapid until 70s' },
-          { roles: 'rdps', step: 'Start', do: '[Tbow] on rapid → [Elder Maul] + Surge · [Thrall] as soon as possible', notes: ['Walk 1 tile as you enter the room, so {mdps} tanks the first hit.', 'Clip: to be added.'] },
+          { roles: 'rdps', step: 'Start', do: '[Tbow] on rapid → [Elder Maul] + Surge · [Thrall] as soon as possible', notes: ['Walk 1 tile as you enter the room, so {mdps} tanks the first hit.'] },
           { roles: 'mdps', step: 'Start', do: '[ZCB rag] → [Scythe] · [Thrall] as soon as possible' },
           { roles: ['rdps', 'mdps'], step: 'SBS', do: 'After Maiden attacks, right after your [Scythe]: Spellbook Swap → [Death Charge]' },
           { roles: ['rdps', 'mdps'], step: 'DPS', do: '[Scythe] Maiden until 70s' },
@@ -180,7 +180,7 @@ registerRaid({
           { roles: 'mfrz', step: 'Late', do: 'Ping or call it right away → {mage} catches the 3s, you catch the 4s' },
           { roles: 'rdps', step: 'Crabs', do: '[Claw] the 70s S1 → [Scythe] until dead', notes: ['No 70s S1: keep [Scythe] on Maiden.'] },
           { roles: 'rdps', step: 'DPS', do: '[Scythe] Maiden until 30s' },
-          { roles: 'mdps', step: 'Crabs', do: "[Scythe] the 70s N1 → [Dinh's] N2", notes: ['70s crabs first.', 'No 70s N1: keep [Scythe] on Maiden.',"Dinh's tiles, and what to do on a blood spawn or no N2: to be added."] },
+          { roles: 'mdps', step: 'Crabs', do: "[Scythe] the 70s N1 → [Dinh's] N2", notes: ['70s crabs first.', 'No 70s N1: keep [Scythe] on Maiden.'] },
           { roles: 'mdps', step: 'Push', do: "Right after the [Dinh's]: Surge → [ZCB Spec] Maiden" },
           { roles: 'mdps', step: 'DPS', do: '[Scythe] N1 or N2 if over 25 HP, otherwise Maiden' },
         ]},
@@ -239,11 +239,11 @@ registerRaid({
         { title: '30s Proc', sizes: '3s', blocks: [
           { roles: 'mage', step: 'Freeze', do: 'Same order as the 70s' },
           { roles: 'mage', step: 'Backup sent', do: '[Claw] Maiden' },
-          { roles: 'rdps', step: 'Claw', do: 'If {mdps} has a [Claw], stay on Maiden and leave N1 to them', notes: ["Check {mdps}'s spec in the party hub."] },
+          { roles: 'rdps', step: 'Claw', do: 'If {mdps} has a [Claw], stay on Maiden and leave N1 to them', notes: ["Check {mdps}'s spec in the party hub: under 75 is a [Claw], 75 or more is a [ZCB Spec]."] },
           { roles: 'rdps', step: 'No Claw', do: 'Crab procedure with {mdps}' },
           { roles: 'rdps', step: 'Both 1s + 2s', do: '[Scythe] N2 once, even if {mdps} has a [Claw] → again if it is over 20 HP' },
-          { roles: 'mdps', step: 'ZCB ready', do: 'After 2 [Death Charge] kills: crab procedure → [ZCB Spec] Maiden, instead of the [Claw]' },
-          { roles: 'mdps', step: 'ZCB not back', do: '[Claw] N1', notes: ['No N1 and N2 is leaking: [Claw] N2 instead.'] },
+          { roles: 'mdps', step: 'ZCB ready', do: 'After 2 [Death Charge] kills: crab procedure → [ZCB Spec] Maiden, instead of the [Claw]', notes: ['75 spec or more.'] },
+          { roles: 'mdps', step: 'ZCB not back', do: '[Claw] N1', notes: ['Under 75 spec.', 'No N1 and N2 is leaking: [Claw] N2 instead.'] },
           { roles: 'mdps', step: 'Both 1s + 2s', do: '[Claw] N1 → if N2 is over 50 HP, [Scythe] it with {rdps}' },
           { step: 'DPS', do: '[Scythe] Maiden until dead' },
           { roles: 'mage', step: 'Venge', do: 'When Venged, take the hit with prayer off' },
@@ -291,7 +291,7 @@ registerRaid({
           { roles: 'mage', step: 'Push', do: '[ZCB Spec] kept from the 70s: use it right after your chins to push the 30s' },
           { roles: 'mage', step: 'Backup', do: 'If {mfrz} is late, catch the 3s before your chins' },
           { roles: 'mfrz', step: 'Freeze', do: 'S1 → N2 → 3s → 4s' },
-          { roles: 'mfrz', step: 'Push', do: '[ZCB Spec] to push the 30s' },
+          { roles: 'mfrz', step: 'Push', do: '[ZCB Spec] once the crabs are frozen, to push the 30s' },
           { roles: 'mfrz', step: 'Late', do: 'Ping or call it right away → {mage} catches the 3s, you catch the 4s' },
           { roles: 'rdps', step: 'Crabs', do: '[Claw] the 70s S1 → check if you got your [Death Charge]' },
           { roles: 'rdps', step: 'DPS', do: '[Scythe] Maiden until 30s' },
@@ -388,6 +388,7 @@ registerRaid({
           { roles: ['rdps', 'mdps', 'mdps2'], step: 'DPS', do: '[Claw] → [Scythe] until dead' },
           { step: '<10%', do: 'His head starts moving: stay and finish him' },
           { step: '10%+', do: 'His head starts moving: run' },
+          { step: '2nd down', do: '[Scythe] until dead' },
         ]},
       ],
     },
@@ -756,7 +757,7 @@ registerRaid({
         ]},
         { title: 'Post-Cap', sizes: ['4s', '5s'], roles: 'mdps', blocks: [
           { sizes: '4s', step: '20', do: 'Splits', notes: ['If {rdps} leaves the west big alive, [BP] as it flashes range, then [Scythe] it.'] },
-          { sizes: '5s', step: '20', do: '[Scythe] west melee big with {mdps2} as it enters, until dead', notes: ['You can [BP] it once first.'] },
+          { sizes: '5s', step: '20', do: '[Scythe] west melee big as it enters, until dead', notes: ['You can [BP] it once first.'] },
           { step: '21', do: '[Scythe] south melee doubles → straight to the west gate' },
           { step: '22', do: 'Hug the gate · [Tbow] west big as it flashes range', notes: ['You can fit 1× [BP] before W23.'] },
           { step: '23', do: '[Tbow] south → go to the W22 west big, about to split' },
@@ -837,7 +838,7 @@ registerRaid({
           { highlight: 'If the room is very full around W17–19, skip the W19 prefire, clean the room, then kill every big once W20 spawns.' },
         ]},
         { title: 'Post-Cap', sizes: '5s', roles: 'mdps2', blocks: [
-          { step: '20', do: '[Scythe] west melee big with {mdps} as it enters, until dead', notes: ['You can [BP] it once first.'] },
+          { step: '20', do: '[Scythe] east melee big as it enters, until dead', notes: ['You can [BP] it once first.'] },
           { step: '21', do: 'Splits → be ready for W22 east' },
           { step: '22', do: '[Ayak] east mage big on its 1st tick', notes: ['If it lives, [Ayak] once more → [BP] or [Scythe].', 'If it dies, [Tbow] west big as it flashes range.'] },
           { step: '23', do: 'W22 east big splits, [BP] first', notes: ['No range splits: [Melee] or [Ayak].'] },
@@ -904,9 +905,13 @@ registerRaid({
         { title: 'Boss', sizes: ['3s', '4s', '5s'], blocks: [
           { roles: ['rdps', 'mdps', 'mdps2'], step: 'Pre', do: 'Spellbook Swap before entering' },
           { roles: 'rdps', step: 'Start', do: 'Prefire with [Tbow] on accurate → [Scythe] → [Thrall]' },
-          { roles: ['mdps', 'mdps2'], step: 'Start', do: 'Prefire with [Tbow] on rapid → [Scythe] → [Thrall]' },
+          { roles: ['mdps', 'mdps2'], step: 'Start', do: 'Prefire with [Tbow] on rapid → [Elder Maul] → [Scythe] → [Thrall]' },
           { sizes: '3s', roles: 'mage', step: 'Start', do: '[Shadow Barrage] as you run in → [Scythe]' },
-          { sizes: ['4s', '5s'], roles: ['mage', 'mfrz'], step: 'Start', do: 'Prefire with [Tbow] on rapid → [Scythe]' },
+          { sizes: '4s', roles: 'mage', step: 'Start', do: 'Prefire with [Tbow] on rapid → [Elder Maul] → [Scythe]' },
+          { sizes: '4s', roles: 'mfrz', step: 'Start', do: 'Prefire with [Tbow] on rapid → [Scythe]' },
+          { sizes: '5s', roles: ['mage', 'mfrz'], step: 'Start', do: 'Prefire with [Tbow] on rapid → [Scythe]' },
+          { sizes: '4s', roles: ['mage', 'rdps', 'mdps'], step: 'Late maul', do: 'Keep your spec: {mfrz} is already backing it up' },
+          { sizes: '5s', roles: ['rdps', 'mdps', 'mdps2'], step: 'Late maul', do: 'Keep your spec: {mage} is already backing it up' },
           { roles: ['rdps', 'mdps', 'mdps2'], step: 'Venge', do: 'Venge yourself · if you are low HP, Venge a teammate' },
           { roles: ['rdps', 'mdps', 'mdps2'], step: 'Heal Other', do: 'Teammates who already have a Venge', notes: ['If you are Venged and high HP, take your Venge first.'] },
         ]},
@@ -919,7 +924,6 @@ registerRaid({
           { roles: 'mdps', tip: 'Equip your [Elder Maul] in the maze before P2.' },
           { roles: 'mdps2', tip: 'Equip your [Elder Maul] in the maze before P3.' },
           { step: 'End', do: 'Everyone steps off on tick 3' },
-          'Tiles to run to: to be added.',
         ]},
       ],
     },
@@ -949,7 +953,9 @@ registerRaid({
               '0 mauls landed': 'a 2nd [Elder Maul] instead of the [Claw]' } },
         ]},
         { title: 'Spec', sizes: '5s', box: true, blocks: [
-          { roles: ['mage', 'mfrz'], spec: '1× [Scythe] → 1× [Ralos] → [Claw] after the screech', more: {
+          { roles: 'mage', spec: '1× [Scythe] → 1× [Ralos] → [Claw] after the screech', more: {
+              'Defence over 25': 'backup [Ralos] instead of the [Claw]' } },
+          { roles: 'mfrz', spec: '1× [Scythe] → 1× [Ralos] → [Claw] after the screech', more: {
               'Defence over 25': 'backup [Ralos] or [BGS] instead of the [Claw]' } },
           { roles: ['rdps', 'mdps', 'mdps2'], spec: '1× [Elder Maul] → [Claw] after the screech' },
         ]},
@@ -1021,7 +1027,7 @@ registerRaid({
           { highlight: '[Dawnbringer] order: {mage} → {mfrz} → {rdps} → {mdps} → {mdps2}' },
           { roles: 'mage', step: 'Start', do: 'Quick start → 2× [Dawnbringer] → drop it for {mfrz} → 2× [Scythe] → behind the pillar' },
           { roles: 'mage', step: '2nd turn', do: 'After {mdps2} drops it: 1× [Dawnbringer] → drop it for {mfrz}' },
-          { roles: ['mfrz', 'rdps', 'mdps', 'mdps2'], step: 'Start', do: '4× [Scythe] → behind the pillar' },
+          { roles: ['mfrz', 'rdps', 'mdps', 'mdps2'], step: 'Start', do: 'Quick start → 4× [Scythe] → behind the pillar' },
           { roles: 'mfrz', step: 'Your turn', do: '2nd: 2× [Dawnbringer] → drop it for {rdps}' },
           { roles: 'mfrz', step: '2nd turn', do: 'After {mage} drops it: 1× [Dawnbringer] → drop it for {rdps}' },
           { roles: 'rdps', step: 'Your turn', do: '3rd: 2× [Dawnbringer] → drop it for {mdps}' },
@@ -1039,7 +1045,7 @@ registerRaid({
           { highlight: '[Dawnbringer] order: {mage} → {rdps} → {mdps}' },
           { roles: 'mage', step: 'Start', do: 'Quick start → 2× [Dawnbringer] → drop it for {rdps} → 2× [Scythe] → behind the pillar' },
           { roles: 'mage', step: '2nd turn', do: 'After {mdps} drops it: 1× [Dawnbringer] → drop it for {rdps}' },
-          { roles: ['rdps', 'mdps'], step: 'Start', do: '4× [Scythe] → behind the pillar' },
+          { roles: ['rdps', 'mdps'], step: 'Start', do: 'Quick start → 4× [Scythe] → behind the pillar' },
           { roles: 'rdps', step: 'Your turn', do: '2nd: 2× [Dawnbringer] → drop it for {mdps}' },
           { roles: 'rdps', step: '2nd turn', do: 'After {mage} drops it: 1× [Dawnbringer] → drop it for {mdps}' },
           { roles: 'mdps', step: 'Your turn', do: '3rd: 2× [Dawnbringer] → drop it for {mage}' },
@@ -1053,7 +1059,7 @@ registerRaid({
           { highlight: '[Dawnbringer] order: {mage} → {mfrz} → {rdps} → {mdps}' },
           { roles: 'mage', step: 'Start', do: 'Quick start → 2× [Dawnbringer] → drop it for {mfrz} → 2× [Scythe] → behind the pillar' },
           { roles: 'mage', step: '2nd turn', do: 'After {mdps} drops it: 1× [Dawnbringer] → drop it for {mfrz}' },
-          { roles: ['mfrz', 'rdps', 'mdps'], step: 'Start', do: '4× [Scythe] → behind the pillar' },
+          { roles: ['mfrz', 'rdps', 'mdps'], step: 'Start', do: 'Quick start → 4× [Scythe] → behind the pillar' },
           { roles: 'mfrz', step: 'Your turn', do: '2nd: 2× [Dawnbringer] → drop it for {rdps}' },
           { roles: 'mfrz', step: '2nd turn', do: 'After {mage} drops it: 1× [Dawnbringer] → drop it for {rdps}' },
           { roles: 'rdps', step: 'Your turn', do: '3rd: 2× [Dawnbringer] → drop it for {mdps}' },
@@ -1074,9 +1080,9 @@ registerRaid({
           { roles: 'mage', step: 'Pillar', do: 'Behind the pillar → 2× [Dawnbringer] → drop it for {rdps} → 4× [Scythe]' },
           { roles: 'mage', step: '2nd pillar', do: 'Behind the pillar → 1× [Tome] → [Scythe] until dead' },
           { roles: 'rdps', step: 'Start', do: '1× [Scythe] → [Dawnbringer] + Surge → drop it for {mage} → 2× [Scythe]' },
-          { roles: 'rdps', step: 'Pillar', do: 'Behind the pillar → 2× [Scythe] → 1× [Dawnbringer] → keep it' },
-          { roles: 'rdps', step: '2nd pillar', do: 'Behind the pillar → 1× [Dawnbringer] → drop it for {mdps} → 2× [Scythe]' },
-          { roles: 'rdps', step: '3rd pillar', do: 'Behind the pillar → 1× [Tome] → 1× [Scythe] → 1× [Dawnbringer] → [Scythe] until dead' },
+          { roles: 'rdps', step: 'Tank', do: 'Tank the hit → 2× [Scythe] → 1× [Dawnbringer] → keep it' },
+          { roles: 'rdps', step: 'Pillar', do: 'Behind the pillar → 1× [Dawnbringer] → drop it for {mdps} → 2× [Scythe]' },
+          { roles: 'rdps', step: '2nd pillar', do: 'Behind the pillar → 1× [Tome] → 1× [Scythe] → 1× [Dawnbringer] → [Scythe] until dead' },
           { roles: 'mdps', step: 'Start', do: '[Dawnbringer] → drop it for {rdps} → 3× [Scythe]' },
           { roles: 'mdps', step: 'Pillar', do: 'Behind the pillar → 1× [Tome]' },
           { roles: 'mdps', step: 'After', do: '4× [Scythe] → [Dawnbringer] + Surge → 2× [Dawnbringer] → drop it for {rdps} → [Scythe] until dead' },
@@ -1096,7 +1102,7 @@ registerRaid({
           { roles: 'rdps', step: 'After', do: '1× [Scythe] → 2× [Dawnbringer] → drop it for {mdps} → [Scythe] until dead' },
           { roles: 'mfrz', step: 'Start', do: '3× [Scythe] → [Dawnbringer] + Surge → keep it' },
           { roles: 'mfrz', step: 'Pillar', do: 'Behind the pillar → 2× [Dawnbringer] → drop it for {rdps}' },
-          { roles: 'mfrz', step: 'After', do: '[Scythe] until dead' },
+          { roles: 'mfrz', step: 'After', do: '4× [Scythe] → tank the hit → [Scythe] until dead' },
         ]},
         { title: 'P1', sizes: '5s', mode: 'efficient', blocks: [
           { roles: ['rdps', 'mdps', 'mdps2'], step: 'Thrall', do: '[m:Thrall] → Spellbook Swap again' },
@@ -1112,11 +1118,39 @@ registerRaid({
           { roles: 'rdps', step: '2nd pillar', do: 'Behind the pillar → 1× [Ayak] → [Scythe] until dead' },
           { roles: 'mdps', step: 'Start', do: '1× [Scythe] → [Dawnbringer] + Surge → drop it for {mfrz} → 2× [Scythe]' },
           { roles: 'mdps', step: 'Pillar', do: 'Behind the pillar → 1× [BP] → 3× [Scythe] → 2× [Dawnbringer] → drop it for {mage} → 1× [Scythe]' },
-          { roles: 'mdps', step: '2nd pillar', do: 'Behind the pillar → [Scythe] until dead' },
+          { roles: 'mdps', step: 'Tank', do: 'Tank the hit → [Scythe] until dead' },
           { roles: 'mdps2', step: 'Start', do: '[Claw] scratch → 3× [Scythe]' },
           { roles: 'mdps2', step: 'Pillar', do: 'Behind the pillar → 1× [Ayak] → 2× [Scythe]' },
           { roles: 'mdps2', step: '2nd pillar', do: 'Behind the pillar → 1× [Ayak] → 2× [Scythe]' },
           { roles: 'mdps2', step: '3rd pillar', do: 'Behind the pillar → 1× [BP] → 1× [Scythe] → [Dawnbringer] + Surge → 1× [Dawnbringer] → [Scythe] until dead' },
+        ]},
+        /* From the P1 charts in sources/, cell by cell. Rows in the charts' own order.
+           A red cell there with a Scythe on the tick before or after = they tanked it (left empty), otherwise they hid (x): the user, 2026-12-27.
+           She attacks every 14 ticks (the user). The sheets only colour a cell when that role has no attack of its own on that tick:
+           if it attacks on that tick it tanks, and the red tick number is enough to show it (the user) */
+        { title: 'P1 — Tick Chart', sizes: '3s', mode: 'efficient', blocks: [
+          { chart: { ticks: 61, hits: { at: [19, 33, 47, 61], label: 'Verzik attacks' }, key: { S: '[Scythe]', D: '[Dawnbringer]', '!': 'Surge', T: '[Tome]', x: 'Behind the pillar' }, rows: {
+              mage: '1S 6S 11D 12! 15S 19x 20D 24D 28S 33S 38S 43S 47x 48T 51S 56S 61S',
+              rdps: '1S 6D 7! 10S 15S 20S 25S 30D 33x 34D 38S 43S 47x 48T 51S 56D 60S',
+              mdps: '1D 5S 10S 15S 19x 20T 23S 28S 33S 38S 43D 44! 47D 51D 55S 60S',
+          } } },
+        ]},
+        { title: 'P1 — Tick Chart', sizes: '4s', mode: 'efficient', blocks: [
+          { chart: { ticks: 61, hits: { at: [19, 33, 47, 61], label: 'Verzik attacks' }, key: { S: '[Scythe]', D: '[Dawnbringer]', '!': 'Surge', A: '[Ayak]', X: '[Asc. crossbows]', x: 'Behind the pillar' }, rows: {
+              mage: '1D 2! 5S 10S 15S 19x 20A 23S 28S 33S 38S 43D 47D 51S 56S 61S',
+              mdps: '1S 6D 10S 15S 19x 20A 23S 28S 33S 38D 39! 42S 47S 52D 56D 60S',
+              rdps: '1S 6S 11D 12! 15S 19x 20X 22X 24S 29D 33D 37S 42S 47S 52S 57S 61x',
+              mfrz: '1S 6S 11S 16D 17! 19x 20D 24D 28S 33S 38S 43S 48S 53S 58S 61x',
+          } } },
+        ]},
+        { title: 'P1 — Tick Chart', sizes: '5s', mode: 'efficient', blocks: [
+          { chart: { ticks: 61, hits: { at: [19, 33, 47, 61], label: 'Verzik attacks' }, key: { S: '[Scythe]', D: '[Dawnbringer]', '!': 'Surge', A: '[Ayak]', B: '[BP]', C: '[Claw] scratch', x: 'Behind the pillar' }, rows: {
+              mage: '1D 2! 5S 10S 15S 19x 20A 24S 29S 33x 35B 37S 42S 47D 51D 55S 60S',
+              mfrz: '1S 6S 11D 12! 15S 19x 20A 24S 29D 33D 37S 42S 47S 52S 57S 61x',
+              rdps: '1S 6S 11S 16D 17! 19x 20D 24D 28S 33S 38S 43S 47x 48A 52S 57S 61x',
+              mdps: '1S 6D 7! 10S 15S 19x 21B 23S 28S 33S 38D 42D 46S 51S 56S 61S',
+              mdps2: '1C 5S 10S 15S 19x 20A 24S 29S 33x 34A 38S 43S 47x 49B 51S 56D 57! 60D 61x',
+          } } },
         ]},
         { title: 'P2', sizes: ['3s', '4s', '5s'], blocks: [
           { mode: 'casual', step: 'Pre', do: 'Restore to 99 → Divine super combat to 118' },
@@ -1136,7 +1170,6 @@ registerRaid({
           { step: '1', do: 'Crabs spawn: tile **1** → [Scythe] → wait 1 tick' },
           { step: '2–4', do: 'Tile **2** → **3** → **4**, one per tick → [Scythe] → wait 1 tick' },
           { step: '5–6', do: 'Tile **5** → [Scythe] → finish on **6**' },
-          'Tiles: to be added.',
         ]},
         { title: 'P2 — East Boak', sizes: ['3s', '4s', '5s'], mode: 'efficient', blocks: [
           'Do this when the west side Boaks too.',
@@ -1144,7 +1177,6 @@ registerRaid({
           { step: '1', do: 'Crabs spawn: tile **1** → [Scythe] → wait 2 ticks' },
           { step: '2–3', do: 'Tile **2** → **3**, one per tick → [Scythe] → wait 1 tick' },
           { step: '4–5', do: 'Tile **4** → **5** → [Scythe]', notes: ['Check where you are in her cycle. You may have to step back right away.'] },
-          'Tiles: to be added.',
         ]},
         { title: 'P2 — Reds Skip', sizes: ['3s', '4s', '5s'], blocks: [
           { sizes: '3s', highlight: 'Usually aim for a 2-down.' },
@@ -1171,7 +1203,6 @@ registerRaid({
           { step: '2', do: '2 ticks after the crabs start moving: tile **2** → wait for your [Scythe]' },
           { step: '3–4', do: 'Tile **3** → **4** → [Scythe]' },
           { step: '5–6', do: 'Back to **5** (the same tile as 1) → finish on **6** (the same tile as 2)' },
-          'Tiles: to be added.',
         ]},
         { title: 'P3 — Ducktank', sizes: ['3s', '4s', '5s'], mode: 'efficient', blocks: [
           { step: 'Tank', do: 'Stand on the **duck** tile east of her · step under her every time she attacks, every 7 ticks' },
@@ -1179,7 +1210,6 @@ registerRaid({
           { step: '2–3', do: 'Tile **2** → **3** → drag her to the **3t** tile' },
           { notSizes: '3s', step: 'Fill', do: 'Before webs: [Ayak], or eat a shark' },
           { sizes: '3s', step: 'Fill', do: 'Before webs: [Tome], or eat a shark' },
-          'Tiles: to be added.',
         ]},
         { title: 'P3 — Tanking', sizes: ['3s', '4s', '5s'], mode: 'casual', blocks: [
           { step: 'Tank', do: 'Stand east of her · step under her every time she attacks, every 7 ticks' },
