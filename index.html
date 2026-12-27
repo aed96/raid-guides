@@ -58,7 +58,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .card-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s ease-out;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%);}
 .tool-card:hover .card-art img{transform:scale(1.03);}
 @media (prefers-reduced-motion:reduce){ .card-art img{transition:none;} .tool-card:hover .card-art img{transform:none;} }
-.tool-name img{display:block;height:9.5rem;max-width:100%;object-fit:contain;object-position:left;}
+.tool-name img{display:block;height:calc(9.5rem * var(--logo,1));max-width:100%;object-fit:contain;object-position:left;}
 .tool-name{font-family:var(--font-title);font-size:2.4rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;line-height:1.1;}
 .tool-name a{color:#e0e8f0;text-decoration:none;}
 .tool-name a::after{content:'';position:absolute;inset:0;z-index:1;border-radius:6px;}
@@ -101,7 +101,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
   .hub-title{font-size:1.846rem;}
   .tool-card{min-height:0;padding:1.1rem;}
   .tool-name{font-size:1.7rem;}
-  .tool-name img{height:6rem;}
+  .tool-name img{height:calc(6rem * var(--logo,1));}
   /* Art beside the logo and text; room links get the full width below it */
   .card-art{bottom:auto;height:15rem;}
   .card-art img{-webkit-mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to top,transparent,#000 25%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to top,transparent,#000 25%);mask-composite:intersect;}
@@ -153,7 +153,7 @@ const grid = document.getElementById('raid-grid');
 grid.innerHTML = RAID_LIST.map(r => `
   <article class="tool-card${r.art ? ' has-art' : ''}${r.file ? '' : ' dev'}" data-raid="${esc(r.id)}"${r.atmos ? ` style="--atmos:${esc(r.atmos)}"` : ''}>
     ${r.art ? `<div class="card-art"><img src="${esc(r.art)}" alt="" style="object-position:${esc(r.focus || '50% 20%')}"></div>` : ''}
-    <h2 class="tool-name">${r.file ? `<a href="guide.html?raid=${encodeURIComponent(r.id)}">` : ''}${r.logo ? `<img src="${esc(r.logo)}" alt="${esc(r.name)}">` : esc(r.name)}${r.file ? '</a>' : ''}</h2>
+    <h2 class="tool-name">${r.file ? `<a href="guide.html?raid=${encodeURIComponent(r.id)}">` : ''}${r.logo ? `<img src="${esc(r.logo)}" alt="${esc(r.name)}"${r.logoScale ? ` style="--logo:${esc(r.logoScale)}"` : ""}>` : esc(r.name)}${r.file ? '</a>' : ''}</h2>
     <div class="tool-meta">${r.file ? '' : 'In development'}</div>
     ${r.desc ? `<div class="tool-desc">${esc(r.desc)}</div>` : ''}
     ${r.file ? '<div class="room-links"></div>' : ''}

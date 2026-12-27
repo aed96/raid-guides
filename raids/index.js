@@ -2,8 +2,9 @@
    One entry per raid. guide.html?raid=<id> loads <file>; the first entry
    is the default when no raid is given. The hub (index.html) builds a card
    per entry, in this order: everything but the team sizes and room links
-   comes from here. logo, art, focus and atmos are optional.
+   comes from here. logo, logoScale, art, focus and atmos are optional.
 
+     logoScale  logos share one height; a squarish one needs more to look as wide
      focus  the point of the art that stays in frame when it is cropped
      atmos  one very dark colour, used only as a glow behind the art
 
@@ -17,7 +18,7 @@ const RAID_LIST = [
     desc: 'Room-by-room strategy by role, plus gear and inventory setups.',
     logo: 'images/tfa/logo.webp', art: 'images/tfa/ocellus.webp', focus: '0% 10%', atmos: '#1d4a2a' },
   { id: 'cox', name: 'Chambers of Xeric',
-    art: 'images/cox/olm.webp', focus: '20% 20%', atmos: '#16463f' },
+    logo: 'images/cox/logo.webp', logoScale: 1.41, art: 'images/cox/olm.webp', focus: '20% 20%', atmos: '#16463f' },
 ];
 
 /* Nothing written for any role or size yet: only placeholders and empty gear
