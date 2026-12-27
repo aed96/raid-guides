@@ -52,25 +52,32 @@ registerRaid({
         { roles: "mage", blocks: [
           { gear: "4s", mode: 'efficient', label: "4s", slots: { "Gear Setup": "images/tob/gear/mage-4s-gear.png", Inventory: "images/tob/gear/mage-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-ancient.png" } },
           { gear: "4s", mode: 'casual', label: "4s", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5s", slots: { "Gear Setup": null, Inventory: null } },
+          /* 5s: same setup as 4s (the user, 2026-12-27) */
+          { gear: "5s", mode: 'efficient', label: "5s", slots: { "Gear Setup": "images/tob/gear/mage-4s-gear.png", Inventory: "images/tob/gear/mage-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-ancient.png" } },
+          { gear: "5s", mode: 'casual', label: "5s", slots: { "Gear Setup": null, Inventory: null } },
           { gear: "3s", label: "3s", slots: { "Gear Setup": "images/tob/gear/mage-3s-gear.png", Inventory: "images/tob/gear/mage-3s-inv.png", "Rune Pouch": null } },
         ]},
-        { roles: "mdps", blocks: [
+        { roles: ["mdps", "mdps2"], blocks: [
           { gear: "4s", mode: 'efficient', label: "4s", slots: { "Gear Setup": "images/tob/gear/mdps-4s-gear.png", Inventory: "images/tob/gear/mdps-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-lunar.png" } },
           { gear: "4s", mode: 'casual', label: "4s", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5s", slots: { "Gear Setup": null, Inventory: null } },
+          { gear: "5s", mode: 'efficient', label: "5s", slots: { "Gear Setup": "images/tob/gear/mdps-5s-gear.png", Inventory: "images/tob/gear/mdps-5s-inv.png", "Rune Pouch": "images/tob/gear/pouch-lunar.png" } },
+          { gear: "5s", mode: 'casual', label: "5s", slots: { "Gear Setup": null, Inventory: null } },
           { gear: "3s", label: "3s", slots: { "Gear Setup": "images/tob/gear/mdps-3s-gear.png", Inventory: "images/tob/gear/mdps-3s-inv.png", "Rune Pouch": "images/tob/gear/pouch-lunar.png" } },
         ]},
         { roles: "mfrz", blocks: [
           { gear: "4s", mode: 'efficient', label: "4s", slots: { "Gear Setup": "images/tob/gear/mfrz-4s-gear.png", Inventory: "images/tob/gear/mfrz-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-ancient.png" } },
           { gear: "4s", mode: 'casual', label: "4s", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5s", slots: { "Gear Setup": null, Inventory: null } },
+          /* 5s: same setup as 4s (the user, 2026-12-27) */
+          { gear: "5s", mode: 'efficient', label: "5s", slots: { "Gear Setup": "images/tob/gear/mfrz-4s-gear.png", Inventory: "images/tob/gear/mfrz-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-ancient.png" } },
+          { gear: "5s", mode: 'casual', label: "5s", slots: { "Gear Setup": null, Inventory: null } },
         ]},
         { roles: "rdps", blocks: [
           /* the screenshot has the phoenix necklaces, so it is the Efficient setup */
           { gear: "4s", mode: 'efficient', label: "4s", slots: { "Gear Setup": "images/tob/gear/rdps-4s-gear.png", Inventory: "images/tob/gear/rdps-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-lunar.png" }, setup: 'https://pastebin.com/ucvA5BNc' },
           { gear: "4s", mode: 'casual', label: "4s", slots: { "Gear Setup": null, Inventory: null } },
-          { gear: "5s", label: "5s", slots: { "Gear Setup": null, Inventory: null } },
+          /* 5s: same setup as 4s (the user, 2026-12-27) */
+          { gear: "5s", mode: 'efficient', label: "5s", slots: { "Gear Setup": "images/tob/gear/rdps-4s-gear.png", Inventory: "images/tob/gear/rdps-4s-inv.png", "Rune Pouch": "images/tob/gear/pouch-lunar.png" }, setup: 'https://pastebin.com/ucvA5BNc' },
+          { gear: "5s", mode: 'casual', label: "5s", slots: { "Gear Setup": null, Inventory: null } },
           { gear: "3s", label: "3s", slots: { "Gear Setup": "images/tob/gear/rdps-3s-gear.png", Inventory: "images/tob/gear/rdps-3s-inv.png", "Rune Pouch": "images/tob/gear/pouch-lunar.png" } },
         ]},
         { title: 'Plugins', blocks: [

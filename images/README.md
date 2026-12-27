@@ -82,6 +82,9 @@ sections of 2 images each:
 | RDPS | 3s · 4s · 5s |
 | MDPS | 3s · 4s · 5s |
 
+5s Mage, NFrz and RDPS have no files of their own: their rows use the 4s pictures.
+MDPS 2 shows the MDPS 1 setup.
+
 ## TFA
 
 Same idea, in `images/tfa/gear/`, named `<role>-<size>-<slot>.png` with the
