@@ -24,7 +24,7 @@ const ART = {
 };
 // Each weapon has a small inventory icon and a large "detail" render
 const WEAPONS = ['Twisted bow', 'Toxic blowpipe', 'Scythe of Vitur', 'Zaryte crossbow', 'Dragon claws', 'Elder maul',
-  'Crystal halberd', 'Bandos godsword', "Dinh's bulwark", 'Tonalztics of Ralos', 'Eye of Ayak', "Tumeken's shadow",
+  'Crystal halberd', 'Bandos godsword', "Dinh's bulwark", 'Tonalztics of Ralos', 'Eye of Ayak', "Zorya's tome", "Tumeken's shadow",
   'Volatile Nightmare staff', 'Venator bow', 'Crimson kisten', 'Obligator', 'Ascension crossbows', 'Black chinchompa',
   "Inquisitor's mace", 'Soulreaper axe', 'Emberlight', 'Abyssal bludgeon', 'Zamorakian hasta'];
 for (const w of WEAPONS) {

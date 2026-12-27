@@ -23,7 +23,7 @@ registerItems({
   ],
   magic: [
     'DC', 'DCs', 'Death Charge', 'Death Charges', 'Freeze', 'Barrage',
-    'Shadow Barrage', 'Shadow', "Tumeken's shadow", 'Undead Grasp', 'Thrall', 'Ayak', 'Prefire', 'Volly',
+    'Shadow Barrage', 'Shadow', "Tumeken's shadow", 'Undead Grasp', 'Thrall', 'Ayak', 'Tome', 'Prefire', 'Volly',
     'Volly Spec', 'Mage',
   ],
   spec: [
@@ -69,6 +69,7 @@ registerIcons({
   'zamorakian-hasta':        ['Hasta'],
   'tumekens-shadow':         ['Shadow', "Tumeken's shadow"],
   'eye-of-ayak':             ['Ayak'],
+  'zoryas-tome':             ["Zorya's tome", 'Tome'],
   'volatile-nightmare-staff':['Volly', 'Volly Spec'],
   'tonalztics-of-ralos':     ['Ralos', 'Ralos Spec'],
   'crimson-kisten':          ['Kisten', 'Crimson Kisten'],
