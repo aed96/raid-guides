@@ -233,8 +233,8 @@ registerRaid({
         ]},
         { title: 'Team Specs', mode: 'casual', box: true, blocks: [
           { spec: '[Horn] both teammates first' },
-          { spec: '**Bork** 1× [Elder Maul]' },
-          { spec: '**Smorks** 2× [Elder Maul] → 1× [Ralos] · 1× [ZCB Spec]' },
+          { spec: '**Bork** 1× [Elder Maul]: {horn}' },
+          { spec: '**Smorks** 2× [Elder Maul]: {frz} {dps} → 1× [Ralos]: {frz} · 1× [ZCB Spec]: {dps}' },
           { spec: 'Surge: {dps}, before the [ZCB Spec]' },
         ]},
         { title: 'How It Works', mode: 'casual', blocks: [
@@ -397,7 +397,8 @@ registerRaid({
           'Optional: if 2 corpses leaked, stand behind a teammate to block most of the damage. Everyone still burns.',
         ]},
         { title: 'Skip', sizes: '3s', mode: 'efficient', blocks: [
-          { step: '<500', do: 'Ignore the corpses: [Obligator] Xarth directly · every spec and Venge you have' },
+          { roles: ['horn', 'dps'], step: '<500', do: 'Ignore the corpses: [Obligator] Xarth directly · every spec and Venge you have' },
+          { roles: 'frz', step: '<500', do: 'Ignore the corpses: [Obligator] Xarth directly · every spec you have' },
           { roles: 'frz', step: 'Freeze', do: 'Freeze corpses wherever they stand, straight after an [Obligator] hit' },
           { step: 'Safe', do: 'If you are not sure, keep clearing every set until he is under 300' },
           { step: 'End', do: 'Above 10 HP with no burn: sip Divine ranging' },
@@ -501,9 +502,8 @@ registerRaid({
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap · [Thrall] as you start' },
           { roles: 'frz', step: 'Pre', do: '[Thrall] as you start' },
           { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
-          { roles: 'frz', step: 'Start', do: '[ZCB Spec] → Ancient censer is up → [ZCB Spec] → Armadylean censer is up → 1× accurate [Tbow] → Surge' },
-          { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow] → Surge' },
-          { roles: ['horn', 'dps'], tip: 'Agree before the fight who takes each censer.' },
+          { roles: ['frz', 'dps'], step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow] → Surge' },
+          'Agree before the fight who takes each censer. Any role can.',
         ]},
         { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 5× [Obligator]', notes: ['Step on every crack.'] },
@@ -517,14 +517,6 @@ registerRaid({
           { step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special', notes: [
             'Good damage sends him straight into the 25% special. Otherwise he walks to a corner: range him until he gets there, then repeat.' ] },
           { step: 'End', do: 'Stand opposite the Bandosian censer · fresh [Thrall] for P2' },
-        ]},
-        { title: '545 Opening (optional)', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: 'horn', step: 'Specs', do: '[Ralos] as your 1st attack' },
-          { roles: ['frz', 'dps'], step: 'Specs', do: '[ZCB Spec] → 1× [Tbow] → [ZCB Spec]' },
-          { step: 'Censers', do: 'One player: 1st attack → Armadylean censer → run to the Ancient censer, [Tbow] → Ancient censer → [ZCB Spec]', notes: [
-            'That player starts the fight last. Easiest for {dps}.',
-            'The Armadylean censer makes ranged weapons attack every 4 ticks, so click sooner than usual.' ] },
-          { step: 'Corner', do: 'Melee gear after the 3rd shot → 5× [Obligator]' },
         ]},
         { title: 'Team Specs', notSizes: '3s', blocks: [
           '2× [Ralos] hitsplats',
@@ -544,6 +536,7 @@ registerRaid({
         { title: 'Procedure', mode: 'casual', blocks: [
           { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
           { roles: ['frz', 'dps'], step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
+          'Agree before the fight who takes each censer. Any role can.',
           { step: 'Cracks', do: 'Step on every crack so he doesn\'t heal' },
           { warn: 'Middle: stay above 30 HP for the green special that ends this part.' },
         ]},
@@ -589,7 +582,7 @@ registerRaid({
         ]},
         { title: 'Procedure', mode: 'casual', blocks: [
           { warn: 'No [Ralos] spec here.' },
-          { step: 'Waves', do: 'If you are losing ticks, learn wave skipping or get the Orange / Red / Green tiles to know where to go' },
+          { step: 'Waves', do: 'If you are losing ticks, learn wave skipping' },
         ]},
       ],
     },

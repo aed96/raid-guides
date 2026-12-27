@@ -18,6 +18,7 @@ const ART = {
   'tob-nylocas': 'Nylocas Vasilias (melee)', 'tob-sotetseg': 'Sotetseg', 'tob-xarpus': 'Xarpus (phase 1)', 'tob-verzik': 'Verzik Vitur',
   'tfa-logo': 'The Fractured Archive logo', 'tfa-guardian': 'Archive Guardian', 'tfa-bork': 'Bork', 'tfa-smorks': 'The Smorks',
   'tfa-moia': 'Moia', 'tfa-xarth': 'Xarth', 'tfa-ocellus': 'Ocellus',
+  'cox-logo': 'Chambers of Xeric logo', 'cox-olm': 'Great Olm',
   // Ocellus P2 and P3 (P4 looks the same) were saved by hand as tfa-ocellus-p2.png and -p3.png
   'spell-ice-barrage': 'Ice Barrage', 'spell-death-charge': 'Death Charge', 'spell-undead-grasp': 'Undead Grasp',
   'spell-thrall': 'Resurrect Greater Ghost', 'spell-melee-thrall': 'Resurrect Greater Zombie',

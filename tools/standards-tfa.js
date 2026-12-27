@@ -21,7 +21,7 @@
       ['{horn} kills the NW inert, {frz} the SW, {dps} chips both',
        'Down: 5× [Obligator] → 2× [Kisten] → 1× [Obligator], clockwise from the west start tile',
        'Laser: {dps} takes it alone at the SE inert with prayer off, Venge on and a tick-eat',
-       'No 1-down: [Asc. crossbows] the shield again'],
+       'No 1-down: [Asc. crossbows] the shield again. Everyone stacks for both lasers, {dps} too'],
     ],
     bork: [
       ['Stand so the Smorks\' fire attack damages Bork',
@@ -50,11 +50,12 @@
        'Kill corpses first, with [Obligator] or [Venator bow]'],
       ['Swap tanks early at 3/4 burn',
        '[Death Charge] as the 2nd pillar goes down',
-       'Under 500 HP: ignore the corpses and [Obligator] Xarth, with every spec and Venge you have. {frz} still freezes'],
+       'Under 500 HP: ignore the corpses and [Obligator] Xarth, with every spec you have. {horn} {dps} every Venge too, {frz} still freezes'],
     ],
     p1: [
       ['{frz} {dps} [ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]',
        '{horn} the same, with [Ralos] in place of the 1st [ZCB Spec]',
+       'Agree before the fight who takes each censer. Any role can',
        'Step on every crack so he doesn\'t heal. In the middle, stay above 30 HP'],
       ['Open with the specs and the Ancient censer, then the Armadylean censer and 1× accurate [Tbow]',
        'Corner: 5× [Obligator] · Middle: 8× [Obligator], stepping on every crack',
@@ -62,7 +63,7 @@
     ],
     p2: [
       ['!No [Ralos] spec here',
-       'If you are losing ticks, learn wave skipping or get the Orange / Red / Green tiles'],
+       'If you are losing ticks, learn wave skipping'],
       ['Wave skip with [Tbow], but only if you can do it perfectly'],
     ],
     p3: [

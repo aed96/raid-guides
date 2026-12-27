@@ -18,6 +18,7 @@
 <style>
 /* Palette is copied into index.html - keep the two in step. */
 :root {
+  color-scheme:dark;
   /* title: names and headings - ui: tags, buttons, step labels - label: tiny captions */
   --font-title:'Cinzel',serif;--font-ui:'Alegreya Sans',sans-serif;
   --font-body:'Alegreya Sans',sans-serif;--font-label:'Alegreya Sans',sans-serif;
@@ -66,7 +67,7 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 #controls{display:flex;flex-direction:column;gap:.9rem;padding:1rem 1.25rem 1.1rem;border-bottom:1px solid var(--border);}
 .ctl-label,.sidebar-label{font-family:var(--font-label);font-size:.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--label);}
 .ctl-label{margin-bottom:.4rem;}
-/* --cols is set by the script: 4 roles -> 2x2, 5 -> 3+2 */
+/* --cols is set by the script: 4 roles -> 2x2, 5 -> 3+2, 3 long names -> 2+1 */
 .pill-group{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:4px;}
 .pill{font-family:var(--font-ui);font-size:.95rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;padding:.3rem .4rem;border-radius:3px;border:1px solid var(--border-bright);background:transparent;color:var(--text-dim);cursor:pointer;transition:all 0.14s;white-space:nowrap;}
 .pill:hover{color:var(--text);border-color:#5a4a78;}
@@ -186,6 +187,7 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 .tip.highlight::before{content:'★';color:var(--accent);}
 .tip.warn::before{content:'!';color:var(--warn);font-weight:700;}
 .tip code{display:block;font-family:ui-monospace,monospace;font-size:.85rem;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:.3rem .5rem;margin-top:.2rem;overflow-wrap:anywhere;user-select:all;}
+.tip code a{color:inherit;}
 .tip strong{color:var(--text);font-weight:600;}
 
 .tag{display:inline-block;font-family:var(--font-ui);font-size:.78rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;padding:.05rem .38rem;border-radius:2px;vertical-align:middle;line-height:1.23rem;margin:0 1px;}
@@ -214,7 +216,7 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 /* Tick chart: one row per role, one column per tick. The card spans every column;
    where 61 ticks don't fit it scrolls sideways inside the card, names staying put */
 .sec:has(> .chart){column-span:all;margin-top:1rem;}
-.chart{overflow-x:auto;margin:.5rem var(--pad) .2rem;}
+.chart{overflow-x:auto;padding-bottom:6px;margin:.5rem var(--pad) .2rem;}
 .chart table{width:100%;min-width:50rem;table-layout:fixed;border-collapse:separate;border-spacing:1px;font-family:var(--font-ui);text-align:center;}
 .chart th,.chart td{padding:0;height:1.5rem;line-height:1.5rem;font-size:.8rem;font-weight:800;border-radius:2px;}
 .chart thead th{height:1.1rem;line-height:1.1rem;font-size:.62rem;font-weight:500;color:var(--label);}
@@ -266,7 +268,7 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 .placeholder{padding:4.5rem var(--pad);text-align:center;color:var(--label);font-family:var(--font-label);font-size:.85rem;letter-spacing:0.1em;line-height:2.2;}
 .placeholder strong{display:block;font-size:1.15rem;color:var(--text-dim);margin-bottom:.6rem;font-family:var(--font-title);letter-spacing:0.1em;text-transform:uppercase;}
 
-::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar{width:6px;height:6px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
 ::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:3px;}
 
@@ -416,7 +418,7 @@ function roleLabel(id, size) {
 /* icons: show item icons in the tags (action lines only - notes stay text) */
 let used = new Map();   // icon id -> icon, for every item in the view being built
 function inline(src, where, icons) {
-  // `code` is kept exactly as written, e.g. a RuneLite setting to copy
+  // `code` is kept exactly as written, e.g. a RuneLite setting to copy. An address on its own is a link too
   const code = [];
   let s = esc(src).replace(/`([^`]+)`/g, (_, c) => `\u0000${code.push(c) - 1}\u0000`);
   s = s.replace(/\[(?:(g|r|m|mg|y):)?([^\]]+)\]/g, (_, t, name) => {
@@ -432,7 +434,7 @@ function inline(src, where, icons) {
     return `<span class="role c-${raid.roles[id].color}">${esc(roleLabel(id, state.size))}</span>`;
   });
   return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${code[i]}</code>`);
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${/^https:\/\/\S+$/.test(code[i]) ? `<a href="${code[i]}" target="_blank" rel="noopener">${code[i]}</a>` : code[i]}</code>`);
 }
 
 /* ── Scoping ────────────────────────────────────────────────────────── */
@@ -694,7 +696,7 @@ function validate() {
 /* ── Chrome ─────────────────────────────────────────────────────────── */
 function pills(el, items, cls, active, onclick) {
   // Grid columns for the sidebar: up to 3 a row, 4 -> 2x2
-  el.style.setProperty('--cols', items.length <= 3 ? items.length : Math.ceil(items.length / 2));
+  el.style.setProperty('--cols', items.length <= 3 && !(items.length === 3 && items.some(i => i.label.length > 7)) ? items.length : Math.ceil(items.length / 2));
   el.innerHTML = items.map(i =>
     `<button class="pill ${cls}${i.color ? ' c-' + i.color : ''}${i.id === active ? ' active' : ''}" data-id="${esc(i.id)}" aria-pressed="${i.id === active}">${esc(i.label)}</button>`).join('');
   el.querySelectorAll('button').forEach(b => b.onclick = () => onclick(b.dataset.id));

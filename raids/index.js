@@ -11,12 +11,13 @@
    "In development" with nothing to click. Adding the file opens it. */
 const RAID_LIST = [
   { id: 'tob', name: 'Theatre of Blood',      file: 'raids/tob.js',
-    desc: 'Room-by-room strategy by role and team size.',
+    desc: 'Room-by-room strategy by role, plus gear and inventory setups.',
     logo: 'images/tob/logo.webp', art: 'images/tob/verzik.webp', focus: '50% 45%', atmos: '#5c1020' },
   { id: 'tfa', name: 'The Fractured Archive', file: 'raids/tfa.js',
     desc: 'Room-by-room strategy by role, plus gear and inventory setups.',
     logo: 'images/tfa/logo.webp', art: 'images/tfa/ocellus.webp', focus: '0% 10%', atmos: '#1d4a2a' },
-  { id: 'cox', name: 'Chambers of Xeric' },
+  { id: 'cox', name: 'Chambers of Xeric',
+    art: 'images/cox/olm.webp', focus: '20% 20%', atmos: '#16463f' },
 ];
 
 /* Nothing written for any role or size yet: only placeholders and empty gear

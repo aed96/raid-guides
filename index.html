@@ -18,6 +18,7 @@
 <style>
 /* Palette copied from guide.html :root - keep the two in step. */
 :root {
+  color-scheme:dark;
   /* title: names and headings - ui: tags, buttons, step labels - label: tiny captions */
   --font-title:'Cinzel',serif;--font-ui:'Alegreya Sans',sans-serif;
   --font-body:'Alegreya Sans',sans-serif;--font-label:'Alegreya Sans',sans-serif;
@@ -34,6 +35,9 @@
 *{box-sizing:border-box;margin:0;padding:0;font-variant-numeric:lining-nums;}
 html{font-size:15px;}
 html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:1rem;line-height:1.5;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:3px;}
 
 .hub{max-width:80rem;margin:0 auto;padding:40px var(--pad) 48px;}
 
@@ -70,11 +74,14 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
 .room-links a:hover{color:var(--brand-bright);border-color:var(--brand-bright);}
 .room-links a:focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px;}
 
-/* A raid with no file yet: a low strip under the finished ones, nothing to click */
-.tool-card.dev{grid-column:1/-1;min-height:0;flex-flow:row wrap;align-items:baseline;gap:.2rem 1.2rem;padding-block:1.1rem;border-color:var(--border);border-left-color:var(--border-bright);}
-.tool-card.dev:hover{background:var(--panel);}
-.tool-card.dev .tool-name{color:var(--text-dim);font-size:1.7rem;}
+/* A raid with no file yet: across the full width under the finished ones, nothing to click.
+   With art it is a card like the others, only lower; without, a thin strip */
+.tool-card.dev{grid-column:1/-1;min-height:22.5rem;}
+.tool-card.dev:hover{background:var(--panel);border-color:var(--border-bright);border-left-color:var(--brand);}
+.tool-card.dev:hover .card-art img{transform:none;}
 .tool-card.dev .tool-meta{color:var(--label);}
+.tool-card.dev:not(.has-art){min-height:0;flex-flow:row wrap;align-items:baseline;gap:.2rem 1.2rem;padding-block:1.1rem;border-color:var(--border);border-left-color:var(--border-bright);}
+.tool-card.dev:not(.has-art) .tool-name{color:var(--text-dim);font-size:1.7rem;}
 
 .credits{margin-top:2.2rem;color:var(--text-dim);font-size:1.05rem;}
 .credits dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem 1.2rem;}
@@ -101,6 +108,7 @@ html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var
   .tool-card.has-art > .room-links{max-width:none;}
   .room-links{margin-top:auto;padding-top:.5rem;}
   .tool-card.has-art{min-height:20rem;}
+  .tool-card.dev.has-art{min-height:15rem;}
   .room-links a{min-height:36px;display:flex;align-items:center;}
 }
 </style>
