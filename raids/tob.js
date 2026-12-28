@@ -968,13 +968,12 @@ registerRaid({
           { step: 'Swap', do: 'The player on the older exhumed takes over the corner that was left empty' },
         ]},
         { title: 'P1 — Exhumed', sizes: '5s', blocks: [
-          { highlight: 'One player calls floater and takes the middle, as at Sotetseg. The other four each keep one corner. Any role can do either.' },
+          { highlight: 'Whoever was middle at Sotetseg is floater.' },
           { step: 'Start', do: 'Stand on your own tile', notes: ['No exhumed in your corner: stay there.'] },
           { step: '1st', do: 'Exhumed in your corner: go to it right away' },
           { step: 'Between 2', do: 'Exhumed between two corners: both path to it → the floater calls or pings who stays' },
           { step: '2nd', do: 'Another one in the same corner: the floater takes it → go to the floater\'s tile as soon as yours runs out' },
           { step: '3rd', do: 'Closer to the floater: the floater takes it · same distance or closer to you: you take it' },
-          { step: 'Leave', do: 'Metronome synced to the room: they spawn on tick 1 → leave on the 3rd tick 2 after that', notes: ['Sometimes they spawn on tick 2: leave on tick 3 instead.'] },
         ]},
         { title: 'P2 — Scythe', sizes: ['3s', '4s', '5s'], mode: 'casual', blocks: [
           { step: 'Hit 1', do: '[Scythe] as you run in' },

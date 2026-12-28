@@ -313,10 +313,6 @@ registerRaid({
           { roles: 'dps', tip: 'Save your Surge potion for Ocellus P1.' },
           { step: 'End', do: 'Sip your divines before she dies' },
         ]},
-        { title: "Safer Enrage — Dinh's (optional)", sizes: '3s', mode: 'efficient', blocks: [
-          { roles: ['horn', 'dps'], strip: false, step: 'Bring', do: "[Dinh's], in place of your melee neck or an angler" },
-          { strip: false, step: 'Clear', do: "{horn} and {dps} clear every undead with 3 [Dinh's] specs between them", notes: ['{horn} goes first with [Death Charge] up.'] },
-        ]},
         { title: 'Team Specs', notSizes: '3s', blocks: [
           '2× [Ralos] hitsplats',
           { notSizes: '3s', tip: 'Surge potion at the end of Moia (or save it for Xarth)' },
@@ -503,7 +499,7 @@ registerRaid({
           { roles: 'frz', step: 'Pre', do: '[Thrall] as you start' },
           { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
           { roles: ['frz', 'dps'], step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow] → Surge' },
-          'Agree before the fight who takes each censer. Any role can.',
+          'Agree before the fight who takes each censer.',
         ]},
         { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 5× [Obligator]', notes: ['Step on every crack.'] },
@@ -536,7 +532,7 @@ registerRaid({
         { title: 'Procedure', mode: 'casual', blocks: [
           { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
           { roles: ['frz', 'dps'], step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
-          'Agree before the fight who takes each censer. Any role can.',
+          'Agree before the fight who takes each censer.',
           { step: 'Cracks', do: 'Step on every crack so he doesn\'t heal' },
           { warn: 'Middle: stay above 30 HP for the green special that ends this part.' },
         ]},

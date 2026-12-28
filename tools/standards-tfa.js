@@ -55,7 +55,7 @@
     p1: [
       ['{frz} {dps} [ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]',
        '{horn} the same, with [Ralos] in place of the 1st [ZCB Spec]',
-       'Agree before the fight who takes each censer. Any role can',
+       'Agree before the fight who takes each censer',
        'Step on every crack so he doesn\'t heal. In the middle, stay above 30 HP'],
       ['Open with the specs and the Ancient censer, then the Armadylean censer and 1× accurate [Tbow]',
        'Corner: 5× [Obligator] · Middle: 8× [Obligator], stepping on every crack',
