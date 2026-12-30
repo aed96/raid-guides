@@ -895,7 +895,7 @@ registerRaid({
           { roles: 'mdps', spec: '[Elder Maul] on P1 and P2' },
         ]},
         { title: 'Spec', sizes: '5s', box: true, blocks: [
-          { roles: 'mage', spec: 'Hit Sotetseg once → [Ralos] as 1st backup for a maul that missed', more: { 'P3, no backup needed': '[Claw]' } },
+          { roles: 'mage', spec: 'Hit Sotetseg once → [Elder Maul] as 1st backup for a maul that missed', more: { 'P3, no backup needed': '[Claw]' } },
           { roles: 'mfrz', spec: 'Hit Sotetseg once → [Ralos] as 2nd backup, after {mage}', more: { 'P3, no backup needed': '[Claw]' } },
           { roles: 'rdps', spec: '[Elder Maul] on P2 and P3' },
           { roles: 'mdps', spec: '[Elder Maul] on P1 and P2' },
@@ -1166,7 +1166,7 @@ registerRaid({
         { title: 'P2 — West Boak', sizes: ['3s', '4s', '5s'], mode: 'efficient', blocks: [
           { step: 'Wait', do: 'Cycle from tile **0** until crabs spawn' },
           { step: '1', do: 'Crabs spawn: tile **1** → [Scythe] → wait 1 tick' },
-          { step: '2–4', do: 'Tile **2** → **3** → **4**, one per tick → [Scythe] → wait 1 tick' },
+          { step: '2–4', do: 'Tile **2** → **3** → **4**, one per tick → [Scythe]' },
           { step: '5–6', do: 'Tile **5** → [Scythe] → finish on **6**' },
         ]},
         { title: 'P2 — East Boak', sizes: ['3s', '4s', '5s'], mode: 'efficient', blocks: [
@@ -1202,12 +1202,26 @@ registerRaid({
           { step: '3–4', do: 'Tile **3** → **4** → [Scythe]' },
           { step: '5–6', do: 'Back to **5** (the same tile as 1) → finish on **6** (the same tile as 2)' },
         ]},
+        /* 5s counter-clockwise webs: written 2026-12-30 from sources/tob-5s.txt and the user's two videos (tiles and order of the sides) */
+        { title: 'P3 — CCW Webs, Non-Tank', sizes: '5s', mode: 'efficient', blocks: [
+          'Standard in 5s · slower teams can run regular webs.',
+          { step: 'Boak', do: 'Full Non-Tank Boak, all the way to tile **6** → 1× [Scythe]' },
+          { step: 'Start', do: 'Middle tile of her west side → 1× [Scythe]' },
+          { step: 'Webs', do: 'Run counter-clockwise, 1× [Scythe] on the middle tile of each side: south → east → north → west' },
+        ]},
         { title: 'P3 — Ducktank', sizes: ['3s', '4s', '5s'], mode: 'efficient', blocks: [
           { step: 'Tank', do: 'Stand on the **duck** tile east of her · step under her every time she attacks, every 7 ticks' },
           { step: '1', do: '2 ticks after the crabs start moving: tile **1** → [Scythe]' },
           { step: '2–3', do: 'Tile **2** → **3** → drag her to the **3t** tile' },
           { notSizes: '3s', step: 'Fill', do: 'Before webs: [Ayak], or eat a shark' },
           { sizes: '3s', step: 'Fill', do: 'Before webs: [Tome], or eat a shark' },
+        ]},
+        { title: 'P3 — CCW Webs, Tank', sizes: '5s', mode: 'efficient', blocks: [
+          'Standard in 5s · slower teams can drag to **3t** for regular webs.',
+          { step: 'Drag', do: 'Ducktank up to tile **3** → drag her to the tile west of **3t**' },
+          { step: 'East', do: '2× [Scythe] with your usual step under, moving east along her south side' },
+          { step: 'Fill', do: '3rd [Scythe] → equip [Ayak] right away → step under her south-east corner → 1× [Ayak]' },
+          { step: 'Webs', do: 'Middle tile of her east side → 1× [Scythe] → run counter-clockwise: north → west → south', notes: ['Click your own path around her.'] },
         ]},
         { title: 'P3 — Tanking', sizes: ['3s', '4s', '5s'], mode: 'casual', blocks: [
           { step: 'Tank', do: 'Stand east of her · step under her every time she attacks, every 7 ticks' },
