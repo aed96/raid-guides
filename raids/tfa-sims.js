@@ -84,11 +84,11 @@
     ],
   });
 
-  /* 2s: the Mage kills #3, DPS hits the one on #1 with Moia behind it. Whoever is not coughing
+  /* 2s: DPS kills #3, the Mage hits the one on #1 with Moia behind it. Whoever is not coughing
      finishes that one on #5. Which undead die and come back, and when, is from logged duos */
   const TOGETHER = [[45, 'C'], [64, 'NE corner'], [75, 'E|cough'], [90, 'F|cough 2'], [119, '32,29']];
-  const MAGE = [[4, 'ZCB Spec', 'moia'], [[9, 11, 13], 'Asc. crossbows', 'u3'], [119, 'ZCB Spec', 'moia'], [[124, 129], 'Obligator', 'moia']];
-  const DPS = [
+  const DPS = [[4, 'ZCB Spec', 'moia'], [[9, 11, 13], 'Asc. crossbows', 'u3'], [119, 'ZCB Spec', 'moia'], [[124, 129], 'Obligator', 'moia']];
+  const MAGE = [
     [4, 'Ralos', 'moia'], [10, 'Asc. crossbows', 'moia'], [12, 'Tbow', 'moia'], [[17, 22], 'Obligator', 'u9', 'moia'], [every(27, 52, 5), 'Tbow', 'moia'],
     [[57, 59, 61], 'Asc. crossbows', 'u1'], [[63, 68, 78], 'Tbow', 'moia'], [73, 'ZCB Spec', 'moia'], [87, 'Death Charge'], [[119, 124, 129], 'Obligator', 'moia'], [122, 'Horn'],
   ];
@@ -102,20 +102,20 @@
       u3b: undead(23, 4), u1: undead(53, 4, 63), u1b: undead(83, 6, 119), u9b: undead(ENRAGE, 6, 115),
     },
     roles: {
-      frz: {
-        go: [[0, '34,31'], [1, '30,35'], [29, 'B'], ...TOGETHER],
-        hit: [...MAGE, [every(15, 80, 5), 'Tbow', 'moia'], [85, 'Asc. crossbows', 'u9'], [[87, 92, 97], 'Tbow', 'moia'], ...enrage('u9b')],
-        picked: { hit: [...MAGE, [every(15, 100, 5), 'Tbow', 'moia'], ...enrage('u9b')] },
-      },
       dps: {
+        go: [[0, '34,31'], [1, '30,35'], [29, 'B'], ...TOGETHER],
+        hit: [...DPS, [every(15, 80, 5), 'Tbow', 'moia'], [85, 'Asc. crossbows', 'u9'], [[87, 92, 97], 'Tbow', 'moia'], ...enrage('u9b')],
+        picked: { hit: [...DPS, [every(15, 100, 5), 'Tbow', 'moia'], ...enrage('u9b')] },
+      },
+      frz: {
         go: [[0, '34,31'], [1, '30,31'], [5, 'A'], [28, 'B'], ...TOGETHER],
-        hit: [...DPS, [83, 'Asc. crossbows', 'u9'], [[85, 90, 95, 100], 'Tbow', 'moia'], ...enrage('u2')],
-        picked: { hit: [...DPS, [[83, 88, 93, 98], 'Tbow', 'moia'], ...enrage('u2')] },
+        hit: [...MAGE, [83, 'Asc. crossbows', 'u9'], [[85, 90, 95, 100], 'Tbow', 'moia'], ...enrage('u2')],
+        picked: { hit: [...MAGE, [[83, 88, 93, 98], 'Tbow', 'moia'], ...enrage('u2')] },
       },
     },
     steps: [
-      [0, 'Entry', 'Start'], [28, 'Rotation', 'B'], [43, 'Rotation', 'C'], [62, 'Rotation', '—', null, 'NE corner'], [73, 'Rotation', 'E'],
-      [78, 'Cough', 'You', 'picked'], [82, 'Rotation', '#5', 'unpicked'], [85, 'Rotation', 'SBS', 'dps'], [88, 'Rotation', 'F'],
+      [0, 'Entry', 'Start'], [28, 'Rotation', 'B'], [43, 'Rotation', 'C'], [62, 'Rotation', '—', null, 'NE corner'], [71, 'Rotation', '50%', 'frz'], [73, 'Rotation', 'E', 'dps'], [74, 'Rotation', 'E', 'frz'],
+      [76, 'Cough', 'You', 'picked'], [78, 'Cough', 'Cure', ['dps', 'picked']], [82, 'Rotation', '#5', 'unpicked'], [85, 'Rotation', 'Charge', 'frz'], [88, 'Rotation', 'F'],
       [ENRAGE, 'Enrage', '<34%'], [108, 'Enrage', 'Clear'], [119, 'Enrage', 'Skip'],
     ],
   });
@@ -161,7 +161,7 @@
     roles: {
       horn: {   // tanks at the 1st pillar
         go: [[0, '24,31'], [4, '26,29'], [8, '28,27'], [10, '32,25'], ...OPEN, ...NORTH, ...TO_MELEE, [97, '31,34'],
-          ...flinch(HITS, '31,33', '31,34'), [118, '29,34'], [119, '28,33'], [120, '28,32'], ...flinch([135, 139, 144], '29,32', '28,32')],
+          ...flinch(HITS, '31,33', '31,34'), [118, '29,33'], [119, '28,32'], ...flinch([135, 139, 144], '29,32', '28,32')],
         hit: [
           [1, 'Ralos', 'xarth'], [7, 'ZCB Spec', 'xarth'], [9, 'Thrall'], [[every(12, 32, 5), BOW].flat(), 'Tbow', 'xarth'], [62, 'Death Charge'],
           [HITS, 'Obligator', 'xarth'], [[120, 125, 130], 'Obligator', 'c1', 'xarth'],
@@ -190,11 +190,11 @@
       },
     },
     steps: [
-      [0, 'Entry', 'Start'], [10, 'Pillars', 'Boss'], [26, 'Pillars', 'Bind 1', ['horn', 'dps']], [26, 'Pillars', 'Binds', 'frz'],
-      [33, 'Pillars', 'Tank'], [57, 'Pillars', 'Bind 2–3', ['horn', 'dps']], [57, 'Pillars', 'Binds', 'frz'], [62, 'Pillars', 'Pillar 2'],
-      [70, 'Pillars', 'Repot'], [88, 'Pillars', 'Bind 2–3', ['horn', 'dps']], [88, 'Pillars', 'Binds', 'frz'],
-      [94, 'Melee', 'Start'], [116, 'Melee', 'Corpses', ['horn', 'dps']], [116, 'Melee', 'Freeze', 'frz'], [121, 'Melee', 'Corpses', 'frz'],
-      [132, 'Skip', '<500', ['horn', 'dps']], [132, 'Skip', 'Freeze', 'frz'], [137, 'Skip', '<500', 'frz'],
+      [0, 'Entry', 'Start'], [10, 'Pillars', 'Tank', 'horn'], [10, 'Pillars', 'Boss', ['frz', 'dps']], [26, 'Pillars', 'Bind 1', ['horn', 'dps']], [26, 'Pillars', 'Binds', 'frz', 'Bind 1'],
+      [33, 'Pillars', 'Tank', 'frz'], [33, 'Pillars', 'Boss', ['horn', 'dps']], [57, 'Pillars', 'Bind 2–3', ['horn', 'dps'], 'Bind 2'], [57, 'Pillars', 'Binds', 'frz', 'Bind 2'], [62, 'Pillars', 'Pillar 2'], [67, 'Pillars', 'Tank', 'dps'], [67, 'Pillars', 'Boss', ['horn', 'frz']],
+      [77, 'Pillars', 'Repot'], [88, 'Pillars', 'Bind 2–3', ['horn', 'dps'], 'Bind 3'], [88, 'Pillars', 'Binds', 'frz', 'Bind 3'],
+      [94, 'Melee', 'Start', null, 'Melee'], [116, 'Melee', 'Corpses', ['horn', 'dps']], [116, 'Melee', 'Freeze', 'frz'], [121, 'Melee', 'Corpses', 'frz'],
+      [132, 'Skip', '<500', ['horn', 'dps']], [132, 'Skip', 'Freeze', 'frz', 'Freeze 2'], [137, 'Skip', '<500', 'frz'],
     ],
     events: [
       [10, 25, '{horn} tanks'], [36, 56, '{frz} tanks'], [67, 87, '{dps} tanks'],
@@ -223,11 +223,11 @@
         go: [[0, '24,31'], [6, '26,29'], [8, '28,27'], [10, '32,24'], [17, '32,25'], [29, '34,25'],
           [33, '35,27'], [36, '36,29'], [38, '38,31'], [47, '37,31'], [60, '38,32'], [61, '38,33'],
           [64, '37,34'], [66, '35,34'], [67, '33,34'], [68, '32,37'], [78, '32,35'], [87, '32,37'], [91, '33,38'], ...TO_MELEE, [97, '32,34'],
-          ...flinch([...HITS, 136, 142, 147, 152, 157, 163, 168], '32,33', '32,34')],
+          ...flinch([...HITS, 136], '32,33', '32,34'), [142, '32,33'], [143, '34,32'], [144, '34,30'], ...flinch([157, 163, 168], '33,30', '34,30')],
         hit: [
           [1, 'Ralos', 'xarth'], [7, 'ZCB Spec', 'xarth'], [9, 'Thrall'], [[every(12, 87, 5), 95].flat(), 'Tbow', 'xarth'],
           [HITS, 'Obligator', 'xarth'], [116, 'Death Charge'], [118, 'Undead Grasp', 'c1'], [120, 'Undead Grasp', 'c2'], [[121, 126, 131], 'Obligator', 'c2', 'xarth'], [134, 'Horn'],
-          [136, 'Obligator', 'xarth'], [139, 'Undead Grasp', 'c3'], [141, 'Undead Grasp', 'c4'], [[142, 147, 152, 157], 'Obligator', 'xarth'],
+          [136, 'Obligator', 'xarth'], [139, 'Undead Grasp', 'c3'], [141, 'Undead Grasp', 'c4'], [142, 'Obligator', 'xarth'], [[147, 152], 'Obligator', 'c3', 'xarth'], [157, 'Obligator', 'xarth'],
           [160, 'Undead Grasp', 'c5'], [162, 'Undead Grasp', 'c6'], [[163, 168], 'Obligator', 'xarth'],
         ],
       },
@@ -235,17 +235,17 @@
         go: [[0, '20,31'], [1, '24,31'], [4, '26,28'], [8, '29,26'], [11, '32,25'], [17, '32,24'], [29, '34,25'],
           [33, '35,27'], [36, '36,29'], [38, '37,31'], [47, '38,31'], [60, '38,32'], [61, '38,33'],
           [64, '37,34'], [65, '35,34'], [67, '33,34'], [68, '32,35'], [78, '32,37'], [91, '33,38'], ...TO_MELEE, [97, '31,34'],
-          ...flinch(MELEE2, '31,33', '31,34'), [116, '29,32'], [117, '28,32'], ...flinch([136, 141, 146, 151, 156, 161, 165], '29,32', '28,32')],
+          ...flinch(MELEE2, '31,33', '31,34'), [116, '29,32'], [117, '28,32'], ...flinch([136, 141], '29,32', '28,32'), [146, '30,34'], [157, '28,32'], ...flinch([161, 165], '29,32', '28,32')],
         hit: [
           [3, 'ZCB Spec', 'xarth'], [6, 'Thrall'], [[every(8, 88, 5), 95].flat(), 'Tbow', 'xarth'], [62, 'Death Charge'],
-          [[...MELEE2, 116], 'Obligator', 'xarth'], [[121, 126, 131], 'Obligator', 'c1', 'xarth'], [[136, 141, 146, 151, 156, 165], 'Obligator', 'xarth'], [161, 'Kisten', 'xarth'],
+          [[...MELEE2, 116], 'Obligator', 'xarth'], [[121, 126, 131], 'Obligator', 'c1', 'xarth'], [[136, 141, 165], 'Obligator', 'xarth'], [[146, 151, 156], 'Obligator', 'c4', 'xarth'], [161, 'Kisten', 'xarth'],
         ],
       },
     },
     steps: [
-      [0, 'Entry', 'Start'], [10, 'Pillars', 'Boss'], [17, 'Pillars', 'Tank'], [26, 'Pillars', 'Binds'], [33, 'Pillars', 'Boss'], [47, 'Pillars', 'Tank'], [57, 'Pillars', 'Binds'],
-      [62, 'Pillars', 'Pillar 2', 'dps'], [64, 'Pillars', 'Boss', 'frz'], [67, 'Pillars', 'Boss', 'dps'], [78, 'Pillars', 'Tank'], [88, 'Pillars', 'Binds'],
-      [94, 'Melee', 'Start'], [111, 'Melee', 'Pre', 'frz'], [117, 'Melee', 'Freeze', 'frz'], [117, 'Melee', 'Corpses', 'dps'], [154, 'Melee', 'Skip'],
+      [0, 'Entry', 'Start'], [10, 'Pillars', 'Tank', 'dps'], [10, 'Pillars', 'Boss', 'frz'], [17, 'Pillars', 'Tank', 'frz'], [17, 'Pillars', 'Boss', 'dps'], [26, 'Pillars', 'Binds', null, 'Bind 1'],
+      [33, 'Pillars', 'Boss'], [38, 'Pillars', 'Tank', 'dps'], [47, 'Pillars', 'Tank', 'frz'], [47, 'Pillars', 'Boss', 'dps'], [57, 'Pillars', 'Binds', null, 'Bind 2'], [62, 'Pillars', 'Pillar 2', 'dps'], [64, 'Pillars', 'Boss', 'frz'],
+      [68, 'Pillars', 'Tank', 'dps'], [78, 'Pillars', 'Tank', 'frz'], [78, 'Pillars', 'Boss', 'dps'], [88, 'Pillars', 'Binds', null, 'Bind 3'], [94, 'Melee', 'Start', null, 'Melee'], [111, 'Melee', '1st pair', 'frz'], [117, 'Melee', 'Freeze', 'frz'], [117, 'Melee', 'Corpses', 'dps'], [154, 'Melee', 'Skip'],
     ],
     events: [
       ...SWAPS.map(([from, to, r]) => [from, to, `{${r}} tanks`]), ...BINDS,
@@ -326,8 +326,8 @@
     },
     pick: { label: 'Who tanks 2nd?', roles: ['frz', 'dps'] },
     steps: [
-      [0, 'Entry', 'Start'], [15, '1st Bomb', 'Fire'], [22, '1st Bomb', 'Bomb'], [44, '1st Bomb', 'Down'], [62, '1st Bomb', 'Stomp'],
-      [79, '2nd Bomb', 'Tank', 'picked'], [79, '2nd Bomb', 'Others', 'unpicked'], [115, '2nd Bomb', 'Down'], [134, '2nd Bomb', 'Smorks'], [145, '2nd Bomb', 'End'],
+      [0, 'Entry', 'Start'], [15, '1st Bomb', 'Fire'], [22, '1st Bomb', 'Bomb'], [44, '1st Bomb', 'Down', null, 'Down 1'], [62, '1st Bomb', 'Stomp'],
+      [79, '2nd Bomb', 'Tank', 'picked'], [79, '2nd Bomb', 'Others', 'unpicked'], [115, '2nd Bomb', 'Down', null, 'Down 2'], [134, '2nd Bomb', 'Smorks'], [145, '2nd Bomb', 'End'],
     ],
     events: [
       [21, 25, 'The fire is thrown'], [42, 45, 'The bomb is thrown'], [46, 61, 'Bork is stunned'], ...STOMPS.map((t, i) => [t, t, `Stomp ${i + 1} of 4`]),
@@ -360,18 +360,18 @@
         ],
       },
       dps: {   // has him after the 1st stomps
-        go: [[0, '19,31'], [1, '27,31'], [5, '29,30'], [18, 'fire 1'], [21, '29,30'], [23, '31,29'], [28, '32,29'], [38, 'bomb 1'], [40, '33,28'], [45, '33,29'], ...flinch(DUO.slice(0, 3), '33,29', '33,31'),
+        go: [[0, '19,31'], [1, '27,31'], [5, '29,30'], [18, 'fire 1'], [22, '29,30'], [23, '31,29'], [28, '32,29'], [38, 'bomb 1'], [40, '33,28'], [45, '33,29'], ...flinch(DUO.slice(0, 3), '33,29', '33,31'),
           [76, '33,30'], [81, '34,31'], [95, '33,33'], [96, '32,33'], [100, '31,34'], [110, 'bomb 2'], [112, '29,34'], [117, '29,33'], ...flinch(DUO2, '29,33', '29,31')],
         hit: [
           [5, 'Thrall'], [every(7, 37, 5), 'Obligator', 'smorks'], horned([27, 32, 37, 44]), [[...every(44, 74, 5)], 'Obligator', 'bork'],
-          [[79, 84, 89, 94, 99, 104, 109], 'Obligator', 'bork'], [every(116, 136, 5), 'Obligator', 'bork'], [141, 'Obligator', 'smorks'], [146, 'Obligator', 'bork'],
+          [[79, 84, 89, 94, 99, 104, 109], 'Obligator', 'bork'], [every(116, 136, 5), 'Obligator', 'bork'], [139, 'Horn'], [141, 'Obligator', 'smorks'], [146, 'Obligator', 'bork'],
         ],
       },
     },
     steps: [
       [0, 'Entry', 'Pre'], [2, 'Entry', 'Start', 'frz'], [5, 'Entry', 'Start', 'dps'], [4, 'Entry', 'Horn', 'frz'], [17, '1st Bomb', 'Fire', 'dps'], [21, '1st Bomb', 'Tank', 'frz'], [23, 'Entry', 'Horn', 'dps'],
-      [27, '1st Bomb', 'Bomb', 'frz'], [32, '1st Bomb', 'Bomb', 'dps'], [37, '1st Bomb', 'Smorks'], [39, '1st Bomb', 'Bomb'], [43, '1st Bomb', 'Down'], [66, '1st Bomb', 'Stomp', 'dps'],
-      [76, '2nd Bomb', 'Fire', 'frz'], [76, '2nd Bomb', 'Tank', 'dps'], [115, '2nd Bomb', 'Down'], [138, '2nd Bomb', 'Smorks'],
+      [27, '1st Bomb', 'Bomb', 'frz'], [32, '1st Bomb', 'Bomb', 'dps'], [37, '1st Bomb', 'Smorks'], [39, '1st Bomb', 'Bomb'], [43, '1st Bomb', 'Down', null, 'Down 1'], [66, '1st Bomb', 'Stomp', 'dps'],
+      [76, '2nd Bomb', 'Fire', 'frz'], [76, '2nd Bomb', 'Tank', 'dps'], [115, '2nd Bomb', 'Down', null, 'Down 2'], [138, '2nd Bomb', 'Smorks', 'dps'],
     ],
     events: [
       [21, 25, 'The fire is thrown'], [39, 42, 'The bomb is thrown'], [43, 58, 'Bork is stunned'], ...DUO.map((t, i) => [t, t, `Stomp ${i + 1} of 4`]),
@@ -494,9 +494,9 @@
   /* Up to the moment the staff monk leaves his first table. The Mage is one tick later than the others.
      start = from the table on: two is everyone but the Mage */
   const OPEN = {
-    frz:  { go: [[0, '37,31'], [1, '35,33'], [3, 'start']], hit: [[2, 'Ralos', 'staff'], [8, 'Ralos', 'elder'], [24, 'Elemental spell', 'elder']] },
-    horn: { go: [[0, '37,31'], [1, '35,33'], [3, 'start']], hit: [[2, 'Ralos', 'staff'], [8, 'ZCB Spec', 'staff'], bow(13)] },
-    dps:  { go: [[0, '37,31'], [2, 'start']], hit: [[3, 'Tbow', 'staff'], bow(8), bow(13)] },
+    frz:  { go: [[0, '37,31'], [1, '35,33'], [3, 'start']], hit: [[1, 'Thrall'], [2, 'Ralos', 'staff'], [8, 'Ralos', 'elder'], [24, 'Elemental spell', 'elder']] },
+    horn: { go: [[0, '37,31'], [1, '35,33'], [3, 'start']], hit: [[1, 'Thrall'], [2, 'Ralos', 'staff'], [8, 'ZCB Spec', 'staff'], bow(13)] },
+    dps:  { go: [[0, '37,31'], [2, 'start']], hit: [[1, 'Thrall'], [3, 'Tbow', 'staff'], bow(8), bow(13)] },
   };
   const PULL = [[40, '36,32'], [41, '34,34'], [42, '34,36']];      // path A: 1 step south, past him to the west
   const NORTH = [[41, '38,37'], [42, 'stay 1'], [46, 'end']];      // path B
@@ -519,11 +519,11 @@
   const DUO = {
     roles: ['frz', 'dps'], start: start(['dps']), surge: [],
     open: {
-      frz: { go: OPEN.frz.go, hit: [[2, 'Ralos', 'elder'], [8, 'Ralos', 'staff'], [24, 'Elemental spell', 'elder']] },
-      dps: { go: OPEN.dps.go, hit: [bow([3, 8, 13])] },
+      frz: { go: OPEN.frz.go, hit: [[1, 'Thrall'], [2, 'Ralos', 'elder'], [8, 'Ralos', 'staff'], [24, 'Elemental spell', 'elder']] },
+      dps: { go: OPEN.dps.go, hit: [[1, 'Thrall'], bow([3, 8, 13])] },
     },
   };
-  DUO.start[1].frz.go = [[11, '34,35'], [35, 'start'], [39, '37,32']];
+  DUO.start[1].frz.go = [[11, '34,35'], [35, 'start'], [40, '37,32']];
   DUO.start[1].two.go = [[14, '34,35'], [39, '37,32']];
 
   /* go and hit = everyone but the Mage, who does the same a tick later, unless there is a go of its own */
@@ -540,8 +540,8 @@
       },
       steps: [[0, 'Entry', 'Pre'], [1, 'Entry', 'Start'], [9, 'Entry', 'Table'], ...s.steps, ...steps.map(([t, label]) => [t, `Table ${from} start`, label])].sort((a, b) => a[0] - b[0]),
       events: [
-        ...team.surge, [9, 16, `He goes to Table ${from}`], [24, 25, '{frz} stuns the Elder'], [26, 37, 'The Elder is stunned'],
-        [43, there - 1, 'The staff monk leaves'], ...(line > there ? [[there, line - 1, `He goes to Table ${to}`]] : []), [line, line + 7, 'Lined up'],
+        ...team.surge, [9, 16, `The staff monk goes to Table ${from}`], [24, 25, '{frz} stuns the Elder'], [26, 37, 'The Elder is stunned'],
+        [43, there - 1, 'The staff monk leaves'], ...(line > there ? [[there, line - 1, `The staff monk goes to Table ${to}`]] : []), [line, line + 7, 'Lined up'],
       ],
     };
   };
@@ -576,7 +576,7 @@
 /* ── Ocellus P1, 2s and 3s Efficient ─────────────────────────────────────────────
    One corner, the middle at 67%, the middle again at 25%. When he walks, cracks
    and slams is from logged rooms. The players follow the guide's steps. In 2s the
-   Mage opens like Frz and DPS like Horn. */
+   Mage opens like Horn and DPS like Frz. */
 (() => {
   const MID = 40, MID2 = 99, DEAD = 130;
 
@@ -602,6 +602,10 @@
   const vengers = [
     [every(41, 76, 5), 'Obligator', 'boss'], [[81, 90, 95], 'Tbow', 'boss'], [[86, 88], 'Asc. crossbows', 'boss'], [every(100, 125, 5), 'Obligator', 'boss'],
   ];
+  /* Without a Venge: out of every slam */
+  const dodges = [
+    [[41, 46, 51, 56, 61, 67, 72, 77], 'Obligator', 'boss'], [[82, 91, 96], 'Tbow', 'boss'], [[87, 89], 'Asc. crossbows', 'boss'], [every(101, 126, 5), 'Obligator', 'boss'],
+  ];
 
   const ROOM = {
     mode: 'efficient', end: DEAD + 10,
@@ -614,40 +618,41 @@
         + `${MID}:30,40 85:29,41 86:28,42 87:27,43 88:26,44 89:25,45 90:24,46 ${MID2}:30,40` },
     },
   };
-  const ralos = plan({
-    go: [[0, '36,34'], [8, '36,40'], [13, '36,45']], toMid: [[38, '31,43']], follow: [[84, '27,42']], end: [[DEAD + 1, '36,37']],
-    hit: [[1, 'Ralos', 'boss'], [7, 'ZCB Spec', 'boss'], [12, 'Tbow', 'boss'], [every(16, 36, 5), 'Obligator', 'boss'], ...vengers],
-  }, VENGE);
-  const dodger = plan({
-    go: [[0, '29,41'], [3, '31,45'], [7, '33,47'], [12, '35,47']], toMid: [[37, '30,43']], follow: [[84, '26,43']], end: [[DEAD + 1, '35,36']],
-    hit: [[[1, 6], 'ZCB Spec', 'boss'], [11, 'Tbow', 'boss'], [every(15, 35, 5), 'Obligator', 'boss'], [[41, 46, 51, 56, 61, 67, 72, 77], 'Obligator', 'boss'],
-      [[82, 91, 96], 'Tbow', 'boss'], [[87, 89], 'Asc. crossbows', 'boss'], [every(101, 126, 5), 'Obligator', 'boss']],
-  }, []);
+  const RALOS = {
+    go: [[0, '36,34'], [8, '36,40'], [13, '36,45']], toMid: [[38, '31,43']],
+    hit: [[1, 'Ralos', 'boss'], [7, 'ZCB Spec', 'boss'], [12, 'Tbow', 'boss'], [every(16, 36, 5), 'Obligator', 'boss']],
+  };
+  const ZCB = {
+    go: [[0, '29,41'], [3, '31,45'], [7, '33,47'], [12, '35,47']], toMid: [[37, '30,43']],
+    hit: [[[1, 6], 'ZCB Spec', 'boss'], [11, 'Tbow', 'boss'], [every(15, 35, 5), 'Obligator', 'boss']],
+  };
+  const venger = open => plan({ ...open, follow: [[84, '27,42']], end: [[DEAD + 1, '36,37']], hit: [...open.hit, ...vengers] }, VENGE);
+  const dodger = open => plan({ ...open, follow: [[84, '26,43']], end: [[DEAD + 1, '35,36']], hit: [...open.hit, ...dodges] }, []);
   const steps = who => [
-    [0, 'Entry', 'Start'], [13, 'Corner', 'Melee'], [32, 'Corner', 'Slam', who],
-    [MID, 'Middle — 67% and 25%', 'Melee'], [MID + 24, 'Middle — 67% and 25%', 'Slam', who], [MID + 38, 'Middle — 67% and 25%', 'After'],
-    [MID2, 'Middle — 67% and 25%', 'Melee'], [MID2 + 24, 'Middle — 67% and 25%', 'Slam', who], [DEAD, 'Middle — 67% and 25%', 'End'],
+    [0, 'Entry', 'Start'], [13, 'Corner', 'Melee', null, 'Corner'], [32, 'Corner', 'Slam', who, 'Slam 1'],
+    [MID, 'Middle — 67% and 25%', 'Melee', null, '67%'], [MID + 24, 'Middle — 67% and 25%', 'Slam', who, 'Slam 2'], [MID + 38, 'Middle — 67% and 25%', 'After'],
+    [MID2, 'Middle — 67% and 25%', 'Melee', null, '25%'], [MID2 + 24, 'Middle — 67% and 25%', 'Slam', who, 'Slam 3'], [DEAD, 'Middle — 67% and 25%', 'End'],
   ];
   const events = (venge, surge) => [
     [2, 5, 'Ancient censer'], [8, 10, 'Armadylean censer'], ...surge, [13, 15, 'He drops melee prayer'],
     [35, 39, 'He is under 67%'], [MID + 38, MID + 39, 'Green special'], [95, 98, 'He is under 25%'],
     ...SLAMS.map(([t]) => [t - 2, t - 1, VENGE.includes(t) ? `Venge: ${venge}` : 'Slam']),
-    [DEAD, DEAD + 3, 'His shield is gone'], [DEAD + 4, DEAD + 10, 'Bandosian: NW'],
+    [DEAD, DEAD + 3, 'His shield is gone'], [DEAD + 4, DEAD + 10, 'Bandosian censer: NW'],
   ];
 
   registerSim('p1', {
     ...ROOM, sizes: '3s',
     roles: {
-      horn: ralos,
-      frz: dodger,
+      horn: venger(RALOS),
+      frz: dodger(ZCB),
       dps: plan({
         go: [[0, '36,36'], [2, '35,40'], [7, '37,44'], [13, '37,45']], toMid: [[37, '32,43']], follow: [[83, '28,41']], end: [[DEAD + 1, '37,36']],
         hit: [[[1, 6], 'ZCB Spec', 'boss'], [11, 'Tbow', 'boss'], [every(15, 35, 5), 'Obligator', 'boss'], ...vengers],
       }, VENGE),
     },
-    steps: steps(['horn', 'dps']), events: events('{horn} {dps}', [[11, 12, '{frz} {dps} Surge']]),
+    steps: steps(['horn', 'dps']), events: events('{horn} {dps}', [[11, 12, 'Surge potion: {frz} {dps}']]),
   });
-  registerSim('p1', { ...ROOM, sizes: '2s', roles: { frz: dodger, dps: ralos }, steps: steps('dps'), events: events('{dps}', []) });
+  registerSim('p1', { ...ROOM, sizes: '2s', roles: { frz: dodger(RALOS), dps: venger(ZCB) }, steps: steps('dps'), events: events('{dps}', []) });
 })();
 
 /* ── Ocellus P2, 2s and 3s Efficient ─────────────────────────────────────────────
@@ -708,7 +713,7 @@
       ...QUADRANTS.flatMap(q => q.waves.flatMap(w => wave(q, w))), ...CHANGES.flatMap((t, i) => change(t, QUADRANTS[i])),
     ],
     steps: [
-      [0, 'Entry', 'Start'], [11, 'Portals', 'Skip'], [36, 'Portals', 'New set'], [47, 'Portals', 'Skip'], [73, 'Portals', 'New set'], [84, 'Portals', 'Skip'],
+      [0, 'Entry', 'Start'], [11, 'Portals', 'Skip', null, 'Skip 1'], [36, 'Portals', 'New set', null, 'Set 2'], [47, 'Portals', 'Skip', null, 'Skip 2'], [73, 'Portals', 'New set', null, 'Set 3'], [84, 'Portals', 'Skip', null, 'Skip 3'],
     ],
     events: [
       [7, 9, 'You can hit him'], ...QUADRANTS.flatMap(q => q.waves.flatMap(([t], i) => [[t, t + 3, `Wave ${i + 1} of 5`], [t + 4, t + 4, 'Move in']])),
@@ -812,15 +817,15 @@
       },
       roles: Object.fromEntries(team.roles.map(role => [role, plan(team, role, colours)])),
       steps: [
-        [0, 'Quadrants', 'Tank', null, 'Q1'], [LAND[0], 'Quadrants', 'Start'], [LAND[0] + 22, 'Venge', 'Prio', team.venge], [LAND[1] - 17, 'Quadrants', 'Rotate'],
+        [0, 'Quadrants', 'Tank', null, 'Q1'], [LAND[0], 'Quadrants', 'Start'], [LAND[0] + 22, 'Venge', 'Prio', team.venge, 'Venge'], [LAND[1] - 17, 'Quadrants', 'Rotate', null, 'To Q2'],
         ...each((v, s, q) => [
-          [s - 2, 'Quadrants', 'Tank', null, `Q${q + 1}`], [s + 6, 'Voids', v.step, v[team.by][q]], [s + 22, 'Quadrants', 'Insolence'], [s + 41], [s + 51, 'Voids', v.step, v[team.by][q]],
-          [s + 62, 'Venge', 'Prio', team.venge], [LAND[q + 1] - 17, 'Quadrants', 'Rotate'],
+          [s - 2, 'Quadrants', 'Tank', null, `Q${q + 1}`], [s + 6, 'Voids', v.step, v[team.by][q], v.step + ' 1'], [s + 22, 'Quadrants', 'Insolence'], [s + 41], [s + 51, 'Voids', v.step, v[team.by][q], v.step + ' 2'],
+          [s + 62, 'Venge', 'Prio', team.venge, 'Venge'], [s + 62, null, null, team.roles.filter(r => !team.venge.includes(r))], [LAND[q + 1] - 17, 'Quadrants', 'Rotate', null, q === 2 ? 'To P4' : 'To Q3'],
         ]),
       ],
       events: [
         ...LAND.slice(0, 3).flatMap((s, q) => [
-          [s - 2, s + 2, `Q${q + 1}: {${TANKS[q]}} tanks`], [s + 3, s + 5, 'Drop your pools'], [s + 9, s + 10, 'Sweep'], [s + 19, s + 20, 'Sweep'],
+          [s - 2, s + 2, `Q${q + 1}: {${TANKS[q]}} tanks`], [s + 3, s + 5, 'Drop your void pools'], [s + 9, s + 10, 'Sweep'], [s + 19, s + 20, 'Sweep'],
           [LAND[q + 1] - 17, LAND[q + 1] - 13, `He is under ${75 - 25 * q}%`], [LAND[q + 1] - 7, LAND[q + 1] - 3, q < 2 ? 'To the next quadrant' : 'P4 is next'],
         ]),
         ...[[22, 23, 'Sawblade'], [24, 25, VENGE], [26, 28, 'Prayer off'], [29, 30, 'Pray melee']].map(([a, b, text]) => [LAND[0] + a, LAND[0] + b, text]),
@@ -905,7 +910,7 @@
     }])),
     steps: [
       [0, 'Procedure', 'Pre', ['horn', 'dps']], [0, 'Procedure', 'Melee', 'frz'], [2, 'Procedure', 'Melee', ['horn', 'dps']], [4, 'Procedure', 'Range'],
-      [25, 'Procedure', 'Melee|2'], [62, 'Procedure', 'Again'],
+      [25, 'Procedure', 'Melee|2', null, 'Melee 2'], [44, 'Procedure', 'Walk'], [62, 'Procedure', 'Again'],
     ],
     events: [
       [0, 2, 'Venge: {horn} {dps}'], [4, 6, 'Off his tiles'], ...HALVED.map(t => [t, t + 2, 'Your HP is halved']),
@@ -926,7 +931,7 @@
       dps: { go: moves('dps'), hit: [[3, 'Obligator', 'boss'], [8, 'Tbow', 'boss'], [9, 'Thrall'], SHOTS, [[29, 34, 43, ...PLATFORM], 'Obligator', 'boss'], [32, 'Horn'], [39, 'Kisten', 'boss']] },
     },
     steps: [
-      [0, 'Procedure', 'Pre', 'dps'], [0, 'Procedure', 'Melee', 'frz'], [2, 'Procedure', 'Melee', 'dps'], [4, 'Procedure', 'Range'], [25, 'Procedure', 'Melee|2'], [44, 'Procedure', 'Platform'],
+      [0, 'Procedure', 'Pre', 'dps'], [0, 'Procedure', 'Melee', 'frz'], [2, 'Procedure', 'Melee', 'dps'], [4, 'Procedure', 'Range'], [25, 'Procedure', 'Melee|2', null, 'Melee 2'], [44, 'Procedure', 'Walk'],
     ],
     events: [
       [0, 2, 'Venge: {dps}'], [4, 6, 'Off his tiles'], ...HALVED.slice(0, 2).map(t => [t, t + 2, 'Your HP is halved']), [13, 24, 'Walk to your fragment'],
