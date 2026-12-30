@@ -233,6 +233,61 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 .tk-n{background:#ece7f5;color:var(--bg);} .tk-x{background:repeating-linear-gradient(135deg,#75698c 0 3px,#3a3150 3px 6px);}
 .chart thead .tk-hit{background:#ff9d92;color:var(--bg);font-weight:800;}
 
+/* Simulation (sim.js): map left, what you do right; one above the other where there is no room */
+.sec.sim-card{column-span:all;margin-bottom:1rem;padding:0;}
+.sim{container-type:inline-size;}
+.sim > summary{display:flex;align-items:center;gap:.6rem;margin:0;cursor:pointer;list-style:none;}
+.sim > summary::-webkit-details-marker{display:none;}
+.sim > summary::before{content:'';border-left:.55rem solid var(--accent);border-top:.34rem solid transparent;border-bottom:.34rem solid transparent;transition:transform .15s;}
+.sim[open] > summary::before{transform:rotate(90deg);}
+.sim:not([open]) > summary{border-bottom:none;}
+.sim-draft{margin-left:auto;font-family:var(--font-ui);font-size:.85rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-dim);}
+.sim-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(15rem,1fr);gap:1.2rem;padding:1rem var(--pad);}
+.sim svg{display:block;width:100%;height:auto;background:var(--bg);border:1px solid var(--border);border-radius:4px;font-family:var(--font-ui);font-weight:800;}
+.sim svg text{text-anchor:middle;}
+.sim button{font-family:var(--font-ui);font-size:.95rem;font-weight:700;color:var(--text);background:transparent;border:1px solid var(--border-bright);border-radius:3px;padding:.3rem .7rem;min-height:2.1rem;cursor:pointer;}
+.sim button:hover{color:#fff;border-color:#5a4a78;}
+.sim button[aria-pressed="true"],.sim-steps button.on{color:var(--accent);background:var(--accent-dim);border-color:var(--accent-border);}
+.sim-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.5rem;}
+#sim-back,#sim-next{min-width:2.4rem;} #sim-half{margin-left:auto;}
+.sim .sim-play{color:#fff;background:var(--brand);border-color:var(--brand);min-width:6.4rem;}
+.sim-bar input{order:-1;flex:0 0 100%;min-width:0;height:1.6rem;margin:0;accent-color:var(--brand-bright);cursor:pointer;}
+.sim-pick{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:.8rem;}
+.sim-pick span{margin-right:.3rem;color:var(--text-dim);}
+.sim-clock{display:flex;flex-wrap:wrap;gap:0 .9rem;min-height:1.6rem;font-variant-numeric:lining-nums tabular-nums;}
+.sim-clock b{color:#fff;} .sim-clock span{color:var(--accent);font-weight:700;}
+.sim-step{display:flex;align-items:baseline;gap:.6rem;min-height:6.4rem;margin:.5rem 0 .8rem;}
+.sim-who{border:1px solid var(--border);border-radius:4px;padding:.35rem .7rem;}
+.sim-who div{display:flex;align-items:center;gap:.6rem;min-height:1.8rem;color:var(--text-dim);}
+.sim-who .role{min-width:3rem;text-align:center;}
+.sim-who .you{color:#fff;font-size:1.08rem;min-height:2.2rem;}
+.sim-who div > span:last-child{opacity:.55;} .sim-who div > span.now{opacity:1;}
+.sim-steps{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem;}
+.sim-floor{fill:#1d1826;} .sim-spot{fill:#6b6080;font-size:18px;}
+.sim-move{transition:transform var(--sim-t,0s) linear,opacity .25s;} .sim-move.jump{transition:opacity .25s;}
+.sim-npc rect{fill:#6a6354;stroke:#d9cfb4;stroke-width:2;} .sim-npc text{fill:#fff;font-size:18px;}
+.sim-npc.big rect{fill:#3a2b55;stroke:#cbb6f5;stroke-width:3;} .sim-npc.big text{font-size:26px;}
+.sim-npc.pillar rect{fill:#3b3a45;stroke:#8f8c9e;stroke-width:2.5;} .sim-npc.pillar text{fill:#d6d3e0;}
+.sim-npc.fire rect{fill:rgba(232,104,40,.45);stroke:#e8743a;}
+.sim-npc.bomb rect{fill:#c22f45;stroke:#ff9aa6;stroke-width:3;}
+.sim-npc.crack rect{fill:rgba(255,209,102,.5);stroke:#ffe9b0;stroke-width:3;}
+.sim-npc.slam rect{fill:rgba(255,93,108,.16);stroke:#ff5d6c;stroke-width:2.5;stroke-dasharray:7 6;}
+.sim-npc.green rect{fill:#2f9e58;stroke:#b8f5cc;stroke-width:3;} .sim-npc.blue rect{fill:#2f6fd6;stroke:#bcd8ff;stroke-width:3;} .sim-npc.purple rect{fill:#8a3df0;stroke:#dcc4ff;stroke-width:3;}
+.sim-npc.target rect{stroke:var(--accent);stroke-width:4;}
+.sim-area.portal rect{fill:#3b3a45;} .sim-area.firing rect{fill:#9b4dff;} .sim-area.safe rect{fill:#f0953a;} .sim-area.wave{opacity:.42;} .sim-area.wave rect{fill:#9b4dff;} .sim-area.gone rect{fill:var(--bg);} .sim-area.chain rect{fill:rgba(255,93,108,.55);} .sim-area.place rect{fill:none;stroke:#6b6080;stroke-width:2;stroke-dasharray:5 5;}
+.sim-npc.gone{opacity:0;}
+.sim-player circle{stroke:var(--bg);stroke-width:2;} .sim-player text{fill:var(--bg);font-size:12px;}
+.sim-player.you circle{stroke:#fff;stroke-width:2.5;} .sim-player.you text{font-size:16px;}
+#sim-ring rect{fill:rgba(76,175,130,.07);stroke:var(--green);stroke-width:2;stroke-dasharray:3 5;}
+#sim-ring.now rect{fill:rgba(76,175,130,.38);stroke-dasharray:none;stroke-width:3;}
+#sim-beams line{stroke:#ff5d6c;stroke-opacity:.75;stroke-linecap:round;}
+#sim-hits line{stroke-width:2;stroke-opacity:.45;stroke-linecap:round;} #sim-hits .you{stroke-width:4.5;stroke-opacity:.95;}
+.sim-here{fill:rgba(165,102,255,.3);stroke:var(--brand-bright);stroke-width:3;} .sim-here.next{fill:none;stroke-dasharray:4 4;stroke-width:2;}
+.sim-chip{fill:var(--bg);fill-opacity:.9;} .sim-name{fill:#fff;font-size:19px;}
+@container (min-width:900px){ .sim-body{grid-template-columns:minmax(0,36rem) minmax(0,1fr);} }
+@container (max-width:560px){ .sim-body{grid-template-columns:minmax(0,1fr);gap:.9rem;} .sim-step{min-height:4.6rem;} }
+@media (prefers-reduced-motion:reduce){ .sim-move{transition:none;} }
+
 /* Gear rows - only the selected size is shown (inScope) */
 .gear-size-section{margin:1.1rem var(--pad) 1.2rem;container-type:inline-size;}
 /* Heading and pictures share one centred width: gear picture + gap + side column */
@@ -347,6 +402,7 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 </style>
 <script src="data/items.js" defer></script>
 <script src="raids/index.js" defer></script>
+<script src="sim.js" defer></script>
 </head>
 <body>
 
@@ -395,8 +451,10 @@ function registerIcons(items, small = {}) {
 const iconSrc = (icon, large) => `images/items/${icon.id}${large && icon.big ? '' : '-icon'}.webp`;
 const TYPE_CLASS = { range: 'tag-g', melee: 'tag-m', magic: 'tag-mg', spec: 'tag-y' };
 
+/* Draft rooms show on the local preview only, never on the public site */
+const SHOW_DRAFTS = ['localhost', '127.0.0.1'].includes(location.hostname);
 let raid = null;
-function registerRaid(r) { raid = r; raid.rooms = r.rooms.filter(x => !x.draft); }
+function registerRaid(r) { raid = r; raid.rooms = r.rooms.filter(x => SHOW_DRAFTS || !x.draft); }
 
 /* Problems found in the content (unknown items/roles/sizes). Logged to the
    console and kept here so a headless check can read them. */
@@ -640,7 +698,7 @@ function roomHTML(room) {
             + blocks.map(b => blockHTML(b, where)).join('') + own + `</section>`;
     }
   }
-  if (body) body = `<div class="room-body">${body}</div>`;
+  if (body) body = `<div class="room-body">${simHTML(room)}${body}</div>`;
   return head + videosHTML(room) + sheetsHTML(room) + tilesHTML(room) + sourcesHTML(credits) + (room.kind === 'setup' ? '' : loadout()) + '</div>' + note + (body ||`<div class="placeholder"><strong>Coming Soon</strong>${esc(room.nav || room.title.join(' ').trim())} · ${esc(state.size)} · ${esc(roleLabel(state.role, state.size))}</div>`);
 }
 
@@ -691,6 +749,7 @@ function validate() {
       }
     }
   }
+  simValidate(raid.rooms);
 }
 
 /* ── Chrome ─────────────────────────────────────────────────────────── */
@@ -746,6 +805,7 @@ function render() {
   const current = raid.rooms.find(r => r.id === room);
   showArt(current);
   document.getElementById('main').innerHTML = roomHTML(current) + roomNavHTML();
+  simMount(current);
   document.querySelectorAll('#room-nav button').forEach(b => b.onclick = () => stepRoom(b.dataset.id === 'next' ? 1 : -1));
   if (focused) {   // the buttons were just rebuilt - put keyboard focus back
     const again = document.querySelector(`#${focusedIn} [data-id="${CSS.escape(focused)}"]`);
@@ -806,7 +866,7 @@ function start() {
   document.title = `${raid.short || raid.name} · Raid Guides`;
   document.getElementById('raid-name').textContent = '· ' + (raid.short || raid.name);
   raidList(raid.id);
-  state.size = Object.keys(raid.sizes)[0];
+  state.size = raid.defaultSize || Object.keys(raid.sizes)[0];
   state.role = raid.sizes[state.size].roles[0];
   state.room = (raid.rooms.find(r => r.kind !== 'setup') || raid.rooms[0]).id;   // open on the first real room
   state.mode = raid.modes ? (raid.defaultMode || raid.modes[0].id) : null;
@@ -825,7 +885,7 @@ function start() {
   });
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
-    if (e.target.closest && e.target.closest('.chart')) return;   // the arrows scroll a chart
+    if (e.target.closest && e.target.closest('.chart, .sim')) return;   // the arrows scroll a chart or move the simulation
     if (e.key === 'ArrowLeft') stepRoom(-1);
     if (e.key === 'ArrowRight') stepRoom(1);
   });
@@ -845,7 +905,15 @@ window.addEventListener('DOMContentLoaded', () => {
   if (!entry.file) return fail(entry.name, 'In development');
   const s = document.createElement('script');
   s.src = entry.file;
-  s.onload = () => raid ? start() : fail(`${entry.file} did not register a raid`);
+  s.onload = () => {
+    if (!raid) return fail(`${entry.file} did not register a raid`);
+    if (!entry.sims) return start();
+    const sims = document.createElement('script');   // the guide still opens without them
+    sims.src = entry.sims;
+    sims.onload = start;
+    sims.onerror = () => { warn(`Could not load ${entry.sims}`); start(); };
+    document.head.appendChild(sims);
+  };
   s.onerror = () => fail(`Could not load ${entry.file}`);
   document.head.appendChild(s);
 });
