@@ -12,7 +12,7 @@
    An entry with no file is a raid still being written: it shows as
    "In development" with nothing to click. Adding the file opens it. */
 const RAID_LIST = [
-  { id: 'tob', name: 'Theatre of Blood',      file: 'raids/tob.js',
+  { id: 'tob', name: 'Theatre of Blood',      file: 'raids/tob.js', sims: 'raids/tob-sims.js',
     desc: 'Room-by-room strategy by role, plus gear and inventory setups.',
     logo: 'images/tob/logo.webp', art: 'images/tob/verzik.webp', focus: '50% 45%', atmos: '#5c1020' },
   { id: 'tfa', name: 'The Fractured Archive', file: 'raids/tfa.js', sims: 'raids/tfa-sims.js',

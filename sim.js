@@ -5,15 +5,17 @@
 
      draft: true            shows on the localhost preview only
      sizes, mode            as on a section: the views it belongs to
+     part: 'P1'             a long room in parts: one registerSim each, picked by name above the clock
      end: 129               last tick
      area: [x1, y1, x2, y2] what the map shows, in tiles (region tiles, y goes up)
      floor: [[x1, y1, x2, y2], ...]
-     tiles: { A: '28,31' }  the tile names the guide's steps use
+     tiles: { A: '28,31' }  the tile names the guide's steps use. 'west:1' shows as 1: for when two
+                            routes number their tiles the same way
      spots: { 1: '27,31' }  numbered places on the floor. Whoever stops there takes the number
      npcs: { moia: { name: 'Moia', size: 3, path: '3:23,30 104:x 114:30,30' } }
                             path = tick:x,y (south-west tile), x = gone. numbered: true shows
                             the number of its last spot. label: what it says on the map when
-                            that is not its name. look: 'pillar', 'fire', 'bomb', 'crack', 'slam', 'green', 'blue' or 'purple'.
+                            that is not its name. look: 'pillar', 'fire', 'bomb', 'crack', 'slam', 'grey', 'green', 'blue' or 'purple'.
                             only: 'horn' = on the map for that role alone
      roles: { horn: { go: [[0, '34,31'], [4, 'A']], hit: [[every(16, 56, 5), 'Tbow', 'moia']] } }
                             go = from this tick run there, 2 tiles a tick. 'E|cough' = the
@@ -51,7 +53,7 @@ const SIM_TICK = 600;      // ms
 const SIM_RUN = 2;         // tiles a player runs in a tick
 const SIM_COLOR = { range: 'var(--green)', melee: 'var(--melee)', magic: 'var(--range)', spec: 'var(--accent)' };
 const simXY = s => s.split(',').map(Number);
-const simNow = { room: null, tick: 0, pick: null, half: false, timer: null };
+const simNow = { room: null, part: null, tick: 0, pick: null, half: false, timer: null };
 
 /* ── Working it out ─────────────────────────────────────────────────── */
 /* Distance in tiles from a player to an npc that covers size x size tiles */
@@ -59,7 +61,7 @@ const simGap = (p, e, size) => Math.max(e[0] - p[0], p[0] - e[0] - size + 1, e[1
 
 function simPlace(sim, place, picked) {
   const name = place.split('|')[picked && place.includes('|') ? 1 : 0];
-  return { name: sim.tiles[name] ? name : '', at: simXY(sim.tiles[name] || name) };
+  return { name: sim.tiles[name] ? name.split(':').pop() : '', at: simXY(sim.tiles[name] || name) };
 }
 
 /* What a role does: its plan, or its other one when it is the role picked */
@@ -109,7 +111,8 @@ function simStep(room, role, title, label) {
 }
 const simSteps = (sim, role, picked) => sim.steps.filter(s => !s[3] || (s[3] === 'picked' ? picked : s[3] === 'unpicked' ? !picked : list(s[3]).includes(role)));
 
-const simFor = room => (SIMS[room.id] || []).find(s => (SHOW_DRAFTS || !s.draft) && s.roles[state.role] && inScope({ ...s, roles: null }, state.role));
+const simParts = room => (SIMS[room.id] || []).filter(s => (SHOW_DRAFTS || !s.draft) && s.roles[state.role] && inScope({ ...s, roles: null }, state.role));
+const simFor = room => { const all = simParts(room); return all.find(s => s.part && s.part === simNow.part) || all[0]; };
 
 /* Mistakes in the data, drafts included. Called by the guide's validate() */
 function simValidate(rooms) {
@@ -147,7 +150,8 @@ const simEl = (tag, attrs, text) => `<${tag} ${Object.entries(attrs).map(([k, v]
 const simOpen = () => { try { const v = localStorage.getItem('guide-sim-open'); if (v) return v === '1'; } catch (e) {} return innerWidth > 560; };
 
 function simHTML(room) {
-  const sim = simFor(room);
+  if (simNow.room !== room.id) Object.assign(simNow, { room: room.id, part: null, tick: 0, pick: null });
+  const sim = simFor(room), parts = simParts(room).filter(s => s.part);
   if (!sim) return '';
   const roles = [state.role, ...Object.keys(sim.roles).filter(r => r !== state.role)];
   const badge = r => `<span class="role c-${raid.roles[r].color}">${esc(roleLabel(r, state.size))}</span>`;
@@ -157,6 +161,7 @@ function simHTML(room) {
       <div class="sim-bar"><button type="button" class="sim-play" id="sim-play">Play</button><button type="button" id="sim-back" aria-label="One tick back">‹</button><button type="button" id="sim-next" aria-label="One tick on">›</button>
         <input type="range" id="sim-seek" min="0" max="${sim.end}" value="0" aria-label="Tick"><button type="button" id="sim-half" aria-pressed="false">Half speed</button></div>
     </div><div class="sim-right">
+      ${parts.length > 1 ? `<div class="sim-pick" id="sim-part">${parts.map(s => `<button type="button" data-part="${s.part}" aria-pressed="${s === sim}">${esc(s.part)}</button>`).join('')}</div>` : ''}
       ${sim.pick ? `<div class="sim-pick" id="sim-pick"><span>${esc(sim.pick.label)}</span>${simPicks(sim).map(r => `<button type="button" data-pick="${r}">${esc(sim.versions ? sim.versions[r].label : roleLabel(r, state.size))}</button>`).join('')}</div>` : ''}
       <div class="sim-clock"><b id="sim-clock"></b><span id="sim-event"></span></div>
       <div class="sim-step" id="sim-step"></div>
@@ -170,10 +175,10 @@ function simHTML(room) {
 function simMount(room) {
   const all = simFor(room), playing = !!simNow.timer;
   clearInterval(simNow.timer); simNow.timer = null;
-  if (simNow.room !== room.id) Object.assign(simNow, { room: room.id, tick: 0, pick: null });
   if (!all) return;
   // Nobody picked yet: a teammate, so you see your own normal route first
-  const pick = !all.pick ? null : simNow.pick || (all.versions ? simPicks(all)[0] : simPicks(all).filter(r => r !== state.role).pop());
+  const picks = simPicks(all);   // another size can have other players: a pick it doesn't know is dropped
+  const pick = !all.pick ? null : picks.includes(simNow.pick) ? simNow.pick : all.versions ? picks[0] : picks.filter(r => r !== state.role).pop();
   const sim = simVersion(all, pick);
   const $ = id => document.getElementById(id), S = SIM_TILE, [x0, y0, x1, y1] = sim.area, me = state.role;
   const px = x => (x - x0) * S, py = y => (y1 - y) * S;   // left and top of a tile
@@ -204,10 +209,16 @@ function simMount(room) {
   const svg = $('sim-map');
   svg.setAttribute('viewBox', `0 0 ${(x1 - x0 + 1) * S} ${(y1 - y0 + 1) * S}`);
   svg.innerHTML = map;
+  $('sim-seek').max = sim.end;   // a version can be shorter
 
   document.querySelectorAll('#sim-pick button').forEach(b => {
     b.setAttribute('aria-pressed', b.dataset.pick === pick);
     b.onclick = () => { simNow.pick = b.dataset.pick; simMount(room); document.querySelector(`#sim-pick [data-pick="${b.dataset.pick}"]`).focus(); };
+  });
+  document.querySelectorAll('#sim-part button').forEach(b => b.onclick = () => {   // another part: its own map, clock and steps
+    stop0(); Object.assign(simNow, { part: b.dataset.part, tick: 0, pick: null });
+    $('sim').parentElement.outerHTML = simHTML(room);
+    simMount(room); document.querySelector(`#sim-part [data-part="${b.dataset.part}"]`).focus();
   });
   $('sim-steps').innerHTML = steps.filter(s => s[1]).map(s => `<button type="button" data-tick="${s[0]}">${esc(s[4] || s[2].split('|')[0])}</button>`).join('');
 
@@ -264,7 +275,7 @@ function simMount(room) {
     for (const r of roles) {
       const last = frames.slice(0, t + 1).filter(x => x.players[r].hit).pop();
       const h = last && last.players[r].hit;
-      $('sim-do-' + r).innerHTML = h ? `${inline(`[${h.item}]`, room.id, true)} ${esc(simName(sim, last, h.target))}` : 'Walks in';
+      $('sim-do-' + r).innerHTML = h ? `${inline(`[${h.item}]`, room.id, true)} ${esc(simName(sim, last, h.target))}` : frames.some(x => x.players[r].hit) ? 'Walks in' : 'Walks';
       $('sim-do-' + r).classList.toggle('now', !!f.players[r].hit);
     }
     $('sim-clock').textContent = `Tick ${t} · ${(t * .6).toFixed(1)} s`;
@@ -303,9 +314,11 @@ function simMount(room) {
   $('sim-seek').oninput = e => go(+e.target.value);
   $('sim-steps').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.tick); };
   $('sim-half').onclick = () => { simNow.half = !simNow.half; if (simNow.timer) { stop0(); play(); } label(); };
-  $('sim').ontoggle = () => {
-    if (!$('sim').open && simNow.timer) stop();
-    try { localStorage.setItem('guide-sim-open', $('sim').open ? '1' : '0'); } catch (e) {}
+  $('sim').ontoggle = e => {
+    const box = e.currentTarget;
+    if (!box.isConnected) return;   // comes a moment later: the page may have moved on
+    if (!box.open && simNow.timer) stop();
+    try { localStorage.setItem('guide-sim-open', box.open ? '1' : '0'); } catch (e) {}
   };
   show(simNow.tick, true);
   if (playing) play(); else label();
