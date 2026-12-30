@@ -29,7 +29,8 @@
                             ring one tile wide. roles: only these can be picked
      versions: { green: { label: 'Green → Blue', roles, npcs, steps, events } }
                             what differs by luck, picked by name instead of by role. Each holds
-                            the parts that differ; pick needs only its label
+                            the parts that differ; pick needs only its label. only: 'horn' =
+                            that role alone gets the buttons, for the others nothing changes
      steps: [[28, 'Rotation', 'B']]
                             from this tick show that step: section title + step label
                             ('Melee|2' = the 2nd step with that label). The
@@ -41,7 +42,7 @@
      beams: [[89, 90, 'boss', 'se']]           from tick, to tick: a beam from one npc to another
      areas: [[14, 14, 'wave', '32,29,36,40']]  from tick, to tick: rectangles on the floor (x1,y1,x2,y2,
                             space between). look: 'portal' (closed), 'firing', 'safe', 'wave', 'chain', 'place'
-                            or 'gone'. 5th value: a role, only that one sees it */
+                            'line' or 'gone'. 5th value: a role or a list, only they see it. 6th: a name */
 
 const SIMS = {};
 function registerSim(room, sim) { (SIMS[room] = SIMS[room] || []).push({ ...(sim.versions && Object.values(sim.versions)[0]), ...sim }); }
@@ -162,7 +163,7 @@ function simHTML(room) {
         <input type="range" id="sim-seek" min="0" max="${sim.end}" value="0" aria-label="Tick"><button type="button" id="sim-half" aria-pressed="false">Half speed</button></div>
     </div><div class="sim-right">
       ${parts.length > 1 ? `<div class="sim-pick" id="sim-part">${parts.map(s => `<button type="button" data-part="${s.part}" aria-pressed="${s === sim}">${esc(s.part)}</button>`).join('')}</div>` : ''}
-      ${sim.pick ? `<div class="sim-pick" id="sim-pick"><span>${esc(sim.pick.label)}</span>${simPicks(sim).map(r => `<button type="button" data-pick="${r}">${esc(sim.versions ? sim.versions[r].label : roleLabel(r, state.size))}</button>`).join('')}</div>` : ''}
+      ${sim.pick && (!sim.pick.only || list(sim.pick.only).includes(state.role)) ? `<div class="sim-pick" id="sim-pick"><span>${esc(sim.pick.label)}</span>${simPicks(sim).map(r => `<button type="button" data-pick="${r}">${esc(sim.versions ? sim.versions[r].label : roleLabel(r, state.size))}</button>`).join('')}</div>` : ''}
       <div class="sim-clock"><b id="sim-clock"></b><span id="sim-event"></span></div>
       <div class="sim-step" id="sim-step"></div>
       <div class="sim-who">${roles.map((r, i) => `<div${i ? '' : ' class="you"'}>${badge(r)}<span id="sim-do-${r}"></span></div>`).join('')}</div>
@@ -235,8 +236,8 @@ function simMount(room) {
       if (sim.npcs[id].numbered) el.lastElementChild.textContent = n.spot;
     }
     for (const r of roles) move($('sim-p-' + r), f.players[r].at, f.players[r].jump);
-    $('sim-areas').innerHTML = (sim.areas || []).filter(a => t >= a[0] && t <= a[1] && (!a[4] || a[4] === me)).map(([, , look, rects]) => simEl('g', { class: 'sim-area ' + look },
-      rects.split(' ').map(simXY).map(([a, b, c, d]) => simEl('rect', { x: px(a) + 1, y: py(d) + 1, width: (c - a + 1) * S - 2, height: (d - b + 1) * S - 2, rx: 3 })).join(''))).join('');
+    $('sim-areas').innerHTML = (sim.areas || []).filter(a => t >= a[0] && t <= a[1] && (!a[4] || list(a[4]).includes(me))).map(([, , look, rects, , name]) => simEl('g', { class: 'sim-area ' + look },
+      rects.split(' ').map(simXY).map(([a, b, c, d]) => simEl('rect', { x: px(a) + 1, y: py(d) + 1, width: (c - a + 1) * S - 2, height: (d - b + 1) * S - 2, rx: 3 }) + (name ? simEl('text', { x: px(a) + (c - a + 1) * S / 2, y: py(b) + S / 2 + 6 * K }, esc(name)) : '')).join(''))).join('');
 
     // Your tile, and dashed the one this step sends you to
     const i = steps.filter(s => s[0] <= t).length, step = steps[i - 1], until = steps[i] ? steps[i][0] : sim.end;
