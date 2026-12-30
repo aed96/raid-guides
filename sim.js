@@ -36,7 +36,8 @@
                             ('Melee|2' = the 2nd step with that label). The
                             text comes from the guide itself, so it is never written twice.
                             4th value: a role or a list of roles, 'picked' = only for the role
-                            picked, 'unpicked' = only for the others. A tick alone, [41] = no step.
+                            picked, 'unpicked' = only for the others, ['dps', 'picked'] = only when both
+                            are true. A tick alone, [41] = no step.
                             5th value: what its button says, if not the step label
      events: [[13, 16, 'The undead rotate']]   {horn} in the text = the role's label
      beams: [[89, 90, 'boss', 'se']]           from tick, to tick: a beam from one npc to another
@@ -52,6 +53,10 @@ const SIM_TILE = 30;       // drawing size of one tile
 const SIM_WIDE = 18;       // a map wider than this many tiles draws players and names larger
 const SIM_TICK = 600;      // ms
 const SIM_RUN = 2;         // tiles a player runs in a tick
+/* Where the markers go inside a tile, by how many teammates share it: alone in the middle,
+   together each with a spot of its own, around you when you are there too */
+const SIM_ALONE = [[], [[0, 0]], [[-7.5, 0], [7.5, 0]], [[-8, -6], [8, -6], [0, 7]], [[-8, -8], [8, -8], [-8, 8], [8, 8]]];
+const SIM_WITH_YOU = [[], [[0, -11]], [[-9, -9], [9, -9]], [[-13, -5], [0, -12], [13, -5]], [[-14, 0], [-7, -12], [7, -12], [14, 0]]];
 const SIM_COLOR = { range: 'var(--green)', melee: 'var(--melee)', magic: 'var(--range)', spec: 'var(--accent)' };
 const simXY = s => s.split(',').map(Number);
 const simNow = { room: null, part: null, tick: 0, pick: null, half: false, timer: null };
@@ -110,7 +115,10 @@ function simStep(room, role, title, label) {
     for (const b of sec.blocks) if (b.step === name && inScope(b, role) && !--nth) return b;
   return null;
 }
-const simSteps = (sim, role, picked) => sim.steps.filter(s => !s[3] || (s[3] === 'picked' ? picked : s[3] === 'unpicked' ? !picked : list(s[3]).includes(role)));
+const simSteps = (sim, role, picked) => sim.steps.filter(s => {
+  const who = list(s[3]) || [], roles = who.filter(r => !r.endsWith('picked'));
+  return (!roles.length || roles.includes(role)) && (!who.includes('picked') || picked) && (!who.includes('unpicked') || !picked);
+});
 
 const simParts = room => (SIMS[room.id] || []).filter(s => (SHOW_DRAFTS || !s.draft) && s.roles[state.role] && inScope({ ...s, roles: null }, state.role));
 const simFor = room => { const all = simParts(room); return all.find(s => s.part && s.part === simNow.part) || all[0]; };
@@ -139,6 +147,7 @@ function simValidate(rooms) {
         }
         const keep = { ...state };
         Object.assign(state, { size: list(sim.sizes)[0], mode: list(sim.mode)[0], room: id });
+        if ((simSteps(sim, role, role === pick)[0] || [])[0] !== 0) warn(`No step on tick 0 for ${role}: ${id} simulation`);   // the player needs one from the start
         for (const s of simSteps(sim, role, role === pick)) if (s[1] && !simStep(room, role, s[1], s[2])) warn(`No step '${s[2]}' under ${s[1]} for ${role}: ${id} simulation`);
         state = keep;
       }
@@ -186,9 +195,17 @@ function simMount(room) {
   const roles = Object.keys(sim.roles), color = r => `var(--${raid.roles[r].color})`;
   const frames = simFrames(all, pick), steps = simSteps(sim, me, pick === me);
   const K = Math.max(1, (x1 - x0 + 1) / SIM_WIDE);
-  // Three players can share a tile: each has its own corner
-  const off = { [me]: [0, 5 * K] };
-  roles.filter(r => r !== me).forEach((r, i) => { off[r] = [(i ? 9 : -9) * K, -9 * K]; });
+  // On their way in from outside the map: shown at its edge
+  const seenAt = ([x, y]) => [Math.min(Math.max(x, Math.ceil(x0)), Math.floor(x1)), Math.min(Math.max(y, Math.ceil(y0)), Math.floor(y1))];
+  const spread = f => {   // everyone's place inside their tile on this tick
+    const at = Object.fromEntries(roles.map(r => [r, seenAt(f.players[r].at).join()])), off = {};
+    for (const r of roles) {
+      const mates = roles.filter(o => o !== me && at[o] === at[r]), with_ = at[me] === at[r];
+      off[r] = (r === me ? [0, mates.length ? 5 : 0] : (with_ ? SIM_WITH_YOU : SIM_ALONE)[mates.length][mates.indexOf(r)]).map(v => v * K);
+    }
+    return off;
+  };
+  const letter = r => roleLabel(r, state.size).replace(/^.*(?=\d$)/, '')[0];   // MDPS 2: 2
   const mid = (id, at) => { const n = (sim.npcs[id].size || 1) * S / 2; return [px(at[0]) + n, py(at[1]) + S - n]; };   // middle of an npc
 
   let map = '';
@@ -205,8 +222,8 @@ function simMount(room) {
   }
   map += '<g id="sim-beams"></g><g id="sim-names"></g><g id="sim-hits"></g>';
   for (const r of [...roles.filter(r => r !== me), me]) map += `<g id="sim-p-${r}" class="sim-move sim-player${r === me ? ' you' : ''}">`
-    + simEl('g', { transform: `translate(${S / 2 + off[r][0]} ${S / 2 + off[r][1]}) scale(${K})` },
-      simEl('circle', { r: r === me ? 11.5 : 8, fill: color(r) }) + simEl('text', { y: r === me ? 5.5 : 4 }, esc(roleLabel(r, state.size)[0]))) + '</g>';
+    + simEl('g', { class: 'sim-move' },
+      simEl('circle', { r: r === me ? 11.5 : 8, fill: color(r) }) + simEl('text', { y: r === me ? 5.5 : 4 }, esc(letter(r)))) + '</g>';
   const svg = $('sim-map');
   svg.setAttribute('viewBox', `0 0 ${(x1 - x0 + 1) * S} ${(y1 - y0 + 1) * S}`);
   svg.innerHTML = map;
@@ -221,7 +238,8 @@ function simMount(room) {
     $('sim').parentElement.outerHTML = simHTML(room);
     simMount(room); document.querySelector(`#sim-part [data-part="${b.dataset.part}"]`).focus();
   });
-  $('sim-steps').innerHTML = steps.filter(s => s[1]).map(s => `<button type="button" data-tick="${s[0]}">${esc(s[4] || s[2].split('|')[0])}</button>`).join('');
+  const stepName = s => s[4] || s[2].split('|')[0];
+  $('sim-steps').innerHTML = steps.filter(s => s[1]).map(s => `<button type="button" data-tick="${s[0]}" title="${esc(s[1])}">${esc(stepName(s))}</button>`).join('');
 
   const move = (el, at, jump) => { el.classList.toggle('jump', !!jump); if (at) el.style.transform = `translate(${px(at[0])}px,${py(at[1])}px)`; };
   let shownStep = null;
@@ -235,7 +253,13 @@ function simMount(room) {
       el.classList.toggle('target', !!(you.hit && [you.hit.target, you.hit.through].includes(id)));
       if (sim.npcs[id].numbered) el.lastElementChild.textContent = n.spot;
     }
-    for (const r of roles) move($('sim-p-' + r), f.players[r].at, f.players[r].jump);
+    const off = spread(f);
+    for (const r of roles) {
+      const el = $('sim-p-' + r), { at, jump } = f.players[r];
+      move(el, seenAt(at), jump);
+      el.firstElementChild.classList.toggle('jump', jump);
+      el.firstElementChild.style.transform = `translate(${S / 2 + off[r][0]}px,${S / 2 + off[r][1]}px) scale(${K})`;
+    }
     $('sim-areas').innerHTML = (sim.areas || []).filter(a => t >= a[0] && t <= a[1] && (!a[4] || list(a[4]).includes(me))).map(([, , look, rects, , name]) => simEl('g', { class: 'sim-area ' + look },
       rects.split(' ').map(simXY).map(([a, b, c, d]) => simEl('rect', { x: px(a) + 1, y: py(d) + 1, width: (c - a + 1) * S - 2, height: (d - b + 1) * S - 2, rx: 3 }) + (name ? simEl('text', { x: px(a) + (c - a + 1) * S / 2, y: py(b) + S / 2 + 6 * K }, esc(name)) : '')).join(''))).join('');
 
@@ -267,7 +291,7 @@ function simMount(room) {
     for (const r of [...roles.filter(r => r !== me), me]) {
       const h = f.players[r].hit, to = h && (h.through || h.target), n = to && f.npcs[to];
       if (!n || !n.at) continue;
-      const a = f.players[r].at, b = mid(to, n.at);
+      const a = seenAt(f.players[r].at), b = mid(to, n.at);
       hits += simEl('line', { x1: px(a[0]) + S / 2 + off[r][0], y1: py(a[1]) + S / 2 + off[r][1], x2: b[0], y2: b[1],
         stroke: SIM_COLOR[ITEMS[h.item.toLowerCase()]], class: r === me ? 'you' : '' });
     }
@@ -286,7 +310,7 @@ function simMount(room) {
     if (step !== shownStep) {
       shownStep = step;
       const b = step[1] && simStep(room, me, step[1], step[2]);
-      $('sim-step').innerHTML = b ? `<span class="step-label">${esc(b.step)}</span><span class="step-action">${inline(b.do, room.id, true)}</span>` : '';
+      $('sim-step').innerHTML = b ? `<span class="step-label">${esc(stepName(step))}</span><span class="step-action">${inline(b.do, room.id, true)}</span>` : '';
       document.querySelectorAll('#sim-steps button').forEach(x => {
         const on = +x.dataset.tick === step[0];
         x.classList.toggle('on', on);

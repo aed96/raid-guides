@@ -259,14 +259,14 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 .sim-step{display:flex;align-items:baseline;gap:.6rem;min-height:6.4rem;margin:.5rem 0 .8rem;}
 .sim-who{border:1px solid var(--border);border-radius:4px;padding:.35rem .7rem;}
 .sim-who div{display:flex;align-items:center;gap:.6rem;min-height:1.8rem;color:var(--text-dim);}
-.sim-who .role{min-width:3rem;text-align:center;}
+.sim-who .role{flex:none;min-width:3rem;text-align:center;}
 .sim-who .you{color:#fff;font-size:1.08rem;min-height:2.2rem;}
-.sim-who div > span:last-child{opacity:.55;} .sim-who div > span.now{opacity:1;}
+.sim-who div > span:last-child{opacity:.85;} .sim-who div > span.now{opacity:1;color:#fff;}
 .sim-steps{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem;}
 .sim-floor{fill:#1d1826;} .sim-spot{fill:#6b6080;font-size:18px;}
 .sim-move{transition:transform var(--sim-t,0s) linear,opacity .25s;} .sim-move.jump{transition:opacity .25s;}
 .sim-npc rect{fill:#6a6354;stroke:#d9cfb4;stroke-width:2;} .sim-npc text{fill:#fff;font-size:18px;}
-.sim-npc.big rect{fill:#3a2b55;stroke:#cbb6f5;stroke-width:3;} .sim-npc.big text{font-size:26px;}
+.sim-npc.big rect{fill:#3a2b55;stroke:#cbb6f5;stroke-width:3;} .sim-npc.big text{font-size:26px;} .sim-npc:not(.big) text{font-size:23px;}
 .sim-npc.pillar rect{fill:#3b3a45;stroke:#8f8c9e;stroke-width:2.5;} .sim-npc.pillar text{fill:#d6d3e0;}
 .sim-npc.fire rect{fill:rgba(232,104,40,.45);stroke:#e8743a;}
 .sim-npc.bomb rect{fill:#c22f45;stroke:#ff9aa6;stroke-width:3;}
@@ -284,8 +284,26 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
 #sim-hits line{stroke-width:2;stroke-opacity:.45;stroke-linecap:round;} #sim-hits .you{stroke-width:4.5;stroke-opacity:.95;}
 .sim-here{fill:rgba(165,102,255,.3);stroke:var(--brand-bright);stroke-width:3;} .sim-here.next{fill:none;stroke-dasharray:4 4;stroke-width:2;}
 .sim-chip{fill:var(--bg);fill-opacity:.9;} .sim-name{fill:#fff;font-size:19px;}
-@container (min-width:900px){ .sim-body{grid-template-columns:minmax(0,36rem) minmax(0,1fr);} }
-@container (max-width:560px){ .sim-body{grid-template-columns:minmax(0,1fr);gap:.9rem;} .sim-step{min-height:4.6rem;} }
+/* Wide: the map on the left, everything else beside it, so the card stays low and the guide's first cards are in view */
+@container (min-width:760px){
+  .sim-body{grid-template-columns:minmax(0,27rem) minmax(0,1fr);grid-template-rows:auto 1fr;gap:.8rem 1.2rem;}
+  .sim-left{display:contents;}
+  .sim-left svg{grid-column:1;grid-row:1/3;max-height:27rem;}
+  .sim-right{grid-column:2;grid-row:1;}
+  .sim-bar{grid-column:2;grid-row:2;align-self:start;margin-top:0;max-width:36rem;}
+}
+/* In between: fixed heights, so nothing jumps while it plays */
+@container (min-width:561px) and (max-width:759px){
+  .sim-body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);}
+  .sim-clock{display:block;min-height:3.2rem;} .sim-clock b{display:block;}
+  .sim-step{min-height:8.4rem;}
+  .sim-who div > span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  .sim-who .tag img{display:none;}
+}
+@container (max-width:560px){
+  .sim-body{grid-template-columns:minmax(0,1fr);gap:.9rem;} .sim-step{min-height:4.6rem;}
+  .sim button{min-height:2.7rem;touch-action:manipulation;} #sim-back,#sim-next{min-width:3.2rem;} .sim-bar input{height:2.4rem;}
+}
 @media (prefers-reduced-motion:reduce){ .sim-move{transition:none;} }
 
 /* Gear rows - only the selected size is shown (inScope) */
