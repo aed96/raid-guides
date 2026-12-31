@@ -111,27 +111,33 @@ registerRaid({
       ],
       sections: [
         { roles: 'horn', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png' } },
+          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
         ]},
-        { roles: ['frz', 'dps'], sizes: '2s', blocks: [
-          { gear: '2s', label: '2s', slots: { 'Gear Setup': null, Inventory: null } },
+        { roles: 'frz', sizes: '2s', blocks: [
+          { gear: '2s', label: '2s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/frz-2s-gear.png', Inventory: 'images/tfa/gear/frz-2s-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-arceuus.png' } },
+          { gear: '2s', label: '2s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/frz-2s-dagonhai-gear.png', Inventory: 'images/tfa/gear/frz-2s-dagonhai-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-lunar-mage.png' } },
+        ]},
+        { roles: 'dps', sizes: '2s', blocks: [
+          { gear: '2s', label: '2s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/dps-2s-gear.png', Inventory: 'images/tfa/gear/dps-2s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '2s', label: '2s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/dps-2s-dagonhai-gear.png', Inventory: 'images/tfa/gear/dps-2s-dagonhai-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
         ]},
         { roles: 'frz', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-gear.png', Inventory: 'images/tfa/gear/frz-3s-inv.png' } },
+          { gear: '3s', label: '3s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-gear.png', Inventory: 'images/tfa/gear/frz-3s-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-arceuus.png' } },
+          { gear: '3s', label: '3s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-dagonhai-gear.png', Inventory: 'images/tfa/gear/frz-3s-dagonhai-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-lunar-mage.png' } },
         ]},
         { roles: 'dps', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-gear.png', Inventory: 'images/tfa/gear/dps-3s-inv.png' } },
+          { gear: '3s', label: '3s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-gear.png', Inventory: 'images/tfa/gear/dps-3s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '3s', label: '3s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-dagonhai-gear.png', Inventory: 'images/tfa/gear/dps-3s-dagonhai-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
         ]},
         { title: 'Notes', sizes: ['2s', '3s'], blocks: [
           { sizes: '3s', tip: 'Orb order: {horn} → {frz} → {dps}.' },
           { sizes: '2s', tip: 'Orb order: {frz} → {dps}.' },
           { sizes: '2s', tip: 'Both bring a [Horn], [Ralos] and [Elder Maul].' },
-          { sizes: '3s', route: 'dagonhai', tip: 'The pictures show the Xarth setup.' },
           { sizes: '2s', roles: 'frz', route: 'xarth', tip: 'Arceuus, with the [Shadow] and Purging staff.' },
           { sizes: '2s', roles: 'frz', route: 'dagonhai', tip: 'Lunar, with the [Tome]. Spellbook Swap for every [Thrall] and [Death Charge], and use your own Venge.' },
           { sizes: '2s', roles: 'dps', route: 'dagonhai', tip: "Bring the [Dinh's], Torva helm and top." },
-          { sizes: '3s', roles: 'frz', route: 'dagonhai', tip: 'Lunar. Spellbook Swap for every [Thrall] and [Death Charge].' },
-          { sizes: '3s', roles: 'dps', route: 'dagonhai', tip: "Bring the [Dinh's], Torva top and bottom." },
+          { sizes: '3s', roles: 'frz', route: 'dagonhai', tip: 'Lunar, with the [Shadow] and [BP]. Spellbook Swap for every [Thrall] and [Death Charge].' },
+          { sizes: '3s', roles: 'dps', route: 'dagonhai', tip: "Bring the [Dinh's], Torva helm and top." },
           'Prepot with a chugging barrel, then bank it before entering.',
           { mode: 'casual', strip: false, tip: 'Without an [Obligator], use a [Scythe] instead.' },
           'Install **Better Party Def** (Plugin Hub).',
@@ -163,7 +169,7 @@ registerRaid({
           { route: 'dagonhai', step: 'Pre', do: 'Venge yourself → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           'Drop an angler near Bork door',
           { roles: 'dps', step: 'Start', do: '[Ralos] → [Thrall] + Surge → [Asc. crossbows] SW inert until dead' },
-          { roles: 'frz', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [Asc. crossbows] NW inert until dead' },
+          { roles: 'frz', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [BP] NW inert until dead' },
           { roles: 'frz', tip: 'His first hit is for you: take it on Venge with prayer off, then pray range.' },
           { step: 'Shield', do: '[Tbow] the boss until he goes down' },
         ]},
@@ -188,11 +194,13 @@ registerRaid({
           { roles: 'dps',  step: 'Pre', do: 'Venge yourself · Spellbook Swap for your [Thrall]' },
           'Drop an angler near Bork door',
           { roles: 'horn', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [Asc. crossbows] NW inert until dead' },
-          { roles: 'frz',  step: 'Start', do: '[Ralos] → [Thrall] + Surge → [Asc. crossbows] SW inert until dead' },
+          { roles: 'frz', route: 'xarth', step: 'Start', do: '[Ralos] → [Thrall] + Surge → [Asc. crossbows] SW inert until dead' },
+          { roles: 'frz', route: 'dagonhai', step: 'Start', do: '[Ralos] → [Thrall] + Surge → [BP] SW inert until dead' },
           { roles: 'dps',  step: 'Start', do: '[Thrall] → chip both west inerts with [Asc. crossbows] → boss', notes: [
             'Leave both above half, and the last hit to {horn} and {frz}.' ] },
           'First boss hit: take it on Venge with prayer off, then pray range.',
-          { step: 'Shield', do: '[Asc. crossbows] the boss until he goes down' },
+          { roles: ['horn', 'dps', 'frz@xarth'], step: 'Shield', do: '[Asc. crossbows] the boss until he goes down' },
+          { roles: 'frz', route: 'dagonhai', step: 'Shield', do: '[BP] the boss until he goes down' },
           { warn: 'Until he is down, keep your distance from him and the west start tile.' },
         ]},
         { title: '1-Down', sizes: '3s', mode: 'efficient', blocks: [
@@ -200,12 +208,14 @@ registerRaid({
             'Run clockwise from the west start tile: 2 hits west, then 1 each north, east and south.',
             '2nd lap: [Kisten] west and north, then the last hit.' ] },
           { roles: 'dps', tip: 'If you used your backup Ralos, replace the 2nd Kisten with a 3-tick [Obligator] hit.' },
-          { roles: ['horn', 'frz'], step: '<34%', do: '[Asc. crossbows] NE inert until dead → boss' },
+          { roles: ['horn', 'frz@xarth'], step: '<34%', do: '[Asc. crossbows] NE inert until dead → boss' },
+          { roles: 'frz', route: 'dagonhai', step: '<34%', do: '[BP] NE inert until dead → boss' },
           { roles: 'dps', step: '<34%', do: 'Range the boss from the SE inert · Venge up for the laser' },
           { roles: 'dps', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires', notes: [
             'Guthix rest at 103 HP or less, Armadyl brew at 109 or less.' ] },
           { roles: ['horn', 'frz'], tip: '{dps} takes the first laser alone at the SE inert. Stack for any additional lasers.' },
-          { step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again', notes: ['Everyone stacks for both lasers, {dps} too.', 'On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
+          { roles: ['horn', 'dps', 'frz@xarth'], step: '34%+', do: 'No 1-down: [Asc. crossbows] the shield again', notes: ['Everyone stacks for both lasers, {dps} too.', 'On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
+          { roles: 'frz', route: 'dagonhai', step: '34%+', do: 'No 1-down: [BP] the shield again', notes: ['Everyone stacks for both lasers, {dps} too.', 'On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
           { step: 'End', do: 'Move towards Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
         ]},
         { title: 'Team Specs', notSizes: ['2s', '3s'], blocks: [
@@ -360,18 +370,19 @@ registerRaid({
         { title: 'Entry', sizes: '2s', mode: 'efficient', blocks: [
           { roles: ['dps', 'frz@dagonhai'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Thrall] · [Death Charge] right before the door' },
-          { roles: 'frz', step: 'Start', do: '[Ralos] → 1× [Asc. crossbows] Moia → 1× [Tbow] Moia → **A**: 2× [Obligator] the undead on #1, with Moia behind it → back to [Tbow]' },
+          { roles: 'frz', step: 'Start', do: '[Ralos] → 1× [BP] Moia → 1× [Tbow] Moia → **A**: 2× [Obligator] the undead on #1, with Moia behind it → back to [Tbow]' },
           { roles: 'dps', step: 'Start', do: '[ZCB Spec] → 3× [Asc. crossbows] or [BP] undead #3 → [Tbow] Moia', notes: ['Kill it for [Death Charge].'] },
         ]},
         { title: 'Rotation', sizes: '2s', mode: 'efficient', blocks: [
           { highlight: '[Tbow] Moia the whole time. Move one tile each time the undead rotate, and only shoot the undead listed here.' },
           { step: 'B', do: 'Undead rotate → **B**' },
-          { roles: 'frz', step: 'C', do: 'Undead rotate → **C** → 3× [Asc. crossbows] the undead walking from #4 to #5', notes: ['Kill it for [Death Charge].'] },
+          { roles: 'frz', step: 'C', do: 'Undead rotate → **C** → 3× [BP] the undead walking from #4 to #5', notes: ['Kill it for [Death Charge].'] },
           { roles: 'dps', step: 'C', do: 'Undead rotate → **C**' },
           { step: '—', do: 'Undead rotate → NE corner' },
           { step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**' },
           { roles: 'frz', step: '50%', do: '[ZCB Spec] Moia' },
-          { step: '#5', do: 'If the undead {frz} hit on #1 gets there: 1× [Asc. crossbows] to finish it' },
+          { roles: 'dps', step: '#5', do: 'If the undead {frz} hit on #1 gets there: 1× [Asc. crossbows] to finish it' },
+          { roles: 'frz', step: '#5', do: 'If the undead {frz} hit on #1 gets there: 1× [BP] to finish it' },
           { step: 'F', do: 'If she is still not enraged: undead rotate → **F**, or **cough 2** if still coughing' },
           { roles: 'frz', route: 'xarth', step: 'Charge', do: 'Before the enrage: [Death Charge] again' },
           { roles: 'frz', route: 'dagonhai', step: 'Charge', do: 'Before the enrage: Spellbook Swap → [Death Charge] again' },
@@ -382,7 +393,8 @@ registerRaid({
           { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Thrall] · [Death Charge] right before the door' },
           { roles: 'horn', step: 'A', do: '[Ralos] → 2× [Asc. crossbows] undead #2 → 1× [Asc. crossbows] Moia', notes: ['If the backup Ralos is needed, send it first and skip the shot on Moia.'] },
-          { roles: ['frz', 'dps'], step: 'A', do: '[ZCB Spec] → 1× [Asc. crossbows] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1 → back to [Tbow]' },
+          { roles: ['dps', 'frz@xarth'], step: 'A', do: '[ZCB Spec] → 1× [Asc. crossbows] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1 → back to [Tbow]' },
+          { roles: 'frz', route: 'dagonhai', step: 'A', do: '[ZCB Spec] → 1× [BP] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1 → back to [Tbow]' },
         ]},
         { title: 'Rotation', sizes: '3s', mode: 'efficient', blocks: [
           { highlight: '[Tbow] Moia the whole time. Move one tile each time the undead rotate, and only shoot the undead listed here.' },
@@ -398,7 +410,8 @@ registerRaid({
           { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Venge', do: 'Off cooldown · rotate as needed · take her mage attacks on it, prayer off' },
           { roles: 'frz', route: 'xarth', step: 'Venge', do: 'When Venged, take a mage attack on it, prayer off' },
           'Use all your moths in this room.',
-          'If you are a tick behind, 2× [Asc. crossbows] on Moia puts you back on cycle.',
+          { roles: ['horn', 'dps', 'frz@xarth'], tip: 'If you are a tick behind, 2× [Asc. crossbows] on Moia puts you back on cycle.' },
+          { roles: 'frz', route: 'dagonhai', tip: 'If you are a tick behind, 2× [BP] on Moia puts you back on cycle.' },
         ]},
         { title: 'Cough', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
           { step: 'You', do: 'Go to the **cough** tile', notes: [
@@ -408,7 +421,8 @@ registerRaid({
           { sizes: '3s', roles: 'frz', route: 'xarth', step: 'Cure', do: 'Sip Sanfew on the 5', notes: ['{horn} and {dps} can also cast Cure Other on you.'] },
         ]},
         { title: 'Enrage', sizes: '2s', mode: 'efficient', blocks: [
-          { step: '<34%', do: '2× [Asc. crossbows] undead #2', notes: ['Always the middle one first.'] },
+          { roles: 'dps', step: '<34%', do: '2× [Asc. crossbows] undead #2', notes: ['Always the middle one first.'] },
+          { roles: 'frz', step: '<34%', do: '2× [BP] undead #2', notes: ['Always the middle one first.'] },
           { roles: 'frz', step: 'Clear', do: 'Kill undead #8 → #7 together' },
           { roles: 'dps', step: 'Clear', do: 'Kill undead #6 → #7 together' },
           { roles: 'frz', route: 'xarth', step: 'Skip', do: '[Obligator] · [Horn] before a hit you land together' },
@@ -420,7 +434,8 @@ registerRaid({
         ]},
         { title: 'Enrage', sizes: '3s', mode: 'efficient', blocks: [
           { step: '37%', do: 'If you are a tick or two behind, stop hitting Moia and get ready for the undead' },
-          { step: '<34%', do: '2× [Asc. crossbows] undead #2', notes: ['Always the middle one first.'] },
+          { roles: ['horn', 'dps', 'frz@xarth'], step: '<34%', do: '2× [Asc. crossbows] undead #2', notes: ['Always the middle one first.'] },
+          { roles: 'frz', route: 'dagonhai', step: '<34%', do: '2× [BP] undead #2', notes: ['Always the middle one first.'] },
           { roles: 'horn', step: 'Clear', do: 'Kill undead #8' },
           { roles: 'frz', step: 'Clear', do: 'Kill undead #7' },
           { roles: 'dps', step: 'Clear', do: 'Kill undead #6' },
@@ -583,7 +598,7 @@ registerRaid({
           { roles: 'frz', spec: '[Ralos] the staff monk → [Ralos] the Elder', more: {
               'Surge': 'save it for Ocellus P1' } },
           { roles: 'dps', spec: "[Death Charge] → [Dinh's] the first 3 sets of imps", more: {
-              'Gear': "Torva top and bottom on for the [Dinh's]",
+              'Gear': "Torva helm and top on for the [Dinh's]",
               'Surge': 'save it for Ocellus P1' } },
         ]},
         { title: 'Spec', sizes: '2s', mode: 'efficient', box: true, blocks: [
@@ -643,7 +658,7 @@ registerRaid({
           { sizes: '2s', step: 'SBS', do: 'Spellbook Swap to standard before the first shout, and again on your next hit after every spell' },
           { sizes: '3s', step: 'SBS', do: 'Spellbook Swap to standard after your 1st [Obligator], always before the first shout · again on your next hit after every spell' },
           { sizes: '2s', step: 'Cast', do: '[Tome], Ancestral robe top → same element as the shout: flames → Fire · flow → Water · winds → Wind · bond → Earth' },
-          { sizes: '3s', step: 'Cast', do: '[Shadow], Ancestral robe top, Confliction gauntlets → same element as the shout: flames → Fire · flow → Water · winds → Wind · bond → Earth', notes: ['**Option:** bring the [Harmonised staff] in place of the Purging staff, and set the element as autocast.'] },
+          { sizes: '3s', step: 'Cast', do: '[Shadow], Ancestral robe top, Confliction gauntlets → same element as the shout: flames → Fire · flow → Water · winds → Wind · bond → Earth' },
           { step: 'Order', do: 'Elder → far monk → Elder → staff monk, then repeat', notes: ['Skip the far monk. Yellow bar at 75%: stun him too.'] },
         ]},
         { title: 'Tomes', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
@@ -736,7 +751,13 @@ registerRaid({
           { step: 'Melee', do: '8× [Obligator], stepping on every crack' },
           { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Slam', do: 'Take it on Venge when dodging would cost you a tick', notes: ['Around 60 HP or lower, wear Blood fury first.'] },
           { warn: 'Stay above 30 HP for the green special that ends this part.' },
-          { step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special', notes: [
+          { sizes: '2s', roles: 'dps', step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special', notes: [
+            'Good damage sends him straight into the 25% special. Otherwise he walks to a corner: range him until he gets there, then repeat.' ] },
+          { sizes: '2s', roles: 'frz', step: 'After', do: 'Rapid [Tbow] → [BP] → [Tbow] until his next special', notes: [
+            'Good damage sends him straight into the 25% special. Otherwise he walks to a corner: range him until he gets there, then repeat.' ] },
+          { sizes: '3s', roles: ['horn', 'dps', 'frz@xarth'], step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special', notes: [
+            'Good damage sends him straight into the 25% special. Otherwise he walks to a corner: range him until he gets there, then repeat.' ] },
+          { sizes: '3s', roles: 'frz', route: 'dagonhai', step: 'After', do: 'Rapid [Tbow] → [BP] → [Tbow] until his next special', notes: [
             'Good damage sends him straight into the 25% special. Otherwise he walks to a corner: range him until he gets there, then repeat.' ] },
           { step: 'End', do: 'Stand opposite the Bandosian censer · fresh [Thrall] for P2' },
         ]},
@@ -794,7 +815,10 @@ registerRaid({
         { title: 'Portals', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
           { step: 'Skip', do: 'Accurate [Tbow] → rapid [Tbow] → move in as the 2nd hit lands → back out and keep shooting', notes: [
             'Repeat for every set. Start on the skip tiles.' ] },
-          { step: 'New set', do: '1× [Asc. crossbows] to stay in cycle → back to [Tbow]' },
+          { sizes: '2s', roles: 'dps', step: 'New set', do: '1× [Asc. crossbows] to stay in cycle → back to [Tbow]' },
+          { sizes: '2s', roles: 'frz', step: 'New set', do: '1× [BP] to stay in cycle → back to [Tbow]' },
+          { sizes: '3s', roles: ['horn', 'dps', 'frz@xarth'], step: 'New set', do: '1× [Asc. crossbows] to stay in cycle → back to [Tbow]' },
+          { sizes: '3s', roles: 'frz', route: 'dagonhai', step: 'New set', do: '1× [BP] to stay in cycle → back to [Tbow]' },
           { warn: 'Only wave skip if you can do it perfectly.' },
         ]},
         { title: 'Team Specs', blocks: [
@@ -863,7 +887,8 @@ registerRaid({
           { route: 'xarth', step: 'Blue', do: 'Void Augmenter: {frz} 3-way [Shadow], even while tanking' },
           { route: 'dagonhai', step: 'Blue', do: 'Void Augmenter: {frz} 2-way [Tome] and Ancestral robe top, 2 hits, even while tanking' },
           { step: 'Green', do: 'Void Siphon: whoever is not tanking → stand between it and him → 1× [Tbow]' },
-          { step: 'Purple', do: 'Void Rift: whoever is not tanking → 2× [Asc. crossbows], or 2–3× [BP] → back behind him' },
+          { roles: 'dps', step: 'Purple', do: 'Void Rift: whoever is not tanking → 2× [Asc. crossbows], or 2–3× [BP] → back behind him' },
+          { roles: 'frz', step: 'Purple', do: 'Void Rift: whoever is not tanking → 2–3× [BP] → back behind him' },
         ]},
         { title: 'Voids', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Blue', do: 'Void Augmenter: {frz} 3-way [Shadow], even while tanking' },

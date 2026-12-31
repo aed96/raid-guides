@@ -2,6 +2,13 @@
    The format is explained at the top of sim.js. The text of every step
    comes from raids/tfa.js: change it there, not here. */
 
+/* The Mage has a blowpipe in place of the Asc. crossbows: always in 2s, on the Dagon'hai route in 3s.
+   Same hits, same ticks. TFA_GUNS (3s) = [route, what to do with the Mage's plan] */
+const TFA_CROSSBOWS = plan => plan;
+const TFA_BLOWPIPE = plan => ({ ...plan, hit: plan.hit.map(([t, item, ...at]) => [t, item === 'Asc. crossbows' ? 'BP' : item, ...at]),
+  ...(plan.picked && { picked: TFA_BLOWPIPE(plan.picked) }) });
+const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
+
 /* ── Moia, 2s and 3s Efficient ───────────────────────────────────────────────────
    The undead walk a fixed round of nine spots, one spot every 15 ticks.
    Moia, the undead, the coughs and the enrage are from logged rooms, the
@@ -57,8 +64,8 @@
   };
   const moia = { name: 'Moia', size: 3, path: `3:23,30 29:30,37 54:37,30 94:30,23 ${ENRAGE}:x ${ENRAGE + 10}:30,30` };
 
-  registerSim('moia', {
-    ...ROOM, sizes: '3s', end: 129,
+  for (const [route, gun] of TFA_GUNS) registerSim('moia', {
+    ...ROOM, sizes: '3s', route, end: 129,
     npcs: {
       moia,
       u2: undead(6, 2, 64), u3: undead(6, 3), u4: undead(6, 4), u5: undead(6, 5, 111),
@@ -75,7 +82,7 @@
           [[119, 123], 'Kisten', 'moia'], [127, 'Obligator', 'moia'],
         ],
       },
-      frz: pair('u1b'),
+      frz: gun(pair('u1b')),
       dps: pair('u9b'),
     },
     steps: [
@@ -107,11 +114,11 @@
         hit: [...DPS, [every(15, 80, 5), 'Tbow', 'moia'], [85, 'Asc. crossbows', 'u9'], [[87, 92, 97], 'Tbow', 'moia'], ...enrage('u9b')],
         picked: { hit: [...DPS, [every(15, 100, 5), 'Tbow', 'moia'], ...enrage('u9b')] },
       },
-      frz: {
+      frz: TFA_BLOWPIPE({
         go: [[0, '34,31'], [1, '30,31'], [5, 'A'], [28, 'B'], ...TOGETHER],
         hit: [...MAGE, [83, 'Asc. crossbows', 'u9'], [[85, 90, 95, 100], 'Tbow', 'moia'], ...enrage('u2')],
         picked: { hit: [...MAGE, [[83, 88, 93, 98], 'Tbow', 'moia'], ...enrage('u2')] },
-      },
+      }),
     },
     steps: [
       [0, 'Entry', 'Start'], [28, 'Rotation', 'B'], [43, 'Rotation', 'C'], [62, 'Rotation', '—', null, 'NE corner'], [71, 'Rotation', '50%', 'frz'], [73, 'Rotation', 'E', 'dps'], [74, 'Rotation', 'E', 'frz'],
@@ -398,14 +405,14 @@
 
   /* Horn and Frz: NE inert until dead, then him, on the way to the next door */
   const pair = plan => ({
-    go: [...plan.go, ...LAP, [UP - 1, '39,36'], [DOWN2 + 1, '39,23'], [DEAD - 1, '44,19']],
+    go: [...plan.go, ...LAP, [UP - 1, '39,36'], ...(plan.near || [[DOWN2 + 1, '39,23']]), [DEAD - 1, '44,19']],
     hit: [...plan.hit, ...LAP_HITS, [every(UP + 3, UP + 15, 2), 'Asc. crossbows', 'ne'], [every(UP + 17, DEAD - 4, 2), 'Asc. crossbows', 'boss'], [DEAD - 2, 'Tbow', 'boss']],
   });
 
   const ROOM = { mode: 'efficient', area: [17.7, 18.7, 44.3, 39.3], floor: [[18, 24, 44, 39], [28, 19, 44, 23]], tiles: { 'west start': '28,31' } };
 
-  registerSim('guardian', {
-    ...ROOM, sizes: '3s', end: DEAD + 5,
+  for (const [route, gun] of TFA_GUNS) registerSim('guardian', {
+    ...ROOM, sizes: '3s', route, end: DEAD + 5,
     npcs: {
       nw: { name: 'NW', size: 2, look: 'pillar', path: '0:18,37 29:x' },
       sw: { name: 'SW', size: 2, look: 'pillar', path: '0:18,24 27:x' },
@@ -418,10 +425,11 @@
         go: [[0, '28,33'], [1, '23,36'], [30, '26,31']],
         hit: [[6, 'Ralos', 'boss'], [7, 'Thrall'], [every(12, 26, 2), 'Asc. crossbows', 'nw'], [every(28, 34, 2), 'Asc. crossbows', 'boss']],
       }),
-      frz: pair({
+      frz: gun(pair({
         go: [[0, '22,31'], [9, '20,29'], [25, '24,31'], [33, '26,31']],
+        near: route === 'dagonhai' && [[UP + 16, '38,36'], [DOWN2 + 1, '38,24']],   // a blowpipe reaches 5 tiles
         hit: [[6, 'Ralos', 'boss'], [7, 'Thrall'], [every(12, 24, 2), 'Asc. crossbows', 'sw'], [every(26, 34, 2), 'Asc. crossbows', 'boss']],
-      }),
+      })),
       dps: {
         go: [[0, '21,31'], [25, '23,31'], [33, '26,31'], ...LAP, [UP - 1, '36,28'], [DOWN2 + 1, '37,23'], [DEAD - 1, '44,19']],
         hit: [[3, 'Thrall'], [every(6, 14, 2), 'Asc. crossbows', 'sw'], [every(16, 24, 2), 'Asc. crossbows', 'nw'], [every(26, 34, 2), 'Asc. crossbows', 'boss'],
@@ -453,10 +461,10 @@
       boss: { name: 'boss', label: 'Guardian', size: 5, path: `0:29,29 ${DEAD_2 + 1}:x` },
     },
     roles: {
-      frz: {
+      frz: TFA_BLOWPIPE({
         go: [[0, '28,33'], [1, '23,37'], [31, '26,31'], ...LAP, [UP - 1, '36,28'], [SHIELD_2 + 1, '37,23'], [DEAD_2 - 1, '44,19']],
         hit: [[6, 'Ralos', 'boss'], [7, 'Thrall'], [every(12, 28, 2), 'Asc. crossbows', 'nw'], [30, 'Tbow', 'boss'], ...LAP_HITS, [every(UP + 3, DEAD_2 - 1, 5), 'Tbow', 'boss']],
-      },
+      }),
       dps: {
         go: [[0, '22,31'], [5, '22,29'], [8, '20,28'], [27, '23,31'], [31, '26,31'], ...LAP, [UP - 1, '39,36'], [SHIELD_2 + 1, '39,23'], [DEAD_2 - 1, '44,19']],
         hit: [[6, 'Ralos', 'boss'], [7, 'Thrall'], [every(12, 26, 2), 'Asc. crossbows', 'sw'], [28, 'Tbow', 'boss'], ...LAP_HITS,
@@ -643,11 +651,11 @@
   ];
 
   const vengeOf = who => who.map(r => `{${r}}`).join(' ');
-  for (const [route, venge] of [['xarth', ['horn', 'dps']], ['dagonhai', ['horn', 'frz', 'dps']]]) registerSim('p1', {
-    ...ROOM, sizes: '3s', route,
+  for (const [i, venge] of [['horn', 'dps'], ['horn', 'frz', 'dps']].entries()) registerSim('p1', {
+    ...ROOM, sizes: '3s', route: TFA_GUNS[i][0],
     roles: {
       horn: venger(RALOS),
-      frz: venge.includes('frz') ? venger({ ...ZCB, follow: [[84, '26,43']], end: [[DEAD + 1, '35,36']] }) : dodger(ZCB),
+      frz: TFA_GUNS[i][1](venge.includes('frz') ? venger({ ...ZCB, follow: [[84, '26,43']], end: [[DEAD + 1, '35,36']] }) : dodger(ZCB)),
       dps: plan({
         go: [[0, '36,36'], [2, '35,40'], [7, '37,44'], [13, '37,45']], toMid: [[37, '32,43']], follow: [[83, '28,41']], end: [[DEAD + 1, '37,36']],
         hit: [[[1, 6], 'ZCB Spec', 'boss'], [11, 'Tbow', 'boss'], [every(15, 35, 5), 'Obligator', 'boss'], ...vengers],
@@ -655,8 +663,8 @@
     },
     steps: steps(venge), events: events(vengeOf(venge), [[11, 12, 'Surge potion: {frz} {dps}']]),
   });
-  registerSim('p1', { ...ROOM, sizes: '2s', route: 'xarth', roles: { frz: dodger(RALOS), dps: venger(ZCB) }, steps: steps('dps'), events: events('{dps}', []) });
-  registerSim('p1', { ...ROOM, sizes: '2s', route: 'dagonhai', roles: { frz: venger(RALOS), dps: venger(ZCB) }, steps: steps(['frz', 'dps']), events: events('{frz} {dps}', [[11, 12, 'Surge potion: {frz}']]) });
+  registerSim('p1', { ...ROOM, sizes: '2s', route: 'xarth', roles: { frz: TFA_BLOWPIPE(dodger(RALOS)), dps: venger(ZCB) }, steps: steps('dps'), events: events('{dps}', []) });
+  registerSim('p1', { ...ROOM, sizes: '2s', route: 'dagonhai', roles: { frz: TFA_BLOWPIPE(venger(RALOS)), dps: venger(ZCB) }, steps: steps(['frz', 'dps']), events: events('{frz} {dps}', [[11, 12, 'Surge potion: {frz}']]) });
 })();
 
 /* ── Ocellus P2, 2s and 3s Efficient ─────────────────────────────────────────────
@@ -727,8 +735,8 @@
   const horn = plan({ go: [[0, '36,37'], [4, '34,39'], [8, '33,40'], [9, '34,38'], [10, '36,36'], [11, 'skip SE']], hit: [[8, 'Elder Maul Spec', 'boss']], land: ['27,37', '23,48'] });
   const frz = plan({ go: [[0, '35,36'], [2, 'skip SE']], hit: [[8, 'Tbow', 'boss']], land: ['25,37', '24,48'] });
   const dps = plan({ go: [[0, '37,36'], [2, 'skip SE']], hit: [[8, 'Tbow', 'boss']], land: ['23,33', '25,49'] });
-  registerSim('p2', { ...ROOM, sizes: '3s', roles: { horn, frz, dps } });
-  registerSim('p2', { ...ROOM, sizes: '2s', roles: { frz, dps } });   // no spec
+  for (const [route, gun] of TFA_GUNS) registerSim('p2', { ...ROOM, sizes: '3s', route, roles: { horn, frz: gun(frz), dps } });
+  registerSim('p2', { ...ROOM, sizes: '2s', roles: { frz: TFA_BLOWPIPE(frz), dps } });   // no spec
 })();
 
 /* ── Ocellus P3, 2s and 3s Efficient ─────────────────────────────────────────────
@@ -789,7 +797,7 @@
 
   /* What differs per size: who tanks each quadrant, who casts Venge */
   const TRIO = { roles: ['horn', 'frz', 'dps'], tanks: ['horn', 'frz', 'dps'], by: 'by', venge: ['horn', 'dps'] };
-  const DUO = { roles: ['frz', 'dps'], tanks: ['frz', 'dps', 'frz'], by: 'by2', venge: ['dps'] };
+  const DUO = { roles: ['frz', 'dps'], tanks: ['frz', 'dps', 'frz'], by: 'by2', venge: ['dps'], guns: { frz: TFA_BLOWPIPE } };
   const TRIO_LUNAR = { ...TRIO, venge: TRIO.roles };
   const DUO_LUNAR = { ...DUO, venge: ['frz', 'dps'], voids: { ...VOIDS, blue: TOME } };
 
@@ -824,7 +832,7 @@
         ...Object.fromEntries(each((v, s, q, c) => SHOTS.map((shot, i) => [`q${q + 1}void${i + 1}`,
           { name: 'void', label: '', size: 1, look: c, path: `${s + [3, 51][i]}:${turn(q, v.at[i])} ${s + shot + v.dies}:x` }]))),
       },
-      roles: Object.fromEntries(team.roles.map(role => [role, plan(team, role, colours)])),
+      roles: Object.fromEntries(team.roles.map(role => [role, (team.guns?.[role] || TFA_CROSSBOWS)(plan(team, role, colours))])),
       steps: [
         [0, 'Quadrants', 'Tank', null, 'Q1'], [LAND[0], 'Quadrants', 'Start'], [LAND[0] + 22, 'Venge', 'Prio', team.venge, 'Venge'], [LAND[1] - 17, 'Quadrants', 'Rotate', null, 'To Q2'],
         ...each((v, s, q) => [

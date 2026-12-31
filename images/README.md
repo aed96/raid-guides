@@ -101,6 +101,14 @@ ffmpeg -i shot.png -vf "crop=198:272:565:175" frz-3s-inv.png
 
 (offsets for a 765×520 fixed-mode client).
 
+A Dagon'hai setup has the route in its name (Xarth ones don't), and its gear row gets
+`route:`, e.g. `dps-2s-dagonhai-gear.png` with `route: 'dagonhai'`. 3s Horn
+has one setup for both routes.
+
+The Lunar rune pouch holds the same runes as in ToB, so TFA uses ToB's
+`pouch-lunar.png`. The Arceuus one (Mage on Xarth) is `pouch-arceuus.png` here.
+Mage on the Dagon'hai route (2s and 3s) has a death rune in place of the astral: `pouch-lunar-mage.png` here.
+
 ## Notes
 
 - PNG preferred — screenshots of a game UI keep crisp edges and stay small.
