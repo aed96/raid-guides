@@ -401,9 +401,8 @@ registerRaid({
           { step: 'You', do: 'Go to the **cough** tile', notes: [
             'It comes every 8 ticks, 4 at most. Uncured it ramps: 2 → 5 → 13 → 20.',
             'If the undead rotate before it ends, use **cough 2** instead of F.' ] },
-          { roles: ['horn', 'dps'], step: 'Cure', do: 'Every cough: Cure Me on yourself' },
-          { sizes: '2s', roles: 'frz', route: 'dagonhai', step: 'Cure', do: 'Every cough: Cure Me on yourself' },
-          { sizes: '3s', roles: 'frz', step: 'Cure', do: 'Sip Sanfew on the 5', notes: ['{horn} and {dps} can also cast Cure Other on you.'] },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Cure', do: 'Every cough: Cure Me on yourself' },
+          { sizes: '3s', roles: 'frz', route: 'xarth', step: 'Cure', do: 'Sip Sanfew on the 5', notes: ['{horn} and {dps} can also cast Cure Other on you.'] },
         ]},
         { title: 'Enrage', sizes: '2s', mode: 'efficient', blocks: [
           { step: '<34%', do: '2× [Asc. crossbows] undead #2', notes: ['Always the middle one first.'] },
