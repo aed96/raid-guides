@@ -1,7 +1,7 @@
 /* Checks the guide in headless Chrome. No dependencies - needs Node 22+ and Chrome.
 
    node tools/check.mjs
-     Opens every raid x size x role x room (x mode) at every width, plus the
+     Opens every raid x size x role x room (x mode x route) at every width, plus the
      hub. Fails (exit 1) on content WARNINGS, script errors, sideways scroll
      or an image that is named in the data but missing from disk. Sources
      still without a name are listed, but don't fail it.
@@ -119,10 +119,11 @@ async function openBrowser() {
 const SWEEP = `(() => {
   const bad = [], notShown = []; let count = 0;
   for (const [size, s] of Object.entries(raid.sizes)) for (const role of s.roles)
-    for (const room of raid.rooms) for (const mode of (raid.modes || [{}])) {
-      const view = [size, role, room.id, mode.id].filter(Boolean).join('-');
-      applyState({ size, role, room: room.id, mode: mode.id }); render(); count++;
-      const shown = [state.size, state.role, state.room, state.mode].filter(Boolean).join('-');
+    for (const room of raid.rooms) for (const mode of (raid.modes || [{}])) for (const route of (raid.routes || [{}])) {
+      if (room.route && ![].concat(room.route).includes(route.id)) continue;   // not on this route
+      const view = [size, role, room.id, mode.id, route.id].filter(Boolean).join('-');
+      applyState({ size, role, room: room.id, mode: mode.id, route: route.id }); render(); count++;
+      const shown = [state.size, state.role, state.room, state.mode, state.route].filter(Boolean).join('-');
       if (shown !== view) notShown.push(view);
       const d = document.documentElement;
       if (d.scrollWidth > d.clientWidth) bad.push(view + ' (' + d.scrollWidth + ' > ' + d.clientWidth + ')');
@@ -176,7 +177,7 @@ const COVERAGE = `(() => {
   const views = [];
   for (const [size, s] of Object.entries(raid.sizes)) for (const room of raid.rooms)
     for (const role of s.roles) for (const mode of (raid.modes || [{}])) {
-      Object.assign(state, { size, role, room: room.id, mode: mode.id });
+      Object.assign(state, { size, role, room: room.id, mode: mode.id, route: raid.routes ? [].concat(room.route || raid.routes[0].id)[0] : null });
       const as = shownRole(room);
       const parts = room.sections.filter(sec => inScope(sec, as))
         .flatMap(sec => sec.blocks.filter(b => typeof b === 'string' || inScope(b, as))).flatMap(gaps);

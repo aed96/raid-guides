@@ -115,7 +115,7 @@
     },
     steps: [
       [0, 'Entry', 'Start'], [28, 'Rotation', 'B'], [43, 'Rotation', 'C'], [62, 'Rotation', '—', null, 'NE corner'], [71, 'Rotation', '50%', 'frz'], [73, 'Rotation', 'E', 'dps'], [74, 'Rotation', 'E', 'frz'],
-      [76, 'Cough', 'You', 'picked'], [78, 'Cough', 'Cure', ['dps', 'picked']], [82, 'Rotation', '#5', 'unpicked'], [85, 'Rotation', 'Charge', 'frz'], [88, 'Rotation', 'F'],
+      [76, 'Cough', 'You', 'picked'], [78, 'Cough', 'Cure', ['dps', 'frz@dagonhai', 'picked']], [82, 'Rotation', '#5', 'unpicked'], [85, 'Rotation', 'Charge', 'frz'], [88, 'Rotation', 'F'],
       [ENRAGE, 'Enrage', '<34%'], [108, 'Enrage', 'Clear'], [119, 'Enrage', 'Skip'],
     ],
   });
@@ -340,8 +340,9 @@
      before a hit both land. The Smorks are left alone from the 1st bomb until the end */
   const DUO = [60, 63, 66, 69], DUO2 = [132, 135, 138, 141];
   const horned = ticks => [ticks.map(t => t - 2), 'Horn'];
-  registerSim('bork', {
-    ...ROOM, sizes: '2s', end: 150,
+  /* On the Dagon'hai route the Mage takes the 4th stomp on Venge too, like DPS */
+  for (const [route, own] of [['xarth', false], ['dagonhai', true]]) registerSim('bork', {
+    ...ROOM, sizes: '2s', route, end: 150,
     npcs: {
       ...fires(26, 50, FIRE1), ...fires(99, 123, FIRE2),
       bomb1: bomb('32,28', 39, 43), bomb2: bomb('30,34', 111, 115),
@@ -351,11 +352,11 @@
     },
     roles: {
       frz: {   // has Bork first
-        go: [[0, '25,31'], [1, '29,31'], [23, '29,29'], [24, '30,29'], [28, '31,29'], [38, 'bomb 1'], [40, '33,28'], [45, '33,29'], ...flinch(DUO, '33,29', '33,31'),
+        go: [[0, '25,31'], [1, '29,31'], [23, '29,29'], [24, '30,29'], [28, '31,29'], [38, 'bomb 1'], [40, '33,28'], [45, '33,29'], ...flinch(own ? DUO.slice(0, 3) : DUO, '33,29', '33,31'),
           [76, 'fire 2'], [80, '33,30'], [81, 'fire 2'], [85, '33,31'], [86, 'fire 2'], [90, '33,31'], [91, 'fire 2'], [97, '31,34'], [98, 'bomb 2'], [101, '32,34'], [102, 'bomb 2'],
           [106, '31,34'], [107, 'bomb 2'], [111, '31,34'], [112, '29,34'], [117, '29,33'], ...flinch(DUO2, '29,33', '29,31')],
         hit: [
-          [every(2, 37, 5), 'Obligator', 'smorks'], horned([7, 12, 17, 22]), [3, 'Thrall'], [[...every(44, 64, 5), 70, 75], 'Obligator', 'bork'],
+          [every(2, 37, 5), 'Obligator', 'smorks'], horned([7, 12, 17, 22]), [3, 'Thrall'], [own ? every(44, 74, 5) : [...every(44, 64, 5), 70, 75], 'Obligator', 'bork'],
           [[80, 85, 90, 96, 101, 106, 111], 'Obligator', 'bork'], [[...every(116, 136, 5), 142, 147], 'Obligator', 'bork'],
         ],
       },
@@ -370,7 +371,7 @@
     },
     steps: [
       [0, 'Entry', 'Pre'], [2, 'Entry', 'Start', 'frz'], [5, 'Entry', 'Start', 'dps'], [4, 'Entry', 'Horn', 'frz'], [17, '1st Bomb', 'Fire', 'dps'], [21, '1st Bomb', 'Tank', 'frz'], [23, 'Entry', 'Horn', 'dps'],
-      [27, '1st Bomb', 'Bomb', 'frz'], [32, '1st Bomb', 'Bomb', 'dps'], [37, '1st Bomb', 'Smorks'], [39, '1st Bomb', 'Bomb'], [43, '1st Bomb', 'Down', null, 'Down 1'], [66, '1st Bomb', 'Stomp', 'dps'],
+      [27, '1st Bomb', 'Bomb', 'frz'], [32, '1st Bomb', 'Bomb', 'dps'], [37, '1st Bomb', 'Smorks'], [39, '1st Bomb', 'Bomb'], [43, '1st Bomb', 'Down', null, 'Down 1'], [66, '1st Bomb', 'Stomp', ['dps', 'frz@dagonhai']],
       [76, '2nd Bomb', 'Fire', 'frz'], [76, '2nd Bomb', 'Tank', 'dps'], [115, '2nd Bomb', 'Down', null, 'Down 2'], [138, '2nd Bomb', 'Smorks', 'dps'],
     ],
     events: [
@@ -576,7 +577,8 @@
 /* ── Ocellus P1, 2s and 3s Efficient ─────────────────────────────────────────────
    One corner, the middle at 67%, the middle again at 25%. When he walks, cracks
    and slams is from logged rooms. The players follow the guide's steps. In 2s the
-   Mage opens like Horn and DPS like Frz. */
+   Mage opens like Horn and DPS like Frz. On the Dagon'hai route they are on Lunar
+   and take slams on Venge too. */
 (() => {
   const MID = 40, MID2 = 99, DEAD = 130;
 
@@ -626,7 +628,7 @@
     go: [[0, '29,41'], [3, '31,45'], [7, '33,47'], [12, '35,47']], toMid: [[37, '30,43']],
     hit: [[[1, 6], 'ZCB Spec', 'boss'], [11, 'Tbow', 'boss'], [every(15, 35, 5), 'Obligator', 'boss']],
   };
-  const venger = open => plan({ ...open, follow: [[84, '27,42']], end: [[DEAD + 1, '36,37']], hit: [...open.hit, ...vengers] }, VENGE);
+  const venger = open => plan({ follow: [[84, '27,42']], end: [[DEAD + 1, '36,37']], ...open, hit: [...open.hit, ...vengers] }, VENGE);
   const dodger = open => plan({ ...open, follow: [[84, '26,43']], end: [[DEAD + 1, '35,36']], hit: [...open.hit, ...dodges] }, []);
   const steps = who => [
     [0, 'Entry', 'Start'], [13, 'Corner', 'Melee', null, 'Corner'], [32, 'Corner', 'Slam', who, 'Slam 1'],
@@ -640,19 +642,21 @@
     [DEAD, DEAD + 3, 'His shield is gone'], [DEAD + 4, DEAD + 10, 'Bandosian censer: NW'],
   ];
 
-  registerSim('p1', {
-    ...ROOM, sizes: '3s',
+  const vengeOf = who => who.map(r => `{${r}}`).join(' ');
+  for (const [route, venge] of [['xarth', ['horn', 'dps']], ['dagonhai', ['horn', 'frz', 'dps']]]) registerSim('p1', {
+    ...ROOM, sizes: '3s', route,
     roles: {
       horn: venger(RALOS),
-      frz: dodger(ZCB),
+      frz: venge.includes('frz') ? venger({ ...ZCB, follow: [[84, '26,43']], end: [[DEAD + 1, '35,36']] }) : dodger(ZCB),
       dps: plan({
         go: [[0, '36,36'], [2, '35,40'], [7, '37,44'], [13, '37,45']], toMid: [[37, '32,43']], follow: [[83, '28,41']], end: [[DEAD + 1, '37,36']],
         hit: [[[1, 6], 'ZCB Spec', 'boss'], [11, 'Tbow', 'boss'], [every(15, 35, 5), 'Obligator', 'boss'], ...vengers],
       }, VENGE),
     },
-    steps: steps(['horn', 'dps']), events: events('{horn} {dps}', [[11, 12, 'Surge potion: {frz} {dps}']]),
+    steps: steps(venge), events: events(vengeOf(venge), [[11, 12, 'Surge potion: {frz} {dps}']]),
   });
-  registerSim('p1', { ...ROOM, sizes: '2s', roles: { frz: dodger(RALOS), dps: venger(ZCB) }, steps: steps('dps'), events: events('{dps}', []) });
+  registerSim('p1', { ...ROOM, sizes: '2s', route: 'xarth', roles: { frz: dodger(RALOS), dps: venger(ZCB) }, steps: steps('dps'), events: events('{dps}', []) });
+  registerSim('p1', { ...ROOM, sizes: '2s', route: 'dagonhai', roles: { frz: venger(RALOS), dps: venger(ZCB) }, steps: steps(['frz', 'dps']), events: events('{frz} {dps}', [[11, 12, 'Surge potion: {frz}']]) });
 })();
 
 /* ── Ocellus P2, 2s and 3s Efficient ─────────────────────────────────────────────
@@ -779,18 +783,22 @@
     blue: { step: 'Blue', by: ['', 'frz', 'frz'], by2: ['', 'frz', 'frz'], at: ['21,44', '28,51'], dies: 4, hits: [[0, 'Shadow']], skip: [0], go: [] },
     purple: { step: 'Purple', by: ['', 'dps', 'horn'], by2: ['', 'frz', 'dps'], at: ['29,50', '20,43'], dies: 4, hits: [[0, 'Asc. crossbows'], [2, 'Asc. crossbows']], skip: [0], extra: [4], go: [] },
   };
+  /* Mage on Lunar has the tome in place of the Shadow: two hits */
+  const TOME = { ...VOIDS.blue, dies: 9, hits: [[0, 'Tome'], [5, 'Tome']], skip: [0, 5] };
   const SHOTS = [12, 57];
 
   /* What differs per size: who tanks each quadrant, who casts Venge */
   const TRIO = { roles: ['horn', 'frz', 'dps'], tanks: ['horn', 'frz', 'dps'], by: 'by', venge: ['horn', 'dps'] };
   const DUO = { roles: ['frz', 'dps'], tanks: ['frz', 'dps', 'frz'], by: 'by2', venge: ['dps'] };
+  const TRIO_LUNAR = { ...TRIO, venge: TRIO.roles };
+  const DUO_LUNAR = { ...DUO, venge: ['frz', 'dps'], voids: { ...VOIDS, blue: TOME } };
 
   const plan = (team, role, colours) => {
     const TANKS = team.tanks, go = [[0, '25,47'], [1, role === TANKS[0] ? 'tank Q1' : '1']];
     const hit = [[LAND[0] - 3, 'Thrall'], [LAND[0] + 2, role === 'horn' ? 'Kisten' : 'Elder Maul Spec', 'boss'], [LAND[0] + 17, 'Death Charge']];
     [0, 1, 2].forEach(q => {
       const s = LAND[q], e = LAND[q + 1], tank = TANKS[q] === role, last = e - 18;
-      const v = q && VOIDS[colours[q - 1]], mine = v && v[team.by][q] === role;
+      const v = q && (team.voids || VOIDS)[colours[q - 1]], mine = v && v[team.by][q] === role;
       const moves = [...(tank ? TANK : REST)[q], ...(mine ? v.go : [])].map(([t, place]) => [s + t, turn(q, place)]);
       go.push(...moves.sort((a, b) => a[0] - b[0]), ...leave(q, q === 2 ? '' : TANKS[q + 1] === role ? 'tank' : 'wait'));
       const melee = every(q ? s + 2 : s + 6, last, 5).filter(t => !mine || !SHOTS.some(shot => v.skip.includes(t - s - shot)));
@@ -800,14 +808,15 @@
       });
       if (q) hit.push([s + 8, 'Thrall'], [s + 10, 'Death Charge']);
       hit.push([melee, 'Obligator', 'boss'], [[e - 13, e - 8], 'Tbow', 'boss']);
-      if (team === DUO && role === 'dps' && q === 1) hit.push([last, 'Kisten', 'boss']);   // the spec has to be used before the end of Q2
+      if (team.by === 'by2' && role === 'dps' && q === 1) hit.push([last, 'Kisten', 'boss']);   // the spec has to be used before the end of Q2
     });
     return { go, hit };
   };
 
   const version = (team, label, ...colours) => {
+    const others = team.roles.filter(r => !team.venge.includes(r));   // no Venge step. An empty list would mean everyone
     const TANKS = team.tanks, VENGE = `Venge: ${team.venge.map(r => `{${r}}`).join(' ')}`;
-    const each = f => colours.flatMap((c, i) => f(VOIDS[c], LAND[i + 1], i + 1, c));
+    const each = f => colours.flatMap((c, i) => f((team.voids || VOIDS)[c], LAND[i + 1], i + 1, c));
     return {
       label,
       npcs: {
@@ -820,7 +829,7 @@
         [0, 'Quadrants', 'Tank', null, 'Q1'], [LAND[0], 'Quadrants', 'Start'], [LAND[0] + 22, 'Venge', 'Prio', team.venge, 'Venge'], [LAND[1] - 17, 'Quadrants', 'Rotate', null, 'To Q2'],
         ...each((v, s, q) => [
           [s - 2, 'Quadrants', 'Tank', null, `Q${q + 1}`], [s + 6, 'Voids', v.step, v[team.by][q], v.step + ' 1'], [s + 22, 'Quadrants', 'Insolence'], [s + 41], [s + 51, 'Voids', v.step, v[team.by][q], v.step + ' 2'],
-          [s + 62, 'Venge', 'Prio', team.venge, 'Venge'], [s + 62, null, null, team.roles.filter(r => !team.venge.includes(r))], [LAND[q + 1] - 17, 'Quadrants', 'Rotate', null, q === 2 ? 'To P4' : 'To Q3'],
+          [s + 62, 'Venge', 'Prio', team.venge, 'Venge'], ...(others.length ? [[s + 62, null, null, others]] : []), [LAND[q + 1] - 17, 'Quadrants', 'Rotate', null, q === 2 ? 'To P4' : 'To Q3'],
         ]),
       ],
       events: [
@@ -839,8 +848,8 @@
     };
   };
 
-  for (const [sizes, team] of [['3s', TRIO], ['2s', DUO]]) registerSim('p3', {
-    sizes, mode: 'efficient', end: END,
+  for (const [sizes, team, route] of [['3s', TRIO, 'xarth'], ['3s', TRIO_LUNAR, 'dagonhai'], ['2s', DUO, 'xarth'], ['2s', DUO_LUNAR, 'dagonhai']]) registerSim('p3', {
+    sizes, route, mode: 'efficient', end: END,
     area: [18.7, 28.7, 43.3, 53.3],
     floor: [0, 1, 2, 3].flatMap(platform),
     tiles: TILES,
@@ -891,8 +900,8 @@
   const ROOM = { mode: 'efficient', area: [32.7, 42.7, 43.3, 53.3], floor: [[33, 43, 43, 53]], tiles: {} };
   const TRIO = ['horn', 'frz', 'dps'], DUO = ['frz', 'dps'];
 
-  registerSim('p4', {
-    ...ROOM, sizes: '3s', end: END,
+  for (const [route, venge] of [['xarth', '{horn} {dps}'], ['dagonhai', '{horn} {frz} {dps}']]) registerSim('p4', {
+    ...ROOM, sizes: '3s', route, end: END,
     npcs: {
       boss: boss(DEAD),
       void1: { name: 'void', label: '', size: 1, look: 'purple', path: `63:${turn('29,48')}` },
@@ -909,11 +918,11 @@
         [29, 'Kisten', 'boss'], [[33, 38, 43, ...every(45, 55, 2), 60], 'Obligator', 'boss'], [[65, 70], 'Tbow', 'boss']],
     }])),
     steps: [
-      [0, 'Procedure', 'Pre', ['horn', 'dps']], [0, 'Procedure', 'Melee', 'frz'], [2, 'Procedure', 'Melee', ['horn', 'dps']], [4, 'Procedure', 'Range'],
+      [0, 'Procedure', 'Pre', ['horn', 'dps', 'frz@dagonhai']], [0, 'Procedure', 'Melee', 'frz@xarth'], [2, 'Procedure', 'Melee', ['horn', 'dps', 'frz@dagonhai']], [4, 'Procedure', 'Range'],
       [25, 'Procedure', 'Melee|2', null, 'Melee 2'], [44, 'Procedure', 'Walk'], [62, 'Procedure', 'Again'],
     ],
     events: [
-      [0, 2, 'Venge: {horn} {dps}'], [4, 6, 'Off his tiles'], ...HALVED.map(t => [t, t + 2, 'Your HP is halved']),
+      [0, 2, `Venge: ${venge}`], [4, 6, 'Off his tiles'], ...HALVED.map(t => [t, t + 2, 'Your HP is halved']),
       [13, 24, 'Walk to your fragment'], [25, 28, 'Surge potion'], [44, 55, 'Walk to your fragment'],
       ...BLAST.flatMap(t => [[t - 4, t - 1, 'Pray against the blast'], [t, t + 1, 'Void Blast']]),
       [63, 65, 'Purple voids'], [DEAD, END, 'He is dead'],
@@ -922,8 +931,8 @@
 
   /* 2s: the Mage has the spec for the ZCB, DPS for the horn and a Kisten */
   const DEAD_2 = 57, END_2 = 60, SHOTS = [every(14, 24, 2), 'Tbow', 'boss'], PLATFORM = every(45, 55, 2);
-  registerSim('p4', {
-    ...ROOM, sizes: '2s', end: END_2,
+  for (const [route, venge] of [['xarth', '{dps}'], ['dagonhai', '{frz} {dps}']]) registerSim('p4', {
+    ...ROOM, sizes: '2s', route, end: END_2,
     npcs: { boss: boss(DEAD_2), ...fragments(DUO) },
     areas: [[HALVED[0], 25, 'wave', NEAR], [HALVED[1], 56, 'wave', FAR], ...allChains(DUO)],
     roles: {
@@ -931,10 +940,10 @@
       dps: { go: moves('dps'), hit: [[3, 'Obligator', 'boss'], [8, 'Tbow', 'boss'], [9, 'Thrall'], SHOTS, [[29, 34, 43, ...PLATFORM], 'Obligator', 'boss'], [32, 'Horn'], [39, 'Kisten', 'boss']] },
     },
     steps: [
-      [0, 'Procedure', 'Pre', 'dps'], [0, 'Procedure', 'Melee', 'frz'], [2, 'Procedure', 'Melee', 'dps'], [4, 'Procedure', 'Range'], [25, 'Procedure', 'Melee|2', null, 'Melee 2'], [44, 'Procedure', 'Walk'],
+      [0, 'Procedure', 'Pre', ['dps', 'frz@dagonhai']], [0, 'Procedure', 'Melee', 'frz@xarth'], [2, 'Procedure', 'Melee', ['dps', 'frz@dagonhai']], [4, 'Procedure', 'Range'], [25, 'Procedure', 'Melee|2', null, 'Melee 2'], [44, 'Procedure', 'Walk'],
     ],
     events: [
-      [0, 2, 'Venge: {dps}'], [4, 6, 'Off his tiles'], ...HALVED.slice(0, 2).map(t => [t, t + 2, 'Your HP is halved']), [13, 24, 'Walk to your fragment'],
+      [0, 2, `Venge: ${venge}`], [4, 6, 'Off his tiles'], ...HALVED.slice(0, 2).map(t => [t, t + 2, 'Your HP is halved']), [13, 24, 'Walk to your fragment'],
       [BLAST[0] - 4, BLAST[0] - 1, 'Pray against the blast'], [BLAST[0], BLAST[0] + 1, 'Void Blast'], [44, 55, 'Walk to your fragment'], [DEAD_2, END_2, 'He is dead'],
     ],
   });

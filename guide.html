@@ -385,7 +385,7 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
   #raid-list{display:none;}
   #controls,.ctl{display:contents;}
   .ctl-label{display:none;}
-  .ctl#mode-ctl[hidden]{display:none;}
+  .ctl[hidden]{display:none;}
   /* 5s ToB has five role pills - more than fit beside the rest at 320px */
   .pill-group{display:flex;flex-wrap:wrap;gap:4px;row-gap:4px;margin-right:6px;}
   .pill{font-size:13px;min-height:32px;padding:3px 11px;}
@@ -417,6 +417,11 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
   .sec:has(> .chart){margin-top:0;}
   .specs-block{background:var(--panel);border:1px solid var(--border);border-radius:4px;margin:10px var(--pad);}
 }
+/* 360px: keeps role beside size, and route beside mode */
+@media (max-width:374px){
+  .pill-group{margin-right:0;}
+  .pill{padding:3px 10px;}
+}
 </style>
 <script src="data/items.js" defer></script>
 <script src="raids/index.js" defer></script>
@@ -433,6 +438,7 @@ a.raid-link:hover{color:var(--text);background:rgba(255,255,255,0.03);}
     <div class="ctl"><div class="ctl-label">Team size</div><div class="pill-group" id="size-pills"></div></div>
     <div class="ctl"><div class="ctl-label">Role</div><div class="pill-group" id="role-pills"></div></div>
     <div class="ctl" id="mode-ctl"><div class="ctl-label">Mode</div><div class="pill-group" id="mode-pills"></div></div>
+    <div class="ctl" id="route-ctl" hidden><div class="ctl-label">Route</div><div class="pill-group" id="route-pills"></div></div>
   </div>
   <nav id="sidebar" aria-label="Rooms"></nav>
   <div class="credit">Boss and item art © Jagex, via the Old School RuneScape Wiki. Fan-made; not affiliated with Jagex.</div>
@@ -479,7 +485,7 @@ function registerRaid(r) { raid = r; raid.rooms = r.rooms.filter(x => SHOW_DRAFT
 const WARNINGS = [];
 function warn(msg) { if (!WARNINGS.includes(msg)) { WARNINGS.push(msg); console.warn('[guide] ' + msg); } }
 
-let state = { size: null, role: null, room: null, mode: null };
+let state = { size: null, role: null, room: null, mode: null, route: null };
 
 /* ── Inline shorthand → HTML ────────────────────────────────────────── */
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -515,12 +521,17 @@ function inline(src, where, icons) {
 
 /* ── Scoping ────────────────────────────────────────────────────────── */
 const list = v => v == null ? null : [].concat(v);
+/* roles: ['dps', 'frz@dagonhai'] = DPS, and Frz on that route only */
+const roleIn = (roles, role) => roles.some(r => { const [id, route] = r.split('@'); return id === role && (!route || route === state.route); });
+/* raid.routes [{ id, label }]: a raid with a choice of rooms. route: on a room, section or block keeps it to one of them */
+const onRoute = o => !o.route || !raid.routes || list(o.route).includes(state.route);
 function inScope(o, role) {
   const sizes = list(o.sizes), notSizes = list(o.notSizes), roles = list(o.roles), mode = list(o.mode);
   return (!sizes || sizes.includes(state.size))
       && (!o.gear || o.gear === state.size)   // a gear row shows for its own size only
       && (!notSizes || !notSizes.includes(state.size))
-      && (!roles || roles.includes(role))
+      && (!roles || roleIn(roles, role))
+      && onRoute(o)
       && (!mode  || !raid.modes || mode.includes(state.mode));
 }
 
@@ -530,13 +541,14 @@ function inScope(o, role) {
 function shownRole(room) {
   const fb = raid.roleFallback && raid.roleFallback[state.role];
   if (!fb) return state.role;
-  const names = o => typeof o !== 'string' && (list(o.roles) || []).includes(state.role);
+  const names = o => typeof o !== 'string' && roleIn(list(o.roles) || [], state.role);
   return room.sections.some(sec => names(sec) || sec.blocks.some(names)) ? state.role : fb;
 }
 
-/* The spellbook a role starts on, shown beside its gear: roles: { rdps: { book: 'lunar' } } */
+/* The spellbook a role starts on, shown beside its gear: roles: { rdps: { book: 'lunar' } },
+   or one per route: book: { xarth: 'arceuus', dagonhai: 'lunar' } */
 function bookHTML() {
-  const id = raid.roles[state.role].book;
+  const book = raid.roles[state.role].book, id = book && book[state.route] || book;
   if (!id) return '';
   const b = BOOKS[id];
   if (!b) { warn(`Unknown spellbook '${id}' for role ${state.role} — add it to data/items.js`); return ''; }
@@ -621,12 +633,13 @@ function boxLineHTML(b, where) {
   return h;
 }
 
-/* "Room 1 · 4s · RDPS · Efficient" under the title */
+/* "Room 1 · 4s · RDPS · Efficient" under the title. A room that is on every route names the one picked */
 function roomMeta(room) {
   const mode = raid.modes && raid.modes.find(m => m.id === state.mode);
+  const route = !room.route && raid.routes && raid.routes.find(r => r.id === state.route);
   const parts = [room.subtitle && esc(room.subtitle), `<span class="size">${esc(state.size)}</span>`,
     `<span class="role c-${raid.roles[state.role].color}">${esc(roleLabel(state.role, state.size))}</span>`,
-    mode && esc(mode.label)].filter(Boolean);
+    mode && esc(mode.label), route && esc(route.label) + ' route'].filter(Boolean);
   return `<div class="room-meta">${parts.join('<span class="sep">·</span>')}</div>`;
 }
 
@@ -722,7 +735,8 @@ function roomHTML(room) {
 
 /* Previous and next room in the raid file's order. data-id keeps keyboard
    focus on the button when the page is rebuilt. */
-function neighbour(step) { return raid.rooms[raid.rooms.findIndex(r => r.id === state.room) + step]; }
+const routeRooms = () => raid.rooms.filter(onRoute);
+function neighbour(step) { const rooms = routeRooms(); return rooms[rooms.findIndex(r => r.id === state.room) + step]; }
 function roomNavHTML() {
   const button = (step, id, dir, key) => {
     const r = neighbour(step);
@@ -735,10 +749,16 @@ function roomNavHTML() {
    unknown item or role is reported - not just the ones on screen. */
 function validate() {
   const sizeIds = Object.keys(raid.sizes), roleIds = Object.keys(raid.roles);
-  const modeIds = (raid.modes || []).map(m => m.id);
+  const modeIds = (raid.modes || []).map(m => m.id), routeIds = (raid.routes || []).map(r => r.id);
+  const checkRoute = (id, where) => { if (id && !routeIds.includes(id)) warn(`Unknown route '${id}' in ${where}`); };
   const check = (o, where) => {
     for (const s of [...(list(o.sizes) || []), ...(list(o.notSizes) || [])]) if (!sizeIds.includes(s)) warn(`Unknown size '${s}' in ${where}`);
-    for (const s of list(o.roles) || []) if (!roleIds.includes(s)) warn(`Unknown role '${s}' in ${where}`);
+    for (const s of list(o.roles) || []) {
+      const [id, route] = s.split('@');
+      if (!roleIds.includes(id)) warn(`Unknown role '${id}' in ${where}`);
+      checkRoute(route, where);
+    }
+    for (const r of list(o.route) || []) checkRoute(r, where);
     for (const m of list(o.mode)  || []) if (!modeIds.includes(m)) warn(`Unknown mode '${m}' in ${where}`);
   };
   const checkCredit = (o, where) => {
@@ -749,6 +769,7 @@ function validate() {
   const seen = new Set();
   for (const room of raid.rooms) {
     checkCredit(room, room.id);
+    for (const r of list(room.route) || []) checkRoute(r, room.id);
     for (const t of room.tiles || []) check(t, `${room.id} tiles`);
     for (const t of room.tiles || []) if (!t.label || !/^https?:\/\//.test(t.url)) warn(`Tiles link in ${room.id} needs a label and an https:// url`);
     for (const v of room.videos || []) {
@@ -781,7 +802,7 @@ function pills(el, items, cls, active, onclick) {
 
 let shownRoom = null;
 function render() {
-  const { size, role, room, mode } = state;
+  const { size, role, room, mode, route } = state;
   const focused = document.activeElement && document.activeElement.dataset.id;
   const focusedIn = focused && document.activeElement.parentElement.id;
 
@@ -792,9 +813,11 @@ function render() {
   const modeEl = document.getElementById('mode-pills');
   document.getElementById('mode-ctl').hidden = !raid.modes;
   if (raid.modes) pills(modeEl, raid.modes, 'mode-pill', mode, setMode); else modeEl.innerHTML = '';
+  document.getElementById('route-ctl').hidden = !raid.routes;
+  if (raid.routes) pills(document.getElementById('route-pills'), raid.routes, 'mode-pill', route, setRoute);
 
   let side = '', group = null, setup = false;
-  raid.rooms.forEach(r => {
+  routeRooms().forEach(r => {
     if (r.group !== group) {
       // A line between setup and the rooms, whichever comes first
       if (group !== null && setup !== (r.kind === 'setup')) side += `<div class="sidebar-divider"></div>`;
@@ -830,8 +853,8 @@ function render() {
     if (again) again.focus({ preventScroll: true });
   }
   // Keep the address on the view being shown, so a refresh or a copied link opens it.
-  // { room } marks the history entry as ours (see the hashchange handler)
-  try { history.replaceState({ room }, '', '#' + [size, role, room, mode].filter(Boolean).join('-')); } catch (e) {}
+  // A room on one route says its route itself. { room } marks the history entry as ours (see the hashchange handler)
+  try { history.replaceState({ room }, '', '#' + [size, role, room, mode, !current.route && route].filter(Boolean).join('-')); } catch (e) {}
   saveState();
 }
 
@@ -848,7 +871,12 @@ function applyState(s) {
   const roles = raid.sizes[state.size].roles;
   if (roles.includes(s.role)) state.role = s.role;
   else if (!roles.includes(state.role)) state.role = roles[0];
-  if (raid.rooms.some(r => r.id === s.room)) state.room = s.room;
+  if ((raid.routes || []).some(r => r.id === s.route)) state.route = s.route;
+  const room = raid.rooms.find(r => r.id === s.room);
+  if (room) {
+    state.room = room.id;
+    if (room.route) state.route = list(room.route)[0];   // a link to a room on one route opens that route
+  }
   if (raid.modes && raid.modes.some(m => m.id === s.mode)) state.mode = s.mode;
 }
 
@@ -856,14 +884,21 @@ function applyHash() {
   // Any part may be left empty: #--verzik opens a room in your last size and role
   const hash = decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if (!hash) return false;
-  const [size, role, room, mode] = hash.split('-');
-  applyState({ size, role, room, mode });
+  const [size, role, room, mode, route] = hash.split('-');
+  applyState({ size, role, room, mode, route });
   return true;
 }
 
 function setSize(size) { applyState({ size }); render(); }
 function setRole(role) { state.role = role; render(); }
 function setMode(mode) { state.mode = mode; render(); }
+/* In a room the other route doesn't have, go to the one that takes its place */
+function setRoute(route) {
+  const on = id => raid.rooms.filter(r => r.route && list(r.route).includes(id)), at = on(state.route).findIndex(r => r.id === state.room);
+  state.route = route;
+  if (!routeRooms().some(r => r.id === state.room)) state.room = (on(route)[at] || routeRooms()[0]).id;
+  render();
+}
 /* Each room is a step in the browser's history, so Back returns to the last one */
 function setRoom(room) {
   if (room !== state.room) try { history.pushState({ room }, '', location.href); } catch (e) {}
@@ -888,6 +923,7 @@ function start() {
   state.role = raid.sizes[state.size].roles[0];
   state.room = (raid.rooms.find(r => r.kind !== 'setup') || raid.rooms[0]).id;   // open on the first real room
   state.mode = raid.modes ? (raid.defaultMode || raid.modes[0].id) : null;
+  state.route = raid.routes ? raid.routes[0].id : null;
   validate();
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey()) || '{}');

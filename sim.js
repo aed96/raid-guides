@@ -4,7 +4,7 @@
    registerSim(room, {...}) per version; guide.html calls the functions here.
 
      draft: true            shows on the localhost preview only
-     sizes, mode            as on a section: the views it belongs to
+     sizes, mode, route     as on a section: the views it belongs to
      part: 'P1'             a long room in parts: one registerSim each, picked by name above the clock
      end: 129               last tick
      area: [x1, y1, x2, y2] what the map shows, in tiles (region tiles, y goes up)
@@ -37,7 +37,7 @@
                             text comes from the guide itself, so it is never written twice.
                             4th value: a role or a list of roles, 'picked' = only for the role
                             picked, 'unpicked' = only for the others, ['dps', 'picked'] = only when both
-                            are true. A tick alone, [41] = no step.
+                            are true, 'frz@dagonhai' = that role on that route. A tick alone, [41] = no step.
                             5th value: what its button says, if not the step label
      events: [[13, 16, 'The undead rotate']]   {horn} in the text = the role's label
      beams: [[89, 90, 'boss', 'se']]           from tick, to tick: a beam from one npc to another
@@ -117,7 +117,7 @@ function simStep(room, role, title, label) {
 }
 const simSteps = (sim, role, picked) => sim.steps.filter(s => {
   const who = list(s[3]) || [], roles = who.filter(r => !r.endsWith('picked'));
-  return (!roles.length || roles.includes(role)) && (!who.includes('picked') || picked) && (!who.includes('unpicked') || !picked);
+  return (!roles.length || roleIn(roles, role)) && (!who.includes('picked') || picked) && (!who.includes('unpicked') || !picked);
 });
 
 const simParts = room => (SIMS[room.id] || []).filter(s => (SHOW_DRAFTS || !s.draft) && s.roles[state.role] && inScope({ ...s, roles: null }, state.role));
@@ -146,9 +146,11 @@ function simValidate(rooms) {
           else if (type === 'melee' && simGap(at, f.npcs[hit.target].at, npc.size || 1) !== 1) warn(`${hit.item} out of reach in the ${where}`);
         }
         const keep = { ...state };
-        Object.assign(state, { size: list(sim.sizes)[0], mode: list(sim.mode)[0], room: id });
-        if ((simSteps(sim, role, role === pick)[0] || [])[0] !== 0) warn(`No step on tick 0 for ${role}: ${id} simulation`);   // the player needs one from the start
-        for (const s of simSteps(sim, role, role === pick)) if (s[1] && !simStep(room, role, s[1], s[2])) warn(`No step '${s[2]}' under ${s[1]} for ${role}: ${id} simulation`);
+        for (const route of list(sim.route) || list(room.route) || (raid.routes || [{}]).map(r => r.id)) {
+          Object.assign(state, { size: list(sim.sizes)[0], mode: list(sim.mode)[0], room: id, route });
+          if ((simSteps(sim, role, role === pick)[0] || [])[0] !== 0) warn(`No step on tick 0 for ${role}: ${id} simulation`);   // the player needs one from the start
+          for (const s of simSteps(sim, role, role === pick)) if (s[1] && !simStep(room, role, s[1], s[2])) warn(`No step '${s[2]}' under ${s[1]} for ${role}: ${id} simulation`);
+        }
         state = keep;
       }
     }

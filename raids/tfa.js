@@ -6,6 +6,8 @@
      sizes: '3s' or ['3s','4s']     roles: 'frz' or ['frz','dps']
      mode:  'casual' | 'efficient'
      notSizes: '3s'                 everyone except that size
+     route: 'dagonhai'              one route only (routes: below). On a room too: it then shows on that
+                                    route alone. roles: ['dps', 'frz@dagonhai'] = DPS always, Frz on that route
    Leave one out and it applies to all. A section whose blocks are all
    filtered out disappears, heading included.
 
@@ -80,7 +82,7 @@ registerRaid({
 
   roles: {
     horn: { label: 'Horn', color: 'warn',  book: 'lunar' },
-    frz:  { label: 'Frz',  color: 'range', book: 'arceuus' },
+    frz:  { label: 'Frz',  color: 'range', book: { xarth: 'arceuus', dagonhai: 'lunar' } },
     dps:  { label: 'DPS',  color: 'melee', book: 'lunar' },
   },
   sizes: {
@@ -93,6 +95,11 @@ registerRaid({
     { id: 'efficient', label: 'Efficient' },
   ],
   defaultMode: 'efficient',
+  // The 4th room is a choice. The first one is what a first visit opens on
+  routes: [
+    { id: 'xarth',    label: 'Xarth' },
+    { id: 'dagonhai', label: "Dagon'hai" },
+  ],
 
   rooms: [
     /* ── Gear & Inv ─────────────────────────────────────────────────── */
@@ -119,15 +126,17 @@ registerRaid({
           { sizes: '3s', tip: 'Orb order: {horn} → {frz} → {dps}.' },
           { sizes: '2s', tip: 'Orb order: {frz} → {dps}.' },
           { sizes: '2s', tip: 'Both bring a [Horn], [Ralos] and [Elder Maul].' },
-          { sizes: '2s', roles: 'frz', tip: 'Xarth route: Arceuus, with the [Shadow] and Purging staff.' },
-          { sizes: '2s', roles: 'frz', tip: "Dagon'hai route: Lunar, with the [Tome]. Spellbook Swap for every [Thrall] and [Death Charge], and use your own Venge." },
-          { sizes: '2s', roles: 'dps', tip: "Dagon'hai route: [Dinh's], Torva helm and top." },
-          { sizes: '3s', roles: 'frz', tip: "Dagon'hai route: Lunar. Spellbook Swap for every [Thrall] and [Death Charge]." },
+          { sizes: '3s', route: 'dagonhai', tip: 'The pictures show the Xarth setup.' },
+          { sizes: '2s', roles: 'frz', route: 'xarth', tip: 'Arceuus, with the [Shadow] and Purging staff.' },
+          { sizes: '2s', roles: 'frz', route: 'dagonhai', tip: 'Lunar, with the [Tome]. Spellbook Swap for every [Thrall] and [Death Charge], and use your own Venge.' },
+          { sizes: '2s', roles: 'dps', route: 'dagonhai', tip: "Bring the [Dinh's], Torva helm and top." },
+          { sizes: '3s', roles: 'frz', route: 'dagonhai', tip: 'Lunar. Spellbook Swap for every [Thrall] and [Death Charge].' },
+          { sizes: '3s', roles: 'dps', route: 'dagonhai', tip: "Bring the [Dinh's], Torva top and bottom." },
           'Prepot with a chugging barrel, then bank it before entering.',
           { mode: 'casual', strip: false, tip: 'Without an [Obligator], use a [Scythe] instead.' },
           'Install **Better Party Def** (Plugin Hub).',
           { mode: 'efficient', tip: '**Custom Menu Swaps** (Moia): left-click attacks her first. Add under custom swaps: `attack,moia*,quick-use,archive transporter`' },
-          { mode: 'efficient', tip: '**Custom Menu Swaps** (Xarth): left-click attacks corpses before him. Add under custom swaps: `attack,corpse*,attack,xarth*`' },
+          { mode: 'efficient', route: 'xarth', tip: '**Custom Menu Swaps** (Xarth): left-click attacks corpses before him. Add under custom swaps: `attack,corpse*,attack,xarth*`' },
           '**Optional:** Radius Markers, to see the 5-tile range for purple voids in Ocellus P3.',
         ]},
       ],
@@ -149,8 +158,9 @@ registerRaid({
           { spec: '[Ralos] → Surge → [Death Charge] off your inert → 2× [Kisten] on the down' },
         ]},
         { title: 'Entry', sizes: '2s', mode: 'efficient', blocks: [
-          { roles: 'dps', step: 'Pre', do: 'Venge {frz} + yourself → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
-          { roles: 'frz', step: 'Pre', do: '[Death Charge] · [Thrall] ready' },
+          { roles: 'dps', route: 'xarth', step: 'Pre', do: 'Venge {frz} + yourself → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
+          { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Death Charge] · [Thrall] ready' },
+          { route: 'dagonhai', step: 'Pre', do: 'Venge yourself → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           'Drop an angler near Bork door',
           { roles: 'dps', step: 'Start', do: '[Ralos] → [Thrall] + Surge → [Asc. crossbows] SW inert until dead' },
           { roles: 'frz', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [Asc. crossbows] NW inert until dead' },
@@ -161,7 +171,8 @@ registerRaid({
           { step: 'Down', do: '5× [Obligator] → 2× [Kisten] → 1× [Obligator]', notes: [
             'Run clockwise from the west start tile: 2 hits west, then 1 each north, east and south.',
             '2nd lap: [Kisten] west and north, then the last hit.' ] },
-          { roles: 'dps', step: '<34%', do: 'Venge {frz} for the laser → [Asc. crossbows] NE inert until dead → boss' },
+          { roles: 'dps', route: 'xarth', step: '<34%', do: 'Venge {frz} for the laser → [Asc. crossbows] NE inert until dead → boss' },
+          { roles: 'dps', route: 'dagonhai', step: '<34%', do: '[Asc. crossbows] NE inert until dead → boss' },
           { roles: 'frz', step: '<34%', do: 'Range the boss from the SE inert · Venge up for the laser' },
           { roles: 'frz', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires', notes: [
             'It comes 20 ticks after he gets up.',
@@ -172,7 +183,8 @@ registerRaid({
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
           { roles: 'horn', step: 'Pre', do: 'Venge yourself + {frz} → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
-          { roles: 'frz',  step: 'Pre', do: '[Death Charge] · [Thrall] ready' },
+          { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Death Charge] · [Thrall] ready' },
+          { roles: 'frz', route: 'dagonhai', step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           { roles: 'dps',  step: 'Pre', do: 'Venge yourself · Spellbook Swap for your [Thrall]' },
           'Drop an angler near Bork door',
           { roles: 'horn', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [Asc. crossbows] NW inert until dead' },
@@ -241,7 +253,8 @@ registerRaid({
           { roles: 'dps', step: 'Pre', do: 'Spellbook Swap while running to your angler after Archive Guardian dies · [Thrall] once inside' },
           { roles: 'frz', step: 'Pre', do: 'Go in first' },
           { step: 'Start', do: 'Stand next to each other in front of the Smorks → [Obligator] them on the same tick, all the way' },
-          { roles: 'frz', step: 'Horn', do: '1× [Obligator] → [Horn] before each of your next 4 hits', notes: ['[Thrall] in between, early on.'] },
+          { roles: 'frz', route: 'xarth', step: 'Horn', do: '1× [Obligator] → [Horn] before each of your next 4 hits', notes: ['[Thrall] in between, early on.'] },
+          { roles: 'frz', route: 'dagonhai', step: 'Horn', do: '1× [Obligator] → [Horn] before each of your next 4 hits', notes: ['Spellbook Swap for your [Thrall] in between, early on.'] },
           { roles: 'dps', step: 'Horn', do: '{frz} is out of spec: [Horn] before each of your next 3 hits · keep the 4th for Bork' },
           'Pray melee.',
         ]},
@@ -251,7 +264,7 @@ registerRaid({
           { step: 'Bomb', do: 'Along the south side of the Smorks to **bomb 1**, hitting them on the way → 1 tile on as the bomb is thrown' },
           { step: 'Smorks', do: 'Leave them once they are under 50 HP' },
           { step: 'Down', do: '[Obligator] Bork → flinch his stomps' },
-          { roles: 'dps', step: 'Stomp', do: 'Tank one on Venge when flinching would cost you ticks' },
+          { roles: ['dps', 'frz@dagonhai'], step: 'Stomp', do: 'Tank one on Venge when flinching would cost you ticks' },
         ]},
         { title: '2nd Bomb', sizes: '2s', mode: 'efficient', blocks: [
           { roles: 'dps', step: 'Tank', do: 'Bork is on you: stay on him → **bomb 2** → 1 tile back as the bomb is thrown' },
@@ -342,8 +355,8 @@ registerRaid({
               '100 spec': '2× [Kisten] at enrage instead' } },
         ]},
         { title: 'Entry', sizes: '2s', mode: 'efficient', blocks: [
-          { roles: 'dps', step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
-          { roles: 'frz', step: 'Pre', do: '[Thrall] · [Death Charge] right before the door' },
+          { roles: ['dps', 'frz@dagonhai'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
+          { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Thrall] · [Death Charge] right before the door' },
           { roles: 'frz', step: 'Start', do: '[Ralos] → 1× [Asc. crossbows] Moia → 1× [Tbow] Moia → **A**: 2× [Obligator] the undead on #1, with Moia behind it → back to [Tbow]' },
           { roles: 'dps', step: 'Start', do: '[ZCB Spec] → 3× [Asc. crossbows] or [BP] undead #3 → [Tbow] Moia', notes: ['Kill it for [Death Charge].'] },
         ]},
@@ -357,13 +370,14 @@ registerRaid({
           { roles: 'frz', step: '50%', do: '[ZCB Spec] Moia' },
           { step: '#5', do: 'If the undead {frz} hit on #1 gets there: 1× [Asc. crossbows] to finish it' },
           { step: 'F', do: 'If she is still not enraged: undead rotate → **F**, or **cough 2** if still coughing' },
-          { roles: 'frz', step: 'Charge', do: 'Before the enrage: [Death Charge] again' },
-          { roles: 'dps', step: 'Venge', do: 'Off cooldown · rotate as needed · take her mage attacks on it, prayer off' },
-          { roles: 'frz', step: 'Venge', do: 'When Venged, take a mage attack on it, prayer off' },
+          { roles: 'frz', route: 'xarth', step: 'Charge', do: 'Before the enrage: [Death Charge] again' },
+          { roles: 'frz', route: 'dagonhai', step: 'Charge', do: 'Before the enrage: Spellbook Swap → [Death Charge] again' },
+          { roles: ['dps', 'frz@dagonhai'], step: 'Venge', do: 'Off cooldown · rotate as needed · take her mage attacks on it, prayer off' },
+          { roles: 'frz', route: 'xarth', step: 'Venge', do: 'When Venged, take a mage attack on it, prayer off' },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
-          { roles: 'frz', step: 'Pre', do: '[Thrall] · [Death Charge] right before the door' },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
+          { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Thrall] · [Death Charge] right before the door' },
           { roles: 'horn', step: 'A', do: '[Ralos] → 2× [Asc. crossbows] undead #2 → 1× [Asc. crossbows] Moia', notes: ['If the backup Ralos is needed, send it first and skip the shot on Moia.'] },
           { roles: ['frz', 'dps'], step: 'A', do: '[ZCB Spec] → 1× [Asc. crossbows] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1 → back to [Tbow]' },
         ]},
@@ -374,12 +388,12 @@ registerRaid({
           { roles: 'horn', step: 'D', do: 'Undead #4 respawns → 1× [Tbow] → **D** → 5× [Asc. crossbows] undead #5', notes: ['Kill it for [Death Charge].'] },
           { roles: ['frz', 'dps'], step: 'D', do: 'Undead #4 respawns → 1× [Tbow] → **D** → 1× [Obligator] the undead walking from #5 to #6 → back to [Tbow]' },
           { roles: 'horn', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**' },
-          { roles: 'frz', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**', notes: ['Either way: [Death Charge] again.'] },
-          { roles: 'dps', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**', notes: ['Either way: Spellbook Swap → [Death Charge] again.'] },
+          { roles: 'frz', route: 'xarth', step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**', notes: ['Either way: [Death Charge] again.'] },
+          { roles: ['dps', 'frz@dagonhai'], step: 'E', do: 'If coughing, go to the **cough** tile and cure (see Cough) · otherwise → **E**', notes: ['Either way: Spellbook Swap → [Death Charge] again.'] },
           { step: 'F', do: 'Undead rotate → **F**, or **cough 2** if still coughing', notes: ['Keep apart from a coughing teammate.'] },
           { step: '—', do: 'If she is still not enraged, kill any undead about to walk from #7 to #8' },
-          { roles: ['horn', 'dps'], step: 'Venge', do: 'Off cooldown · rotate as needed · take her mage attacks on it, prayer off' },
-          { roles: 'frz', step: 'Venge', do: 'When Venged, take a mage attack on it, prayer off' },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Venge', do: 'Off cooldown · rotate as needed · take her mage attacks on it, prayer off' },
+          { roles: 'frz', route: 'xarth', step: 'Venge', do: 'When Venged, take a mage attack on it, prayer off' },
           'Use all your moths in this room.',
           'If you are a tick behind, 2× [Asc. crossbows] on Moia puts you back on cycle.',
         ]},
@@ -388,16 +402,19 @@ registerRaid({
             'It comes every 8 ticks, 4 at most. Uncured it ramps: 2 → 5 → 13 → 20.',
             'If the undead rotate before it ends, use **cough 2** instead of F.' ] },
           { roles: ['horn', 'dps'], step: 'Cure', do: 'Every cough: Cure Me on yourself' },
+          { sizes: '2s', roles: 'frz', route: 'dagonhai', step: 'Cure', do: 'Every cough: Cure Me on yourself' },
           { sizes: '3s', roles: 'frz', step: 'Cure', do: 'Sip Sanfew on the 5', notes: ['{horn} and {dps} can also cast Cure Other on you.'] },
         ]},
         { title: 'Enrage', sizes: '2s', mode: 'efficient', blocks: [
           { step: '<34%', do: '2× [Asc. crossbows] undead #2', notes: ['Always the middle one first.'] },
           { roles: 'frz', step: 'Clear', do: 'Kill undead #8 → #7 together' },
           { roles: 'dps', step: 'Clear', do: 'Kill undead #6 → #7 together' },
-          { roles: 'frz', step: 'Skip', do: '[Obligator] · [Horn] before a hit you land together' },
+          { roles: 'frz', route: 'xarth', step: 'Skip', do: '[Obligator] · [Horn] before a hit you land together' },
+          { roles: 'frz', route: 'dagonhai', step: 'Skip', do: '[Obligator] · [Horn] before a hit you land together · every Venge you have' },
           { roles: 'dps', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator] · every Venge you have' },
-          { roles: 'dps', tip: "Save your Surge potion for Xarth or the Dagon'hai." },
-          { roles: 'frz', tip: "Save your Surge potion for Xarth. **Dagon'hai route:** for Ocellus P1." },
+          { route: 'xarth', tip: 'Save your Surge potion for Xarth.' },
+          { roles: 'dps', route: 'dagonhai', tip: "Save your Surge potion for the Dagon'hai." },
+          { roles: 'frz', route: 'dagonhai', tip: 'Save your Surge potion for Ocellus P1.' },
         ]},
         { title: 'Enrage', sizes: '3s', mode: 'efficient', blocks: [
           { step: '37%', do: 'If you are a tick or two behind, stop hitting Moia and get ready for the undead' },
@@ -406,11 +423,11 @@ registerRaid({
           { roles: 'frz', step: 'Clear', do: 'Kill undead #7' },
           { roles: 'dps', step: 'Clear', do: 'Kill undead #6' },
           { roles: 'horn', step: 'Skip', do: '2× [Kisten], or [ZCB Spec] under 100 spec → [Obligator] · every Venge you have' },
-          { roles: 'dps', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator] · every Venge you have' },
-          { roles: 'frz', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator]' },
-          { roles: 'horn', tip: "Save your Surge potion for Xarth or the Dagon'hai." },
-          { roles: 'frz', tip: "Save your Surge potion for Xarth. **Dagon'hai route:** for Ocellus P1." },
-          { roles: 'dps', tip: 'Save your Surge potion for Ocellus P1.' },
+          { roles: ['dps', 'frz@dagonhai'], step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator] · every Venge you have' },
+          { roles: 'frz', route: 'xarth', step: 'Skip', do: '[ZCB Spec] or 2× [Kisten] → [Obligator]' },
+          { roles: ['horn', 'frz'], route: 'xarth', tip: 'Save your Surge potion for Xarth.' },
+          { roles: 'horn', route: 'dagonhai', tip: "Save your Surge potion for the Dagon'hai." },
+          { roles: ['dps', 'frz@dagonhai'], tip: 'Save your Surge potion for Ocellus P1.' },
           { step: 'End', do: 'Sip your divines before she dies' },
         ]},
         { title: 'Team Specs', notSizes: ['2s', '3s'], blocks: [
@@ -447,7 +464,7 @@ registerRaid({
 
     /* ── Xarth ──────────────────────────────────────────────────────── */
     {
-      id: 'xarth', art: 'images/tfa/xarth.webp', focus: '50% 18%', thumb: 'images/tfa/xarth-thumb.webp',
+      id: 'xarth', route: 'xarth', art: 'images/tfa/xarth.webp', focus: '50% 18%', thumb: 'images/tfa/xarth-thumb.webp',
       title: ['', 'Xarth'], subtitle: 'Room 4', icon: '🔥', group: 'Rooms',
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
@@ -554,10 +571,10 @@ registerRaid({
       ],
     },
 
-    /* ── Dagon'hai (4th room on the other route) ─────────────────────── */
+    /* ── Dagon'hai (the 4th room on the other route) ─────────────────── */
     {
-      id: 'dagonhai', art: 'images/tfa/dagonhai.webp', focus: '50% 18%', thumb: 'images/tfa/dagonhai-thumb.webp', labels: { frz: 'Mage' }, sheet: false, credit: ['dagonhai', 'duo'],
-      title: ['The', "Dagon'hai"], nav: "Dagon'hai", subtitle: 'Room 4 · instead of Xarth', icon: '📖', group: 'Rooms',
+      id: 'dagonhai', route: 'dagonhai', art: 'images/tfa/dagonhai.webp', focus: '50% 18%', thumb: 'images/tfa/dagonhai-thumb.webp', labels: { frz: 'Mage' }, sheet: false, credit: ['dagonhai', 'duo'],
+      title: ['The', "Dagon'hai"], nav: "Dagon'hai", subtitle: 'Room 4', icon: '📖', group: 'Rooms',
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
           { roles: 'horn', spec: '[Ralos] the staff monk → Surge → [ZCB Spec]' },
@@ -683,26 +700,27 @@ registerRaid({
           { roles: 'dps', spec: '[ZCB Spec] → [ZCB Spec] → Surge' },
         ]},
         { title: 'Spec', sizes: '2s', mode: 'efficient', box: true, blocks: [
-          { roles: 'frz', spec: '[Ralos] → [ZCB Spec]', more: { "Dagon'hai route": 'Surge after the [ZCB Spec]' } },
+          { roles: 'frz', route: 'xarth', spec: '[Ralos] → [ZCB Spec]' },
+          { roles: 'frz', route: 'dagonhai', spec: '[Ralos] → [ZCB Spec] → Surge' },
           { roles: 'dps', spec: '[ZCB Spec] → [ZCB Spec]' },
         ]},
         { title: 'Entry', sizes: '2s', mode: 'efficient', blocks: [
-          { roles: 'dps', step: 'Pre', do: 'Venge yourself → Spellbook Swap · [Thrall] as you start' },
-          { roles: 'frz', step: 'Pre', do: '[Thrall] as you start', notes: ["**Dagon'hai route:** Venge yourself → Spellbook Swap first."] },
-          { roles: 'frz', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]', notes: ["**Dagon'hai route:** Surge after the [ZCB Spec]."] },
+          { roles: ['dps', 'frz@dagonhai'], step: 'Pre', do: 'Venge yourself → Spellbook Swap · [Thrall] as you start' },
+          { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Thrall] as you start' },
+          { roles: 'frz', route: 'xarth', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
+          { roles: 'frz', route: 'dagonhai', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Surge → Armadylean censer → 1× accurate [Tbow]' },
           { roles: 'dps', step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
           'Agree before the fight who takes each censer.',
         ]},
         { title: 'Corner', sizes: '2s', mode: 'efficient', blocks: [
           { highlight: 'Get him under 67% before he leaves the corner: he then goes straight to the middle.' },
           { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 4–5× [Obligator]', notes: ['Step on every crack.'] },
-          { roles: 'dps', step: 'Slam', do: 'Take it on Venge if that puts him under 67%' },
-          { roles: 'frz', step: 'Slam', do: "**Dagon'hai route:** take it on Venge if that puts him under 67%" },
+          { roles: ['dps', 'frz@dagonhai'], step: 'Slam', do: 'Take it on Venge if that puts him under 67%' },
           { step: '67%+', do: 'He walks to another corner: [Tbow] him until he gets there, then repeat' },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself → Spellbook Swap · [Thrall] as you start' },
-          { roles: 'frz', step: 'Pre', do: '[Thrall] as you start' },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Pre', do: 'Venge yourself → Spellbook Swap · [Thrall] as you start' },
+          { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Thrall] as you start' },
           { roles: 'horn', step: 'Start', do: '[Ralos] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow]' },
           { roles: ['frz', 'dps'], step: 'Start', do: '[ZCB Spec] → Ancient censer → [ZCB Spec] → Armadylean censer → 1× accurate [Tbow] → Surge' },
           'Agree before the fight who takes each censer.',
@@ -710,12 +728,11 @@ registerRaid({
         { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 5× [Obligator]', notes: ['Step on every crack.'] },
           { roles: 'horn', tip: 'Your Ralos opening costs you the 5th hit, unless he is already under 67%.' },
-          { roles: ['horn', 'dps'], step: 'Slam', do: 'Take it on Venge if that puts him under 67%' },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Slam', do: 'Take it on Venge if that puts him under 67%' },
         ]},
         { title: 'Middle — 67% and 25%', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
           { step: 'Melee', do: '8× [Obligator], stepping on every crack' },
-          { sizes: '2s', roles: 'frz', step: 'Slam', do: "**Dagon'hai route:** take it on Venge when dodging would cost you a tick", notes: ['Around 60 HP or lower, wear Blood fury first.'] },
-          { roles: ['horn', 'dps'], step: 'Slam', do: 'Take it on Venge when dodging would cost you a tick', notes: ['Around 60 HP or lower, wear Blood fury first.'] },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Slam', do: 'Take it on Venge when dodging would cost you a tick', notes: ['Around 60 HP or lower, wear Blood fury first.'] },
           { warn: 'Stay above 30 HP for the green special that ends this part.' },
           { step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special', notes: [
             'Good damage sends him straight into the 25% special. Otherwise he walks to a corner: range him until he gets there, then repeat.' ] },
@@ -824,33 +841,25 @@ registerRaid({
           { sizes: '3s', step: 'Start', do: '{horn} clicks the Bandosian censer → 1st hit (see Spec) · [Thrall] · [Death Charge]', notes: [
             'Thrall and Death Charge again at the start of every quadrant.',
             'Drop void pools on the edge of the quadrant.' ] },
-          { roles: ['horn', 'dps'], tip: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall].' },
-          { sizes: '2s', roles: 'frz', tip: "**Dagon'hai route:** Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]." },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], tip: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall].' },
           { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank' },
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
             '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
             'Wait for him to move before the 2nd shot.',
             'Put the 2nd on accurate for +3 max hit, then back to rapid.' ] },
         ]},
-        { title: 'Venge', sizes: ['2s', '3s'], mode: 'efficient', roles: ['horn', 'dps'], blocks: [
+        { title: 'Venge', sizes: ['2s', '3s'], mode: 'efficient', roles: ['horn', 'dps', 'frz@dagonhai'], blocks: [
           { step: 'Prio', do: 'Insolence › sawblade › sweep › auto' },
           'Cast it once the special starts.',
           'If a sawblade would phase him, hold your Venge.',
           { step: 'Low HP', do: 'Under 60 with a Venge coming: Blood fury on · Saradomin censer for healing around a Venge' },
           { tip: 'Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).' },
-          { tip: 'If you are too low to take a Venge, Venge {frz} instead.' },
-        ]},
-        { title: 'Venge', sizes: '2s', mode: 'efficient', roles: 'frz', blocks: [
-          "Only on the **Dagon'hai route**, where you are on Lunar.",
-          { step: 'Prio', do: 'Insolence › sawblade › sweep › auto' },
-          'Cast it once the special starts.',
-          'If a sawblade would phase him, hold your Venge.',
-          { step: 'Low HP', do: 'Under 60 with a Venge coming: Blood fury on · Saradomin censer for healing around a Venge' },
-          { tip: 'Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).' },
-          { tip: 'If you are too low to take a Venge, Venge {dps} instead.' },
+          { roles: ['horn', 'dps'], tip: 'If you are too low to take a Venge, Venge {frz} instead.' },
+          { sizes: '2s', roles: 'frz', tip: 'If you are too low to take a Venge, Venge {dps} instead.' },
         ]},
         { title: 'Voids', sizes: '2s', mode: 'efficient', blocks: [
-          { step: 'Blue', do: 'Void Augmenter: {frz} 3-way [Shadow], even while tanking', notes: ["**Dagon'hai route:** {frz} 2-way [Tome] and Ancestral robe top, 2 hits."] },
+          { route: 'xarth', step: 'Blue', do: 'Void Augmenter: {frz} 3-way [Shadow], even while tanking' },
+          { route: 'dagonhai', step: 'Blue', do: 'Void Augmenter: {frz} 2-way [Tome] and Ancestral robe top, 2 hits, even while tanking' },
           { step: 'Green', do: 'Void Siphon: whoever is not tanking → stand between it and him → 1× [Tbow]' },
           { step: 'Purple', do: 'Void Rift: whoever is not tanking → 2× [Asc. crossbows], or 2–3× [BP] → back behind him' },
         ]},
@@ -915,11 +924,12 @@ registerRaid({
         ]},
         { title: 'Procedure', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
           { sizes: '2s', highlight: 'Kill him before the 2nd ranged part.' },
-          { roles: ['horn', 'dps'], highlight: 'Before your HP is halved: be healthy, with an active Venge, a **thrall** summoned and Death Charge active.' },
-          { roles: 'frz', highlight: 'Before your HP is halved: be healthy, with a **thrall** summoned and Death Charge active.' },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], highlight: 'Before your HP is halved: be healthy, with an active Venge, a **thrall** summoned and Death Charge active.' },
+          { roles: 'frz', route: 'xarth', highlight: 'Before your HP is halved: be healthy, with a **thrall** summoned and Death Charge active.' },
           'Cast [Death Charge] in Q3 of P3, or during a melee phase here.',
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself · if you are too low to take it, Venge {frz} instead' },
-          { sizes: '2s', roles: 'frz', step: 'Pre', do: "**Dagon'hai route:** Venge yourself · if you are too low to take it, Venge {dps} instead" },
+          { sizes: '2s', roles: 'frz', route: 'dagonhai', step: 'Pre', do: 'Venge yourself · if you are too low to take it, Venge {dps} instead' },
+          { sizes: '3s', roles: 'frz', route: 'dagonhai', step: 'Pre', do: 'Venge yourself' },
           { step: 'Melee', do: '1× [Obligator]' },
           { step: 'Range', do: 'Ranged gear → 7 hits: [Tbow], with [ZCB Spec] outside the damage reduction', notes: [
             '2 hits, then the 2-tick walk to your Soul Fragment: your damage is reduced during it.',
@@ -951,7 +961,8 @@ registerRaid({
         ]},
         { title: 'Procedure', sizes: '3s', mode: 'casual', blocks: [
           { step: 'Range', do: '2× [Tbow] Ocellus before you hit any voids', notes: ['Those first 2 shots are full damage.','After that, only hit voids once in cycle with the 2-tick [Tbow] walk.'] },
-          { step: 'Venge', do: '{horn} {dps} Venge the Soul Siphon attacks that halve your HP' },
+          { route: 'xarth', step: 'Venge', do: '{horn} {dps} Venge the Soul Siphon attacks that halve your HP' },
+          { route: 'dagonhai', step: 'Venge', do: '{horn} {frz} {dps} Venge the Soul Siphon attacks that halve your HP' },
         ]},
         { title: 'Efficient', mode: 'efficient', blocks: [
           { notSizes: ['2s', '3s'], tip: '[Obligator] first hit.' },
