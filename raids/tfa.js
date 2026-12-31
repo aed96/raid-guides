@@ -305,7 +305,7 @@ registerRaid({
             'Smorks at ~100 HP: leave them and flinch Bork.' ] },
           { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps' },
           { strip: false, step: 'Smorks', do: 'One player finishes the Smorks while Bork is stomping, just before he dies: agree who before the raid' },
-          { roles: ['horn', 'dps'], step: 'Venge', do: 'If Bork is about to die, keep yours for Moia and Venge {frz}' },
+          { roles: ['horn', 'dps'], route: 'xarth', step: 'Venge', do: 'If Bork is about to die, keep yours for Moia and Venge {frz}' },
           { step: 'End', do: 'Sip Divine ranging before he dies' },
         ]},
         { title: 'Team Specs', notSizes: ['2s', '3s'], blocks: [
