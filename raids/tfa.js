@@ -157,8 +157,8 @@ registerRaid({
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
           { roles: ['horn', 'frz'], spec: '[Ralos] → Surge → [Death Charge] off your inert → 2× [Kisten] on the down' },
-          { roles: 'dps', spec: 'Hold → 2× [Kisten] on the down', more: {
-              'Ralos under 3 splats': 'send a backup [Ralos], then 1× [Kisten] on the down' } },
+          { roles: 'dps', spec: 'Hold → [ZCB Spec] as he goes down → Surge → 1× [Kisten]', more: {
+              'Ralos under 3 splats': 'backup [Ralos] → Surge → [ZCB Spec] as he goes down, no [Kisten]' } },
         ]},
         { title: 'Spec', sizes: '2s', mode: 'efficient', box: true, blocks: [
           { spec: '[Ralos] → Surge → [Death Charge] off your inert → 2× [Kisten] on the down' },
@@ -204,10 +204,13 @@ registerRaid({
           { warn: 'Until he is down, keep your distance from him and the west start tile.' },
         ]},
         { title: '1-Down', sizes: '3s', mode: 'efficient', blocks: [
-          { step: 'Down', do: '5× [Obligator] → 2× [Kisten] → 1× [Obligator]', notes: [
+          { roles: ['horn', 'frz'], step: 'Down', do: '5× [Obligator] → 2× [Kisten] → 1× [Obligator]', notes: [
             'Run clockwise from the west start tile: 2 hits west, then 1 each north, east and south.',
             '2nd lap: [Kisten] west and north, then the last hit.' ] },
-          { roles: 'dps', tip: 'If you used your backup Ralos, replace the 2nd Kisten with a 3-tick [Obligator] hit.' },
+          { roles: 'dps', step: 'Down', do: 'Stay in ranged gear: [ZCB Spec] as he goes down → Surge → 4× [Obligator] → 1× [Kisten] → 1× 3-tick [Obligator] → 1× [Obligator]', notes: [
+            'Run clockwise from the west start tile: [ZCB Spec] and 1 hit west, then 1 each north, east and south.',
+            '2nd lap: [Kisten] west, the 3-tick hit north, then the last hit.' ] },
+          { roles: 'dps', tip: 'If you used your backup Ralos, Surge right after it and hit with the [Obligator] in place of the [Kisten].' },
           { roles: ['horn', 'frz@xarth'], step: '<34%', do: '[Asc. crossbows] NE inert until dead → boss' },
           { roles: 'frz', route: 'dagonhai', step: '<34%', do: '[BP] NE inert until dead → boss' },
           { roles: 'dps', step: '<34%', do: 'Range the boss from the SE inert · Venge up for the laser' },
@@ -225,8 +228,9 @@ registerRaid({
         { title: 'Team Specs', sizes: '3s', mode: 'casual', box: true, blocks: [
           { spec: '2× [Ralos] at the start: {horn} {frz}' },
           { spec: 'Backup [Ralos] from {dps} under 3 splats' },
-          { spec: 'Surge right after the [Ralos]' },
-          { spec: 'On the down: 2× [Kisten] each, 1× if you sent the backup' },
+          { spec: 'Surge right after your [Ralos]' },
+          { spec: 'On the down: 2× [Kisten] from {horn} {frz}' },
+          { spec: 'On the down: [ZCB Spec] → Surge → 1× [Kisten] from {dps}, no [Kisten] after the backup' },
         ]},
         { title: 'How It Works', sizes: '3s', mode: 'casual', blocks: [
           'Break his shield with range and he goes down. Melee him for 20 seconds, then he gets up with a new shield.',
@@ -254,7 +258,7 @@ registerRaid({
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
           { roles: 'horn', spec: '[Horn] both teammates → [Elder Maul] Bork', more: { 'Horn settings': 'players 2, radius 3' } },
           { roles: 'frz', spec: 'Get horned → [Elder Maul] Smorks → ranged gear → [Ralos] Smorks' },
-          { roles: 'dps', spec: 'Get horned → [Elder Maul] Smorks → ranged gear + Surge → [ZCB Spec] Smorks' },
+          { roles: 'dps', spec: 'Get horned → [Elder Maul] Smorks → 1× [Kisten] Bork in the 1st stun' },
         ]},
         { title: 'Spec', sizes: '2s', mode: 'efficient', box: true, blocks: [
           { spec: '[Horn] right before a hit you land together', more: { 'Order': '{frz} 4× → {dps} 4×', '25% again': '{dps}, to finish the Smorks' } },
@@ -286,7 +290,8 @@ registerRaid({
           { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Pre', do: 'Spellbook Swap while running to your angler after Archive Guardian dies · [Thrall] once inside' },
           { roles: 'horn', step: 'Start', do: 'Both teammates visible → start the room → 1× [Obligator] Smorks → [Horn] → [Elder Maul] Bork' },
           { roles: 'frz', route: 'xarth', step: 'Start', do: '[Thrall] · get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
-          { roles: ['dps', 'frz@dagonhai'], step: 'Start', do: 'Get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
+          { roles: 'frz', route: 'dagonhai', step: 'Start', do: 'Get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
+          { roles: 'dps', step: 'Start', do: 'Get horned → [Elder Maul] Smorks → 2× [Obligator] Smorks' },
           'Pray melee.',
         ]},
         { title: '1st Bomb', sizes: '3s', mode: 'efficient', blocks: [
@@ -296,7 +301,9 @@ registerRaid({
           { roles: 'horn', step: 'Bomb', do: 'Fire is out: stop 1 tile before **bomb 1** → step back 2 tiles as the bomb is thrown', notes: [
             'If the bomb is sent a tile further by mistake, move Bork an additional tile and flinch from the other side.' ] },
           { roles: ['frz', 'dps'], step: 'Bomb', do: 'Fire is out: go to **bomb 1**, hitting the Smorks on the way' },
-          { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps → 1 more hit as they end', notes: [
+          { roles: ['horn', 'frz'], step: 'Down', do: '4× [Obligator] Bork → flinch his stomps → 1 more hit as they end', notes: [
+            'Hit him on the 1st stunned tick. Hold your attack for 2–3 ticks if you have to.' ] },
+          { roles: 'dps', step: 'Down', do: '1× [Kisten] → 3× [Obligator] Bork → flinch his stomps → 1 more hit as they end', notes: [
             'Hit him on the 1st stunned tick. Hold your attack for 2–3 ticks if you have to.' ] },
           { roles: ['horn', 'dps'], step: 'Stomp', do: 'Tank one on Venge when flinching would cost you ticks', notes: [
             'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
@@ -312,7 +319,7 @@ registerRaid({
           { highlight: 'Bork names his next target in chat after the stomps. That player tanks.' },
           { step: 'Tank', do: 'Stay on Bork and drag him through the fire → stop 1 tile before **bomb 2** → 2 tiles back as the bomb is thrown', notes: ['Under 90 HP: wear Blood fury.'] },
           { step: 'Others', do: '[Obligator] Smorks from **fire 2** → **bomb 2** once the fire is thrown → 1 tile back as the bomb is thrown', notes: [
-            'Smorks at ~100 HP: leave them and flinch Bork.' ] },
+            'Smorks under 50 HP: leave them and flinch Bork.' ] },
           { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps' },
           { strip: false, step: 'Smorks', do: 'One player finishes the Smorks while Bork is stomping, just before he dies: agree who before the raid' },
           { roles: ['horn', 'dps'], route: 'xarth', step: 'Venge', do: 'If Bork is about to die, keep yours for Moia and Venge {frz}' },
@@ -324,9 +331,9 @@ registerRaid({
         ]},
         { title: 'Team Specs', sizes: '3s', mode: 'casual', box: true, blocks: [
           { spec: '[Horn] both teammates first' },
-          { spec: '**Bork** 1× [Elder Maul]: {horn}' },
-          { spec: '**Smorks** 2× [Elder Maul]: {frz} {dps} → 1× [Ralos]: {frz} · 1× [ZCB Spec]: {dps}' },
-          { spec: 'Surge: {dps}, before the [ZCB Spec]' },
+          { spec: '**Bork** 1× [Elder Maul]: {horn} · 1× [Kisten] in the 1st stun: {dps}' },
+          { spec: '**Smorks** 2× [Elder Maul]: {frz} {dps} → 1× [Ralos]: {frz}' },
+          { spec: 'No Surge here' },
         ]},
         { title: 'How It Works', sizes: '3s', mode: 'casual', blocks: [
           'The Smorks throw fire, then a big bomb. Get the bomb to hit Bork and he is stunned: that is when you damage him.',
@@ -392,6 +399,7 @@ registerRaid({
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
           { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Thrall] · [Death Charge] right before the door' },
+          { step: 'Start', do: 'Wait for each other: all three fire their first shot on the same tick' },
           { roles: 'horn', step: 'A', do: '[Ralos] → 2× [Asc. crossbows] undead #2 → 1× [Asc. crossbows] Moia', notes: ['If the backup Ralos is needed, send it first and skip the shot on Moia.'] },
           { roles: ['dps', 'frz@xarth'], step: 'A', do: '[ZCB Spec] → 1× [Asc. crossbows] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1 → back to [Tbow]' },
           { roles: 'frz', route: 'dagonhai', step: 'A', do: '[ZCB Spec] → 1× [BP] undead #9 → 1× [Tbow] Moia → 1× [Obligator] the same undead on #1 → back to [Tbow]' },
@@ -446,6 +454,20 @@ registerRaid({
           { roles: 'horn', route: 'dagonhai', tip: "Save your Surge potion for the Dagon'hai." },
           { roles: ['dps', 'frz@dagonhai'], tip: 'Save your Surge potion for Ocellus P1.' },
           { step: 'End', do: 'Sip your divines before she dies' },
+        ]},
+        { title: 'Option: giga skip', sizes: '3s', mode: 'efficient', blocks: [
+          'Agree on it before the raid. Everything not listed here stays the same.',
+          { roles: 'horn', step: 'D', do: 'Undead #4 respawns → 1× [Tbow] → **D** → keep on with the [Tbow]: undead #5 stays alive' },
+          { roles: 'horn', step: '#5', do: 'Flick melee against it' },
+          { roles: ['frz', 'dps'], step: '#5', do: '{horn} leaves it alive: flick melee against it · still hit the one walking to #6' },
+          { roles: 'horn', step: 'E', do: 'As above, and either way: Spellbook Swap → [Death Charge] again' },
+          { roles: 'horn', step: '<34%', do: '2× [Asc. crossbows] undead #2: the last shot is yours, with [Death Charge] up' },
+          { roles: ['dps', 'frz@xarth'], step: '<34%', do: '2× [Asc. crossbows] undead #2: the last shot is for {horn}' },
+          { roles: 'frz', route: 'dagonhai', step: '<34%', do: '2× [BP] undead #2: the last shot is for {horn}' },
+          { roles: 'horn', step: 'Skip', do: 'Leave the other undead alive, straight to Moia: [ZCB Spec] → [Obligator] · every Venge you have' },
+          { roles: ['dps', 'frz@dagonhai'], step: 'Skip', do: 'Leave the other undead alive, straight to Moia: [ZCB Spec] or 2× [Kisten] → [Obligator] · every Venge you have' },
+          { roles: 'frz', route: 'xarth', step: 'Skip', do: 'Leave the other undead alive, straight to Moia: [ZCB Spec] or 2× [Kisten] → [Obligator]' },
+          { step: 'Pray', do: 'Flick melee against the undead until she is dead' },
         ]},
         { title: 'Team Specs', notSizes: ['2s', '3s'], blocks: [
           '2× [Ralos] hitsplats',
@@ -623,26 +645,43 @@ registerRaid({
           { roles: 'dps', step: 'Start', do: 'Enter after {frz} → [Thrall] → 1× [Tbow] the staff monk → **start** tile → 1× [Tbow]' },
           { step: 'Table', do: 'See which table the staff monk walks to → follow that start below' },
         ]},
-        { title: 'Table 1 start', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
-          { roles: 'frz', step: 'Stun', do: '2× [Obligator] → stun the Elder from melee range', notes: ['Start the [Obligator] hits once his 1st projectile is out.'] },
-          { sizes: '3s', roles: 'frz', step: 'Lure', do: '2× [Obligator] → **path A** tile: 1× [Tbow] → rest of path A: 1× [Tbow], out of the Zamorak fire → [Obligator] the staff monk' },
+        { title: 'Tiles', sizes: '3s', mode: 'efficient', blocks: [
+          { strip: false, tip: '**start**, **pull**, **pull 1** and **pull 3**. Import in Ground Markers: `[{"regionId":16215,"regionX":37,"regionY":33,"z":0,"color":"#FFFFFFFF","label":"start"},{"regionId":16215,"regionX":37,"regionY":32,"z":0,"color":"#FFFF5A5A","label":"pull"},{"regionId":16215,"regionX":31,"regionY":37,"z":0,"color":"#FF5AA9FF","label":"pull 1"},{"regionId":16215,"regionX":40,"regionY":28,"z":0,"color":"#FFFF6AD5","label":"pull 3"}]`' },
+        ]},
+        { title: 'Table 1 start', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: 'frz', step: 'Stun', do: '2× [Obligator] → stun the Elder from melee range → 2× [Obligator] → back to the **start** tile: 1× [Tbow]', notes: ['Start the [Obligator] hits once his 1st projectile is out.'] },
           { roles: ['horn', 'dps'], step: 'Start', do: '1× [Tbow] → 5× [Obligator] the Elder through the staff monk' },
-          { sizes: '2s', roles: 'frz', step: 'Lure', do: '2× [Obligator] → **start** tile: 1× [Tbow] → 1 tile south on the same tick as {dps}, out of the Zamorak fire → [Tbow] the Elder on his way' },
-          { sizes: '2s', roles: 'dps', step: 'Lure', do: 'Straight after the 5th, on the same tick as {frz}: 1 tile south of the **start** tile, out of the Zamorak fire → [Tbow] the Elder on his way' },
-          { sizes: '3s', roles: ['horn', 'dps'], step: 'Lure', do: 'Straight after the 5th: walk **path A**, 1× [Tbow] on the way → out of the Zamorak fire → [Obligator] the staff monk from the west, through the Elder' },
+        ]},
+        { title: 'Table 2 or 3 start', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: 'frz', step: 'Stun', do: '2× [Tbow] → run up and stun the Elder → back to the **start** tile: 3× [Tbow]' },
+          { roles: ['horn', 'dps'], step: 'Start', do: '6× [Tbow] the Elder from the **start** tile' },
+        ]},
+        { title: 'Pull', sizes: '3s', mode: 'efficient', blocks: [
+          { roles: ['horn', 'dps'], step: 'Pull', do: 'Every start, straight after those 6 attacks: all to the **pull** tile together → [Tbow] the Elder on his way' },
+          { roles: 'frz', step: 'Pull', do: 'Every start, straight after your last [Tbow] on the **start** tile: to the **pull** tile with {horn} and {dps} → [Tbow] the Elder on his way' },
+          { step: 'Watch', do: 'Stay on it until the staff monk leaves his table → straight away To 1, To 2 or To 3', notes: ['From Table 3 he turns diagonal before Table 2: he goes to 1 · otherwise to 2.'] },
+          { step: 'To 1', do: '**pull 1** tile → 1× [Tbow] as you get there → 1 step towards the Elder → [Tbow] → [Obligator] once they line up' },
+          { step: 'To 2', do: 'They are lined up: [Obligator] the Elder through the staff monk' },
+          { step: 'To 3', do: '**pull 3** tile → [Tbow] the Elder on his way → [Obligator] once they line up' },
+        ]},
+        { title: 'Table 1 start', sizes: '2s', mode: 'efficient', blocks: [
+          { roles: 'frz', step: 'Stun', do: '2× [Obligator] → stun the Elder from melee range', notes: ['Start the [Obligator] hits once his 1st projectile is out.'] },
+          { roles: 'dps', step: 'Start', do: '1× [Tbow] → 5× [Obligator] the Elder through the staff monk' },
+          { roles: 'frz', step: 'Lure', do: '2× [Obligator] → **start** tile: 1× [Tbow] → 1 tile south on the same tick as {dps}, out of the Zamorak fire → [Tbow] the Elder on his way' },
+          { roles: 'dps', step: 'Lure', do: 'Straight after the 5th, on the same tick as {frz}: 1 tile south of the **start** tile, out of the Zamorak fire → [Tbow] the Elder on his way' },
           { step: 'To 2', do: 'They are lined up: [Obligator] the Elder through the staff monk' },
           { step: 'To 3', do: '**pull 3** tile, on the south side → [Tbow] the Elder on his way → [Obligator] once they line up' },
         ]},
-        { title: 'Table 2 start', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
+        { title: 'Table 2 start', sizes: '2s', mode: 'efficient', blocks: [
           { roles: 'frz', step: 'Stun', do: '2× [Tbow] → run up and stun the Elder → **mage** tile: [Tbow]' },
-          { roles: ['horn', 'dps'], step: 'Start', do: '[Tbow] the Elder from the **start** tile' },
+          { roles: 'dps', step: 'Start', do: '[Tbow] the Elder from the **start** tile' },
           { step: 'Zamorak', do: 'Out of the fire and into melee range of the Elder' },
           { step: 'To 1', do: 'They are lined up: [Obligator] the Elder through the staff monk' },
           { step: 'To 3', do: 'Run to the **pull 3** tile, clicking your way around the cauldron → [Tbow] as you go → [Obligator] once they line up' },
         ]},
-        { title: 'Table 3 start', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
+        { title: 'Table 3 start', sizes: '2s', mode: 'efficient', blocks: [
           { roles: 'frz', step: 'Stun', do: '2× [Tbow] → stun the Elder from melee range → **path B** tile: 3× [Tbow]' },
-          { roles: ['horn', 'dps'], step: 'Start', do: '6× [Tbow] → **path B** tile' },
+          { roles: 'dps', step: 'Start', do: '6× [Tbow] → **path B** tile' },
           { step: 'Lure', do: '1-tile gap between you and the Elder: walk **path B** → 1× [Tbow] on the 2nd **stay 1** tile → 1× [Tbow] from an **end** tile' },
           { step: 'Watch', do: 'Staff monk turns diagonal before Table 2: he goes to 1 · otherwise to 2' },
           { step: 'To 2', do: '1× [Tbow] → [Obligator] the Elder through the staff monk' },
@@ -672,8 +711,10 @@ registerRaid({
             'Before set 2: Spellbook Swap → [Death Charge] again.' ] },
           { sizes: '2s', step: 'Tank', do: "Pray melee for the imps · flick to the Elder's attacks", notes: ['Set 4 stays up: keep doing it until the room ends.'] },
           { sizes: '2s', step: 'End', do: 'Split up to finish the three: [Obligator] if two are lined up, otherwise [Tbow]' },
-          { sizes: '3s', roles: 'dps', step: 'Sets 1–3', do: "All imps out → [Dinh's], on the Elder or the staff monk if one is in reach", notes: [
-            'On **path A** or **path B**, finish the path first.',
+          { sizes: '3s', roles: ['horn', 'frz'], step: 'Sets 1–3', do: "All imps out → within 3 tiles of as many of them as you can, until the [Dinh's] has killed them", notes: [
+            'On the **pull** tile, finish the lure first.' ] },
+          { sizes: '3s', roles: 'dps', step: 'Sets 1–3', do: "All imps out, everyone within 3 tiles of as many of them as possible → [Dinh's], on the Elder or the staff monk if one is in reach", notes: [
+            'On the **pull** tile, finish the lure first.',
             'Before set 2: Spellbook Swap → [Death Charge] again.' ] },
           { roles: 'horn', step: 'Tank', do: 'You take the imps: pray melee', notes: ['Set 4 stays up: keep melee on until the room ends, also against the Elder.'] },
           { sizes: '3s', roles: ['frz', 'dps'], step: 'Tank', do: '{horn} takes them. If any come for you, pray melee' },
@@ -745,7 +786,7 @@ registerRaid({
         { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Melee', do: 'He reaches the corner and drops melee prayer: melee gear → 5× [Obligator]', notes: ['Step on every crack.'] },
           { roles: 'horn', tip: 'Your Ralos opening costs you the 5th hit, unless he is already under 67%.' },
-          { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Slam', do: 'Take it on Venge if that puts him under 67%' },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Slam', do: 'Take it on Venge' },
         ]},
         { title: 'Middle — 67% and 25%', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
           { step: 'Melee', do: '8× [Obligator], stepping on every crack' },
@@ -846,11 +887,10 @@ registerRaid({
       tiles: [{ label: 'Ocellus tiles', url: 'https://pastebin.com/tsDVMD3w' }],
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
-          { roles: 'horn', spec: '1st hit: [Kisten], or a normal hit with the maul if you have no spec', more: {
-              'Later': '[Kisten] at 90+ spec, before an untether, or in Q3 to skip the sawblade',
-              'Otherwise': 'bank 90+ spec for P4' } },
-          { roles: ['frz', 'dps'], spec: '[Elder Maul Spec] on the 1st hit → [Kisten] at 90+ spec, before an untether, or in Q3 to skip the sawblade', more: {
-              'Otherwise': 'go into P4 with 90+ spec' } },
+          { roles: 'horn', spec: '1st hit: [Kisten], or a normal hit with the maul if you have no spec → [ZCB Spec] as your 2nd shot leaving a quadrant, every time you have 75+', more: {
+              '100 spec': '[Kisten] before an untether, or in Q3 to skip the sawblade' } },
+          { roles: ['frz', 'dps'], spec: '[Elder Maul Spec] on the 1st hit → [ZCB Spec] as your 2nd shot leaving a quadrant, every time you have 75+', more: {
+              '100 spec': '[Kisten] before an untether, or in Q3 to skip the sawblade' } },
         ]},
         { title: 'Spec', sizes: '2s', mode: 'efficient', box: true, blocks: [
           { roles: 'dps', spec: '[Elder Maul Spec] on the 1st hit → Surge if it is back → [Kisten] or [ZCB Spec] before the end of Q2' },
@@ -869,14 +909,22 @@ registerRaid({
             'Drop void pools on the edge of the quadrant.' ] },
           { roles: ['horn', 'dps', 'frz@dagonhai'], tip: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall].' },
           { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank' },
-          { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
+          { sizes: '3s', step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change · at 75+ spec the 2nd is a [ZCB Spec]', notes: [
+            '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
+            'Wait for him to move before the 2nd shot.',
+            'If the 2nd is a [Tbow], put it on accurate for +3 max hit, then back to rapid.' ] },
+          { sizes: '2s', step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change', notes: [
             '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
             'Wait for him to move before the 2nd shot.',
             'Put the 2nd on accurate for +3 max hit, then back to rapid.' ] },
         ]},
         { title: 'Venge', sizes: ['2s', '3s'], mode: 'efficient', roles: ['horn', 'dps', 'frz@dagonhai'], blocks: [
-          { step: 'Prio', do: 'Insolence › sawblade › sweep › auto' },
-          'Cast it once the special starts.',
+          { sizes: '2s', step: 'Prio', do: 'Insolence › sawblade › sweep › auto' },
+          { sizes: '3s', roles: 'horn', step: 'Q1', do: 'You tank: take an auto on it with prayer off (~35)' },
+          { sizes: '3s', roles: ['dps', 'frz@dagonhai'], step: 'Q1', do: 'Take the sawblade on it with prayer off (~25)' },
+          { sizes: '3s', step: 'Q2–3', do: 'Take Insolence on it (40–45)' },
+          { sizes: '2s', tip: 'Cast it once the special starts.' },
+          { sizes: '3s', tip: 'Sawblade and Insolence: cast it once the special starts.' },
           'If a sawblade would phase him, hold your Venge.',
           { step: 'Low HP', do: 'Under 60 with a Venge coming: Blood fury on · Saradomin censer for healing around a Venge' },
           { tip: 'Healthy: melee prayer off to reflect more damage (up to ~25 from behind him).' },
@@ -904,7 +952,7 @@ registerRaid({
         ]},
         { title: 'Team Specs', sizes: '3s', mode: 'casual', box: true, blocks: [
           { spec: '1st hits: 2× [Elder Maul] from {frz} {dps} · [Kisten] from {horn}' },
-          { spec: 'Then [Kisten] at 90+ spec, or keep 90+ for P4' },
+          { spec: 'Then [ZCB Spec] at 75+ as you leave a quadrant, from the 1st stepping stone' },
         ]},
         { title: 'How It Works', sizes: '3s', mode: 'casual', blocks: [
           'Four platforms. At 75%, 50% and 25% HP he destroys the one you are on, and you jump to the next.',
@@ -937,11 +985,11 @@ registerRaid({
       title: ['Ocellus', 'P4'], subtitle: 'Final boss · Phase 4', icon: '④', group: 'Ocellus',
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
-          { spec: '[ZCB Spec] outside the damage reduction → Surge → [Kisten] in melee', more: {
+          { spec: '[ZCB Spec] as your last ranged hit → Surge → [Kisten] in melee', more: {
+              'ZCB used leaving Q3': 'Surge → [Kisten] in melee',
               '100, no Surge': '2× [Kisten]',
               '75–99': '[ZCB Spec]',
-              '50–74': '[Kisten]',
-              'Option': 'ZCB as your 2nd shot leaving Q3: it lands in P4 for full damage' } },
+              '50–74': '[Kisten]' } },
         ]},
         { title: 'Spec', sizes: '2s', mode: 'efficient', box: true, blocks: [
           { spec: '[ZCB Spec] outside the damage reduction → [Kisten] in melee', more: {
@@ -957,8 +1005,12 @@ registerRaid({
           { roles: ['horn', 'dps'], step: 'Pre', do: 'Venge yourself · if you are too low to take it, Venge {frz} instead' },
           { sizes: '2s', roles: 'frz', route: 'dagonhai', step: 'Pre', do: 'Venge yourself · if you are too low to take it, Venge {dps} instead' },
           { sizes: '3s', roles: 'frz', route: 'dagonhai', step: 'Pre', do: 'Venge yourself' },
-          { step: 'Melee', do: '1× [Obligator]' },
-          { step: 'Range', do: 'Ranged gear → 7 hits: [Tbow], with [ZCB Spec] outside the damage reduction', notes: [
+          { sizes: '3s', step: 'Melee', do: '1× [Obligator] the moment he lands' },
+          { sizes: '3s', step: 'Range', do: 'Ranged gear → 1× [Tbow] before your HP is halved → 7 more on the way to your Soul Fragment: [Tbow], the last one a [ZCB Spec] at 75+ (see Spec)', notes: [
+            'The 2-tick walk starts after the 1st of the 7. Your damage is reduced until the last one, which hits in full.',
+            'Thrall after your 1st ranged hit.' ] },
+          { sizes: '2s', step: 'Melee', do: '1× [Obligator]' },
+          { sizes: '2s', step: 'Range', do: 'Ranged gear → 7 hits: [Tbow], with [ZCB Spec] outside the damage reduction', notes: [
             '2 hits, then the 2-tick walk to your Soul Fragment: your damage is reduced during it.',
             'Thrall after your 1st ranged hit.' ] },
           { sizes: '2s', step: 'Melee', do: 'Collect your fragment → melee gear → 1× [Obligator] → [Horn] before the next hit together, if anyone is under 50 spec → [Kisten] from whoever has 50+', notes: [
@@ -975,7 +1027,7 @@ registerRaid({
           'Surge potion during P4 (if available)',
         ]},
         { title: 'Team Specs', sizes: '3s', mode: 'casual', box: true, blocks: [
-          { spec: '[ZCB Spec] outside the damage reduction' },
+          { spec: '[ZCB Spec] as the last ranged hit' },
           { spec: 'Surge → [Kisten] in melee' },
         ]},
         { title: 'How It Works', sizes: '3s', mode: 'casual', blocks: [

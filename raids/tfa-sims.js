@@ -328,8 +328,8 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
         hit: [[5, 'Thrall'], [7, 'Elder Maul', 'smorks'], [13, 'Ralos', 'smorks'], SMORKS, ...DOWN, [own ? [72, 77] : [73, 78], 'Obligator', 'bork']],
       }),
       dps: either({
-        go: [[0, '15,31'], [1, '27,31'], [7, '29,30'], [9, 'fire 1'], ...TO_BOMB_1, ...flinch(STOMPS.slice(0, 3), '33,29', '33,31')],
-        hit: [[8, 'Elder Maul', 'smorks'], [14, 'ZCB Spec', 'smorks'], SMORKS, ...DOWN, [[72, 77], 'Obligator', 'bork']],
+        go: [[0, '15,31'], [1, '27,31'], [7, '29,30'], ...TO_BOMB_1.slice(1), ...flinch(STOMPS.slice(0, 3), '33,29', '33,31')],
+        hit: [[8, 'Elder Maul', 'smorks'], [14, 'Obligator', 'smorks'], SMORKS, [47, 'Kisten', 'bork'], [[51, 56, 61, 67, 72, 77], 'Obligator', 'bork']],
       }),
     },
     pick: { label: 'Who tanks 2nd?', roles: ['frz', 'dps'] },
@@ -403,6 +403,9 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     [[0, 5, 10, 15, 20, 33].map(t => DOWN + t), 'Obligator', 'boss'], [[DOWN + 25, DOWN + 29], 'Kisten', 'boss'],
   ];
 
+  /* DPS in 3s: ZCB spec as he goes down, one Kisten, one 3-tick hit. Same lap */
+  const ZCB_HITS = [[DOWN, 'ZCB Spec', 'boss'], [[5, 10, 15, 20, 29, 32].map(t => DOWN + t), 'Obligator', 'boss'], [DOWN + 25, 'Kisten', 'boss']];
+
   /* Horn and Frz: NE inert until dead, then him, on the way to the next door */
   const pair = plan => ({
     go: [...plan.go, ...LAP, [UP - 1, '39,36'], ...(plan.near || [[DOWN2 + 1, '39,23']]), [DEAD - 1, '44,19']],
@@ -433,7 +436,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
       dps: {
         go: [[0, '21,31'], [25, '23,31'], [33, '26,31'], ...LAP, [UP - 1, '36,28'], [DOWN2 + 1, '37,23'], [DEAD - 1, '44,19']],
         hit: [[3, 'Thrall'], [every(6, 14, 2), 'Asc. crossbows', 'sw'], [every(16, 24, 2), 'Asc. crossbows', 'nw'], [every(26, 34, 2), 'Asc. crossbows', 'boss'],
-          ...LAP_HITS, [every(UP + 3, DEAD - 2, 5), 'Tbow', 'boss']],
+          ...ZCB_HITS, [every(UP + 3, DEAD - 2, 5), 'Tbow', 'boss']],
       },
     },
     steps: [
@@ -442,7 +445,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     ],
     events: [
       [5, 7, 'He wakes up'], [13, 13, 'His first hit'], [27, 28, 'SW inert is dead'], [29, 31, 'NW inert is dead'],
-      [DOWN, DOWN + 3, 'He is down'], [UP, UP + 3, 'He gets up'], [LASER, LASER + 1, 'The laser hits {dps}'], [UP + 19 + 2, UP + 23, 'NE and SE inerts are dead'],
+      [DOWN, DOWN + 3, 'He is down'], [DOWN + 4, DOWN + 7, 'Surge potion: {dps}'], [UP, UP + 3, 'He gets up'], [LASER, LASER + 1, 'The laser hits {dps}'], [UP + 19 + 2, UP + 23, 'NE and SE inerts are dead'],
       [DOWN2, DOWN2 + 3, 'He is down again'], [DEAD, DEAD + 3, 'He is dead'],
     ],
     beams: [[LASER, LASER + 1, 'boss', 'se']],
@@ -487,11 +490,16 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
 /* ── Dagon'hai, 2s and 3s Efficient ───────────────────────────────────────────────
    Six versions: the table the staff monk starts at, and the one he goes to.
    His routes are from logged rooms. The Elder walks as the rules read from
-   those rooms say, the players follow the guide's steps. No imps, no tomes. The monks
-   move the same in 2s and 3s. */
+   those rooms say, the players follow the guide's steps. No imps, no tomes. The staff monk
+   moves the same in 2s and 3s. 3s has one pull tile for every start, 2s a path per start. */
 (() => {
   const END = 70;
   const TABLE = { 1: '33,38', 2: '38,36', 3: '41,31' };   // where the staff monk stands
+  const STAFF_TO = {   // his way from one table to the next
+    '1-2': '43:34,37 44:35,36 45:36,36 46:37,36 47:38,36', '1-3': '43:34,37 44:35,36 45:36,35 46:37,34 47:38,33 48:39,32 49:40,31 50:41,31',
+    '2-1': '44:37,37 45:36,38 46:35,38 47:34,38 48:33,38', '2-3': '44:39,35 45:40,34 46:41,33 47:41,32 48:41,31',
+    '3-2': '44:40,32 45:39,33 46:38,34 47:38,35 48:38,36', '3-1': '44:40,32 45:39,33 46:38,34 47:37,35 48:36,36 49:35,37 50:34,38 51:33,38',
+  };
   const IN = '1:27,33 2:28,34 3:29,35 4:30,36 5:31,36 6:32,36 7:33,36 ';
   const STAFF = { 1: IN + '8:33,37 9:33,38', 2: IN + '8:34,36 9:35,36 10:36,36 11:37,36 12:38,36',
     3: IN + '8:34,35 9:35,34 10:36,33 11:37,32 12:38,31 13:39,31 14:40,31 15:41,31' };
@@ -521,12 +529,22 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
       steps: [[12, 'Table 3 start', 'Start', TWO, 'Table 3'], [12, 'Table 3 start', 'Stun', 'frz'], [39, 'Table 3 start', 'Lure'], [44, 'Table 3 start', 'Watch']] },
   });
 
-  const TRIO = { roles: ['horn', 'frz', 'dps'], open: OPEN, start: start(['horn', 'dps']), surge: [[3, 7, 'Surge potion: {horn}']] };
+  /* 3s: everyone back on the start tile, then all to the pull tile, 1 south of it. The Mage has a shot due on 39 and follows a tick later */
+  const PAIR = ['horn', 'dps'], PULLED = [[39, 'Pull', 'Pull'], [42, 'Pull', 'Watch']];
+  const OFF_TABLE = n => ({ frz: { go: [[21, '35,35'], [25, 'start'], [40, 'pull']], hit: [bow([14, 19, 29, 34, 39, 44])] },
+    two: { go: [[39, 'pull']], hit: [bow(every(18, 43, 5))] },
+    steps: [[12, 'Table 2 or 3 start', 'Start', PAIR, `Table ${n}`], [12, 'Table 2 or 3 start', 'Stun', 'frz'], ...PULLED] });
+  const TRIO = { roles: ['horn', 'frz', 'dps'], open: OPEN, surge: [[3, 7, 'Surge potion: {horn}']], section: () => 'Pull', start: {
+    1: { frz: { go: [[11, '34,35'], [35, 'start'], [40, 'pull']], hit: [both([14, 19, 29, 34]), bow([39, 44])] },
+      two: { go: [[14, '34,35'], [39, 'pull']], hit: [both(every(18, 38, 5)), bow(43)] },
+      steps: [[12, 'Table 1 start', 'Start', PAIR, 'Table 1'], [11, 'Table 1 start', 'Stun', 'frz'], ...PULLED] },
+    2: OFF_TABLE(2), 3: OFF_TABLE(3),
+  } };
 
   /* 2s: the Mage's Ralos go the other way round and Mage stuns with the tome on. From Table 1 both
      step 1 tile south of the start tile on the same tick: the Elder follows whoever is closest */
   const DUO = {
-    roles: ['frz', 'dps'], start: start(['dps']), surge: [],
+    roles: ['frz', 'dps'], start: start(['dps']), surge: [], section: from => `Table ${from} start`,
     open: {
       frz: { go: OPEN.frz.go, hit: [[1, 'Thrall'], [2, 'Ralos', 'elder'], [8, 'Ralos', 'staff'], [24, 'Elemental spell', 'elder']] },
       dps: { go: OPEN.dps.go, hit: [[1, 'Thrall'], bow([3, 8, 13])] },
@@ -536,7 +554,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   DUO.start[1].two.go = [[14, '34,35'], [39, '37,32']];
 
   /* go and hit = everyone but the Mage, who does the same a tick later, unless there is a go of its own */
-  const version = team => (from, to, { staff, elder, there, line, go, mageGo, hit, steps }) => {
+  const version = team => (from, to, { elder, there, line, go, mageGo, hit, steps }) => {
     const s = team.start[from], later = ([ticks, ...what]) => [[].concat(ticks).map(t => t + 1).filter(t => t <= END), ...what];
     const plan = r => { const o = r === 'frz' ? s.frz : s.two;
       return { go: [...team.open[r].go, ...o.go, ...(r === 'frz' && mageGo || go)], hit: [...team.open[r].hit, ...o.hit, ...(r === 'frz' ? hit.map(later) : hit)] }; };
@@ -545,9 +563,9 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
       roles: Object.fromEntries(team.roles.map(r => [r, plan(r)])),
       npcs: {
         elder: { name: 'Elder', label: 'Elder', size: 2, path: ELDER + elder },
-        staff: { name: 'staff monk', label: 'Staff', size: 2, path: `0:26,32 ${STAFF[from]} ${staff}` },
+        staff: { name: 'staff monk', label: 'Staff', size: 2, path: `0:26,32 ${STAFF[from]} ${STAFF_TO[`${from}-${to}`]}` },
       },
-      steps: [[0, 'Entry', 'Pre'], [1, 'Entry', 'Start'], [9, 'Entry', 'Table'], ...s.steps, ...steps.map(([t, label]) => [t, `Table ${from} start`, label])].sort((a, b) => a[0] - b[0]),
+      steps: [[0, 'Entry', 'Pre'], [1, 'Entry', 'Start'], [9, 'Entry', 'Table'], ...s.steps, ...steps.map(([t, label]) => [t, team.section(from), label])].sort((a, b) => a[0] - b[0]),
       events: [
         ...team.surge, [9, 16, `The staff monk goes to Table ${from}`], [24, 25, '{frz} stuns the Elder'], [26, 37, 'The Elder is stunned'],
         [43, there - 1, 'The staff monk leaves'], ...(line > there ? [[there, line - 1, `The staff monk goes to Table ${to}`]] : []), [line, line + 7, 'Lined up'],
@@ -556,27 +574,47 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   };
   const LURED = '40:34,35 41:35,34 42:36,34 43:37,34', NORTHWARD = '39:34,35 40:35,34 41:36,34 42:37,34 43:38,34 47:37,35 48:36,36';
 
-  for (const [sizes, team] of [['3s', TRIO], ['2s', DUO]]) registerSim('dagonhai', {
-    sizes, mode: 'efficient', end: END,
+  /* 3s: from the pull tile he walks the same way after every start, so only the next table counts */
+  const to1 = { go: [[45, 'pull 1'], [52, '32,36'], [56, '34,35']], hit: [bow([48, 53]), both([58, 63, 68])], steps: [[45, 'To 1']], line: 53, elder: LURED + ' 48:36,35 52:35,36 53:34,36' };
+  const to2 = { go: [[45, '38,33']], hit: [both(every(48, 68, 5))], steps: [[45, 'To 2']], elder: LURED };
+  const to3 = { go: [[45, 'pull 3'], [54, '38,31']], hit: [bow([48, 53]), both([58, 63, 68])], steps: [[45, 'To 3']], line: 53, elder: LURED + ' 48:38,33 52:39,32 53:39,31' };
+
+  const ROOM = {
+    mode: 'efficient', end: END,
     area: [24.7, 26.7, 42.3, 40.3],
     floor: [[27, 27, 42, 27], [25, 28, 42, 29], [26, 30, 41, 30], [24, 31, 41, 32], [24, 33, 42, 35], [27, 36, 39, 36], [28, 37, 38, 38], [29, 39, 31, 39], [36, 39, 38, 39], [30, 40, 31, 40], [36, 40, 37, 40]],
-    tiles: { start: '37,33', 'path A': '36,33', 'path B': '38,35', 'stay 1': '38,38', end: '37,39', mage: '36,34', 'pull 1': '31,37', 'pull 3': '41,28' },
     spots: { 1: '33.5,38.5', 2: '38.5,36.5', 3: '41.5,31.5' },
     areas: [[0, END, 'place', Object.values(TABLE).map(at => { const [x, y] = at.split(',').map(Number); return [x, y, x + 1, y + 1].join(); }).join(' ')]],
     pick: { label: 'Tables' },
+  };
+  registerSim('dagonhai', {
+    ...ROOM, sizes: '3s',
+    tiles: { start: '37,33', pull: '37,32', 'pull 1': '31,37', 'pull 3': '40,28' },
     versions: {
-      '1-2': version(team)(1, 2, { staff: '43:34,37 44:35,36 45:36,36 46:37,36 47:38,36', elder: LURED, there: 47, line: 47,
+      '1-2': version(TRIO)(1, 2, { ...to2, there: 47, line: 47 }),
+      '1-3': version(TRIO)(1, 3, { ...to3, there: 50 }),
+      '2-1': version(TRIO)(2, 1, { ...to1, there: 48 }),
+      '2-3': version(TRIO)(2, 3, { ...to3, there: 48 }),
+      '3-2': version(TRIO)(3, 2, { ...to2, there: 48, line: 48 }),
+      '3-1': version(TRIO)(3, 1, { ...to1, there: 51 }),
+    },
+  });
+  registerSim('dagonhai', {
+    ...ROOM, sizes: '2s',
+    tiles: { start: '37,33', 'path A': '36,33', 'path B': '38,35', 'stay 1': '38,38', end: '37,39', mage: '36,34', 'pull 1': '31,37', 'pull 3': '41,28' },
+    versions: {
+      '1-2': version(DUO)(1, 2, { elder: LURED, there: 47, line: 47,
         go: [[45, '38,33']], hit: [both(every(48, 68, 5))], steps: [[47, 'To 2']] }),
-      '1-3': version(team)(1, 3, { staff: '43:34,37 44:35,36 45:36,35 46:37,34 47:38,33 48:39,32 49:40,31 50:41,31', elder: LURED + ' 53:38,33 57:39,32 58:39,31', there: 50, line: 58,
+      '1-3': version(DUO)(1, 3, { elder: LURED + ' 53:38,33 57:39,32 58:39,31', there: 50, line: 58,
         go: [[45, '36,34'], [49, 'pull 3'], [59, '38,31']], mageGo: [[45, '36,34'], [50, 'pull 3'], [60, '38,31']],
         hit: [[48, 'Obligator', 'elder'], bow([53, 58]), both([63, 68])], steps: [[49, 'To 3']] }),
-      '2-1': version(team)(2, 1, { staff: '44:37,37 45:36,38 46:35,38 47:34,38 48:33,38', elder: '', there: 48, line: 48,
+      '2-1': version(DUO)(2, 1, { elder: '', there: 48, line: 48,
         go: [], hit: [both(every(48, 68, 5))], steps: [[44, 'To 1']] }),
-      '2-3': version(team)(2, 3, { staff: '44:39,35 45:40,34 46:41,33 47:41,32 48:41,31', elder: '47:34,35 48:35,34 52:36,34 53:37,33 57:38,32 58:39,31', there: 48, line: 58,
+      '2-3': version(DUO)(2, 3, { elder: '47:34,35 48:35,34 52:36,34 53:37,33 57:38,32 58:39,31', there: 48, line: 58,
         go: [[45, 'pull 3'], [59, '38,31']], mageGo: [[45, 'pull 3'], [60, '38,31']], hit: [bow([48, 53, 58]), both([63, 68])], steps: [[44, 'To 3']] }),
-      '3-2': version(team)(3, 2, { staff: '44:40,32 45:39,33 46:38,34 47:38,35 48:38,36', elder: NORTHWARD, there: 48, line: 48,
+      '3-2': version(DUO)(3, 2, { elder: NORTHWARD, there: 48, line: 48,
         go: [[49, '35,36']], mageGo: [[50, '35,36']], hit: [bow(48), both(every(53, 68, 5))], steps: [[48, 'To 2']] }),
-      '3-1': version(team)(3, 1, { staff: '44:40,32 45:39,33 46:38,34 47:37,35 48:36,36 49:35,37 50:34,38 51:33,38', elder: NORTHWARD + ' 52:35,35 53:34,36', there: 51, line: 53,
+      '3-1': version(DUO)(3, 1, { elder: NORTHWARD + ' 52:35,35 53:34,36', there: 51, line: 53,
         go: [[48, 'pull 1'], [52, '32,36'], [56, '34,35']], hit: [bow([48, 53]), both(every(58, 68, 5))], steps: [[48, 'To 1']] }),
     },
   });
@@ -600,15 +638,15 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   const SLAMS = [[34, '34,44'], ...ALL.map(([t]) => [t + 3, '28,38'])];   // two tiles around him
   const shown = (key, list, size) => Object.fromEntries(list.map(([t, at]) => [key + t, { name: key, label: '', size, look: key, path: `${t - 2}:${at} ${t}:x` }]));
 
-  /* Both cracks of a side, out of the slam and back in. venge = the slams taken on Venge */
+  /* Both cracks of a side, out of the slam and back in. venge = the slams taken on Venge, 34 = the corner */
   const around = (side, venge) => side.flatMap(([t, a, b, out]) => [[t - 3, a], [t, b], ...(venge.includes(t + 3) ? [] : [[t + 2, out], [t + 3, b]])]);
   const plan = (p, venge) => ({
-    go: [...p.go, ...CORNER.map(([t, at]) => [t - 1, at]), [33, '36,43'], [34, '36,45'], ...p.toMid, ...around(MIDDLE[0], venge), ...p.follow, [MID2, '29,42'], ...around(MIDDLE[1], venge), ...p.end],
+    go: [...p.go, ...CORNER.map(([t, at]) => [t - 1, at]), ...(venge.includes(34) ? [] : [[33, '36,43'], [34, '36,45']]), ...p.toMid, ...around(MIDDLE[0], venge), ...p.follow, [MID2, '29,42'], ...around(MIDDLE[1], venge), ...p.end],
     hit: [[0, 'Thrall'], ...p.hit, [DEAD + 7, 'Thrall']],
   });
 
   /* Horn and DPS: a slam on Venge keeps them a tick ahead of Frz */
-  const VENGE = [MID + 27, MID2 + 27];
+  const VENGE = [MID + 27, MID2 + 27], VENGE_3 = [34, ...VENGE];   // 3s: the corner slam too
   const vengers = [
     [every(41, 76, 5), 'Obligator', 'boss'], [[81, 90, 95], 'Tbow', 'boss'], [[86, 88], 'Asc. crossbows', 'boss'], [every(100, 125, 5), 'Obligator', 'boss'],
   ];
@@ -636,17 +674,17 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     go: [[0, '29,41'], [3, '31,45'], [7, '33,47'], [12, '35,47']], toMid: [[37, '30,43']],
     hit: [[[1, 6], 'ZCB Spec', 'boss'], [11, 'Tbow', 'boss'], [every(15, 35, 5), 'Obligator', 'boss']],
   };
-  const venger = open => plan({ follow: [[84, '27,42']], end: [[DEAD + 1, '36,37']], ...open, hit: [...open.hit, ...vengers] }, VENGE);
+  const venger = (open, venge = VENGE) => plan({ follow: [[84, '27,42']], end: [[DEAD + 1, '36,37']], ...open, hit: [...open.hit, ...vengers] }, venge);
   const dodger = open => plan({ ...open, follow: [[84, '26,43']], end: [[DEAD + 1, '35,36']], hit: [...open.hit, ...dodges] }, []);
   const steps = who => [
     [0, 'Entry', 'Start'], [13, 'Corner', 'Melee', null, 'Corner'], [32, 'Corner', 'Slam', who, 'Slam 1'],
     [MID, 'Middle — 67% and 25%', 'Melee', null, '67%'], [MID + 24, 'Middle — 67% and 25%', 'Slam', who, 'Slam 2'], [MID + 38, 'Middle — 67% and 25%', 'After'],
     [MID2, 'Middle — 67% and 25%', 'Melee', null, '25%'], [MID2 + 24, 'Middle — 67% and 25%', 'Slam', who, 'Slam 3'], [DEAD, 'Middle — 67% and 25%', 'End'],
   ];
-  const events = (venge, surge) => [
+  const events = (venge, surge, on = VENGE) => [
     [2, 5, 'Ancient censer'], [8, 10, 'Armadylean censer'], ...surge, [13, 15, 'He drops melee prayer'],
     [35, 39, 'He is under 67%'], [MID + 38, MID + 39, 'Green special'], [95, 98, 'He is under 25%'],
-    ...SLAMS.map(([t]) => [t - 2, t - 1, VENGE.includes(t) ? `Venge: ${venge}` : 'Slam']),
+    ...SLAMS.map(([t]) => [t - 2, t - 1, on.includes(t) ? `Venge: ${venge}` : 'Slam']),
     [DEAD, DEAD + 3, 'His shield is gone'], [DEAD + 4, DEAD + 10, 'Bandosian censer: NW'],
   ];
 
@@ -654,14 +692,14 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   for (const [i, venge] of [['horn', 'dps'], ['horn', 'frz', 'dps']].entries()) registerSim('p1', {
     ...ROOM, sizes: '3s', route: TFA_GUNS[i][0],
     roles: {
-      horn: venger(RALOS),
-      frz: TFA_GUNS[i][1](venge.includes('frz') ? venger({ ...ZCB, follow: [[84, '26,43']], end: [[DEAD + 1, '35,36']] }) : dodger(ZCB)),
+      horn: venger(RALOS, VENGE_3),
+      frz: TFA_GUNS[i][1](venge.includes('frz') ? venger({ ...ZCB, follow: [[84, '26,43']], end: [[DEAD + 1, '35,36']] }, VENGE_3) : dodger(ZCB)),
       dps: plan({
         go: [[0, '36,36'], [2, '35,40'], [7, '37,44'], [13, '37,45']], toMid: [[37, '32,43']], follow: [[83, '28,41']], end: [[DEAD + 1, '37,36']],
         hit: [[[1, 6], 'ZCB Spec', 'boss'], [11, 'Tbow', 'boss'], [every(15, 35, 5), 'Obligator', 'boss'], ...vengers],
-      }, VENGE),
+      }, VENGE_3),
     },
-    steps: steps(venge), events: events(vengeOf(venge), [[11, 12, 'Surge potion: {frz} {dps}']]),
+    steps: steps(venge), events: events(vengeOf(venge), [[11, 12, 'Surge potion: {frz} {dps}']], VENGE_3),
   });
   registerSim('p1', { ...ROOM, sizes: '2s', route: 'xarth', roles: { frz: TFA_BLOWPIPE(dodger(RALOS)), dps: venger(ZCB) }, steps: steps('dps'), events: events('{dps}', []) });
   registerSim('p1', { ...ROOM, sizes: '2s', route: 'dagonhai', roles: { frz: TFA_BLOWPIPE(venger(RALOS)), dps: venger(ZCB) }, steps: steps(['frz', 'dps']), events: events('{frz} {dps}', [[11, 12, 'Surge potion: {frz}']]) });
@@ -796,8 +834,10 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   const SHOTS = [12, 57];
 
   /* What differs per size: who tanks each quadrant, who casts Venge */
-  const TRIO = { roles: ['horn', 'frz', 'dps'], tanks: ['horn', 'frz', 'dps'], by: 'by', venge: ['horn', 'dps'] };
-  const DUO = { roles: ['frz', 'dps'], tanks: ['frz', 'dps', 'frz'], by: 'by2', venge: ['dps'], guns: { frz: TFA_BLOWPIPE } };
+  /* 3s: in Q1 the tank takes an auto on Venge, the others the sawblade, in Q2 and Q3 everyone Insolence. No second one is ready
+     for the sawblade there. exit = the last shot out of Q3: 75 spec by then in about 4 of 10 rooms, after Q2 in 1 of 4 */
+  const TRIO = { roles: ['horn', 'frz', 'dps'], tanks: ['horn', 'frz', 'dps'], by: 'by', venge: ['horn', 'dps'], insolence: true, exit: 'ZCB Spec' };
+  const DUO = { roles: ['frz', 'dps'], tanks: ['frz', 'dps', 'frz'], by: 'by2', venge: ['dps'], exit: 'Tbow', guns: { frz: TFA_BLOWPIPE } };
   const TRIO_LUNAR = { ...TRIO, venge: TRIO.roles };
   const DUO_LUNAR = { ...DUO, venge: ['frz', 'dps'], voids: { ...VOIDS, blue: TOME } };
 
@@ -815,7 +855,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
         hit.push(...v.hits.map(([t, item]) => [s + shot + t, item, `q${q + 1}void${i + 1}`]));
       });
       if (q) hit.push([s + 8, 'Thrall'], [s + 10, 'Death Charge']);
-      hit.push([melee, 'Obligator', 'boss'], [[e - 13, e - 8], 'Tbow', 'boss']);
+      hit.push([melee, 'Obligator', 'boss'], [e - 13, 'Tbow', 'boss'], [e - 8, q === 2 ? team.exit : 'Tbow', 'boss']);
       if (team.by === 'by2' && role === 'dps' && q === 1) hit.push([last, 'Kisten', 'boss']);   // the spec has to be used before the end of Q2
     });
     return { go, hit };
@@ -823,7 +863,8 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
 
   const version = (team, label, ...colours) => {
     const others = team.roles.filter(r => !team.venge.includes(r));   // no Venge step. An empty list would mean everyone
-    const TANKS = team.tanks, VENGE = `Venge: ${team.venge.map(r => `{${r}}`).join(' ')}`;
+    const TANKS = team.tanks, named = list => `Venge: ${list.map(r => `{${r}}`).join(' ')}`, VENGE = named(team.venge);
+    const SAW = named(team.insolence ? team.venge.filter(r => r !== TANKS[0]) : team.venge);
     const each = f => colours.flatMap((c, i) => f((team.voids || VOIDS)[c], LAND[i + 1], i + 1, c));
     return {
       label,
@@ -834,10 +875,11 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
       },
       roles: Object.fromEntries(team.roles.map(role => [role, (team.guns?.[role] || TFA_CROSSBOWS)(plan(team, role, colours))])),
       steps: [
-        [0, 'Quadrants', 'Tank', null, 'Q1'], [LAND[0], 'Quadrants', 'Start'], [LAND[0] + 22, 'Venge', 'Prio', team.venge, 'Venge'], [LAND[1] - 17, 'Quadrants', 'Rotate', null, 'To Q2'],
+        [0, 'Quadrants', 'Tank', null, 'Q1'], [LAND[0], 'Quadrants', 'Start'], [LAND[0] + 22, 'Venge', team.insolence ? 'Q1' : 'Prio', team.venge, 'Venge'], [LAND[1] - 17, 'Quadrants', 'Rotate', null, 'To Q2'],
         ...each((v, s, q) => [
-          [s - 2, 'Quadrants', 'Tank', null, `Q${q + 1}`], [s + 6, 'Voids', v.step, v[team.by][q], v.step + ' 1'], [s + 22, 'Quadrants', 'Insolence'], [s + 41], [s + 51, 'Voids', v.step, v[team.by][q], v.step + ' 2'],
-          [s + 62, 'Venge', 'Prio', team.venge, 'Venge'], ...(others.length ? [[s + 62, null, null, others]] : []), [LAND[q + 1] - 17, 'Quadrants', 'Rotate', null, q === 2 ? 'To P4' : 'To Q3'],
+          [s - 2, 'Quadrants', 'Tank', null, `Q${q + 1}`], [s + 6, 'Voids', v.step, v[team.by][q], v.step + ' 1'], ...(team.insolence ? [[s + 22, 'Venge', 'Q2–3', team.venge, 'Venge'], [s + 26, 'Quadrants', 'Insolence', team.venge]] : []),
+          ...(!team.insolence ? [[s + 22, 'Quadrants', 'Insolence']] : others.length ? [[s + 22, 'Quadrants', 'Insolence', others]] : []), [s + 41], [s + 51, 'Voids', v.step, v[team.by][q], v.step + ' 2'],
+          ...(team.insolence ? [[s + 62]] : [[s + 62, 'Venge', 'Prio', team.venge, 'Venge'], ...(others.length ? [[s + 62, null, null, others]] : [])]), [LAND[q + 1] - 17, 'Quadrants', 'Rotate', null, q === 2 ? 'To P4' : 'To Q3'],
         ]),
       ],
       events: [
@@ -845,7 +887,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
           [s - 2, s + 2, `Q${q + 1}: {${TANKS[q]}} tanks`], [s + 3, s + 5, 'Drop your void pools'], [s + 9, s + 10, 'Sweep'], [s + 19, s + 20, 'Sweep'],
           [LAND[q + 1] - 17, LAND[q + 1] - 13, `He is under ${75 - 25 * q}%`], [LAND[q + 1] - 7, LAND[q + 1] - 3, q < 2 ? 'To the next quadrant' : 'P4 is next'],
         ]),
-        ...[[22, 23, 'Sawblade'], [24, 25, VENGE], [26, 28, 'Prayer off'], [29, 30, 'Pray melee']].map(([a, b, text]) => [LAND[0] + a, LAND[0] + b, text]),
+        ...[[22, 23, 'Sawblade'], [24, 25, SAW], [26, 28, 'Prayer off'], [29, 30, 'Pray melee']].map(([a, b, text]) => [LAND[0] + a, LAND[0] + b, text]),
         ...each((v, s, q) => [
           ...[[6, 8], [11, 15], [51, 58]].map(([a, b]) => [a, b, `${v.step} void: {${v[team.by][q]}}`]),
           [22, 23, 'Insolence'], [24, 26, VENGE], [27, 28, 'Insolence 1 of 3'], [32, 33, 'Insolence 2 of 3'], [37, 38, 'Insolence 3 of 3'],
@@ -922,7 +964,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     ],
     roles: Object.fromEntries(TRIO.map(r => [r, {
       go: moves(r),
-      hit: [[3, 'Obligator', 'boss'], [8, 'ZCB Spec', 'boss'], [9, 'Thrall'], [every(14, 24, 2), 'Tbow', 'boss'],
+      hit: [[2, 'Obligator', 'boss'], [[7, 12, ...every(14, 24, 2)], 'Tbow', 'boss'], [9, 'Thrall'],   // the ZCB spec went out of Q3
         [29, 'Kisten', 'boss'], [[33, 38, 43, ...every(45, 55, 2), 60], 'Obligator', 'boss'], [[65, 70], 'Tbow', 'boss']],
     }])),
     steps: [
