@@ -297,8 +297,9 @@
   };
   const FIRE1 = '27,28 28,28 28,29 28,30 29,29 29,30 27,27 26,27 25,26 25,25 24,26 24,25', FIRE2 = '33,32 34,32 34,33 34,34 35,34 35,35 36,34 36,35 33,31';
 
-  registerSim('bork', {
-    ...ROOM, sizes: '3s', end: 150,
+  /* On the Dagon'hai route the Mage takes the 4th stomp on Venge too, like Horn and DPS */
+  for (const [route, own] of [['xarth', false], ['dagonhai', true]]) registerSim('bork', {
+    ...ROOM, sizes: '3s', route, end: 150,
     npcs: {
       ...fires(26, 50, FIRE1), ...fires(101, 125, FIRE2),
       bomb1: bomb('32,28', 42, 46), bomb2: bomb('30,34', 113, 117),
@@ -316,8 +317,8 @@
         ],
       },
       frz: either({
-        go: [[0, '19,31'], [1, '27,31'], [5, '29,30'], [8, 'fire 1'], ...TO_BOMB_1, ...flinch(STOMPS, '33,29', '33,31')],
-        hit: [[5, 'Thrall'], [7, 'Elder Maul', 'smorks'], [13, 'Ralos', 'smorks'], SMORKS, ...DOWN, [[73, 78], 'Obligator', 'bork']],
+        go: [[0, '19,31'], [1, '27,31'], [5, '29,30'], [8, 'fire 1'], ...TO_BOMB_1, ...flinch(own ? STOMPS.slice(0, 3) : STOMPS, '33,29', '33,31')],
+        hit: [[5, 'Thrall'], [7, 'Elder Maul', 'smorks'], [13, 'Ralos', 'smorks'], SMORKS, ...DOWN, [own ? [72, 77] : [73, 78], 'Obligator', 'bork']],
       }),
       dps: either({
         go: [[0, '15,31'], [1, '27,31'], [7, '29,30'], [9, 'fire 1'], ...TO_BOMB_1, ...flinch(STOMPS.slice(0, 3), '33,29', '33,31')],
@@ -340,7 +341,6 @@
      before a hit both land. The Smorks are left alone from the 1st bomb until the end */
   const DUO = [60, 63, 66, 69], DUO2 = [132, 135, 138, 141];
   const horned = ticks => [ticks.map(t => t - 2), 'Horn'];
-  /* On the Dagon'hai route the Mage takes the 4th stomp on Venge too, like DPS */
   for (const [route, own] of [['xarth', false], ['dagonhai', true]]) registerSim('bork', {
     ...ROOM, sizes: '2s', route, end: 150,
     npcs: {

@@ -182,9 +182,9 @@ registerRaid({
           { step: 'End', do: 'Move towards Bork door · [Tbow] the last hit under 100 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: 'horn', step: 'Pre', do: 'Venge yourself + {frz} → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
+          { roles: 'horn', route: 'xarth', step: 'Pre', do: 'Venge yourself + {frz} → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Death Charge] · [Thrall] ready' },
-          { roles: 'frz', route: 'dagonhai', step: 'Pre', do: 'Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
+          { roles: ['horn', 'frz'], route: 'dagonhai', step: 'Pre', do: 'Venge yourself → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           { roles: 'dps',  step: 'Pre', do: 'Venge yourself · Spellbook Swap for your [Thrall]' },
           'Drop an angler near Bork door',
           { roles: 'horn', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [Asc. crossbows] NW inert until dead' },
@@ -273,10 +273,10 @@ registerRaid({
           { roles: 'dps', step: 'Smorks', do: '[Horn] at 25% spec → finish them with the guaranteed hit, just before Bork dies' },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
-          { roles: ['horn', 'dps'], step: 'Pre', do: 'Spellbook Swap while running to your angler after Archive Guardian dies · [Thrall] once inside' },
+          { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Pre', do: 'Spellbook Swap while running to your angler after Archive Guardian dies · [Thrall] once inside' },
           { roles: 'horn', step: 'Start', do: 'Both teammates visible → start the room → 1× [Obligator] Smorks → [Horn] → [Elder Maul] Bork' },
-          { roles: 'frz', step: 'Start', do: '[Thrall] · get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
-          { roles: 'dps', step: 'Start', do: 'Get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
+          { roles: 'frz', route: 'xarth', step: 'Start', do: '[Thrall] · get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
+          { roles: ['dps', 'frz@dagonhai'], step: 'Start', do: 'Get horned → specs on the Smorks → melee gear → 1× [Obligator] Smorks' },
           'Pray melee.',
         ]},
         { title: '1st Bomb', sizes: '3s', mode: 'efficient', blocks: [
@@ -291,7 +291,10 @@ registerRaid({
           { roles: ['horn', 'dps'], step: 'Stomp', do: 'Tank one on Venge when flinching would cost you ticks', notes: [
             'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
             'If you are too low, moth first or Venge {frz} instead.' ] },
-          { roles: 'frz', step: 'Stomp', do: 'If a teammate Venged you, tank one when flinching would cost you ticks', notes: [
+          { roles: 'frz', route: 'dagonhai', step: 'Stomp', do: 'Tank one on Venge when flinching would cost you ticks', notes: [
+            'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
+            'If you are too low, moth first.' ] },
+          { roles: 'frz', route: 'xarth', step: 'Stomp', do: 'If a teammate Venged you, tank one when flinching would cost you ticks', notes: [
             'Above 60 HP: prayer off (max 52). Otherwise pray melee (max 35).',
             'If you are too low, moth first.' ] },
         ]},
