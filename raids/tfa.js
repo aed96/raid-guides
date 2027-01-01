@@ -163,13 +163,12 @@ registerRaid({
         { title: 'Spec', sizes: '2s', mode: 'efficient', box: true, blocks: [
           { roles: 'frz', spec: '[Ralos] → Surge → [Death Charge] off your inert → 2× [Kisten] on the down' },
           { roles: 'dps', spec: 'Hold → [ZCB Spec] as he goes down → Surge → 1× [Kisten]', more: {
-              'Ralos under 2 splats': 'backup [Ralos] → Surge → [ZCB Spec] as he goes down, no [Kisten]' } },
+              'Ralos under 2 splats': 'backup [Ralos] → Surge → [Death Charge] off your inert → [ZCB Spec] as he goes down → [Horn] before the last hit, no [Kisten]' } },
         ]},
         { title: 'Entry', sizes: '2s', mode: 'efficient', blocks: [
-          { roles: 'dps', route: 'xarth', step: 'Pre', do: 'Venge {frz} + yourself · Spellbook Swap for your [Thrall]' },
-          { roles: 'dps', route: 'dagonhai', step: 'Pre', do: 'Venge yourself · Spellbook Swap for your [Thrall]' },
+          { roles: 'dps', route: 'xarth', step: 'Pre', do: 'Venge {frz} + yourself → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Death Charge] · [Thrall] ready' },
-          { roles: 'frz', route: 'dagonhai', step: 'Pre', do: 'Venge yourself → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
+          { route: 'dagonhai', step: 'Pre', do: 'Venge yourself → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           'Drop an angler near Bork door',
           { roles: 'dps', step: 'Start', do: '1× [Tbow] the boss on the same tick as the [Ralos] from {frz} → [Thrall] → [Asc. crossbows] SW inert until dead' },
           { roles: 'frz', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [BP] NW inert until dead' },
@@ -183,7 +182,8 @@ registerRaid({
           { roles: 'dps', step: 'Down', do: 'Stay in ranged gear: [ZCB Spec] as he goes down → Surge → 4× [Obligator] → 1× [Kisten] → 1× 3-tick [Obligator] → 1× [Obligator]', notes: [
             'Run clockwise from the west start tile: [ZCB Spec] and 1 hit west, then 1 each north, east and south.',
             '2nd lap: [Kisten] west, the 3-tick hit north, then the last hit.' ] },
-          { roles: 'dps', tip: 'If you used your backup Ralos, Surge right after it and hit with the [Obligator] in place of the [Kisten].' },
+          { roles: 'dps', tip: 'If you used your backup Ralos, Surge right after it and hit with the [Obligator] in place of the [Kisten]. [Horn] before the last hit and land it together with {frz}.' },
+          { roles: 'frz', tip: 'If {dps} used the backup Ralos, land your last hit together for the [Horn].' },
           { roles: 'dps', route: 'xarth', step: '<34%', do: 'Venge {frz} for the laser → [Asc. crossbows] NE inert until dead → boss' },
           { roles: 'dps', route: 'dagonhai', step: '<34%', do: '[Asc. crossbows] NE inert until dead → boss' },
           { roles: 'frz', step: '<34%', do: '[BP] the boss from the SE inert · Venge up for the laser' },
