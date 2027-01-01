@@ -2,7 +2,7 @@
 
    node tools/check.mjs
      Opens every raid x size x role x room (x mode x route) at every width, plus the
-     hub. Fails (exit 1) on content WARNINGS, script errors, sideways scroll
+     hub, and notes mode at two widths. Fails (exit 1) on content WARNINGS, script errors, sideways scroll
      or an image that is named in the data but missing from disk. Sources
      still without a name are listed, but don't fail it.
 
@@ -157,6 +157,15 @@ async function sweep(b) {
     for (const src of new Set(images)) if (!existsSync(new URL(src, ROOT))) problems.push(`missing image ${src}`);
     uncredited.push(...await b.evaluate(`Object.entries(raid.sources || { 'no sources': {} }).filter(([, s]) => !s.name).map(([k]) => raid.id + ' ' + k)`));
     for (const w of await b.evaluate('WARNINGS')) problems.push(`${id} warning: ${w}`);
+  }
+  // Notes mode last: it stays on in this browser once it has been opened
+  for (const id of raids) {
+    await b.go(`guide.html?raid=${id}&notes`);
+    for (const w of [320, 1280]) {
+      await b.size(w, 900);
+      if (!await b.evaluate(`!!document.getElementById('note-bar')`)) { problems.push(`${id}: notes mode did not open`); break; }
+      for (const v of (await b.evaluate(SWEEP)).bad) layout.push(`${id} ${v} scrolls sideways at ${w}px in notes mode`);
+    }
   }
   for (const e of new Set(b.errors)) problems.push(`script error: ${e}`);
   problems.push(...layout);
