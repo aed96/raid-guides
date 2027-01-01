@@ -492,7 +492,8 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
    Six versions: the table the staff monk starts at, and the one he goes to.
    His routes are from logged rooms. The Elder walks as the rules read from
    those rooms say, the players follow the guide's steps. No imps, no tomes. The staff monk
-   moves the same in 2s and 3s, and so does the Elder: one pull tile for every start. */
+   moves the same in 2s and 3s, and so does the Elder: one pull tile for every start.
+   From Table 1 everyone leaves earlier and goes back to the slide tile, so the Elder ends on top of the staff monk. */
 (() => {
   const END = 70;
   const TABLE = { 1: '33,38', 2: '38,36', 3: '41,31' };   // where the staff monk stands
@@ -515,14 +516,14 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     horn: { go: [[0, '37,31'], [1, '35,33'], [3, 'start']], hit: [[1, 'Thrall'], [2, 'Ralos', 'staff'], [8, 'ZCB Spec', 'staff'], bow(13)] },
     dps:  { go: [[0, '37,31'], [2, 'start']], hit: [[1, 'Thrall'], [3, 'Tbow', 'staff'], bow(8), bow(13)] },
   };
-  /* From the table on. Everyone back on the start tile, then all to the pull tile, 1 south of it. The Mage has a shot due
-     on 39 and follows a tick later. rest = everyone but the Mage */
-  const PULLED = [[39, 'Pull', 'Pull'], [42, 'Pull', 'Watch']];
+  /* From the table on. Tables 2 and 3: everyone on the start tile, then all to the pull tile, 1 south of it. The Mage has a
+     shot due on 39 and follows a tick later. Table 1: to the pull tile while he is still stunned, back to the slide tile once
+     he walks. rest = everyone but the Mage */
   const START = {
-    1: { frz: { go: [[11, '34,35'], [35, 'start'], [40, 'pull']], hit: [both([14, 19, 29, 34]), bow([39, 44])] },
-      rest: { go: [[14, '34,35'], [39, 'pull']], hit: [both(every(18, 38, 5)), bow(43)] }, section: 'Table 1 start' },
+    1: { frz: { go: [[11, '34,35'], [35, 'pull'], [41, 'slide']], hit: [both([14, 19, 29, 34]), bow([39, 44])] },
+      rest: { go: [[14, '34,35'], [35, 'pull'], [40, 'slide']], hit: [both(every(18, 33, 5)), bow([38, 43])] }, section: 'Table 1 start', pulled: [[35, 'Table 1 start', 'Pull'], [40, 'Table 1 start', 'Slide']] },
     2: { frz: { go: [[21, '35,35'], [25, 'start'], [40, 'pull']], hit: [bow([14, 19, 29, 34, 39, 44])] },
-      rest: { go: [[39, 'pull']], hit: [bow(every(18, 43, 5))] }, section: 'Table 2 or 3 start' },
+      rest: { go: [[39, 'pull']], hit: [bow(every(18, 43, 5))] }, section: 'Table 2 or 3 start', pulled: [[39, 'Pull', 'Pull'], [42, 'Pull', 'Watch']] },
   };
   START[3] = START[2];
 
@@ -545,7 +546,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
         elder: { name: 'Elder', label: 'Elder', size: 2, path: ELDER + elder },
         staff: { name: 'staff monk', label: 'Staff', size: 2, path: `0:26,32 ${STAFF[from]} ${STAFF_TO[`${from}-${to}`]}` },
       },
-      steps: [[0, 'Entry', 'Pre'], [1, 'Entry', 'Start'], [9, 'Entry', 'Table'], [from === 1 ? 11 : 12, s.section, 'Stun', 'frz'], [12, s.section, 'Start', rest, `Table ${from}`], ...PULLED, ...steps.map(([t, label]) => [t, 'Pull', label])],
+      steps: [[0, 'Entry', 'Pre'], [1, 'Entry', 'Start'], [9, 'Entry', 'Table'], [from === 1 ? 11 : 12, s.section, 'Stun', 'frz'], [12, s.section, 'Start', rest, `Table ${from}`], ...s.pulled, ...steps.map(([t, label]) => [t, 'Pull', label])],
       events: [
         ...team.surge, [9, 16, `The staff monk goes to Table ${from}`], [24, 25, '{frz} stuns the Elder'], [26, 37, 'The Elder is stunned'],
         [43, there - 1, 'The staff monk leaves'], ...(line > there ? [[there, line - 1, `The staff monk goes to Table ${to}`]] : []), [line, line + 7, 'Lined up'],
@@ -553,11 +554,16 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     };
   };
 
-  /* From the pull tile he walks the same way after every start, so only the next table counts */
+  /* From the pull tile he walks the same way after Tables 2 and 3, so only the next table counts */
   const LURED = '40:34,35 41:35,34 42:36,34 43:37,34';
   const to1 = { go: [[45, 'pull 1'], [52, '32,36'], [56, '34,35']], hit: [bow([48, 53]), both([58, 63, 68])], steps: [[45, 'To 1']], line: 53, elder: LURED + ' 48:36,35 52:35,36 53:34,36' };
   const to2 = { go: [[45, '38,33']], hit: [both(every(48, 68, 5))], steps: [[45, 'To 2']], elder: LURED };
   const to3 = { go: [[45, 'pull 3'], [54, '38,31']], hit: [bow([48, 53]), both([58, 63, 68])], steps: [[45, 'To 3']], line: 53, elder: LURED + ' 48:38,33 52:39,32 53:39,31' };
+
+  /* From the slide tile: his 6th step is back towards it, and the staff monk stops half on top of him */
+  const SLID = '38:34,35 39:35,34 40:36,34 41:37,34 42:38,34 43:37,35';
+  const slid2 = { go: [[47, '36,36']], hit: to2.hit, steps: to2.steps, elder: SLID };
+  const slid3 = { go: [[45, 'pull 3'], [57, '38,31']], hit: to3.hit, steps: to3.steps, line: 58, elder: SLID + ' 48:38,34 53:39,33 57:38,32 58:39,31' };
 
   const ROOM = {
     mode: 'efficient', end: END,
@@ -569,10 +575,10 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   };
   for (const [sizes, team] of [['3s', TRIO], ['2s', DUO]]) registerSim('dagonhai', {
     ...ROOM, sizes,
-    tiles: { start: '37,33', pull: '37,32', 'pull 1': '31,37', 'pull 3': '40,28' },
+    tiles: { start: '37,33', pull: '37,32', slide: '34,36', 'pull 1': '31,37', 'pull 3': '40,28' },
     versions: {
-      '1-2': version(team)(1, 2, { ...to2, there: 47, line: 47 }),
-      '1-3': version(team)(1, 3, { ...to3, there: 50 }),
+      '1-2': version(team)(1, 2, { ...slid2, there: 47, line: 47 }),
+      '1-3': version(team)(1, 3, { ...slid3, there: 50 }),
       '2-1': version(team)(2, 1, { ...to1, there: 48 }),
       '2-3': version(team)(2, 3, { ...to3, there: 48 }),
       '3-2': version(team)(3, 2, { ...to2, there: 48, line: 48 }),

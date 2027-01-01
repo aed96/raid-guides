@@ -666,24 +666,26 @@ registerRaid({
           { step: 'Table', do: 'See which table the staff monk walks to → follow that start below' },
         ]},
         { title: 'Tiles', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
-          { strip: false, tip: '**start**, **pull**, **pull 1** and **pull 3**. Import in Ground Markers: `[{"regionId":16215,"regionX":37,"regionY":33,"z":0,"color":"#FFFFFFFF","label":"start"},{"regionId":16215,"regionX":37,"regionY":32,"z":0,"color":"#FFFF5A5A","label":"pull"},{"regionId":16215,"regionX":31,"regionY":37,"z":0,"color":"#FF5AA9FF","label":"pull 1"},{"regionId":16215,"regionX":40,"regionY":28,"z":0,"color":"#FFFF6AD5","label":"pull 3"}]`' },
+          { strip: false, tip: '**start**, **pull**, **slide**, **pull 1** and **pull 3**. Import in Ground Markers: `[{"regionId":16215,"regionX":37,"regionY":33,"z":0,"color":"#FFFFFFFF","label":"start"},{"regionId":16215,"regionX":37,"regionY":32,"z":0,"color":"#FFFF5A5A","label":"pull"},{"regionId":16215,"regionX":34,"regionY":36,"z":0,"color":"#FFFFD35A","label":"slide"},{"regionId":16215,"regionX":31,"regionY":37,"z":0,"color":"#FF5AA9FF","label":"pull 1"},{"regionId":16215,"regionX":40,"regionY":28,"z":0,"color":"#FFFF6AD5","label":"pull 3"}]`' },
         ]},
         { title: 'Table 1 start', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
-          { roles: 'frz', step: 'Stun', do: '2× [Obligator] → stun the Elder from melee range → 2× [Obligator] → back to the **start** tile: 1× [Tbow]', notes: ['Start the [Obligator] hits once his 1st projectile is out.'] },
-          { roles: ['horn', 'dps'], step: 'Start', do: '1× [Tbow] → 5× [Obligator] the Elder through the staff monk' },
+          { roles: 'frz', step: 'Stun', do: '2× [Obligator] → stun the Elder from melee range → 2× [Obligator]', notes: ['Start the [Obligator] hits once his 1st projectile is out.'] },
+          { roles: ['horn', 'dps'], step: 'Start', do: '1× [Tbow] → 4× [Obligator] the Elder through the staff monk' },
+          { step: 'Pull', do: 'Straight after those attacks: to the **pull** tile together → 1× [Tbow] the Elder' },
+          { step: 'Slide', do: 'As soon as he sets off: **slide** tile → 1× [Tbow] the Elder → stay until the staff monk leaves his table → To 2 or To 3' },
         ]},
         { title: 'Table 2 or 3 start', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
           { roles: 'frz', step: 'Stun', do: '2× [Tbow] → run up and stun the Elder → back to the **start** tile: 3× [Tbow]' },
           { roles: ['horn', 'dps'], step: 'Start', do: '6× [Tbow] the Elder from the **start** tile' },
         ]},
         { title: 'Pull', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
-          { sizes: '2s', roles: 'dps', step: 'Pull', do: 'Every start, straight after those 6 attacks: to the **pull** tile together with {frz} → [Tbow] the Elder on his way' },
-          { sizes: '2s', roles: 'frz', step: 'Pull', do: 'Every start, straight after your last [Tbow] on the **start** tile: to the **pull** tile with {dps} → [Tbow] the Elder on his way' },
-          { sizes: '3s', roles: ['horn', 'dps'], step: 'Pull', do: 'Every start, straight after those 6 attacks: all to the **pull** tile together → [Tbow] the Elder on his way' },
-          { sizes: '3s', roles: 'frz', step: 'Pull', do: 'Every start, straight after your last [Tbow] on the **start** tile: to the **pull** tile with {horn} and {dps} → [Tbow] the Elder on his way' },
+          { sizes: '2s', roles: 'dps', step: 'Pull', do: 'Table 2 or 3 start, straight after those 6 attacks: to the **pull** tile together with {frz} → [Tbow] the Elder on his way' },
+          { sizes: '2s', roles: 'frz', step: 'Pull', do: 'Table 2 or 3 start, straight after your last [Tbow] on the **start** tile: to the **pull** tile with {dps} → [Tbow] the Elder on his way' },
+          { sizes: '3s', roles: ['horn', 'dps'], step: 'Pull', do: 'Table 2 or 3 start, straight after those 6 attacks: all to the **pull** tile together → [Tbow] the Elder on his way' },
+          { sizes: '3s', roles: 'frz', step: 'Pull', do: 'Table 2 or 3 start, straight after your last [Tbow] on the **start** tile: to the **pull** tile with {horn} and {dps} → [Tbow] the Elder on his way' },
           { step: 'Watch', do: 'Stay on it until the staff monk leaves his table → straight away To 1, To 2 or To 3', notes: ['From Table 3 he turns diagonal before Table 2: he goes to 1 · otherwise to 2.'] },
           { step: 'To 1', do: '**pull 1** tile → 1× [Tbow] as you get there → 1 step towards the Elder → [Tbow] → [Obligator] once they line up' },
-          { step: 'To 2', do: 'They are lined up: [Obligator] the Elder through the staff monk' },
+          { step: 'To 2', do: 'They are lined up: [Obligator] the Elder through the staff monk', notes: ['Table 1 start: stay on the **slide** tile until the staff monk gets there, then hit them from the west side.'] },
           { step: 'To 3', do: '**pull 3** tile → [Tbow] the Elder on his way → [Obligator] once they line up' },
         ]},
         { title: 'Elder', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
@@ -706,9 +708,9 @@ registerRaid({
         ]},
         { title: 'Imps', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
           { roles: ['horn', 'frz'], step: 'Sets 1–3', do: "All imps out → within 3 tiles of as many of them as you can, until the [Dinh's] has killed them", notes: [
-            'On the **pull** tile, finish the lure first.' ] },
+            'On the **pull** or **slide** tile, finish the lure first.' ] },
           { roles: 'dps', step: 'Sets 1–3', do: "All imps out, everyone within 3 tiles of as many of them as possible → [Dinh's], on the Elder or the staff monk if one is in reach", notes: [
-            'On the **pull** tile, finish the lure first.',
+            'On the **pull** or **slide** tile, finish the lure first.',
             'Before set 2: Spellbook Swap → [Death Charge] again.' ] },
           { sizes: '2s', step: 'Tank', do: "Pray melee for the imps · flick to the Elder's attacks", notes: ['Set 4 stays up: keep doing it until the room ends.'] },
           { sizes: '2s', step: 'End', do: 'Split up to finish the three: [Obligator] if two are lined up, otherwise [Tbow]' },
