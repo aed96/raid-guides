@@ -170,7 +170,7 @@ registerRaid({
           { roles: 'frz', route: 'xarth', step: 'Pre', do: '[Death Charge] · [Thrall] ready' },
           { route: 'dagonhai', step: 'Pre', do: 'Venge yourself → Spellbook Swap → [Death Charge] → Spellbook Swap again for your [Thrall]' },
           'Drop an angler near Bork door',
-          { roles: 'dps', step: 'Start', do: '1× [Tbow] the boss on the same tick as the [Ralos] from {frz} → [Thrall] → [Asc. crossbows] SW inert until dead' },
+          { roles: 'dps', step: 'Start', do: '[Thrall] → [Asc. crossbows] SW inert until dead', notes: ['First shot on the same tick as the [Ralos] from {frz}.'] },
           { roles: 'frz', step: 'Start', do: 'Wake him from the NW corner: [Ralos] → [Thrall] + Surge → [BP] NW inert until dead' },
           { roles: 'frz', tip: 'His first hit is for you: take it on Venge with prayer off, then pray range.' },
           { step: 'Shield', do: '[Tbow] the boss until he goes down' },

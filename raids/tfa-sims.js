@@ -458,7 +458,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     ...ROOM, sizes: '2s', end: DEAD_2 + 5,
     npcs: {
       nw: { name: 'NW', size: 2, look: 'pillar', path: '0:18,37 31:x' },
-      sw: { name: 'SW', size: 2, look: 'pillar', path: '0:18,24 28:x' },
+      sw: { name: 'SW', size: 2, look: 'pillar', path: '0:18,24 23:x' },
       ne: { name: 'NE', size: 2, look: 'pillar', path: `0:43,37 ${UP + 20}:x` },
       se: { name: 'SE', size: 2, look: 'pillar', path: `0:43,24 ${LASER_2 + 3}:x` },
       boss: { name: 'boss', label: 'Guardian', size: 5, path: `0:29,29 ${DEAD_2 + 1}:x` },
@@ -470,17 +470,17 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
           [every(UP + 3, DEAD_2 - 4, 2), 'Asc. crossbows', 'boss'], [DEAD_2 - 2, 'Tbow', 'boss']],
       }),
       dps: {
-        go: [[0, '22,31'], [5, '22,29'], [8, '20,28'], [27, '23,31'], [31, '26,31'], ...LAP, [UP - 1, '39,36'], [SHIELD_2 + 1, '39,23'], [DEAD_2 - 1, '44,19']],
-        hit: [[6, 'Tbow', 'boss'], [7, 'Thrall'], [every(11, 25, 2), 'Asc. crossbows', 'sw'], [28, 'Tbow', 'boss'], ...ZCB_HITS,
+        go: [[0, '21,31'], [20, '23,31'], [31, '26,31'], ...LAP, [UP - 1, '39,36'], [SHIELD_2 + 1, '39,23'], [DEAD_2 - 1, '44,19']],
+        hit: [[3, 'Thrall'], [every(6, 20, 2), 'Asc. crossbows', 'sw'], [[22, 27], 'Tbow', 'boss'], ...ZCB_HITS,
           [every(UP + 3, UP + 17, 2), 'Asc. crossbows', 'ne'], [every(UP + 19, DEAD_2 - 4, 2), 'Asc. crossbows', 'boss'], [DEAD_2 - 2, 'Tbow', 'boss']],
       },
     },
     steps: [
-      [0, 'Entry', 'Start'], [27, 'Entry', 'Shield'], [DOWN, '1-Down', 'Down'], [UP - 1, '1-Down', '<34%'],
+      [0, 'Entry', 'Start'], [22, 'Entry', 'Shield', 'dps'], [29, 'Entry', 'Shield', 'frz'], [DOWN, '1-Down', 'Down'], [UP - 1, '1-Down', '<34%'],
       [LASER_2 - 4, '1-Down', 'Laser', 'frz'], [SHIELD_2, '1-Down', 'End'],
     ],
     events: [
-      [5, 7, 'He wakes up'], [13, 13, 'His first hit: {frz}'], [28, 30, 'SW inert is dead'], [31, 33, 'NW inert is dead'],
+      [5, 7, 'He wakes up'], [13, 13, 'His first hit: {frz}'], [23, 25, 'SW inert is dead'], [31, 33, 'NW inert is dead'],
       [DOWN, DOWN + 3, 'He is down'], [DOWN + 4, DOWN + 7, 'Surge potion: {dps}'], [UP, UP + 3, 'He gets up'], [LASER_2, LASER_2 + 1, 'The laser hits {frz}'], [LASER_2 + 3, LASER_2 + 5, 'NE and SE inerts are dead'],
       [SHIELD_2, SHIELD_2 + 3, 'His shield is gone'], [DEAD_2, DEAD_2 + 3, 'He is dead'],
     ],
