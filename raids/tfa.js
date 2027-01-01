@@ -666,7 +666,7 @@ registerRaid({
           { step: 'Table', do: 'See which table the staff monk walks to → follow that start below' },
         ]},
         { title: 'Tiles', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
-          { strip: false, tip: '**start**, **pull**, **slide**, **pull 1** and **pull 3**. Import in Ground Markers: `[{"regionId":16215,"regionX":37,"regionY":33,"z":0,"color":"#FFFFFFFF","label":"start"},{"regionId":16215,"regionX":37,"regionY":32,"z":0,"color":"#FFFF5A5A","label":"pull"},{"regionId":16215,"regionX":34,"regionY":36,"z":0,"color":"#FFFFD35A","label":"slide"},{"regionId":16215,"regionX":31,"regionY":37,"z":0,"color":"#FF5AA9FF","label":"pull 1"},{"regionId":16215,"regionX":40,"regionY":28,"z":0,"color":"#FFFF6AD5","label":"pull 3"}]`' },
+          { strip: false, tip: '**start** · **pull** → **slide** (Table 1 start) · **pull 1** · **pull 3**. Import in Ground Markers: `[{"regionId":16215,"regionX":37,"regionY":33,"z":0,"color":"#FFFFFFFF","label":"start"},{"regionId":16215,"regionX":37,"regionY":32,"z":0,"color":"#FFFF5A5A","label":"pull"},{"regionId":16215,"regionX":34,"regionY":36,"z":0,"color":"#FFFF5A5A","label":"slide"},{"regionId":16215,"regionX":31,"regionY":37,"z":0,"color":"#FF5AA9FF","label":"pull 1"},{"regionId":16215,"regionX":40,"regionY":28,"z":0,"color":"#FFFF6AD5","label":"pull 3"}]`' },
         ]},
         { title: 'Table 1 start', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
           { roles: 'frz', step: 'Stun', do: '2× [Obligator] → stun the Elder from melee range → 2× [Obligator]', notes: ['Start the [Obligator] hits once his 1st projectile is out.'] },
