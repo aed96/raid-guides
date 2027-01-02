@@ -574,7 +574,6 @@ registerRaid({
           { roles: ['horn', 'dps'], step: 'Pillar 2', do: 'Spellbook Swap → [Death Charge] as it goes down' },
           { roles: 'frz', step: 'Pillar 2', do: '[Death Charge] as it goes down' },
           { step: 'Repot', do: 'Super restore + Divine super combat while the 3rd pillar still stands' },
-          'Burn: 20 ticks, restarted by every new one. It never clears next to fire or a corpse.',
         ]},
         { title: 'Melee', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Start', do: 'Melee gear as the 3rd pillar falls · pray range · [Obligator]-flinch Xarth' },
@@ -586,7 +585,7 @@ registerRaid({
           { roles: 'frz', step: 'Melee hit', do: 'Flick melee when his attack lines up with yours', notes: ['If a teammate Venged you and you are above 50 HP, take it.'] },
           { warn: 'After a melee hit, back off a single tile at most.' },
           'Rancour while healthy, Blood fury when low.',
-          'Optional: if 2 corpses leaked, stand behind a teammate to block most of the damage. Everyone still burns.',
+          'Optional: if 2 corpses leaked, stand behind a teammate to block most of the damage.',
         ]},
         { title: 'Skip', sizes: '3s', mode: 'efficient', blocks: [
           { roles: ['horn', 'dps'], step: '<500', do: 'Ignore the corpses and [Obligator] Xarth directly · every spec and Venge you have' },
@@ -705,7 +704,6 @@ registerRaid({
             'Spellbook Swap → [Death Charge] again before set 2.' ] },
           { step: 'Tank', do: "Pray melee for the imps · flick to the Elder's attacks", notes: ['Keep doing it until the room ends, set 4 stays up.'] },
           { sizes: '2s', step: 'End', do: 'Split up to finish the three: [Obligator] if two are lined up, otherwise [Tbow]' },
-          { sizes: '3s', tip: '{horn} takes the imps.' },
           { sizes: '3s', step: 'End', do: 'Each of the three needs 7 more damage: [Obligator] if two are lined up, otherwise [Tbow]' },
         ]},
         { title: 'Team Specs', sizes: '3s', mode: 'casual', box: true, blocks: [

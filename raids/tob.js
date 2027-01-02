@@ -880,7 +880,7 @@ registerRaid({
         { title: 'How It Works', sizes: ['3s', '4s', '5s'], mode: 'casual', blocks: [
           { step: 'Phases', do: 'P1 → maze → P2 → maze → P3' },
           { step: 'Runner', do: 'One player is chosen to run the real maze → take the shortest path, moving every tick' },
-          { step: 'Everyone else', do: 'Follow the same tiles', notes: ['A wrong tile damages you and the team.'] },
+          { step: 'Everyone else', do: 'Follow the same tiles' },
           { step: 'Timing', do: 'The room runs on a 4-tick count: 0, 1, 2, 3', notes: ['The maze only disappears on 0, once everyone is off it. That is why you step off on 3.'] },
           { step: 'Last rows', do: 'Be on the 2nd last row before you step off', notes: ['If someone is behind, wait for them or finish the real path.'] },
         ]},
