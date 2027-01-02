@@ -22,7 +22,7 @@
        'Down: 5× [Obligator] → 2× [Kisten] → 1× [Obligator]',
        '{dps} on the down: [ZCB Spec] → Surge → 4× [Obligator] → 1× [Kisten] → 1× 3-tick [Obligator] → 1× [Obligator]',
        'Laser: {dps} takes it alone at the SE inert with prayer off, Venge on and a tick-eat',
-       'If there is no 1-down, [Asc. crossbows] the shield again. Everyone stacks for both lasers, {dps} too'],
+       'If there is no 1-down, [Asc. crossbows] the shield again. Everyone stacks for both lasers, {dps} too: NE inert first, then SE'],
     ],
     bork: [
       ['Stand so the Smorks\' fire attack damages Bork',

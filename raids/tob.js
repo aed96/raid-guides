@@ -131,15 +131,18 @@ registerRaid({
           { sizes: ['3s', '4s'], step: 'Names', do: 'S1, S2, S3 in the south · N1, N2, N3 in the north · 4s on both sides', notes: ['Which ones spawn is random.'] },
           { sizes: '5s', step: 'Names', do: 'S1, S2, S3 in the south · N1, N2, N3 in the north · 4s on both sides' },
         ]},
-        { title: 'Tanking', sizes: ['3s', '4s'], mode: 'casual', blocks: [
+        { title: 'Tanking', sizes: ['3s', '4s', '5s'], mode: 'casual', blocks: [
           { roles: 'rdps', step: 'Spot', do: 'Her south-east corner' },
           { roles: 'mdps', step: 'Spot', do: 'Her north-east corner' },
+          { roles: 'mdps2', step: 'Spot', do: 'North, with {mdps}' },
           { roles: 'rdps', step: 'Venge', do: 'Once your Venge is up, walk to her east side → take the hit with prayer off → back south' },
-          { roles: 'mdps', step: 'Venge', do: 'Once your Venge is up, take the hit with prayer off · otherwise step back for {rdps}' },
-          { roles: ['rdps', 'mdps'], step: 'Prayer', do: 'Pray mage when your Venge is down, you are low, or crabs are about to spawn', notes: ['A Venge does nothing if the crabs spawn at the same time.'] },
+          { notSizes: '5s', roles: 'mdps', step: 'Venge', do: 'Once your Venge is up, take the hit with prayer off · otherwise step back for {rdps}' },
+          { sizes: '5s', roles: 'mdps', step: 'Venge', do: 'Once your Venge is up, take the hit with prayer off · otherwise step back for {mdps2} or {rdps}' },
+          { roles: 'mdps2', step: 'Venge', do: 'Once your Venge is up, take the hit with prayer off · otherwise step back for {mdps} or {rdps}' },
+          { roles: ['rdps', 'mdps', 'mdps2'], step: 'Prayer', do: 'Pray mage when your Venge is down, you are low, or crabs are about to spawn', notes: ['A Venge does nothing if the crabs spawn at the same time.'] },
           { roles: ['mage', 'mfrz'], step: 'After 30s', do: 'Tank her from the front row' },
           { sizes: '3s', roles: ['rdps', 'mdps'], step: 'After 30s', do: 'Stay off the front row · Venge and Heal Other {mage}' },
-          { sizes: '4s', roles: ['rdps', 'mdps'], step: 'After 30s', do: 'Stay off the front row · Venge and Heal Other the freezers' },
+          { sizes: ['4s', '5s'], roles: ['rdps', 'mdps', 'mdps2'], step: 'After 30s', do: 'Stay off the front row · Venge and Heal Other the freezers' },
         ]},
         { title: 'Spec', sizes: '4s', box: true, blocks: [
           { roles: 'mage', spec: '[Ralos] → Surge → [ZCB Spec] to push the 50s or the 30s', more: { 'Defence over 60': 'send a backup [Ralos]' } },
@@ -207,8 +210,8 @@ registerRaid({
         { title: 'Entry', sizes: '3s', blocks: [
           { roles: ['rdps', 'mdps'], step: 'Pre', do: 'Spellbook Swap before entering' },
           { roles: 'mage', step: 'Start', do: '[Tbow] on accurate → [Ralos] + Surge → [Tbow] on accurate → [Tbow] on rapid until 70s' },
-          { roles: 'rdps', step: 'Start', do: '[Tbow] → [Elder Maul] + Surge · [Thrall] as soon as possible' },
-          { roles: 'mdps', step: 'Start', do: '[Tbow] → [Ralos] + Surge · [Thrall] as soon as possible' },
+          { roles: 'rdps', step: 'Start', do: '[Tbow] on rapid → [Elder Maul] + Surge · [Thrall] as soon as possible', notes: ['Your 1st [Scythe] lands on the same tick as the {mdps} one.'] },
+          { roles: 'mdps', step: 'Start', do: '[Tbow] on rapid → [Ralos] + Surge · [Thrall] as soon as possible', notes: ['Your 1st [Scythe] lands on the same tick as the {rdps} one.'] },
           { roles: ['rdps', 'mdps'], step: 'SBS', do: 'After Maiden attacks, right after your [Scythe] → Spellbook Swap → [Death Charge]' },
           { roles: ['rdps', 'mdps'], step: 'DPS', do: '[Scythe] Maiden until 70s' },
         ]},
@@ -252,11 +255,8 @@ registerRaid({
           { step: 'DPS', do: '[Scythe] Maiden until dead' },
           { roles: 'mage', step: 'Venge', do: 'When Venged, take the hit with prayer off' },
         ]},
-        /* 5s: rewritten 2026-12-26 from sources/tob-5s.txt. Who stands where is not in the notes, so the Casual Tanking card
-           only has the prayer line; the last Scythe line is carried over from 4s. The Venge card is shared by every size */
-        { title: 'Tanking', sizes: '5s', roles: ['rdps', 'mdps', 'mdps2'], mode: 'casual', blocks: [
-          { step: 'Prayer', do: 'Pray mage when your Venge is down, you are low, or crabs are about to spawn', notes: ['A Venge does nothing if the crabs spawn at the same time.'] },
-        ]},
+        /* 5s: rewritten 2026-12-26 from sources/tob-5s.txt. The last Scythe line is carried over from 4s. The Venge card and the
+           Casual Tanking card are shared by every size (the user, 2027-01-02: the same as 4s, MDPS 2 north too) */
         { title: 'Spec', sizes: '5s', box: true, blocks: [
           { roles: 'mage', spec: '[Ralos] → Surge → [ZCB Spec] to push the 50s or the 30s', more: { 'Defence over 60': 'send a backup [Ralos]' } },
           { roles: 'mfrz', spec: '[Ralos] → Surge → [ZCB Spec] to push the 30s' },
@@ -270,7 +270,7 @@ registerRaid({
           { roles: 'mfrz', step: 'Start', do: '[Tbow] on rapid → [BP] → [Ralos] + Surge → [Tbow] on rapid until 70s' },
           { roles: 'rdps', step: 'Start', do: '[Tbow] on rapid → [Elder Maul] + Surge · [Thrall] as soon as possible' },
           { roles: ['mdps', 'mdps2'], step: 'Start', do: '[Tbow] on accurate · [Thrall] as soon as possible' },
-          { roles: ['rdps', 'mdps', 'mdps2'], step: 'SBS', do: 'After Maiden attacks, right after your [Scythe] → Spellbook Swap', notes: ['Time it so a [Thrall] or Venge does not set off the 70s.'] },
+          { roles: ['rdps', 'mdps', 'mdps2'], step: 'SBS', do: 'After Maiden attacks, right after your [Scythe] → Spellbook Swap for your [Death Charge]', notes: ['Time it so a [Thrall] or Venge does not set off the 70s.'] },
           { roles: ['rdps', 'mdps', 'mdps2'], step: 'DPS', do: '[Scythe] Maiden until 70s' },
           { roles: ['mage', 'mfrz'], step: 'Switch', do: 'If Predicted Hit is within 3.5% of a proc, get ready to freeze right after your [Tbow]' },
         ]},
@@ -860,8 +860,12 @@ registerRaid({
           { step: 'W28 west', do: '[BP] it as it flashes range, at 2:30' },
         ]},
 
+        { title: 'Boss', sizes: ['3s', '4s', '5s'], mode: 'efficient', roles: ['rdps', 'mdps', 'mdps2'], blocks: [
+          { step: 'Thrall', do: '[Thrall] when he spawns' },
+        ]},
         { title: 'Boss', sizes: ['3s', '4s', '5s'], mode: 'casual', blocks: [
           { step: 'Pre', do: 'Finish the cleanup → eat before he spawns' },
+          { roles: ['rdps', 'mdps', 'mdps2'], step: 'Thrall', do: '[Thrall] when he spawns' },
           { step: 'Style', do: 'He changes colour every 10 ticks → switch gear with him' },
           { step: 'Grey', do: '2× [Scythe]' },
           { step: 'Green', do: '2× [Tbow]' },
@@ -900,8 +904,8 @@ registerRaid({
           { roles: 'mdps', spec: '[Elder Maul] on P1 and P2' },
         ]},
         { title: 'Spec', sizes: '5s', box: true, blocks: [
-          { roles: 'mage', spec: 'Hit Sotetseg once → [Elder Maul] as 1st backup for a maul that missed', more: { 'P3, no backup needed': '[Claw]' } },
-          { roles: 'mfrz', spec: 'Hit Sotetseg once → [Ralos] as 2nd backup, after {mage}', more: { 'P3, no backup needed': '[Claw]' } },
+          { roles: 'mage', spec: 'Hit Sotetseg once → [Elder Maul] as 1st backup for a maul that missed', more: { 'P3, no backup needed': '[Claw] with 50 spec or more' } },
+          { roles: 'mfrz', spec: 'Hit Sotetseg once → [Ralos] as 2nd backup, after {mage}', more: { 'P3, no backup needed': '[Claw] with 50 spec or more' } },
           { roles: 'rdps', spec: '[Elder Maul] on P2 and P3' },
           { roles: 'mdps', spec: '[Elder Maul] on P1 and P2' },
           { roles: 'mdps2', spec: '[Elder Maul] on P1 and P3' },
@@ -965,12 +969,14 @@ registerRaid({
         ]},
         { title: 'P1 — Exhumed', sizes: '3s', blocks: [
           { step: 'Position', do: 'Always hold a triangle shape with the other two' },
+          { roles: ['rdps', 'mdps'], step: 'Thrall', do: '[Thrall] as the exhumed phase ends', notes: ['You can Spellbook Swap while you stand on an exhumed.'] },
         ]},
         { title: 'P1 — Exhumed', sizes: '4s', blocks: [
           { step: 'Start', do: 'Go to your Sotetseg corner' },
           { step: '1st', do: 'If the exhumed is outside your corner, nudge toward the middle' },
           { step: '2nd', do: 'The closer of the two players who nudged takes it' },
           { step: 'Swap', do: 'The player on the older exhumed takes over the corner that was left empty' },
+          { roles: ['rdps', 'mdps'], step: 'Thrall', do: '[Thrall] as the exhumed phase ends', notes: ['You can Spellbook Swap while you stand on an exhumed.'] },
         ]},
         { title: 'P1 — Exhumed', sizes: '5s', blocks: [
           { highlight: 'Whoever was middle at Sotetseg is floater.' },
@@ -979,6 +985,7 @@ registerRaid({
           { step: 'Between 2', do: 'If the exhumed is between two corners, both path to it → the floater calls or pings who stays' },
           { step: '2nd', do: 'If another one comes in the same corner, the floater takes it → go to the floater\'s tile as soon as yours runs out' },
           { step: '3rd', do: 'The floater takes it if it is closer to them, otherwise you do' },
+          { roles: ['rdps', 'mdps', 'mdps2'], step: 'Thrall', do: '[Thrall] as the exhumed phase ends', notes: ['You can Spellbook Swap while you stand on an exhumed.'] },
         ]},
         { title: 'P2 — Scythe', sizes: ['3s', '4s', '5s'], mode: 'casual', blocks: [
           { step: 'Hit 1', do: '[Scythe] as you run in' },

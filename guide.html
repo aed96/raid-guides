@@ -553,9 +553,9 @@ function shownRole(room) {
 }
 
 /* The spellbook a role starts on, shown beside its gear: roles: { rdps: { book: 'lunar' } },
-   or one per route: book: { xarth: 'arceuus', dagonhai: 'lunar' } */
+   or one per route, per mode, or both: book: { xarth: 'arceuus', dagonhai: { casual: 'standard', efficient: 'lunar' } } */
 function bookHTML() {
-  const book = raid.roles[state.role].book, id = book && book[state.route] || book;
+  const id = [state.route, state.mode].reduce((book, key) => book && book[key] || book, raid.roles[state.role].book);
   if (!id) return '';
   const b = BOOKS[id];
   if (!b) { warn(`Unknown spellbook '${id}' for role ${state.role} — add it to data/items.js`); return ''; }
