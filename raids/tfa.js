@@ -634,7 +634,10 @@ registerRaid({
     {
       id: 'dagonhai', route: 'dagonhai', art: 'images/tfa/dagonhai.webp', focus: '50% 18%', thumb: 'images/tfa/dagonhai-thumb.webp', sheet: false, credit: ['dagonhai', 'duo'],
       title: ['The', "Dagon'hai"], nav: "Dagon'hai", subtitle: 'Room 4', icon: '📖', group: 'Rooms',
-      tiles: [{ mode: 'efficient', label: 'Start and pull tiles', url: 'https://pastebin.com/TW776cXC' }],
+      tiles: [
+        { mode: 'efficient', label: 'Start and pull tiles', url: 'https://pastebin.com/wqQRawMW' },
+        { mode: 'casual', label: 'Portal tiles', url: 'https://pastebin.com/wqQRawMW' },
+      ],
       sections: [
         { title: 'Spec', sizes: '3s', mode: 'efficient', box: true, blocks: [
           { roles: 'horn', spec: '[Ralos] the staff monk → Surge → [ZCB Spec]' },
@@ -717,12 +720,12 @@ registerRaid({
           { spec: '2× [Ralos]: {frz}, 1 on the staff monk, then 1 on the Elder' },
           { spec: '1× [Ralos] the staff monk: {horn}' },
           { spec: '1× [ZCB Spec]: {horn} after the [Ralos] and Surge' },
-          { spec: "[Dinh's] the first 3 sets of imps: {dps}, with [Death Charge]" },
         ]},
         { title: 'How It Works', sizes: '3s', mode: 'casual', blocks: [
           'The Elder and his two monks share one health bar. Empty it 5 times to break their ritual.',
           'They charge the cauldron with spells and tomes. Each one you miss fills a quarter of its bar, and a full bar usually wipes the team.',
-          'Every time you empty their health, portals open in a corner and imps come out.',
+          'Every time you empty their health, portals open in a corner, one corner further clockwise each time. Imps come out unless you close them.',
+          'Stand next to a portal to close it. It costs some prayer.',
           'An imp attacks whoever is closest as it comes out. If you are all stacked, that is the first in orb order: {horn}.',
         ]},
         { title: 'Procedure', sizes: '3s', mode: 'casual', blocks: [
@@ -732,7 +735,7 @@ registerRaid({
           { step: 'Tomes', do: 'Zamorak: keep hitting → move out of the fire · Bandos: let it through → run through the shockwave · Saradomin: always block it', notes: [
             'To block, stand in the beam between the monk and the cauldron.',
             'Bar at 75%: block the next one.' ] },
-          { step: 'Imps', do: "{horn} takes them: pray melee · {dps} waits until all are out → [Dinh's]", notes: ['If any come for you, pray melee too.', 'Set 4 stays up: {horn} keeps praying melee until the room ends.'] },
+          { step: 'Portals', do: 'One player goes around the **portal** tiles and closes them before the imps come out', notes: ['If an imp comes for you, pray melee.'] },
           { step: 'End', do: 'The cauldron explodes → one hit on each of the three' },
         ]},
       ],
