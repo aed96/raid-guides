@@ -104,6 +104,7 @@ registerRaid({
   rooms: [
     /* ── Gear & Inv ─────────────────────────────────────────────────── */
     {
+      /* No setups in Casual for now, in any size (the user, 2027-01-02) */
       id: 'gear', title: ['Gear', '& Inventory'], nav: 'Gear & Inv', icon: '🎒', thumb: 'images/gear-thumb.png', group: 'Setup', kind: 'setup',
       sheets: [
         { sizes: '3s', label: 'Procedure standards', url: 'images/tfa/sheets/3s-standards.png' },
@@ -111,24 +112,29 @@ registerRaid({
       ],
       sections: [
         { roles: 'horn', blocks: [
-          { gear: '3s', label: '3s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
-          { gear: '3s', label: '3s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-dagonhai-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '3s', mode: 'efficient', label: '3s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '3s', mode: 'efficient', label: '3s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-dagonhai-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '3s', mode: 'casual', label: '3s', slots: { 'Gear Setup': null, Inventory: null } },
         ]},
         { roles: 'frz', sizes: '2s', blocks: [
-          { gear: '2s', label: '2s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/frz-2s-gear.png', Inventory: 'images/tfa/gear/frz-2s-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-arceuus.png' } },
-          { gear: '2s', label: '2s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/frz-2s-dagonhai-gear.png', Inventory: 'images/tfa/gear/frz-2s-dagonhai-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-lunar-mage.png' } },
+          { gear: '2s', mode: 'efficient', label: '2s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/frz-2s-gear.png', Inventory: 'images/tfa/gear/frz-2s-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-arceuus.png' } },
+          { gear: '2s', mode: 'efficient', label: '2s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/frz-2s-dagonhai-gear.png', Inventory: 'images/tfa/gear/frz-2s-dagonhai-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-lunar-mage.png' } },
+          { gear: '2s', mode: 'casual', label: '2s', slots: { 'Gear Setup': null, Inventory: null } },
         ]},
         { roles: 'dps', sizes: '2s', blocks: [
-          { gear: '2s', label: '2s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/dps-2s-gear.png', Inventory: 'images/tfa/gear/dps-2s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
-          { gear: '2s', label: '2s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/dps-2s-dagonhai-gear.png', Inventory: 'images/tfa/gear/dps-2s-dagonhai-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '2s', mode: 'efficient', label: '2s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/dps-2s-gear.png', Inventory: 'images/tfa/gear/dps-2s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '2s', mode: 'efficient', label: '2s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/dps-2s-dagonhai-gear.png', Inventory: 'images/tfa/gear/dps-2s-dagonhai-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '2s', mode: 'casual', label: '2s', slots: { 'Gear Setup': null, Inventory: null } },
         ]},
         { roles: 'frz', blocks: [
-          { gear: '3s', label: '3s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-gear.png', Inventory: 'images/tfa/gear/frz-3s-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-arceuus.png' } },
-          { gear: '3s', label: '3s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-dagonhai-gear.png', Inventory: 'images/tfa/gear/frz-3s-dagonhai-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-lunar-mage.png' } },
+          { gear: '3s', mode: 'efficient', label: '3s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-gear.png', Inventory: 'images/tfa/gear/frz-3s-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-arceuus.png' } },
+          { gear: '3s', mode: 'efficient', label: '3s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/frz-3s-dagonhai-gear.png', Inventory: 'images/tfa/gear/frz-3s-dagonhai-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-lunar-mage.png' } },
+          { gear: '3s', mode: 'casual', label: '3s', slots: { 'Gear Setup': null, Inventory: null } },
         ]},
         { roles: 'dps', blocks: [
-          { gear: '3s', label: '3s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-gear.png', Inventory: 'images/tfa/gear/dps-3s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
-          { gear: '3s', label: '3s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-dagonhai-gear.png', Inventory: 'images/tfa/gear/dps-3s-dagonhai-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '3s', mode: 'efficient', label: '3s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-gear.png', Inventory: 'images/tfa/gear/dps-3s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '3s', mode: 'efficient', label: '3s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/dps-3s-dagonhai-gear.png', Inventory: 'images/tfa/gear/dps-3s-dagonhai-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '3s', mode: 'casual', label: '3s', slots: { 'Gear Setup': null, Inventory: null } },
         ]},
         { title: 'Notes', sizes: ['2s', '3s'], blocks: [
           { sizes: '3s', tip: 'Orb order: {horn} → {frz} → {dps}.' },
