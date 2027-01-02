@@ -277,6 +277,8 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   const DOWN = [[every(47, 67, 5), 'Obligator', 'bork']];
   const DOWN2 = [[[118, 123, 128, 133, 138, 144, 149], 'Obligator', 'bork']];
   const OUT2 = [[114, '29,34'], [119, '29,33'], ...flinch(STOMPS2, '29,33', '29,31')];
+  /* DPS in 3s: away from the stomps, at the Smorks until they are dead */
+  const FINISH = { go: [[114, '29,34'], [119, '29,33'], [134, '29,31']], hit: [[[118, 123, 128, 133], 'Obligator', 'bork'], [[138, 143], 'Obligator', 'smorks']] };
 
   /* Between the stuns: one drags Bork, the others hit the Smorks from fire 2 */
   const tank = {
@@ -291,9 +293,9 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   /* Frz and DPS do the same after their specs */
   const TO_BOMB_1 = [[19, '29,30'], [20, 'fire 1'], [22, '29,28'], [23, '31,29'], [25, 'bomb 1'], [28, '32,29'], [40, 'bomb 1'], [43, '33,28'], [48, '33,29']];
   const SMORKS = [[19, 24, 29, 34, 39], 'Obligator', 'smorks'];
-  const either = plan => ({
-    go: [...plan.go, ...others.go, ...OUT2], hit: [...plan.hit, ...others.hit, ...DOWN2],
-    picked: { go: [...plan.go, ...tank.go, ...OUT2], hit: [...plan.hit, ...tank.hit, ...DOWN2] },
+  const either = (plan, last = { go: OUT2, hit: DOWN2 }) => ({
+    go: [...plan.go, ...others.go, ...last.go], hit: [...plan.hit, ...others.hit, ...last.hit],
+    picked: { go: [...plan.go, ...tank.go, ...last.go], hit: [...plan.hit, ...tank.hit, ...last.hit] },
   });
 
   const ROOM = {
@@ -315,12 +317,12 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
         + '79:30,26 85:31,26 86:32,26 88:33,27 98:33,28 99:33,29 100:33,30 103:33,31 104:33,32 105:32,33 115:31,33 116:30,33 150:x' },
     },
     roles: {
-      horn: {   // finishes the Smorks in the 2nd stun
+      horn: {
         go: [[0, '25,31'], [1, '29,31'], [22, '29,29'], [23, '30,29'], [30, '31,29'], [41, '31,28'], [43, '33,28'], [48, '33,29'],
-          ...flinch(STOMPS.slice(0, 3), '33,29', '33,31'), ...others.go, [114, '29,34'], [119, '29,33'], [134, '29,31']],
+          ...flinch(STOMPS.slice(0, 3), '33,29', '33,31'), ...others.go, ...OUT2],
         hit: [
           [2, 'Obligator', 'smorks'], [6, 'Horn'], [9, 'Elder Maul', 'bork'], [every(15, 40, 5), 'Obligator', 'smorks'],
-          ...DOWN, [[72, 77], 'Obligator', 'bork'], ...others.hit, [[118, 123, 128, 133], 'Obligator', 'bork'], [[138, 143], 'Obligator', 'smorks'],
+          ...DOWN, [[72, 77], 'Obligator', 'bork'], ...others.hit, ...DOWN2,
         ],
       },
       frz: either({
@@ -330,7 +332,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
       dps: either({
         go: [[0, '15,31'], [1, '27,31'], [7, '29,30'], ...TO_BOMB_1.slice(1), ...flinch(STOMPS.slice(0, 3), '33,29', '33,31')],
         hit: [[8, 'Elder Maul', 'smorks'], [14, 'Obligator', 'smorks'], SMORKS, [47, 'Kisten', 'bork'], [[51, 56, 61, 67, 72, 77], 'Obligator', 'bork']],
-      }),
+      }, FINISH),
     },
     pick: { label: 'Who tanks 2nd?', roles: ['frz', 'dps'] },
     steps: [

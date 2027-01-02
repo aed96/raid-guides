@@ -111,7 +111,8 @@ registerRaid({
       ],
       sections: [
         { roles: 'horn', blocks: [
-          { gear: '3s', label: '3s', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '3s', label: '3s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
+          { gear: '3s', label: '3s', route: 'dagonhai', slots: { 'Gear Setup': 'images/tfa/gear/horn-3s-gear.png', Inventory: 'images/tfa/gear/horn-3s-dagonhai-inv.png', 'Rune Pouch': 'images/tob/gear/pouch-lunar.png' } },
         ]},
         { roles: 'frz', sizes: '2s', blocks: [
           { gear: '2s', label: '2s', route: 'xarth', slots: { 'Gear Setup': 'images/tfa/gear/frz-2s-gear.png', Inventory: 'images/tfa/gear/frz-2s-inv.png', 'Rune Pouch': 'images/tfa/gear/pouch-arceuus.png' } },
@@ -136,10 +137,7 @@ registerRaid({
           { roles: 'dps', sizes: '3s', route: 'xarth', tip: '[Horn] whenever you have 25 spec and no time left to regenerate enough for a [ZCB Spec] or [Kisten]. **Horn settings:** players 1.' },
           { sizes: '2s', roles: 'frz', route: 'xarth', tip: 'Arceuus, with the [Shadow] and Purging staff.' },
           { sizes: '2s', roles: 'frz', route: 'dagonhai', tip: 'Lunar, with the [Tome]. Spellbook Swap for every [Thrall] and [Death Charge], and use your own Venge.' },
-          { sizes: '2s', roles: 'dps', route: 'dagonhai', tip: "Bring the [Dinh's], Torva helm and top." },
           { sizes: '3s', roles: 'frz', route: 'dagonhai', tip: 'Lunar, with the [Shadow] and [BP]. Spellbook Swap for every [Thrall] and [Death Charge].' },
-          { sizes: '3s', roles: 'dps', route: 'dagonhai', tip: "Bring the [Dinh's], Torva helm and top." },
-          'Prepot with a chugging barrel, then bank it before entering.',
           { mode: 'casual', strip: false, tip: 'Without an [Obligator], use a [Scythe] instead.' },
           'Install **Better Party Def** (Plugin Hub).',
           { mode: 'efficient', tip: '**Custom Menu Swaps** (Moia): left-click attacks her first. Add under custom swaps: `attack,moia*,quick-use,archive transporter`' },
@@ -186,11 +184,10 @@ registerRaid({
           { roles: 'dps', route: 'dagonhai', step: '<34%', do: '[Asc. crossbows] NE inert until dead → boss' },
           { roles: 'frz', step: '<34%', do: '[BP] the boss from the SE inert · Venge up for the laser' },
           { roles: 'frz', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires', notes: [
-            'It comes 20 ticks after he gets up.',
-            'Armadyl brew at 109 HP or less.' ] },
+            'It comes 20 ticks after he gets up.' ] },
           { roles: 'dps', tip: '{frz} takes the first laser alone at the SE inert. Stack for any additional lasers.' },
-          { roles: 'dps', step: '34%+', do: '[Asc. crossbows] the shield again', notes: ['Stand together for both lasers: NE inert first, then SE.'] },
-          { roles: 'frz', step: '34%+', do: '[BP] the shield again', notes: ['Stand together for both lasers: NE inert first, then SE.'] },
+          { roles: 'dps', step: '34%+', do: '[Asc. crossbows] the shield again', notes: ['Stand together for both lasers: NE inert first, then SE.', 'On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
+          { roles: 'frz', step: '34%+', do: '[BP] the shield again', notes: ['Stand together for both lasers: NE inert first, then SE.', 'On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
           { step: 'End', do: 'Move towards Bork door · [Tbow] the last hit under 60 HP', notes: ['Pick up your angler as he dies, then spam the door.'] },
         ]},
         { title: 'Entry', sizes: '3s', mode: 'efficient', blocks: [
@@ -216,7 +213,7 @@ registerRaid({
           { roles: ['horn', 'frz@xarth'], step: '<34%', do: '[Asc. crossbows] NE inert until dead → boss' },
           { roles: 'frz', route: 'dagonhai', step: '<34%', do: '[BP] NE inert until dead → boss' },
           { roles: 'dps', step: '<34%', do: 'Range the boss from the SE inert · Venge up for the laser' },
-          { roles: 'dps', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires', notes: ['Armadyl brew at 109 HP or less.'] },
+          { roles: 'dps', step: 'Laser', do: 'Take it alone at the SE inert: prayer off, Venge on, tick-eat as he fires' },
           { roles: ['horn', 'frz'], tip: '{dps} takes the first laser alone at the SE inert. Stack for any additional lasers.' },
           { roles: ['horn', 'dps', 'frz@xarth'], step: '34%+', do: '[Asc. crossbows] the shield again', notes: ['Everyone stacks for both lasers, {dps} too.', 'On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
           { roles: 'frz', route: 'dagonhai', step: '34%+', do: '[BP] the shield again', notes: ['Everyone stacks for both lasers, {dps} too.', 'On down, you will have time for at least 3 [Obligator] hits before he gets back up.'] },
@@ -303,9 +300,9 @@ registerRaid({
             'If the bomb is sent a tile further by mistake, move Bork an additional tile and flinch from the other side.' ] },
           { roles: ['frz', 'dps'], step: 'Bomb', do: 'Once the fire is out, go to **bomb 1**, hitting the Smorks on the way' },
           { roles: ['horn', 'frz'], step: 'Down', do: '4× [Obligator] Bork → flinch his stomps → 1 more hit as they end', notes: [
-            'Hit him on the 1st stunned tick. Hold your attack for 2–3 ticks if you have to.' ] },
+            'Hit him on the 1st stunned tick. If you would have to hold your attack for 3 ticks, use a 3-tick [Obligator] instead.' ] },
           { roles: 'dps', step: 'Down', do: '1× [Kisten] → 3× [Obligator] Bork → flinch his stomps → 1 more hit as they end', notes: [
-            'Hit him on the 1st stunned tick. Hold your attack for 2–3 ticks if you have to.' ] },
+            'Hit him on the 1st stunned tick. If you would have to hold your attack for 3 ticks, use a 3-tick [Obligator] instead.' ] },
           { roles: ['horn', 'dps'], route: 'xarth', step: 'Stomp', do: 'Tank one on Venge when flinching would cost you ticks', notes: [
             'Above 60 HP, prayer off (max 52). Otherwise pray melee (max 35).',
             'If you are too low, moth first or Venge {frz} instead.' ] },
@@ -322,9 +319,9 @@ registerRaid({
           { step: 'Others', do: '[Obligator] Smorks from **fire 2** → **bomb 2** once the fire is thrown → 1 tile back as the bomb is thrown', notes: [
             'Once the Smorks are under 50 HP, leave them and flinch Bork.' ] },
           { step: 'Down', do: '4× [Obligator] Bork → flinch his stomps' },
-          { strip: false, step: 'Smorks', do: 'One player finishes the Smorks while Bork is stomping, just before he dies · agree who before the raid' },
+          { strip: false, step: 'Smorks', do: '{dps} finishes the Smorks while Bork is stomping, just before he dies' },
           { roles: ['horn', 'dps'], route: 'xarth', step: 'Venge', do: 'If Bork is about to die, keep yours for Moia and Venge {frz}' },
-          { step: 'End', do: 'Sip Divine ranging before he dies' },
+          { step: 'End', do: 'Sip your divines before he dies' },
         ]},
         { title: 'Team Specs', notSizes: ['2s', '3s'], blocks: [
           '**Bork** 1× [Elder Maul] — with the Soulflame horn spec',
@@ -700,11 +697,10 @@ registerRaid({
           { roles: 'dps', step: 'Sets 1–3', do: "All imps out, everyone within 3 tiles of as many of them as possible → [Dinh's], on the Elder or the staff monk if one is in reach", notes: [
             'On the **pull** or **slide** tile, finish the lure first.',
             'Spellbook Swap → [Death Charge] again before set 2.' ] },
-          { sizes: '2s', step: 'Tank', do: "Pray melee for the imps · flick to the Elder's attacks", notes: ['Keep doing it until the room ends, set 4 stays up.'] },
+          { step: 'Tank', do: "Pray melee for the imps · flick to the Elder's attacks", notes: ['Keep doing it until the room ends, set 4 stays up.'] },
           { sizes: '2s', step: 'End', do: 'Split up to finish the three: [Obligator] if two are lined up, otherwise [Tbow]' },
-          { roles: 'horn', step: 'Tank', do: 'Take the imps and pray melee', notes: ['Keep melee on until the room ends, also against the Elder. Set 4 stays up.'] },
-          { sizes: '3s', roles: ['frz', 'dps'], step: 'Tank', do: '{horn} takes them. If any come for you, pray melee' },
-          { sizes: '3s', step: 'End', do: 'Each of the three needs about 10 more damage: [Obligator] if two are lined up, otherwise [Tbow]' },
+          { sizes: '3s', tip: '{horn} takes the imps.' },
+          { sizes: '3s', step: 'End', do: 'Each of the three needs 7 more damage: [Obligator] if two are lined up, otherwise [Tbow]' },
         ]},
         { title: 'Team Specs', sizes: '3s', mode: 'casual', box: true, blocks: [
           { spec: '2× [Ralos]: {frz}, 1 on the staff monk, then 1 on the Elder' },
@@ -758,7 +754,7 @@ registerRaid({
         ]},
         { title: 'Corner', sizes: '2s', mode: 'efficient', blocks: [
           { highlight: 'Get him under 67% before he leaves the corner, so he goes straight to the middle.' },
-          { step: 'Melee', do: 'Once he is in the corner and drops melee prayer → melee gear → 4–5× [Obligator]', notes: ['Hitting every 5 ticks comes first. Step on the cracks that fit in between.'] },
+          { step: 'Melee', do: 'Once he is in the corner and drops melee prayer → melee gear → 4–5× [Obligator]', notes: ['Prioritize attacking every 5 ticks over stepping on cracks.'] },
           { roles: ['dps', 'frz@dagonhai'], step: 'Slam', do: 'Take it on Venge in the 1st corner' },
           { step: '67%+', do: 'If he walks to another corner, [Tbow] him until he gets there, then repeat' },
         ]},
@@ -770,18 +766,18 @@ registerRaid({
           'Agree before the fight who takes each censer.',
         ]},
         { title: 'Corner', sizes: '3s', mode: 'efficient', blocks: [
-          { step: 'Melee', do: 'Once he is in the corner and drops melee prayer → melee gear → 5× [Obligator]', notes: ['Hitting every 5 ticks comes first. Step on the cracks that fit in between.'] },
+          { step: 'Melee', do: 'Once he is in the corner and drops melee prayer → melee gear → 5× [Obligator]', notes: ['Prioritize attacking every 5 ticks over stepping on cracks.'] },
           { roles: 'horn', tip: 'Your Ralos opening costs you the 5th hit, unless he is already under 67%.' },
           { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Slam', do: 'Take it on Venge' },
         ]},
         { title: 'Middle — 67% and 25%', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
-          { step: 'Melee', do: '8× [Obligator], stepping on the cracks in between', notes: ['Hitting every 5 ticks comes first.'] },
+          { step: 'Melee', do: '8× [Obligator], stepping on the cracks in between', notes: ['Prioritize attacking every 5 ticks over stepping on cracks.'] },
           { roles: ['horn', 'dps', 'frz@dagonhai'], step: 'Slam', do: 'Take it on Venge when dodging would cost you a tick', notes: ['Around 60 HP or lower, wear Blood fury first.'] },
           { warn: 'Stay above 30 HP for the green special that ends this part.' },
-          { sizes: '2s', roles: 'dps', step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special' },
-          { sizes: '2s', roles: 'frz', step: 'After', do: 'Rapid [Tbow] → [BP] → [Tbow] until his next special' },
-          { sizes: '3s', roles: ['horn', 'dps', 'frz@xarth'], step: 'After', do: 'Rapid [Tbow] → [Asc. crossbows] → [Tbow] until his next special' },
-          { sizes: '3s', roles: 'frz', route: 'dagonhai', step: 'After', do: 'Rapid [Tbow] → [BP] → [Tbow] until his next special' },
+          { sizes: '2s', roles: 'dps', step: 'After', do: '1× rapid [Tbow] → 2× [Asc. crossbows] → 2× [Tbow], until his next special' },
+          { sizes: '2s', roles: 'frz', step: 'After', do: '1× rapid [Tbow] → 2× [BP] → 2× [Tbow], until his next special' },
+          { sizes: '3s', roles: ['horn', 'dps', 'frz@xarth'], step: 'After', do: '1× rapid [Tbow] → 2× [Asc. crossbows] → 2× [Tbow], until his next special' },
+          { sizes: '3s', roles: 'frz', route: 'dagonhai', step: 'After', do: '1× rapid [Tbow] → 2× [BP] → 2× [Tbow], until his next special' },
           { step: 'End', do: 'Stand opposite the Bandosian censer · fresh [Thrall] for P2' },
         ]},
         { title: 'Team Specs', notSizes: ['2s', '3s'], blocks: [
@@ -894,8 +890,6 @@ registerRaid({
           { roles: ['horn', 'dps', 'frz@dagonhai'], tip: 'Spellbook Swap → [Thrall] → Spellbook Swap again for your [Death Charge].' },
           { step: 'Insolence', do: 'Rotate clockwise with the team, mirroring the tank' },
           { step: 'Rotate', do: 'Counterclockwise, 2× [Tbow] per change · at 75+ spec the 2nd is a [ZCB Spec]', notes: [
-            '1 while moving to the stepping stones, 1 from the 1st stepping stone (no line of sight from there going clockwise).',
-            'Wait for him to move before the 2nd shot.',
             'If the 2nd is a [Tbow], put it on accurate for +3 max hit, then back to rapid.' ] },
         ]},
         { title: 'Venge', sizes: ['2s', '3s'], mode: 'efficient', roles: ['horn', 'dps', 'frz@dagonhai'], blocks: [
@@ -907,24 +901,21 @@ registerRaid({
           { sizes: '3s', tip: 'Sawblade and Insolence: cast it once the special starts.' },
           'If a sawblade would phase him, hold your Venge.',
           { step: 'Low HP', do: 'Blood fury on under 60 HP with a Venge coming · Saradomin censer for healing around a Venge' },
-          { tip: 'While healthy, melee prayer off to reflect more damage (up to ~25 from behind him).' },
           { roles: ['horn', 'dps'], route: 'xarth', tip: 'If you are too low to take a Venge, Venge {frz} instead.' },
         ]},
         { title: 'Voids', sizes: '2s', mode: 'efficient', blocks: [
           { route: 'xarth', step: 'Blue', do: 'Void Augmenter: {frz} 3-way [Shadow], even while tanking' },
           { route: 'dagonhai', step: 'Blue', do: 'Void Augmenter: {frz} 2-way [Tome] and Ancestral robe top, 2 hits, even while tanking' },
           { step: 'Green', do: 'Void Siphon: whoever is not tanking → stand between it and him → 1× [Tbow]' },
-          { roles: 'dps', step: 'Purple', do: 'Void Rift: whoever is not tanking → 2× [Asc. crossbows] or [BP] → back behind him' },
-          { roles: 'frz', step: 'Purple', do: 'Void Rift: whoever is not tanking → 2× [BP] → back behind him' },
+          { roles: 'dps', step: 'Purple', do: 'Void Rift: whoever is not tanking → 2× [Asc. crossbows] or [BP]' },
+          { roles: 'frz', step: 'Purple', do: 'Void Rift: whoever is not tanking → 2× [BP]' },
         ]},
         { title: 'Voids', sizes: '3s', mode: 'efficient', blocks: [
           { step: 'Blue', do: 'Void Augmenter: {frz} 3-way [Shadow], even while tanking' },
           { step: 'Green', do: 'Void Siphon: {horn}, or {dps} when {horn} tanks → stand between it and him → 1× [Tbow]', notes: [
-            'Blocking it heals you. At full HP, Heal Other a teammate.',
             'The kill heals 22, so leave it to whoever is lowest.' ] },
           { step: 'Purple', do: 'Void Rift: {dps}, or {horn} when {dps} tanks → 2× [Asc. crossbows] → [Obligator] straight away for a 1-tick hit', notes: [
-            'Shoot from 5 tiles or closer.',
-            'Back behind him right after.' ] },
+            'Shoot from 5 tiles or closer.' ] },
         ]},
         { title: 'Team Specs', blocks: [
           { notSizes: ['2s', '3s'], tip: '1–2× [Elder Maul]' },

@@ -34,7 +34,7 @@
        '!Don\'t be next to the Smorks when they throw the fire',
        'Down: 4× [Obligator] Bork → flinch his stomps. {dps} opens the 1st one with a [Kisten]',
        'Once the Smorks are under 50 HP, leave them and flinch Bork',
-       'One player finishes the Smorks while Bork is stomping'],
+       '{dps} finishes the Smorks while Bork is stomping'],
     ],
     moia: [
       ['Start 1 tile east of the most north-western tile',
@@ -61,7 +61,7 @@
        'Agree before the fight who takes each censer',
        'Step on every crack so he doesn\'t heal. In the middle, stay above 30 HP'],
       ['Open with the specs and the Ancient censer, then the Armadylean censer and 1× accurate [Tbow]',
-       'Corner: 5× [Obligator] · Middle: 8× [Obligator]. Hitting every 5 ticks comes before the cracks',
+       'Corner: 5× [Obligator] · Middle: 8× [Obligator]. Prioritize attacking every 5 ticks over stepping on cracks',
        '{horn} {dps} take the corner slam on Venge'],
     ],
     p2: [
@@ -75,7 +75,7 @@
        'Drop void pools along the edges of the quadrant',
        'Insolence: rotate clockwise with the team on each attack. On a corner, 1 tile diagonal, then on to the other corner',
        '[Death Charge] off the voids · {frz} [Shadow] on the blue ones'],
-      ['Change quadrants counterclockwise, 2× [Tbow] each time. Don\'t rush the 2nd',
+      ['Change quadrants counterclockwise, 2× [Tbow] each time',
        '[Thrall] and [Death Charge] at the start of every quadrant',
        '{horn} {dps} Venge: in Q1 the 1st sweep on the tank, the sawblade on the other · in Q2 and Q3 Insolence',
        '75+ spec: [ZCB Spec] as your 2nd shot leaving the quadrant'],
