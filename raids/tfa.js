@@ -133,6 +133,7 @@ registerRaid({
           { sizes: '3s', tip: 'Orb order: {horn} → {frz} → {dps}.' },
           { sizes: '2s', tip: 'Orb order: {frz} → {dps}.' },
           { sizes: '2s', tip: 'Both bring a [Horn], [Ralos] and [Elder Maul].' },
+          { roles: 'dps', sizes: '3s', route: 'xarth', tip: '[Horn] whenever you have 25 spec and no time left to regenerate enough for a [ZCB Spec] or [Kisten]. **Horn settings:** players 1.' },
           { sizes: '2s', roles: 'frz', route: 'xarth', tip: 'Arceuus, with the [Shadow] and Purging staff.' },
           { sizes: '2s', roles: 'frz', route: 'dagonhai', tip: 'Lunar, with the [Tome]. Spellbook Swap for every [Thrall] and [Death Charge], and use your own Venge.' },
           { sizes: '2s', roles: 'dps', route: 'dagonhai', tip: "Bring the [Dinh's], Torva helm and top." },
@@ -520,7 +521,7 @@ registerRaid({
               'Skip': '[Kisten] if Death Charge gave you the spec, otherwise [Horn]' } },
           { roles: 'frz', spec: '[ZCB Spec] on entry → [Kisten] for the skip', more: {
               'Ralos under 2 splats': 'Surge → backup [Ralos]. You then need a Death Charge for the [Kisten]' } },
-          { roles: 'dps', spec: '[ZCB Spec] on entry → [Kisten] for the skip, or [Horn] under 50 spec' },
+          { roles: 'dps', spec: '[ZCB Spec] on entry → [Kisten] for the skip' },
         ]},
         { title: 'Spec', sizes: '2s', mode: 'efficient', box: true, blocks: [
           { roles: 'frz', spec: '[Ralos] on entry → Surge → [ZCB Spec]', more: {
@@ -599,7 +600,7 @@ registerRaid({
           { spec: '1× [Ralos] on entry: {horn}' },
           { spec: 'Backup [Ralos] from {frz} under 2 splats, after a Surge' },
           { spec: '3× [ZCB Spec]: {horn} after the [Ralos] and Surge' },
-          { spec: 'To finish him: [Kisten], or [Horn] under 50 spec from {horn} {dps}' },
+          { spec: 'To finish him: [Kisten], or [Horn] under 50 spec from {horn}' },
         ]},
         { title: 'How It Works', sizes: '3s', mode: 'casual', blocks: [
           'He explodes 3 times. Hide behind a pillar each time: every explosion destroys the one you used, so all use the same one.',
@@ -968,8 +969,7 @@ registerRaid({
               '100, no Surge': '2× [Kisten]',
               '75–99': '[ZCB Spec]',
               '50–74': '[Kisten]' } },
-          { route: 'xarth', spec: '[Horn] in melee under 50 spec: {horn} {dps}' },
-          { route: 'dagonhai', spec: '[Horn] in melee under 50 spec: {horn}' },
+          { spec: '[Horn] in melee under 50 spec: {horn}' },
         ]},
         { title: 'Spec', sizes: '2s', mode: 'efficient', box: true, blocks: [
           { spec: '[ZCB Spec] outside the damage reduction → [Kisten] in melee', more: {
@@ -1007,8 +1007,7 @@ registerRaid({
         { title: 'Team Specs', sizes: '3s', mode: 'casual', box: true, blocks: [
           { spec: '[ZCB Spec] as the last ranged hit' },
           { spec: 'Surge → [Kisten] in melee' },
-          { route: 'xarth', spec: '[Horn] in melee under 50 spec: {horn} {dps}' },
-          { route: 'dagonhai', spec: '[Horn] in melee under 50 spec: {horn}' },
+          { spec: '[Horn] in melee under 50 spec: {horn}' },
         ]},
         { title: 'How It Works', sizes: '3s', mode: 'casual', blocks: [
           'He switches between a ranged part and a melee part until he dies.',
