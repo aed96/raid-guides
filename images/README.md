@@ -101,9 +101,13 @@ ffmpeg -i shot.png -vf "crop=198:272:565:175" frz-3s-inv.png
 
 (offsets for a 765×520 fixed-mode client).
 
+Every TFA gear picture is 568×369 and every inventory 232×312, so nothing changes
+size between roles, sizes and routes. Scale a new one to that:
+`ffmpeg -i in.png -vf "scale=568:369:flags=lanczos" out.png`.
+
 A Dagon'hai setup has the route in its name (Xarth ones don't), and its gear row gets
 `route:`, e.g. `dps-2s-dagonhai-gear.png` with `route: 'dagonhai'`. 3s Horn
-has one setup for both routes.
+has one gear picture for both routes and an inventory for each.
 
 The Lunar rune pouch holds the same runes as in ToB, so TFA uses ToB's
 `pouch-lunar.png`. The Arceuus one (Mage on Xarth) is `pouch-arceuus.png` here.
