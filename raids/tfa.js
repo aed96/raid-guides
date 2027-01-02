@@ -670,13 +670,13 @@ registerRaid({
           { step: 'Table', do: 'See which table the staff monk walks to → follow that start below' },
         ]},
         { title: 'Table 1 start', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
-          { roles: 'frz', step: 'Stun', do: '2× [Obligator] → stun the Elder from melee range → 2× [Obligator]', notes: ['Start the [Obligator] hits once his 1st projectile is out.'] },
+          { roles: 'frz', step: 'Stun', do: '1× [Obligator] → Spellbook Swap to standard → 1× [Obligator] → stun the Elder from melee range → 2× [Obligator]', notes: ['Start the [Obligator] hits once his 1st projectile is out.'] },
           { roles: ['horn', 'dps'], step: 'Start', do: '1× [Tbow] → 4× [Obligator] the Elder through the staff monk' },
           { step: 'Pull', do: 'Straight after those attacks, go to the **pull** tile together → 1× [Tbow] the Elder' },
           { step: 'Slide', do: 'As soon as he sets off, go to the **slide** tile → 1× [Tbow] the Elder → stay until the staff monk leaves his table → To 2 or To 3' },
         ]},
         { title: 'Table 2 or 3 start', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
-          { roles: 'frz', step: 'Stun', do: '2× [Tbow] → run up and stun the Elder → back to the **start** tile: 3× [Tbow]' },
+          { roles: 'frz', step: 'Stun', do: '1× [Tbow] → Spellbook Swap to standard → 1× [Tbow] → run up and stun the Elder → back to the **start** tile: 3× [Tbow]' },
           { roles: ['horn', 'dps'], step: 'Start', do: '6× [Tbow] the Elder from the **start** tile' },
         ]},
         { title: 'Pull', sizes: ['2s', '3s'], mode: 'efficient', blocks: [
@@ -696,7 +696,7 @@ registerRaid({
           { step: 'Venge', do: 'Rotate as needed · take an attack from the Elder on it, prayer off · 1 at most before Bandos' },
         ]},
         { title: 'Spells', sizes: ['2s', '3s'], mode: 'efficient', roles: 'frz', blocks: [
-          { step: 'SBS', do: 'Spellbook Swap to standard before the first shout, and again on your next hit after every spell' },
+          { step: 'SBS', do: 'Spellbook Swap to standard again on your next hit after every spell' },
           { sizes: '2s', step: 'Cast', do: '[Tome], Ancestral robe top → same element as the shout: flames → Fire · flow → Water · winds → Wind · bond → Earth' },
           { sizes: '3s', step: 'Cast', do: '[Shadow], Ancestral robe top, Confliction gauntlets → same element as the shout: flames → Fire · flow → Water · winds → Wind · bond → Earth' },
           { step: 'Order', do: 'Elder → far monk → Elder → staff monk, then repeat', notes: ['Skip the far monk. Once the yellow bar is at 75%, stun him too.'] },
