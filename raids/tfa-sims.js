@@ -252,7 +252,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     steps: [
       [0, 'Entry', 'Start'], [10, 'Pillars', 'Tank', 'dps'], [10, 'Pillars', 'Boss', 'frz'], [17, 'Pillars', 'Tank', 'frz'], [17, 'Pillars', 'Boss', 'dps'], [26, 'Pillars', 'Binds', null, 'Bind 1'],
       [33, 'Pillars', 'Boss'], [38, 'Pillars', 'Tank', 'dps'], [47, 'Pillars', 'Tank', 'frz'], [47, 'Pillars', 'Boss', 'dps'], [57, 'Pillars', 'Binds', null, 'Bind 2'], [62, 'Pillars', 'Pillar 2', 'dps'], [64, 'Pillars', 'Boss', 'frz'],
-      [68, 'Pillars', 'Tank', 'dps'], [78, 'Pillars', 'Tank', 'frz'], [78, 'Pillars', 'Boss', 'dps'], [88, 'Pillars', 'Binds', null, 'Bind 3'], [94, 'Melee', 'Start', null, 'Melee'], [111, 'Melee', '1st pair', 'frz'], [117, 'Melee', 'Freeze', 'frz'], [117, 'Melee', 'Corpses', 'dps'], [154, 'Melee', 'Skip'],
+      [68, 'Pillars', 'Tank', 'dps'], [78, 'Pillars', 'Tank', 'frz'], [78, 'Pillars', 'Boss', 'dps'], [88, 'Pillars', 'Binds', null, 'Bind 3'], [94, 'Melee', 'Start', null, 'Melee'], [111, 'Melee', '1st pair', 'frz'], [117, 'Melee', 'Freeze', 'frz'], [117, 'Melee', 'Corpses', 'dps'], [154, 'Melee', '<350'],
     ],
     events: [
       ...SWAPS.map(([from, to, r]) => [from, to, `{${r}} tanks`]), ...BINDS,
@@ -465,13 +465,13 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     },
     roles: {
       frz: TFA_BLOWPIPE({
-        go: [[0, '28,33'], [1, '23,37'], [31, '26,31'], ...LAP, [UP - 1, '36,28'], [SHIELD_2 + 1, '37,24'], [DEAD_2 - 1, '44,19']],   // a blowpipe reaches 5 tiles
-        hit: [[6, 'Ralos', 'boss'], [7, 'Thrall'], [every(12, 28, 2), 'Asc. crossbows', 'nw'], [30, 'Tbow', 'boss'], ...LAP_HITS,
+        go: [[0, '28,33'], [1, '23,37'], [29, '24,35'], [30, '24,33'], [33, '26,31'], ...LAP, [UP - 1, '36,28'], [SHIELD_2 + 1, '37,24'], [DEAD_2 - 1, '44,19']],   // a blowpipe reaches 5 tiles
+        hit: [[6, 'Ralos', 'boss'], [7, 'Thrall'], [every(12, 28, 2), 'Asc. crossbows', 'nw'], [[30, 32, 34], 'Asc. crossbows', 'boss'], ...LAP_HITS,
           [every(UP + 3, DEAD_2 - 4, 2), 'Asc. crossbows', 'boss'], [DEAD_2 - 2, 'Tbow', 'boss']],
       }),
       dps: {
         go: [[0, '21,31'], [20, '23,31'], [31, '26,31'], ...LAP, [UP - 1, '39,36'], [SHIELD_2 + 1, '39,23'], [DEAD_2 - 1, '44,19']],
-        hit: [[3, 'Thrall'], [every(6, 20, 2), 'Asc. crossbows', 'sw'], [[22, 27], 'Tbow', 'boss'], ...ZCB_HITS,
+        hit: [[3, 'Thrall'], [every(6, 20, 2), 'Asc. crossbows', 'sw'], [every(22, 34, 2), 'Asc. crossbows', 'boss'], ...ZCB_HITS,
           [every(UP + 3, UP + 17, 2), 'Asc. crossbows', 'ne'], [every(UP + 19, DEAD_2 - 4, 2), 'Asc. crossbows', 'boss'], [DEAD_2 - 2, 'Tbow', 'boss']],
       },
     },
@@ -801,7 +801,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   const SHOTS = [12, 57];
 
   /* What differs per size: who tanks each quadrant, who casts Venge */
-  /* 3s: in Q1 the tank takes an auto on Venge, the others the sawblade, in Q2 and Q3 everyone Insolence. No second one is ready
+  /* In Q1 the tank takes the 1st sweep on Venge (the user, 2027-01-01), the others the sawblade. 3s: in Q2 and Q3 everyone Insolence. No second one is ready
      for the sawblade there. exit = who has 75 spec for the last shot out of each quadrant. 3s: after Q3 in about 4 of 10 rooms, after Q2 in 1 of 4.
      2s: DPS after Q2 with the Surge in about half of the rooms, the Mage after Q3 the same */
   const TRIO = { roles: ['horn', 'frz', 'dps'], tanks: ['horn', 'frz', 'dps'], by: 'by', venge: ['horn', 'dps'], insolence: true, exit: [[], [], ['horn', 'frz', 'dps']] };
@@ -815,7 +815,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
     [0, 1, 2].forEach(q => {
       const s = LAND[q], e = LAND[q + 1], tank = TANKS[q] === role, last = e - 18;
       const v = q && (team.voids || VOIDS)[colours[q - 1]], mine = v && v[team.by][q] === role;
-      const moves = [...(tank ? TANK : REST)[q], ...(mine ? v.go : [])].map(([t, place]) => [s + t, turn(q, place)]);
+      const moves = [...(!tank ? REST[q] : !q && team.venge.includes(role) ? TANK[0].slice(2) : TANK[q]), ...(mine ? v.go : [])].map(([t, place]) => [s + t, turn(q, place)]);
       go.push(...moves.sort((a, b) => a[0] - b[0]), ...leave(q, q === 2 ? '' : TANKS[q + 1] === role ? 'tank' : 'wait'));
       const melee = every(q ? s + 2 : s + 6, last, 5).filter(t => !mine || !SHOTS.some(shot => v.skip.includes(t - s - shot)));
       if (mine) SHOTS.forEach((shot, i) => {
@@ -831,7 +831,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
   const version = (team, label, ...colours) => {
     const others = team.roles.filter(r => !team.venge.includes(r));   // no Venge step. An empty list would mean everyone
     const TANKS = team.tanks, named = list => `Venge: ${list.map(r => `{${r}}`).join(' ')}`, VENGE = named(team.venge);
-    const SAW = named(team.insolence ? team.venge.filter(r => r !== TANKS[0]) : team.venge);
+    const sweeps = team.venge.includes(TANKS[0]), sawers = team.venge.filter(r => r !== TANKS[0]), SAW = named(sawers);   // the Q1 tank takes the 1st sweep
     const each = f => colours.flatMap((c, i) => f((team.voids || VOIDS)[c], LAND[i + 1], i + 1, c));
     return {
       label,
@@ -842,7 +842,8 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
       },
       roles: Object.fromEntries(team.roles.map(role => [role, (team.guns?.[role] || TFA_CROSSBOWS)(plan(team, role, colours))])),
       steps: [
-        [0, 'Quadrants', 'Tank', null, 'Q1'], [LAND[0], 'Quadrants', 'Start'], [LAND[0] + 22, 'Venge', team.insolence ? 'Q1' : 'Prio', team.venge, 'Venge'], [LAND[1] - 17, 'Quadrants', 'Rotate', null, 'To Q2'],
+        [0, 'Quadrants', 'Tank', null, 'Q1'], [LAND[0], 'Quadrants', 'Start'], ...(sweeps ? [[LAND[0] + 6, 'Venge', team.insolence ? 'Q1' : 'Prio', TANKS[0], 'Venge'], [LAND[0] + 12, null, null, TANKS[0]]] : []),
+        [LAND[0] + 22, 'Venge', team.insolence ? 'Q1' : 'Prio', sawers, 'Venge'], [LAND[1] - 17, 'Quadrants', 'Rotate', null, 'To Q2'],
         ...each((v, s, q) => [
           [s - 2, 'Quadrants', 'Tank', null, `Q${q + 1}`], [s + 6, 'Voids', v.step, v[team.by][q], v.step + ' 1'], ...(team.insolence ? [[s + 22, 'Venge', 'Q2–3', team.venge, 'Venge'], [s + 26, 'Quadrants', 'Insolence', team.venge]] : []),
           ...(!team.insolence ? [[s + 22, 'Quadrants', 'Insolence']] : others.length ? [[s + 22, 'Quadrants', 'Insolence', others]] : []), [s + 41], [s + 51, 'Voids', v.step, v[team.by][q], v.step + ' 2'],
@@ -851,7 +852,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
       ],
       events: [
         ...LAND.slice(0, 3).flatMap((s, q) => [
-          [s - 2, s + 2, `Q${q + 1}: {${TANKS[q]}} tanks`], [s + 3, s + 5, 'Drop your void pools'], [s + 9, s + 10, 'Sweep'], [s + 19, s + 20, 'Sweep'],
+          [s - 2, s + 2, `Q${q + 1}: {${TANKS[q]}} tanks`], [s + 3, s + 5, 'Drop your void pools'], ...(!q && sweeps ? [[s + 6, s + 8, named([TANKS[0]])], [s + 9, s + 10, `Sweep: {${TANKS[0]}} stays in, prayer off`]] : [[s + 9, s + 10, 'Sweep']]), [s + 19, s + 20, 'Sweep'],
           [LAND[q + 1] - 17, LAND[q + 1] - 13, `He is under ${75 - 25 * q}%`], [LAND[q + 1] - 7, LAND[q + 1] - 3, q < 2 ? 'To the next quadrant' : 'P4 is next'],
         ]),
         ...[[22, 23, 'Sawblade'], [24, 25, SAW], [26, 28, 'Prayer off'], [29, 30, 'Pray melee']].map(([a, b, text]) => [LAND[0] + a, LAND[0] + b, text]),

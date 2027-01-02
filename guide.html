@@ -493,8 +493,9 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 function roleLabel(id, size) {
   // room.labels renames a role in one room; the key and colour stay
   const room = raid.rooms.find(r => r.id === state.room);
-  const over = raid.sizes[size] && raid.sizes[size].labels;
-  return (room && room.labels && room.labels[id]) || (over && over[id]) || raid.roles[id].label;
+  const over = raid.sizes[size] && raid.sizes[size].labels, own = raid.roles[id].label;
+  // label: 'Frz', or one per route: { xarth: 'Frz', dagonhai: 'Mage' }
+  return (room && room.labels && room.labels[id]) || (over && over[id]) || (typeof own === 'string' ? own : own[state.route] || Object.values(own)[0]);
 }
 
 /* icons: show item icons in the tags (action lines only - notes stay text) */
