@@ -31,7 +31,7 @@
        '!No [Scythe] on Bork while he is up. No [Tbow] on either',
        'Moths after the 1st down and after the fire attack, once grouped up'],
       ['Flinch the Smorks with [Obligator] to **fire 1**, then **bomb 1**',
-       '!Don\'t be next to the Smorks when they throw the fire',
+       '!Be away from the Smorks when they throw the fire',
        'Down: 4× [Obligator] Bork → flinch his stomps. {dps} opens the 1st one with a [Kisten]',
        'Once the Smorks are under 50 HP, leave them and flinch Bork',
        '{dps} finishes the Smorks while Bork is stomping'],

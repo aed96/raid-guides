@@ -3,7 +3,7 @@
    comes from raids/tob.js: change it there, not here. */
 
 const TOB_4S = { sizes: '4s', mode: 'efficient' };
-const TOB_5S = { sizes: '5s', mode: 'efficient', draft: true };
+const TOB_5S = { sizes: '5s', mode: 'efficient' };
 
 /* ── Verzik P1, 4s and 5s Efficient ───────────────────────────────────────
    Every hit is on the tick the guide's own chart gives it. Where to stand
@@ -39,7 +39,7 @@ const TOB_5S = { sizes: '5s', mode: 'efficient', draft: true };
     },
     steps: [
       [0, 'P1', 'Start'], [16, 'P1', 'Pillar', ['mage', 'rdps', 'mdps']], [17, 'P1', 'Pillar', 'mfrz'],
-      [21, 'P1', 'After', ['mage', 'mdps']], [23, 'P1', 'After', 'rdps'], [25, 'P1', 'After', 'mfrz'],
+      [21, 'P1', 'After', ['mage', 'mdps']], [23, 'P1', 'After', 'rdps'], [25, 'P1', 'After', 'mfrz'], [47, 'P1', 'Tank', 'mfrz'],
     ],
   });
 
@@ -263,7 +263,7 @@ const TOB_5S = { sizes: '5s', mode: 'efficient', draft: true };
       mdps: [[3, '34,32'], [25, '36,28'], [35, '37,32'], [37, '37,34'], [47, '37,32'], [57, '33,28'], [59, '37,32'], [61, '41,30'], [71, '37,32'], [73, '35,31'], [83, '34,32']],
       mdps2: [[3, '37,32'], [9, '39,28'], [19, '37,32'], [21, '36,30'], [31, '34,32'], [33, '29,42'], [43, '34,32'], [49, '38,37'], [59, '37,38']],
     },
-    steps: [[0, 'P1 — Exhumed', 'Start'], [8, 'P1 — Exhumed', '1st'], [16, 'P1 — Exhumed', 'Between 2'], [20, 'P1 — Exhumed', '3rd'], [24, 'P1 — Exhumed', '2nd'], [88]],
+    steps: [[0, 'P1 — Exhumed', 'Start'], [8, 'P1 — Exhumed', '1st'], [16, 'P1 — Exhumed', 'Between 2'], [20, 'P1 — Exhumed', '3rd'], [24, 'P1 — Exhumed', '2nd', null, 'Same corner'], [88]],
   };
 
   /* Everyone steps away 2 ticks after every spit, or stays when a hit falls on that tick. The acid
@@ -664,7 +664,7 @@ const TOB_5S = { sizes: '5s', mode: 'efficient', draft: true };
           233:34,24 242:35,24 245:37,24 246:35,24 249:33,24`,
       },
       mfrz: {
-        steps: '0|Early Waves|1–4 · 24|Early Waves|5 · 38|Early Waves|6 · 46|Early Waves|7 · 50|Early Waves|8 · 62|Early Waves|9 · 67|Early Waves|10 · 75|Mid Waves|11 · 88|Mid Waves|12 · 95|Mid Waves|13–14 · 111|Mid Waves|15 · 116|Mid Waves|16 · 120|Mid Waves|17 · 127|Mid Waves|18 · 141|Mid Waves|19 · 155|Post-Cap|20 · 164|Post-Cap|21 · 175|Post-Cap|22 · 188|Post-Cap|23 · 201|Post-Cap|24 · 207|Post-Cap|25 · 213|Post-Cap|26–27 · 225|Post-Cap|28–29 · 247|Cleanup|Splits · 264|Cleanup|Few mages',
+        steps: '0|Early Waves|1–4 · 24|Early Waves|5 · 38|Early Waves|6 · 46|Early Waves|7 · 50|Early Waves|8 · 62|Early Waves|9 · 67|Early Waves|10 · 75|Mid Waves|11 · 88|Mid Waves|12 · 95|Mid Waves|13–14 · 111|Mid Waves|15 · 116|Mid Waves|16 · 120|Mid Waves|17 · 127|Mid Waves|18 · 141|Mid Waves|19 · 155|Post-Cap|20 · 164|Post-Cap|21 · 175|Post-Cap|22 · 188|Post-Cap|23 · 201|Post-Cap|24 · 207|Post-Cap|25 · 213|Post-Cap|26–27 · 225|Post-Cap|28–29 · 247|Cleanup|Splits · 264|Cleanup|Mages',
         hit: `7 A 1Sm, 12 M 1Ee, 16 A 3Em, 19 A 4SM, 22 A 4SM, 25 A 5Em, 28 M 4Ee, 35 A 4SM/m, 43 S 6EE, 48 M 7Ee, 54 A 6EE/m, 58 P 6EE/r, 61 P 8Er, 63 A 9Em,
           69 T 10ER, 74 P 10Er, 77 B 11Em, 82 A 10ER/m, 85 A 10ER/m, 92 S 12Ee, 99 S 13EE, 107 P 13EE/r, 109 P 13EE/r, 113 A 15Em, 118 A 16Em, 121 A 17EM,
           124 A 17EM, 130 P 15SM/r, 135 A 17EM/m, 138 A 17EM/m2, 143 A 19EM, 146 P 18ER, 148 P 18ER, 150 A 19EM, 153 A 18SR/m, 158 P 20EE, 161 S 20EE,

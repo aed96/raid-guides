@@ -43,6 +43,7 @@ registerRaid({
     { id: 'efficient', label: 'Efficient' },
   ],
   defaultMode: 'efficient',
+  defaultSize: '4s',
 
   rooms: [
     /* ── Gear & Inv ────────────────────────────────────────────────── */
@@ -115,7 +116,7 @@ registerRaid({
     /* ── Maiden ────────────────────────────────────────────────────── */
     {
       id: "maiden", art: 'images/tob/maiden.webp', focus: '50% 0%', thumb: 'images/tob/maiden-thumb.webp',
-      title: ["Maiden", "of Sugadinti"], nav: "Maiden", icon: "⚔", group: "Rooms",
+      title: ["Maiden", "of Sugadinti"], nav: "Maiden", subtitle: "Room 1", icon: "⚔", group: "Rooms",
       sections: [
         /* 4s: rewritten 2026-12 in the TFA style */
         /* Casual adds these two cards; the procedure below them is the same in both modes (the user, 2026-12-22) */
@@ -175,7 +176,7 @@ registerRaid({
           { roles: ['rdps', 'mdps'], step: 'DPS', do: '[Scythe] Maiden until 50s · [Death Charge] before it procs' },
         ]},
         { title: '50s Proc', sizes: '4s', blocks: [
-          { roles: 'mage', step: 'Freeze', do: 'N1 → S2', notes: ['If there is no S2, freeze the clump.', 'If there is no N1, barrage the clump or ice rush S2.', 'If {mfrz} ice rushes S2, skip it and [Tbow] Maiden.'] },
+          { roles: 'mage', step: 'Freeze', do: 'N1 → S2', notes: ['If there is no S2, freeze the clump.', 'If there is no N1, [Barrage] the clump or ice rush S2.', 'If {mfrz} ice rushes S2, skip it and [Tbow] Maiden.'] },
           { roles: 'mage', step: 'Chins', do: '3× [Chin] on the clump from 4–6 tiles away', notes: ['1st on the 50s 3s, the other 2 on the healthiest 50s 4s.'] },
           { roles: 'mage', step: 'Push', do: '[Tbow] from the Tbow line → [ZCB Spec] with {mfrz} when live HP drops under 38%', notes: ['If you already used your [ZCB Spec] or sent a backup [Ralos], keep bowing.', 'At ~34% after the 4s freeze, hold your [ZCB Spec] and get ready to freeze the 30s.'] },
           { roles: 'mage', step: 'Backup', do: 'If {mfrz} is late, catch the 3s before your chins' },
@@ -189,7 +190,7 @@ registerRaid({
           { roles: 'mdps', step: 'DPS', do: '[Scythe] N1 or N2 if over 25 HP, otherwise Maiden' },
         ]},
         { title: '30s Proc', sizes: '4s', blocks: [
-          { roles: 'mage', step: 'Freeze', do: 'N1 → S2', notes: ['If the clump is still healthy, wait 1 tick before S2.', 'If N1 or S2 is missing, barrage the clump instead.'] },
+          { roles: 'mage', step: 'Freeze', do: 'N1 → S2', notes: ['If the clump is still healthy, wait 1 tick before S2.', 'If N1 or S2 is missing, [Barrage] the clump instead.'] },
           { roles: 'mage', step: 'Backup', do: 'If {mfrz} is late or the crabs came early, [Ayak] Maiden → freeze the 4s into the clump' },
           { roles: 'mfrz', step: 'Freeze', do: 'S1 → N2 → 3s → 4s', notes: ['If a crab is missing, freeze the clump.'] },
           { roles: 'mfrz', step: 'Late', do: 'Ping or call it right away → {mage} catches the 4s' },
@@ -230,7 +231,7 @@ registerRaid({
         { title: '50s Proc', sizes: '3s', blocks: [
           { roles: 'mage', step: 'Freeze', do: 'Same order as the 70s · [Tome] the clump to fill' },
           { roles: 'mage', step: 'Push', do: '[Barrage] the clump once after the 4s → [ZCB Spec] Maiden to push an 18s', notes: [
-            "Then pre-click the clump, to barrage it again if the 30s crabs don't spawn.",
+            "Then pre-click the clump, to [Barrage] it again if the 30s crabs don't spawn.",
             'If you already used your [ZCB Spec] or sent a backup [Ralos], keep bowing.' ] },
           { roles: 'rdps', step: 'Crabs', do: '50s crabs about to leak → N2 from the 70s or 50s', notes: [
             'Leave the south crabs to {mdps}.',
@@ -243,8 +244,7 @@ registerRaid({
         { title: '30s Proc', sizes: '3s', blocks: [
           { roles: 'mage', step: 'Freeze', do: 'Same order as the 70s' },
           { roles: 'mage', step: 'Backup sent', do: '[Claw] Maiden' },
-          { roles: 'rdps', step: 'Claw', do: 'If {mdps} has a [Claw], stay on Maiden and leave N1 to them', notes: ["Check {mdps}'s spec in the party hub: under 75 is a [Claw], 75 or more is a [ZCB Spec]."] },
-          { roles: 'rdps', step: 'No Claw', do: 'Crab procedure with {mdps}' },
+          { roles: 'rdps', step: 'Crabs', do: 'If {mdps} has a [Claw], stay on Maiden and leave N1 to them · otherwise crab procedure with {mdps}', notes: ["Check {mdps}'s spec in the party hub: under 75 is a [Claw], 75 or more is a [ZCB Spec]."] },
           { roles: 'rdps', step: 'Both 1s + 2s', do: '[Scythe] N2 once, even if {mdps} has a [Claw] → again if it is over 20 HP' },
           { roles: 'mdps', step: 'ZCB ready', do: 'After 2 [Death Charge] kills, crab procedure → [ZCB Spec] Maiden, instead of the [Claw]', notes: ['75 spec or more.'] },
           { roles: 'mdps', step: 'ZCB not back', do: '[Claw] N1', notes: ['Under 75 spec.', 'If there is no N1 and N2 is leaking, [Claw] N2 instead.'] },
@@ -261,7 +261,7 @@ registerRaid({
           { roles: 'mage', spec: '[Ralos] → Surge → [ZCB Spec] to push the 50s or the 30s', more: { 'Defence over 60': 'send a backup [Ralos]' } },
           { roles: 'mfrz', spec: '[Ralos] → Surge → [ZCB Spec] to push the 30s' },
           { roles: 'rdps', spec: '[Elder Maul] on entry + Surge → [Claw] the 70s S1', more: {
-              'Death Charge from the 70s S1': '[Claw] the 50s S1 too' } },
+              '[Death Charge] from the 70s S1': '[Claw] the 50s S1 too' } },
           { roles: ['mdps', 'mdps2'], spec: "[Dinh's] N2 on the 50s → Surge → [ZCB Spec] Maiden" },
         ]},
         { title: 'Entry', sizes: '5s', blocks: [
@@ -291,14 +291,14 @@ registerRaid({
         { title: '50s Proc', sizes: '5s', blocks: [
           { roles: 'mage', step: 'Freeze', do: 'N1 → S2' },
           { roles: 'mage', step: 'Chins', do: '3× [Chin] on the clump from 4–6 tiles away', notes: ['1st on the 50s 3s as they come in, the other 2 on the 50s 4s.'] },
-          { roles: 'mage', step: 'Push', do: '[ZCB Spec] to push the 30s after your chins if you have it, otherwise [Tbow]' },
+          { roles: 'mage', step: 'Push', do: '[ZCB Spec] to push the 30s after your chins if you have it → [Tbow]' },
           { roles: 'mage', step: 'Backup', do: 'If {mfrz} is late, catch the 3s before your chins' },
           { roles: 'mfrz', step: 'Freeze', do: 'S1 → N2 → 3s → 4s' },
           { roles: 'mfrz', step: 'Push', do: '[ZCB Spec] once the crabs are frozen, to push the 30s → [Tbow]' },
           { roles: 'mfrz', step: 'Late', do: 'Ping or call it right away → {mage} catches the 3s, you catch the 4s' },
           { roles: 'rdps', step: 'Crabs', do: '[Claw] the 70s S1 → check if you got your [Death Charge]' },
           { roles: 'rdps', step: 'DPS', do: '[Scythe] Maiden until 30s' },
-          { roles: 'mdps', step: 'Crabs', do: "[Scythe] Maiden → [Dinh's] N2 + Surge" },
+          { roles: 'mdps', step: 'Crabs', do: "[Scythe] Maiden → [Dinh's] N2 → Surge" },
           { roles: 'mdps2', step: 'Crabs', do: "[Dinh's] N2 right away → Surge" },
           { roles: ['mdps', 'mdps2'], step: 'Push', do: '[ZCB Spec] Maiden' },
           { roles: 'mdps', step: 'DPS', do: '[Scythe] crabs still over 20 HP after the barrages, otherwise Maiden' },
@@ -325,7 +325,7 @@ registerRaid({
     /* ── Bloat ─────────────────────────────────────────────────────── */
     {
       id: "bloat", art: 'images/tob/bloat.webp', focus: '50% 22%', thumb: 'images/tob/bloat-thumb.webp',
-      title: ["Pestilent", "Bloat"], nav: "Bloat", icon: "🪲", group: "Rooms",
+      title: ["Pestilent", "Bloat"], nav: "Bloat", subtitle: "Room 2", icon: "🪲", group: "Rooms",
       sections: [
         /* 4s: rewritten 2026-12 in the TFA style. 5s is the same (sources/tob-5s.txt), with MDPS 2 doing what MDPS 1 does.
            3s: rewritten 2026-12-26 from sources/tob-3s.txt and the user's answers; two downs in both modes */
@@ -341,8 +341,8 @@ registerRaid({
         ]},
         { title: 'Entry', sizes: '3s', blocks: [
           { step: 'Pre', do: 'Eat your anglers on the way', notes: ['Boost back to 118 if Maiden drained you.'] },
-          { roles: ['rdps', 'mdps'], step: 'SBS', do: 'Red-X the door and Spellbook Swap' },
-          { step: 'Walk', do: '[ZCB rag] him on the corners until he goes down' },
+          { roles: ['rdps', 'mdps'], step: 'SBS', do: 'Red-X the door and Spellbook Swap for a [Thrall]' },
+          { step: 'Start', do: '[ZCB rag] him on the corners until he goes down' },
         ]},
         { title: '1st Down', sizes: '3s', blocks: [
           { step: 'DPS', do: '[Chally] → 4× [Scythe] → [Chally]' },
@@ -358,7 +358,7 @@ registerRaid({
         ]},
         { title: 'Entry', sizes: ['4s', '5s'], mode: 'casual', blocks: [
           { step: 'Pre', do: 'Eat your anglers on the way', notes: ['Boost back to 118 if Maiden drained you.'] },
-          { roles: ['rdps', 'mdps', 'mdps2'], step: 'SBS', do: 'Red-X the door and Spellbook Swap' },
+          { roles: ['rdps', 'mdps', 'mdps2'], step: 'SBS', do: 'Red-X the door and Spellbook Swap for a [Thrall]' },
           { step: 'Start', do: '[ZCB rag] or [Tbow] him from behind → step back to the tile you shot from' },
           { step: 'Follow', do: 'Keep the pillar between you until he goes down' },
         ]},
@@ -376,12 +376,12 @@ registerRaid({
         ]},
         { title: 'Entry', sizes: ['4s', '5s'], mode: 'efficient', blocks: [
           { step: 'Pre', do: 'Eat your anglers on the way', notes: ['Boost back to 118 if Maiden drained you.'] },
-          { roles: ['rdps', 'mdps', 'mdps2'], step: 'SBS', do: 'Red-X the door and Spellbook Swap' },
+          { roles: ['rdps', 'mdps', 'mdps2'], step: 'SBS', do: 'Red-X the door and Spellbook Swap for a [Thrall]' },
           { roles: 'rdps', step: 'Start', do: 'Go in 1st → 1× [Tbow] → wait until Bloat is halfway along the north or south wall → [Scythe] from behind him until he goes down' },
           { roles: ['mdps', 'mdps2'], step: 'Start', do: 'Go in 2nd → 4× [ZCB rag] → [Scythe] from in front of him until he goes down' },
           { roles: 'rdps', tip: 'Backneck · watch the corners for double flies.' },
           { roles: ['mdps', 'mdps2'], tip: 'Frontneck · watch the corners for double flies.' },
-          { roles: 'mfrz', step: 'Timing', do: 'Clockwise: go in right away · counterclockwise: wait 1 tick' },
+          { roles: 'mfrz', step: 'Timing', do: 'Go in right away if he walks clockwise · wait 1 tick if he walks counterclockwise' },
           { roles: 'mfrz', step: 'Start', do: 'Run in → [BGS] → 1× [Scythe] → [BGS] → behind the pillar → [ZCB rag] until he goes down' },
           { roles: 'mage', step: 'Start', do: '[ZCB rag] every 5 ticks until he goes down, using your phoenix necklaces', notes: ["Keep an eye on {mfrz}'s HP, and on whether their necklace has already procced."] },
         ]},
@@ -399,7 +399,7 @@ registerRaid({
     /* ── Nylocas ───────────────────────────────────────────────────── */
     {
       id: "nylocas", art: 'images/tob/nylocas.webp', focus: '50% 40%', thumb: 'images/tob/nylocas-thumb.webp',
-      title: ["Nylocas", "Vasilias"], nav: "Nylocas", icon: "🕷", group: "Rooms",
+      title: ["Nylocas", "Vasilias"], nav: "Nylocas", subtitle: "Room 3", icon: "🕷", group: "Rooms",
       sections: [
         /* 4s: rewritten 2026-12 in the TFA style.
            5s: written 2026-12-26 from sources/tob-5s.txt. West mage = SFrz, east mage = NFrz, west melee = MDPS 1 (the 4s MDPS
@@ -459,7 +459,7 @@ registerRaid({
           { step: '11', do: '[Barrage] east doubles → [Barrage] south doubles', notes: ['If both die in one hit, [Tome] a small mage from the W10 east big or W11 west big.'] },
           { step: '12', do: 'Smalls', notes: ['If there are only 2 smalls in the room, [Scythe] the south melee big first.'] },
           { step: '13–14', do: '[Tome] W13 west small → W14 west small → W14 south small' },
-          { step: '15', do: '[Tome] east mage small', notes: ['If {rdps} leaves the east range small alive, [BP] it.'] },
+          { step: '15', do: '[Tome] east mage small', notes: ['If {rdps} leaves the east range small alive, [BP] it.', 'Leave the south mage big alive.'] },
           { step: '16–18', do: '[Tome] W16 east small → W17 east big → splits', notes: ['If you are ahead, with the W12 big dead and a clean room, [Tome] the W17 south big before the splits.'] },
           { step: '19', do: 'Stand 1 tile back from the east barrier · [Tome] east mage big on its 2nd tick', notes: [
             'If it lives, [BP] the north W18 until it is back to mage → [Tome] it again.',
@@ -503,10 +503,11 @@ registerRaid({
         { title: 'Mid Waves', sizes: '3s', roles: 'rdps', blocks: [
           { step: '11', do: '[Tome] west mage big on its 1st tick → splits', notes: ['If a lot survived your chins, clear the room first.'] },
           { step: '12', do: '[Scythe] west melee doubles → 1 tile back from the barrier', notes: [
-            'If the W11 big died in one hit, [BP] 1 or 2 of its splits before the scythe.',
+            'If the W11 big died in one hit, [BP] 1 or 2 of its splits before the [Scythe].',
             'Switching to range gear a little later moves you back on its own.' ] },
           { step: '13', do: '[BP] west range small → path diagonally south → south range small → range splits' },
           { step: '14–15', do: '[Tome] W15 east mage small → [BP] W15 east range small → W14 east range big', notes: [
+            'Leave the W15 south mage big alive.',
             'If {mage} is behind, first [Tome] W14 south small → [BP] the range small next to it.',
             'If you are ahead, go straight to the W14 big.' ] },
           { step: '16–17', do: '[BP] W15 west range small, or [Chin] W16 range small before it flashes → [Tome] W17 west mage big before it flashes', notes: ['Only if your earlier waves went well.'] },
@@ -544,7 +545,7 @@ registerRaid({
         { title: 'Early Waves', sizes: '3s', roles: 'mdps', blocks: [
           { step: '1–4', do: '[Tome] W1 south mage → [Melee] W1 east small → [Tome] W4 south big' },
           { step: '5', do: '[Tbow] west range big with {rdps} → W2 melee aggro → W4 big splits → W5 big splits until W6 is in the lane' },
-          { step: '6', do: '[Scythe] east big as it enters → Spellbook Swap → [Melee] the small behind it → W6 big splits' },
+          { step: '6', do: '[Scythe] east big as it enters → Spellbook Swap for a [Thrall] → [Melee] the small behind it → W6 big splits' },
           { step: '7', do: 'Path south → W7 range big splits' },
           { step: '8–9', do: '[Melee] W8 small as it enters → path past it → [Melee] W9' },
           { step: '10', do: 'W8 and W9 big splits' },
@@ -555,7 +556,7 @@ registerRaid({
             'If one lives, [Melee] it.',
             'If {mage} leaves the south melee big alive and there are 3 smalls or fewer, [Melee] it.' ] },
           { step: '13', do: '[Melee] south → W12 big splits → path west' },
-          { step: '14–15', do: 'W14 west small → [Scythe] W13 big', notes: ['You can [BP] the W15 west small in the lane before the big.', 'Best moment for the W13 big: 22 ticks after it spawned, as the W15 smalls come through the gate.'] },
+          { step: '14–15', do: 'W14 west small → [Scythe] W13 big', notes: ['Leave the W15 south mage big alive.', 'You can [BP] the W15 west small in the lane before the big.', 'Best moment for the W13 big: 22 ticks after it spawned, as the W15 smalls come through the gate.'] },
           { step: '16–17', do: 'Splits, except those from W12 and W13', notes: ['If the room is clean, best with the W12 big dead, first [Tome] W17 west mage big in the lane.'] },
           { step: '18', do: 'W17 big splits → any other splits' },
           { step: '19', do: 'Smalls until you are under the limit → [Tome] west big in the lane on its 3rd tick or later → other W19 bigs → W18 bigs → splits', notes: ['Limit: 4 smalls if all 3 W17 bigs died, 3 if 2 died, 2 if 1 died.'] },
@@ -594,8 +595,8 @@ registerRaid({
           { sizes: '4s', step: '12', do: 'Clear the room until W13' },
           { step: '13', do: '[Ayak] west → splits', notes: ['If {mdps} leaves the west ranger alive and you have no mages to hit, [BP] it before your next prefire.'] },
           { step: '14', do: '[Ayak] west → [Ayak] south small' },
-          { sizes: '4s', step: '15', do: '[Ayak] south', notes: ['If the big dies in one hit you can [Ayak] W16 east, but other smalls come first.'] },
-          { sizes: '5s', step: '15', do: '[Ayak] south', notes: ['If the big dies in one hit you can [Ayak] W15 or W16 east, but other smalls come first.'] },
+          { sizes: '4s', step: '15', do: '[Ayak] south big', notes: ['If the big dies in one hit you can [Ayak] W16 east, but other smalls come first.'] },
+          { sizes: '5s', step: '15', do: '[Ayak] south big', notes: ['If the big dies in one hit you can [Ayak] W15 or W16 east, but other smalls come first.'] },
           { step: '17', do: '[Ayak] south big on its 1st tick → stay until dead' },
           { step: '18', do: 'Smalls and leftover W17s, south before west' },
           { step: '19', do: '[Ayak] south mage big on its 3rd tick or later' },
@@ -615,9 +616,9 @@ registerRaid({
           { step: '26–27', do: '[Ayak] both west bigs until dead', notes: [
             'If W26 dies in one hit, [Ayak] once in the room, then W27 until dead.',
             'If W26 lives, hit it once more, then W27 until dead.' ] },
-          { sizes: '5s', step: '28–30', do: 'Splits → prefire [Tbow] W30 west range big', notes: ['If you are ahead, [Ayak] the north W28 in the east lane first.', 'How many ticks you fill before the bow depends on how many times you stalled.'] },
+          { sizes: '5s', step: '28–30', do: 'Splits → prefire [Tbow] W30 west range big', notes: ['If you are ahead, [Ayak] the north W28 in the east lane first.', 'How many ticks you fill before the [Tbow] depends on how many times you stalled.'] },
           { sizes: '4s', step: '28–30', do: 'Splits → [Ayak] W30 east mage big on its 1st tick → stay until dead', notes: ['Hit the W28 east mage if it walks into the room.', 'Queue your attack while you wait for the W30 big.'] },
-          { sizes: '4s', step: '31', do: '[Ayak] east small in the lane', notes: ['If it will form a barrage clump, leave it.'] },
+          { sizes: '4s', step: '31', do: '[Ayak] east small in the lane', notes: ['If it will form a [Barrage] clump, leave it.'] },
         ]},
         { title: 'Cleanup', sizes: ['4s', '5s'], roles: 'mage', blocks: [
           { sizes: '4s', step: 'Prio', do: '[Barrage] clumps, formed or forming › mages south › mages north' },
@@ -651,7 +652,7 @@ registerRaid({
           { step: '22', do: '[Ayak] east big on its 1st tick', notes: ['If it lives, stay on it.', 'If it dies, [Tbow] west big as it flashes range.'] },
           { step: '23', do: '[Ayak] east big on its 1st tick', notes: ['If it lives, stay on it.', 'If it dies, go straight to the W22 east big splits.'] },
           { highlight: 'From here, only hit smalls from W23 or later.' },
-          { step: '24', do: '[Scythe] east melee big on its 1st tick', notes: ['Hit splits from W23 or later while you wait.', 'You can fit 1× [BP] before the scythe, as splits come out.'] },
+          { step: '24', do: '[Scythe] east melee big on its 1st tick', notes: ['Hit splits from W23 or later while you wait.', 'You can fit 1× [BP] before the [Scythe], as splits come out.'] },
           { step: '25', do: 'W24 big until dead → fill 6 ticks on splits', notes: ['If {mage} leaves the W25 east big alive, [Ayak] it in the room, then prefire W26.'] },
           { step: '26–27', do: '[Ayak] both east mage bigs in the lane until dead', notes: [
             'If W26 dies in one hit, fill in the room, then hit W27.',
@@ -659,8 +660,8 @@ registerRaid({
           { step: '28–29', do: '[Ayak] north W28 and W29 in the east lane → [Melee] south W28 as it enters, and north W29 if it lived', notes: ['You can skip the melee part and start cleanup. Kill north W29 before it flashes mage.'] },
         ]},
         { title: 'Cleanup', sizes: '4s', roles: 'mfrz', blocks: [
-          { step: 'Splits', do: 'Go where nylos are still alive', notes: ['W31 east is for {mage}, W31 west is for {rdps}.'] },
-          { step: 'Few mages', do: '{mage} takes them. Clear the rest, and range if you need to' },
+          { step: 'Splits', do: 'Go where nylos are still alive', notes: ['Leave W31 east to {mage} and W31 west to {rdps}.'] },
+          { step: 'Mages', do: 'If there are only a few, leave them to {mage} → clear the rest, and range if you need to' },
           'Leave barrage clumps to {mage}.',
         ]},
 
@@ -714,7 +715,7 @@ registerRaid({
           { sizes: '5s', step: '22', do: '[Tbow] west big in the lane as it flashes range → move south', notes: ['You can fit 1× [Asc. crossbows] before W23.'] },
           { sizes: '4s', step: '22', do: 'Hug the gate · [Tbow] west big in the lane as it flashes range → move south', notes: ['You can fit 1× [Asc. crossbows] before W23.'] },
           { highlight: 'From here, only hit smalls from W23 or later.' },
-          { sizes: '4s', step: '23', do: '[Tbow] south' },
+          { sizes: '4s', step: '23', do: '[Tbow] south range big' },
           { sizes: '4s', step: '24', do: '[Asc. crossbows] both west flashers → [Tbow] west range big → 1× [Asc. crossbows]' },
           { sizes: '5s', step: '23', do: '[Tbow] south range big → run west → [Asc. crossbows] both west flashers, north then south' },
           { sizes: '5s', step: '24', do: '[Tbow] west range big → move south', notes: ['You can fit 1× [Asc. crossbows] before W25.'] },
@@ -763,16 +764,16 @@ registerRaid({
           { sizes: '5s', step: '20', do: '[Scythe] west melee big as it enters, until dead', notes: ['You can [BP] it once first.'] },
           { step: '21', do: '[Scythe] south melee doubles → straight to the west gate' },
           { step: '22', do: 'Hug the gate · [Tbow] west big as it flashes range', notes: ['You can fit 1× [BP] before W23.'] },
-          { step: '23', do: '[Tbow] south → go to the W22 west big, about to split' },
+          { step: '23', do: '[Tbow] south range big → go to the W22 west big, about to split' },
           { highlight: 'From here, only hit smalls from W23 or later, plus the W22 west big splits.' },
           { step: '24', do: 'W22 west big splits → smalls until W25', notes: ['If {rdps} leaves the range big alive, [BP] → [Ayak] → [Melee].'] },
           { sizes: '5s', step: '25–26', do: '[Scythe] W25 west big on its 1st tick in the room → fill → [Scythe] W26 south big on its 1st tick in the room', notes: ['You can fit 1× [BP] before W25, as the W24 splits come out.'] },
           { sizes: '4s', step: '25–26', do: '[Scythe] W25 west big on its 1st tick in the room → fill → [Scythe] W26 south big', notes: [
             'You can fit 1× [BP] before W25, as the W24 splits come out.',
-            'Wait at least 7 ticks between the two scythes.',
+            'Wait at least 7 ticks between the two [Scythe] hits.',
             'With your metronome synced to the room, click the W26 big on tick 3.' ] },
           { highlight: 'Stay south from here on.' },
-          { step: '27–28', do: 'Clear the room', notes: ['Watch the W28 south flashers. If {rdps} leaves the east one alive, it enters as melee: kill it fast.'] },
+          { step: '27–28', do: 'Clear the room', notes: ['Watch the W28 south flashers. If {rdps} leaves the east one alive, kill it fast once it enters as melee.'] },
           { step: '29', do: '[Scythe] south big on its 1st tick in the room', notes: ['If that W28 flasher is still alive, kill it after the big.'] },
           { step: '30', do: '[Scythe] south melee doubles until both are dead' },
           { step: '31', do: 'Splits from W30 west range and W30 east mage', notes: ['If they head south, they come before everything else.'] },
@@ -873,7 +874,7 @@ registerRaid({
     /* ── Sotetseg ──────────────────────────────────────────────────── */
     {
       id: "sotetseg", art: 'images/tob/sotetseg.webp', focus: '22% 70%', thumb: 'images/tob/sotetseg-thumb.webp',
-      title: ["", "Sotetseg"], icon: "👁", group: "Rooms",
+      title: ["", "Sotetseg"], subtitle: "Room 4", icon: "👁", group: "Rooms",
       sections: [
         /* 4s: rewritten 2026-12 in the TFA style. 5s: 2026-12-26, specs from sources/tob-5s.txt, Boss and Maze as in 4s.
            3s: rewritten 2026-12-26 from sources/tob-3s.txt and the user's answers */
@@ -934,7 +935,7 @@ registerRaid({
     /* ── Xarpus ────────────────────────────────────────────────────── */
     {
       id: "xarpus", art: 'images/tob/xarpus.webp', focus: '18% 20%', thumb: 'images/tob/xarpus-thumb.webp',
-      title: ["", "Xarpus"], icon: "🦇", group: "Rooms",
+      title: ["", "Xarpus"], subtitle: "Room 5", icon: "🦇", group: "Rooms",
       sections: [
         /* 4s: rewritten 2026-12 in the TFA style. 5s: 2026-12-26, specs and P1 from sources/tob-5s.txt, P2 and P3 as in 4s.
            3s: rewritten 2026-12-26 from sources/tob-3s.txt and the user's answers */
@@ -973,11 +974,11 @@ registerRaid({
         ]},
         { title: 'P1 — Exhumed', sizes: '5s', blocks: [
           { highlight: 'Whoever was middle at Sotetseg is floater.' },
-          { step: 'Start', do: 'Stand on your own tile', notes: ['Stay there if your corner has no exhumed.'] },
+          { step: 'Start', do: 'Go to your Sotetseg corner → stand on your own tile', notes: ['Stay there if your corner has no exhumed.'] },
           { step: '1st', do: 'If the exhumed is in your corner, go to it right away' },
           { step: 'Between 2', do: 'If the exhumed is between two corners, both path to it → the floater calls or pings who stays' },
           { step: '2nd', do: 'If another one comes in the same corner, the floater takes it → go to the floater\'s tile as soon as yours runs out' },
-          { step: '3rd', do: 'The floater takes it if it is closer to them · you take it at the same distance or closer to you' },
+          { step: '3rd', do: 'The floater takes it if it is closer to them, otherwise you do' },
         ]},
         { title: 'P2 — Scythe', sizes: ['3s', '4s', '5s'], mode: 'casual', blocks: [
           { step: 'Hit 1', do: '[Scythe] as you run in' },
@@ -996,7 +997,7 @@ registerRaid({
           { sizes: '4s', roles: 'mage', step: 'Hit 4 (rag hit)', do: '[Claw] scratch → **2121** → **22121**', notes: ['The [Claw] is part of the first **2**.'] },
           { sizes: '4s', roles: ['mfrz', 'rdps', 'mdps'], step: 'Hit 4 (rag hit)', do: '[Claw] spec or scratch → **2121** → **22121**', notes: ['The [Claw] is part of the first **2**.'] },
           { sizes: '5s', step: 'Hit 4 (rag hit)', do: '[Claw] spec or scratch → **2121** → **22121**', notes: ['The [Claw] is part of the first **2**.'] },
-          { notSizes: '3s', roles: 'rdps', step: 'Hit 5', do: '[Asc. crossbows] → **21** → **22121**, same as Hit 2', notes: ['The [Asc. crossbows] hit is part of the first **2**.'] },
+          { notSizes: '3s', roles: 'rdps', step: 'Hit 5', do: '[Asc. crossbows] → **21** → **22121**, same as Hit 2', notes: ['The [Asc. crossbows] are part of the first **2**.'] },
           { sizes: '3s', roles: 'rdps', step: 'Hit 5', do: '[BP] → **21** → **22121**, same as Hit 2', notes: ['The [BP] is part of the first **2**.'] },
           { roles: ['mage', 'mfrz', 'mdps', 'mdps2'], step: 'Hit 5', do: '[BP] → **21** → **22121**, same as Hit 2', notes: ['The [BP] is part of the first **2**.'] },
         ]},
@@ -1006,7 +1007,7 @@ registerRaid({
     /* ── Verzik ────────────────────────────────────────────────────── */
     {
       id: "verzik", art: 'images/tob/verzik.webp', focus: '50% 42%', thumb: 'images/tob/verzik-thumb.webp',
-      title: ["Verzik", "Vitur"], nav: "Verzik", icon: "👑", group: "Rooms",
+      title: ["Verzik", "Vitur"], nav: "Verzik", subtitle: "Final boss", icon: "👑", group: "Rooms",
       sections: [
         /* 4s: written 2026-12 from sources/tob-4s.txt, sources/tob-4s-chart.png (P1 ticks) and the
            Raid Analysis project's mechanics/verzik notes (Boak, ducktank, tanking), confirmed by the user 2026-12-14.
@@ -1021,7 +1022,7 @@ registerRaid({
           { step: 'P3', do: 'She attacks every 7 ticks, and every 5 once tornados are out', notes: ['One player tanks her.'] },
         ]},
         { title: 'Spec', sizes: ['3s', '4s', '5s'], mode: 'casual', box: true, blocks: [
-          { spec: '2× [Dawnbringer] on your turn in P1 → [Claw] for the P2 skip → [Claw] as your last hit of webs in P3' },
+          { spec: '2× [Dawnbringer] on your 1st turn in P1, 1× on your 2nd → [Claw] for the P2 skip → [Claw] as your last hit of webs in P3' },
         ]},
         { title: 'P1', sizes: '5s', mode: 'casual', blocks: [
           { step: 'Pre', do: 'Pray mage and Piety' },
@@ -1030,13 +1031,13 @@ registerRaid({
           { roles: 'mage', step: 'Start', do: 'Quick start → 2× [Dawnbringer] → drop it for {mfrz} → 2× [Scythe] → behind the pillar' },
           { roles: 'mage', step: '2nd turn', do: 'After {mdps2} drops it, 1× [Dawnbringer] at the pillar → drop it for {mfrz}' },
           { roles: ['mfrz', 'rdps', 'mdps', 'mdps2'], step: 'Start', do: 'Quick start → 4× [Scythe] → behind the pillar' },
-          { roles: 'mfrz', step: 'Your turn', do: '2nd: 2× [Dawnbringer] at the pillar → drop it for {rdps}' },
+          { roles: 'mfrz', step: '2nd turn', do: 'After {mage} drops it, 2× [Dawnbringer] at the pillar → drop it for {rdps}' },
           { roles: 'mfrz', step: '2nd turn', do: 'After {mage} drops it, 1× [Dawnbringer] at the pillar → drop it for {rdps}' },
-          { roles: 'rdps', step: 'Your turn', do: '3rd: 2× [Dawnbringer] at the pillar → drop it for {mdps}' },
+          { roles: 'rdps', step: '3rd turn', do: 'After {mfrz} drops it, 2× [Dawnbringer] at the pillar → drop it for {mdps}' },
           { roles: 'rdps', step: '2nd turn', do: 'After {mfrz} drops it, 1× [Dawnbringer] at the pillar → drop it for {mdps}' },
-          { roles: 'mdps', step: 'Your turn', do: '4th: 2× [Dawnbringer] at the pillar → drop it for {mdps2}' },
+          { roles: 'mdps', step: '4th turn', do: 'After {rdps} drops it, 2× [Dawnbringer] at the pillar → drop it for {mdps2}' },
           { roles: 'mdps', step: '2nd turn', do: 'After {rdps} drops it, 1× [Dawnbringer] at the pillar → drop it for {mdps2}' },
-          { roles: 'mdps2', step: 'Your turn', do: '5th: 2× [Dawnbringer] at the pillar → drop it for {mage}' },
+          { roles: 'mdps2', step: '5th turn', do: 'After {mdps} drops it, 2× [Dawnbringer] at the pillar → drop it for {mage}' },
           { roles: 'mdps2', step: '2nd turn', do: 'After {mdps} drops it, 1× [Dawnbringer] at the pillar → drop it for {mage}' },
           { step: 'Repeat', do: '1× [Ayak] as you run back → 2× [Scythe] → behind the pillar' },
           { step: 'HP', do: 'Brew after every hit you take' },
@@ -1048,9 +1049,9 @@ registerRaid({
           { roles: 'mage', step: 'Start', do: 'Quick start → 2× [Dawnbringer] → drop it for {rdps} → 2× [Scythe] → behind the pillar' },
           { roles: 'mage', step: '2nd turn', do: 'After {mdps} drops it, 1× [Dawnbringer] at the pillar → drop it for {rdps}' },
           { roles: ['rdps', 'mdps'], step: 'Start', do: 'Quick start → 4× [Scythe] → behind the pillar' },
-          { roles: 'rdps', step: 'Your turn', do: '2nd: 2× [Dawnbringer] at the pillar → drop it for {mdps}' },
+          { roles: 'rdps', step: '2nd turn', do: 'After {mage} drops it, 2× [Dawnbringer] at the pillar → drop it for {mdps}' },
           { roles: 'rdps', step: '2nd turn', do: 'After {mage} drops it, 1× [Dawnbringer] at the pillar → drop it for {mdps}' },
-          { roles: 'mdps', step: 'Your turn', do: '3rd: 2× [Dawnbringer] at the pillar → drop it for {mage}' },
+          { roles: 'mdps', step: '3rd turn', do: 'After {rdps} drops it, 2× [Dawnbringer] at the pillar → drop it for {mage}' },
           { roles: 'mdps', step: '2nd turn', do: 'After {rdps} drops it, 1× [Dawnbringer] at the pillar → drop it for {mage}' },
           { step: 'Repeat', do: '1× [Tome] as you run back → 2× [Scythe] → behind the pillar' },
           { step: 'HP', do: 'Brew after every hit you take' },
@@ -1062,11 +1063,11 @@ registerRaid({
           { roles: 'mage', step: 'Start', do: 'Quick start → 2× [Dawnbringer] → drop it for {mfrz} → 2× [Scythe] → behind the pillar' },
           { roles: 'mage', step: '2nd turn', do: 'After {mdps} drops it, 1× [Dawnbringer] at the pillar → drop it for {mfrz}' },
           { roles: ['mfrz', 'rdps', 'mdps'], step: 'Start', do: 'Quick start → 4× [Scythe] → behind the pillar' },
-          { roles: 'mfrz', step: 'Your turn', do: '2nd: 2× [Dawnbringer] at the pillar → drop it for {rdps}' },
+          { roles: 'mfrz', step: '2nd turn', do: 'After {mage} drops it, 2× [Dawnbringer] at the pillar → drop it for {rdps}' },
           { roles: 'mfrz', step: '2nd turn', do: 'After {mage} drops it, 1× [Dawnbringer] at the pillar → drop it for {rdps}' },
-          { roles: 'rdps', step: 'Your turn', do: '3rd: 2× [Dawnbringer] at the pillar → drop it for {mdps}' },
+          { roles: 'rdps', step: '3rd turn', do: 'After {mfrz} drops it, 2× [Dawnbringer] at the pillar → drop it for {mdps}' },
           { roles: 'rdps', step: '2nd turn', do: 'After {mfrz} drops it, 1× [Dawnbringer] at the pillar → drop it for {mdps}' },
-          { roles: 'mdps', step: 'Your turn', do: '4th: 2× [Dawnbringer] at the pillar → drop it for {mage}' },
+          { roles: 'mdps', step: '4th turn', do: 'After {rdps} drops it, 2× [Dawnbringer] at the pillar → drop it for {mage}' },
           { roles: 'mdps', step: '2nd turn', do: 'After {rdps} drops it, 1× [Dawnbringer] at the pillar → drop it for {mage}' },
           { step: 'Repeat', do: '1× [Ayak] as you run back → 2× [Scythe] → behind the pillar' },
           { step: 'HP', do: 'Brew after every hit you take' },
@@ -1104,7 +1105,8 @@ registerRaid({
           { roles: 'rdps', step: 'After', do: '1× [Scythe] → 2× [Dawnbringer] → drop it for {mdps} → [Scythe] until dead' },
           { roles: 'mfrz', step: 'Start', do: '3× [Scythe] → [Dawnbringer] + Surge → keep it' },
           { roles: 'mfrz', step: 'Pillar', do: 'Behind the pillar → 2× [Dawnbringer] → drop it for {rdps}' },
-          { roles: 'mfrz', step: 'After', do: '4× [Scythe] → tank the hit → [Scythe] until dead' },
+          { roles: 'mfrz', step: 'After', do: '4× [Scythe]' },
+          { roles: 'mfrz', step: 'Tank', do: 'Tank the hit → [Scythe] until dead' },
         ]},
         { title: 'P1', sizes: '5s', mode: 'efficient', blocks: [
           { roles: ['rdps', 'mdps', 'mdps2'], step: 'Thrall', do: '[m:Thrall] → Spellbook Swap again' },
@@ -1155,13 +1157,13 @@ registerRaid({
           } } },
         ]},
         { title: 'P2', sizes: ['3s', '4s', '5s'], blocks: [
-          { mode: 'casual', step: 'Pre', do: 'Restore to 99 → Divine super combat to 118' },
+          { mode: 'casual', step: 'Potions', do: 'Restore to 99 → Divine super combat to 118' },
           { sizes: '3s', roles: 'rdps', step: 'Spells', do: '[Thrall] → Venge yourself · you or {mdps} Venges {mage}', notes: ['{mdps} usually takes the purple crab. If you take it, [Death Charge] first.'] },
-          { sizes: '3s', roles: 'mdps', step: 'Spells', do: '[Thrall] → Venge yourself · you or {rdps} Venges {mage} → [Death Charge]', notes: ['The purple crab is usually your [Death Charge] kill.'] },
+          { sizes: '3s', roles: 'mdps', step: 'Spells', do: '[Thrall] → Venge yourself · you or {rdps} Venges {mage} → [Death Charge]', notes: ['You usually take the purple crab.'] },
           { sizes: '4s', roles: 'rdps', step: 'Spells', do: '[Thrall] → Venge yourself and the freezers' },
           { sizes: '5s', roles: ['rdps', 'mdps'], step: 'Spells', do: '[Thrall] → Venge yourself and the freezers' },
-          { sizes: '5s', roles: 'mdps2', step: 'Spells', do: '[Thrall] → Venge yourself and the freezers → [Death Charge]', notes: ['The purple crab is your [Death Charge] kill.'] },
-          { sizes: '4s', roles: 'mdps', step: 'Spells', do: '[Thrall] → Venge yourself and the freezers → [Death Charge]', notes: ['The purple crab is your [Death Charge] kill.'] },
+          { sizes: '5s', roles: 'mdps2', step: 'Spells', do: '[Thrall] → Venge yourself and the freezers → [Death Charge]', notes: ['Take the purple crab.'] },
+          { sizes: '4s', roles: 'mdps', step: 'Spells', do: '[Thrall] → Venge yourself and the freezers → [Death Charge]', notes: ['Take the purple crab.'] },
           { sizes: '3s', step: 'Side', do: '2 players on one side, 1 on the other', notes: ['Either side can have the 2.'] },
           { sizes: '4s', step: 'Side', do: '2 players on each side' },
           { sizes: '5s', step: 'Side', do: '3 players on one side, 2 on the other' },
@@ -1182,7 +1184,7 @@ registerRaid({
         ]},
         { title: 'P2 — Reds Skip', sizes: ['3s', '4s', '5s'], blocks: [
           { sizes: '3s', highlight: 'Usually aim for a 2-down.' },
-          { step: 'Bouncetech', do: "Your 2nd hit after the reds spawn: stay next to her" },
+          { step: 'Bouncetech', do: "Stay next to her on your 2nd hit after the reds spawn" },
           { step: 'Spec', do: '1× [Claw] on Verzik' },
           { step: 'Over 4%', do: 'Last [Scythe] on a red crab' },
           { sizes: '5s', roles: ['mage', 'mfrz'], step: '2nd reds', do: 'Leave them to {rdps}, {mdps} and {mdps2} for [Death Charge]' },

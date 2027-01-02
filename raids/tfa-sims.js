@@ -121,7 +121,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
       }),
     },
     steps: [
-      [0, 'Entry', 'A', 'frz'], [0, 'Entry', '#3', 'dps'], [28, 'Rotation', 'B'], [43, 'Rotation', 'C'], [62, 'Rotation', '—', null, 'NE corner'], [71, 'Rotation', '50%', 'frz'], [73, 'Rotation', 'E', 'dps'], [74, 'Rotation', 'E', 'frz'],
+      [0, 'Entry', 'A', 'frz'], [0, 'Entry', '#3', 'dps'], [28, 'Rotation', 'B'], [43, 'Rotation', 'C'], [62, 'Rotation', 'Corner', null, 'NE corner'], [71, 'Rotation', '50%', 'frz'], [73, 'Rotation', 'E', 'dps'], [74, 'Rotation', 'E', 'frz'],
       [76, 'Cough', 'You', 'picked'], [78, 'Cough', 'Cure', ['dps', 'frz@dagonhai', 'picked']], [82, 'Rotation', '#5', 'unpicked'], [85, 'Rotation', 'Charge', 'frz'], [86, 'Rotation', 'Charge', 'dps'], [88, 'Rotation', 'F'],
       [ENRAGE, 'Enrage', '<34%'], [108, 'Enrage', 'Clear'], [119, 'Enrage', 'Skip'],
     ],
@@ -859,7 +859,7 @@ const TFA_GUNS = [['xarth', TFA_CROSSBOWS], ['dagonhai', TFA_BLOWPIPE]];
         ]),
         ...[[22, 23, 'Sawblade'], [24, 25, SAW], [26, 28, 'Prayer off'], [29, 30, 'Pray melee']].map(([a, b, text]) => [LAND[0] + a, LAND[0] + b, text]),
         ...each((v, s, q) => [
-          ...[[6, 8], [11, 15], [51, 58]].map(([a, b]) => [a, b, `${v.step} void: {${v[team.by][q]}}`]),
+          ...[[6, 8], [11, 15], [51, 58]].map(([a, b]) => [a, b, `${v.step} void: {${v[team.by][q]}}${v === VOIDS.green && team.by === 'by' ? ' is lowest' : ''}`]),
           [22, 23, 'Insolence'], [24, 26, VENGE], [27, 28, 'Insolence 1 of 3'], [32, 33, 'Insolence 2 of 3'], [37, 38, 'Insolence 3 of 3'],
           [49, 50, 'Sweep'], [59, 60, 'Sweep'], [62, 65, 'Sawblade'], [66, 68, 'Prayer off'], [69, 69, 'Pray melee'], [70, 71, 'Prayer off'],
           [72, 72, 'Pray melee'], ...(q === 2 ? [[73, 74, 'Prayer off'], [75, 77, 'Pray melee']] : []),
